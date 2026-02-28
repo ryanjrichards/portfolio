@@ -28,7 +28,7 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-24 bg-slate-900">
+    <section id="contact" className="py-24 bg-slate-900 dark:bg-slate-950">
       <div className="max-w-6xl mx-auto px-6">
         <div className="grid md:grid-cols-2 gap-16 items-start">
           {/* Left */}
@@ -37,11 +37,11 @@ export default function Contact() {
               Contact
             </p>
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
-              Let&apos;s work together
+              Let&apos;s connect
             </h2>
             <p className="text-slate-400 leading-relaxed mb-8">
-              Whether you have a project in mind, a question, or just want to say hello — my inbox
-              is always open. I&apos;ll get back to you as soon as possible.
+              Open to conversations about enterprise sales opportunities, strategic partnerships,
+              or connecting with fellow SE practitioners. Reach out and I&apos;ll get back to you soon.
             </p>
             <div className="space-y-4">
               <div className="flex items-center gap-3 text-slate-300">
@@ -101,7 +101,7 @@ export default function Contact() {
                   rows={5}
                   value={form.message}
                   onChange={(e) => setForm({ ...form, message: e.target.value })}
-                  placeholder="Tell me about your project or opportunity..."
+                  placeholder="Tell me about the opportunity or how I can help..."
                   className="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 transition-colors text-sm resize-none"
                 />
               </div>

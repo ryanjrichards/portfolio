@@ -1,7 +1,7 @@
 export default function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="bg-slate-950 py-6">
+    <footer className="bg-slate-950 py-6 border-t border-slate-800">
       <div className="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
         <span>© {year} Ryan J Richards. All rights reserved.</span>
         <div className="flex items-center gap-6">
