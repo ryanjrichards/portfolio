@@ -16,8 +16,8 @@ export default function Icon() {
         borderRadius: "8px",
       }}
     >
-      <span style={{ color: "white", fontSize: 13, fontWeight: 700, letterSpacing: "-0.5px" }}>
-        RR
+      <span style={{ color: "white", fontSize: 11, fontWeight: 700, letterSpacing: "-0.5px" }}>
+        RJR
       </span>
     </div>,
     { ...size }

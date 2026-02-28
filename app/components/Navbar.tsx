@@ -15,6 +15,7 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
   const [dark, setDark] = useState(false);
+  const [loggedIn, setLoggedIn] = useState(false);
 
   useEffect(() => {
     const saved = localStorage.getItem("theme");
@@ -22,6 +23,7 @@ export default function Navbar() {
     const isDark = saved ? saved === "dark" : prefersDark;
     setDark(isDark);
     document.documentElement.classList.toggle("dark", isDark);
+    setLoggedIn(sessionStorage.getItem("portfolio_auth") === "1");
   }, []);
 
   useEffect(() => {
@@ -51,6 +53,11 @@ export default function Navbar() {
     setDark(next);
     document.documentElement.classList.toggle("dark", next);
     localStorage.setItem("theme", next ? "dark" : "light");
+  };
+
+  const handleLogout = () => {
+    sessionStorage.removeItem("portfolio_auth");
+    setLoggedIn(false);
   };
 
   return (
@@ -102,13 +109,39 @@ export default function Navbar() {
           </li>
           <li>
             <a
-              href="/resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/resume"
               className="text-sm font-medium px-4 py-2 rounded border border-slate-800 dark:border-slate-300 text-slate-800 dark:text-slate-300 hover:bg-slate-800 dark:hover:bg-slate-300 hover:text-white dark:hover:text-slate-900 transition-colors"
             >
               Resume
             </a>
+          </li>
+          <li>
+            {loggedIn ? (
+              <div className="flex items-center gap-2">
+                <a
+                  href="/admin"
+                  className="p-2 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white transition-colors"
+                  aria-label="Admin dashboard"
+                >
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                </a>
+                <button
+                  onClick={handleLogout}
+                  className="text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white transition-colors"
+                >
+                  Sign out
+                </button>
+              </div>
+            ) : (
+              <a
+                href="/login"
+                className="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors"
+              >
+                Login
+              </a>
+            )}
           </li>
         </ul>
 
@@ -163,13 +196,31 @@ export default function Navbar() {
             </a>
           ))}
           <a
-            href="/resume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="/resume"
             className="text-sm font-medium text-slate-800 dark:text-slate-300 border border-slate-800 dark:border-slate-300 px-4 py-2 rounded text-center hover:bg-slate-800 dark:hover:bg-slate-300 hover:text-white dark:hover:text-slate-900 transition-colors"
           >
             Resume
           </a>
+          {loggedIn ? (
+            <div className="flex items-center justify-between">
+              <a href="/admin" className="text-sm font-medium text-slate-600 dark:text-slate-300">
+                Dashboard
+              </a>
+              <button
+                onClick={handleLogout}
+                className="text-sm font-medium text-slate-500 dark:text-slate-400"
+              >
+                Sign out
+              </button>
+            </div>
+          ) : (
+            <a
+              href="/login"
+              className="text-sm font-medium text-slate-600 dark:text-slate-300"
+            >
+              Login
+            </a>
+          )}
         </div>
       )}
     </header>
