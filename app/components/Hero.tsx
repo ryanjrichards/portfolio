@@ -12,7 +12,7 @@ export default function Hero() {
               Welcome
             </p>
             <h1 className="text-5xl md:text-6xl font-bold text-slate-900 dark:text-white leading-tight mb-4">
-              Hi, I&apos;m <span className="text-blue-700 dark:text-blue-400">Ryan J Richards</span>
+              Hi, I&apos;m <span className="text-blue-700 dark:text-blue-400">Ryan J. Richards</span>
             </h1>
             <p className="text-xl md:text-2xl text-slate-600 dark:text-slate-300 mb-4">
               Enterprise Sales Engineer
@@ -84,7 +84,7 @@ export default function Hero() {
             <div className="relative w-80 h-80 rounded-2xl overflow-hidden shadow-2xl bg-slate-200 dark:bg-slate-700">
               <Image
                 src="/profile.jpg"
-                alt="Ryan J Richards"
+                alt="Ryan J. Richards"
                 fill
                 className="object-cover"
                 priority

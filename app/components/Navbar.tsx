@@ -5,8 +5,9 @@ import { useState, useEffect } from "react";
 const navLinks = [
   { label: "About", href: "#about" },
   { label: "Experience", href: "#experience" },
-  { label: "Certifications", href: "#certifications" },
   { label: "Skills", href: "#skills" },
+  { label: "Certifications", href: "#certifications" },
+  { label: "Projects", href: "#projects" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -68,7 +69,7 @@ export default function Navbar() {
     >
       <nav className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
         <a href="#" className="text-lg font-semibold text-slate-800 dark:text-white tracking-tight">
-          Ryan J Richards
+          Ryan J. Richards
         </a>
 
         {/* Desktop links */}

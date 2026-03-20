@@ -60,7 +60,7 @@ export default function About() {
               </p>
               <img
                 src="https://ghchart.rshah.org/1d4ed8/ryanjrichards"
-                alt="Ryan J Richards GitHub contribution graph"
+                alt="Ryan J. Richards GitHub contribution graph"
                 className="w-full rounded dark:brightness-75 dark:contrast-125"
               />
             </FadeIn>
