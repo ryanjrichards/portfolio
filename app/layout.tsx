@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import { Geist } from "next/font/google";
 import "./globals.css";
 import DatadogRum from "./components/DatadogRum";
+import Providers from "./components/Providers";
+import PageViewTracker from "./components/PageViewTracker";
+import ReferrerCapture from "./components/ReferrerCapture";
+import Chat from "./components/Chat";
 
 const geist = Geist({
   variable: "--font-geist-sans",
@@ -10,9 +14,9 @@ const geist = Geist({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://ryanjrichards.io"),
-  title: "Ryan J Richards | Enterprise Sales Engineer",
+  title: "Ryan J. Richards | Enterprise Sales Engineer",
   description:
-    "Ryan J Richards is an Enterprise Sales Engineer based in Mentor, Ohio, helping organizations identify and adopt technology solutions that drive real business outcomes.",
+    "Ryan J. Richards is an Enterprise Sales Engineer based in Mentor, Ohio, helping organizations identify and adopt technology solutions that drive real business outcomes.",
   alternates: {
     canonical: "/",
   },
@@ -26,28 +30,28 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Ryan J Richards | Enterprise Sales Engineer",
+    title: "Ryan J. Richards | Enterprise Sales Engineer",
     description:
-      "Ryan J Richards is an Enterprise Sales Engineer based in Mentor, Ohio, helping organizations identify and adopt technology solutions that drive real business outcomes.",
+      "Ryan J. Richards is an Enterprise Sales Engineer based in Mentor, Ohio, helping organizations identify and adopt technology solutions that drive real business outcomes.",
     type: "website",
-    siteName: "Ryan J Richards",
+    siteName: "Ryan J. Richards",
     url: "/",
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ryan J Richards | Enterprise Sales Engineer",
+    title: "Ryan J. Richards | Enterprise Sales Engineer",
     description:
-      "Ryan J Richards is an Enterprise Sales Engineer based in Mentor, Ohio, helping organizations identify and adopt technology solutions that drive real business outcomes.",
+      "Ryan J. Richards is an Enterprise Sales Engineer based in Mentor, Ohio, helping organizations identify and adopt technology solutions that drive real business outcomes.",
   },
 };
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
-  name: "Ryan J Richards",
+  name: "Ryan J. Richards",
   jobTitle: "Enterprise Sales Engineer",
-  email: "ryan.richards95@gmail.com",
+  email: "ryanjrichards0@gmail.com",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Mentor",
@@ -66,14 +70,24 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var s=localStorage.getItem('theme');var d=window.matchMedia('(prefers-color-scheme: dark)').matches;if(s==='dark'||(s===null&&d))document.documentElement.classList.add('dark');}catch(e){}})();`,
+          }}
+        />
+      </head>
       <body className={`${geist.variable} font-sans antialiased bg-white text-gray-900`}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <DatadogRum />
-        {children}
+        <ReferrerCapture />
+        <PageViewTracker />
+        <Providers>{children}</Providers>
+        <Chat />
       </body>
     </html>
   );

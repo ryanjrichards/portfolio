@@ -37,7 +37,7 @@ export default function OGImage() {
           letterSpacing: "-2px",
         }}
       >
-        Ryan J Richards
+        Ryan J. Richards
       </div>
       <div
         style={{
