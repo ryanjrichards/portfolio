@@ -3,6 +3,20 @@ import Link from "next/link";
 export const metadata = {
   title: "Computer Vision Demo | Ryan J. Richards",
   description: "Real-time browser-based object detection using TensorFlow.js and COCO-SSD.",
+  alternates: {
+    canonical: "/projects/computer-vision",
+  },
+  openGraph: {
+    title: "Computer Vision Demo | Ryan J. Richards",
+    description: "Real-time browser-based object detection using TensorFlow.js and COCO-SSD.",
+    url: "/projects/computer-vision",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Computer Vision Demo | Ryan J. Richards",
+    description: "Real-time browser-based object detection using TensorFlow.js and COCO-SSD.",
+  },
 };
 
 export default function ComputerVisionPage() {

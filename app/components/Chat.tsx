@@ -59,6 +59,15 @@ export default function Chat() {
         }),
       });
 
+      if (res.status === 429) {
+        setMessages((prev) => [
+          ...prev.slice(0, -1),
+          { role: "assistant", content: "You've sent a lot of messages! Please wait a minute before trying again." },
+        ]);
+        setStreaming(false);
+        return;
+      }
+
       if (!res.ok || !res.body) throw new Error("Request failed");
 
       const reader = res.body.getReader();

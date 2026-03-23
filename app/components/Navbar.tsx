@@ -116,8 +116,8 @@ export default function Navbar() {
               Resume
             </a>
           </li>
-          <li>
-            {loggedIn ? (
+          {loggedIn && (
+            <li>
               <div className="flex items-center gap-2">
                 <a
                   href="/admin"
@@ -135,15 +135,8 @@ export default function Navbar() {
                   Sign out
                 </button>
               </div>
-            ) : (
-              <a
-                href="/login"
-                className="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors"
-              >
-                Login
-              </a>
-            )}
-          </li>
+            </li>
+          )}
         </ul>
 
         {/* Mobile right side */}
@@ -202,7 +195,7 @@ export default function Navbar() {
           >
             Resume
           </a>
-          {loggedIn ? (
+          {loggedIn && (
             <div className="flex items-center justify-between">
               <a href="/admin" className="text-sm font-medium text-slate-600 dark:text-slate-300">
                 Dashboard
@@ -214,13 +207,6 @@ export default function Navbar() {
                 Sign out
               </button>
             </div>
-          ) : (
-            <a
-              href="/login"
-              className="text-sm font-medium text-slate-600 dark:text-slate-300"
-            >
-              Login
-            </a>
           )}
         </div>
       )}

@@ -81,7 +81,7 @@ export default function ResumePage() {
           <div className="mb-6 print:mb-2 print-section">
             <SectionHeader>Professional Summary</SectionHeader>
             <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed print:leading-snug">
-              Account Executive with 6+ years closing complex enterprise deals across observability, AI, and SaaS, with $8M+ in closed-won revenue and consistent quota attainment. Technical sales engineering background compresses deal cycles, builds C-suite credibility, and delivers 35% win rate improvement. Exceeded quota every quarter at Datadog; ranked #1 Solutions Architect at Appen. Track record of sourcing and closing new business backed by deep consultative selling and MEDDIC fluency.
+              Enterprise sales professional with 6+ years closing complex deals across observability, AI, and SaaS, with $8M+ in closed-won revenue and consistent quota attainment. Technical background compresses deal cycles, builds C-suite credibility, and delivers 35% win rate improvement. Exceeded quota every quarter at Datadog; ranked #1 Solutions Architect at Appen. Track record of sourcing and closing new business backed by deep consultative selling and MEDDIC fluency.
             </p>
           </div>
 
