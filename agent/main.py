@@ -12,15 +12,9 @@ from ddtrace.llmobs import LLMObs
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
+from langchain_anthropic import ChatAnthropic
+from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
 from pydantic import BaseModel
-from pydantic_ai import Agent
-from pydantic_ai.messages import (
-    ModelMessage,
-    ModelRequest,
-    ModelResponse,
-    TextPart,
-    UserPromptPart,
-)
 
 from context import SYSTEM_PROMPT
 
@@ -47,7 +41,11 @@ app.add_middleware(
     allow_headers=["Content-Type"],
 )
 
-agent = Agent("anthropic:claude-haiku-4-5-20251001", system_prompt=SYSTEM_PROMPT)
+llm = ChatAnthropic(
+    model="claude-haiku-4-5-20251001",
+    streaming=True,
+    max_tokens=1024,
+)
 
 
 class Message(BaseModel):
@@ -61,30 +59,43 @@ class ChatRequest(BaseModel):
     session_id: str | None = None
 
 
-def to_model_messages(messages: list[Message]) -> list[ModelMessage]:
-    result: list[ModelMessage] = []
-    for msg in messages:
+def to_langchain_messages(history: list[Message], user_message: str) -> list:
+    messages = [SystemMessage(content=SYSTEM_PROMPT)]
+    for msg in history:
         if msg.role == "user":
-            result.append(ModelRequest(parts=[UserPromptPart(content=msg.content)]))
+            messages.append(HumanMessage(content=msg.content))
         else:
-            result.append(ModelResponse(parts=[TextPart(content=msg.content)]))
-    return result
+            messages.append(AIMessage(content=msg.content))
+    messages.append(HumanMessage(content=user_message))
+    return messages
 
 
 @app.post("/chat")
 async def chat(req: ChatRequest):
-    history = to_model_messages(req.history)
+    messages = to_langchain_messages(req.history, req.message)
 
     async def generate():
+        full_response: list[str] = []
         with LLMObs.agent(name="ask_ryan_chat") as span:
-            if req.session_id and span:
-                LLMObs.annotate(span=span, tags={"session_id": req.session_id})
+            tags: dict = {}
+            if req.session_id:
+                tags["session_id"] = req.session_id
+            LLMObs.annotate(
+                span=span,
+                input_data=req.message,
+                tags=tags if tags else None,
+            )
             try:
-                async with agent.run_stream(req.message, message_history=history) as result:
-                    async for chunk in result.stream_text(delta=True):
-                        yield f"data: {json.dumps({'text': chunk})}\n\n"
+                async for chunk in llm.astream(messages):
+                    if chunk.content:
+                        full_response.append(chunk.content)
+                        yield f"data: {json.dumps({'text': chunk.content})}\n\n"
             except Exception as e:
+                LLMObs.annotate(span=span, tags={"error": str(e)})
                 yield f"data: {json.dumps({'error': str(e)})}\n\n"
+            finally:
+                if full_response:
+                    LLMObs.annotate(span=span, output_data="".join(full_response))
         yield "data: [DONE]\n\n"
 
     return StreamingResponse(
