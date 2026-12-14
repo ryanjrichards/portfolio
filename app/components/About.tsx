@@ -161,7 +161,7 @@ export default function About() {
                   <div className="border-y border-tan-400/25 py-5 mb-5">
                     <div
                       aria-hidden="true"
-                      className="flex justify-between text-[10px] font-medium tracking-wider text-tan-200/45 tabular-nums mb-3"
+                      className="flex justify-between text-[10px] font-medium tracking-wider text-tan-200/75 tabular-nums mb-3"
                     >
                       {scaleTicks.map((tick) => (
                         <span key={tick}>{tick}</span>
@@ -175,7 +175,7 @@ export default function About() {
                           <span className="text-xs font-medium text-tan-100">
                             With persistent MCP context
                           </span>
-                          <span className="font-display text-2xl sm:text-[1.75rem] font-semibold tracking-tight text-tan-300 leading-none tabular-nums">
+                          <span className="font-display text-2xl sm:text-[1.75rem] font-semibold tracking-tight text-tan-300 leading-none tabular-nums whitespace-nowrap shrink-0">
                             40–74%
                           </span>
                         </div>
@@ -213,7 +213,7 @@ export default function About() {
                           <span className="text-xs text-tan-100/65">
                             Without persistent codebase context
                           </span>
-                          <span className="font-display text-2xl sm:text-[1.75rem] font-normal tracking-tight text-tan-100/55 leading-none tabular-nums">
+                          <span className="font-display text-2xl sm:text-[1.75rem] font-normal tracking-tight text-tan-100/55 leading-none tabular-nums whitespace-nowrap shrink-0">
                             4–36%
                           </span>
                         </div>

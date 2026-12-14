@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ThemeToggle from "../components/ThemeToggle";
 import ExportPdfButton from "./ExportPdfButton";
 
 const resumeJsonLd = {
@@ -61,7 +62,10 @@ export default function ResumePage() {
             </svg>
             Back to Portfolio
           </Link>
-          <ExportPdfButton />
+          <div className="flex items-center gap-2">
+            <ThemeToggle className="p-2 min-w-10 min-h-10 inline-flex items-center justify-center rounded text-tan-700 dark:text-tan-300 hover:text-racing-900 dark:hover:text-white transition-colors cursor-pointer" />
+            <ExportPdfButton />
+          </div>
         </div>
       </div>
 
@@ -71,11 +75,11 @@ export default function ResumePage() {
           {/* Name & Contact */}
           <div className="mb-6 pb-4 print:mb-2 print:pb-1 border-b border-tan-200 dark:border-tan-400/25 text-center">
             <h1 className="font-display text-3xl font-bold text-racing-900 dark:text-white mb-2 print:mb-1 tracking-tight">Ryan J. Richards</h1>
-            <div className="flex flex-wrap justify-center gap-x-3 gap-y-1 text-sm text-tan-800 dark:text-tan-200">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-center justify-center gap-y-1 sm:gap-x-3 text-sm text-tan-800 dark:text-tan-200">
               <span>Cleveland, Ohio</span>
-              <span aria-hidden="true" className="text-tan-300 dark:text-tan-500">·</span>
+              <span aria-hidden="true" className="hidden sm:inline text-tan-300 dark:text-tan-500">·</span>
               <a href="mailto:ryan@ryanjrichards.io" className="hover:text-racing-700 dark:hover:text-tan-300 transition-colors">ryan@ryanjrichards.io</a>
-              <span aria-hidden="true" className="text-tan-300 dark:text-tan-500">·</span>
+              <span aria-hidden="true" className="hidden sm:inline text-tan-300 dark:text-tan-500">·</span>
               <a
                 href="https://www.linkedin.com/in/ryanjrichards/"
                 target="_blank"
@@ -104,7 +108,7 @@ export default function ResumePage() {
                 company="CoreStory"
                 location="Cleveland, Ohio"
                 title="Enterprise Account Executive"
-                dates="November 2026 – Present"
+                dates="Nov 2026 – Present"
                 bullets={[
                   "Partner with CTOs and VPs of Engineering at large enterprises across financial services, insurance, healthcare, telecom, retail, and logistics to drive adoption of CoreStory's AI code intelligence platform",
                   "Own full-cycle enterprise sales from outbound prospecting and discovery through executive business case development, commercial negotiation, and close",
@@ -116,7 +120,7 @@ export default function ResumePage() {
                 company="Datadog"
                 location="Cleveland, Ohio"
                 title="Senior Enterprise Sales Engineer (Oct 2026 – Nov 2026) · Enterprise Sales Engineer (Jul 2024 – Oct 2026)"
-                dates="July 2024 – November 2026"
+                dates="Jul 2024 – Nov 2026"
                 bullets={[
                   "Drove deal strategy and technical qualification across 30+ enterprise and Fortune 1000 accounts, advancing six- and seven-figure opportunities from discovery through close; recognized as 2025 SE Overachiever of the Year and 2x SE of the Quarter (2026 Q1 at 124%, 2026 Q3 at 310%)",
                   "Sourced net-new pipeline through targeted outbound into whitespace accounts, leveraging technical fluency to earn early credibility with engineering and operations buyers and convert cold outreach into qualified opportunities",
@@ -131,7 +135,7 @@ export default function ResumePage() {
                 company="Appen"
                 location="Cleveland, Ohio"
                 title="Applied AI Solutions Architect (Pre-Sales)"
-                dates="February 2022 – July 2024"
+                dates="Feb 2022 – Jul 2024"
                 bullets={[
                   "Drove closed-won revenue across six-figure+ AI training and evaluation programs, owning the full sales cycle from prospecting through negotiation and close with leading model builders and Fortune 500 enterprises; ranked #1 Solutions Architect company-wide",
                   "Directed technical discovery and qualification to shape deal strategy, scope, and commercial approach, generating $4M in annual pipeline",
@@ -145,7 +149,7 @@ export default function ResumePage() {
                 company="Thentia"
                 location="Cleveland, Ohio"
                 title="Sales Engineer"
-                dates="May 2021 – February 2022"
+                dates="May 2021 – Feb 2022"
                 bullets={[
                   "Operated as sole Sales Engineer owning the technical sales cycle for multiple $1M+ ARR enterprise opportunities, from discovery and demo through contract signature",
                   "Led executive-facing product demonstrations and deep-dive sessions for regulatory and public sector buyers, addressing security, workflow, and integration requirements to close complex deals",
@@ -205,7 +209,7 @@ export default function ResumePage() {
                   Concentration: Networks and Security &nbsp;|&nbsp; Minor: Mandarin (Chinese)
                 </p>
                 <p className="text-sm italic text-tan-700 dark:text-tan-300">
-                  Dean&apos;s List: Fall 2015, Fall 2017, Spring 2017, Spring 2018
+                  Dean&apos;s List: Fall 2015, Spring 2017, Fall 2017, Spring 2018
                 </p>
               </div>
               <p className="text-sm text-tan-700 dark:text-tan-300 whitespace-nowrap sm:text-right shrink-0">2014 – 2018</p>
@@ -242,16 +246,16 @@ export default function ResumePage() {
                   url: "https://www.credly.com/badges/609d743f-f2e9-4c64-8a3a-66bb940c46ef",
                 },
                 {
-                  name: "AWS Certified Cloud Practitioner",
-                  issuer: "AWS",
-                  date: "Nov 2024",
-                  url: "https://www.credly.com/badges/7ba87c0d-c2c5-4ba2-b494-c6e7fd7aa286",
-                },
-                {
                   name: "Microsoft Certified: Azure Fundamentals",
                   issuer: "Microsoft",
                   date: "Dec 2024",
                   url: "https://learn.microsoft.com/api/credentials/share/en-us/RyanJRichards/C1A3FB6AB6DB3F2C?sharingId",
+                },
+                {
+                  name: "AWS Certified Cloud Practitioner",
+                  issuer: "AWS",
+                  date: "Nov 2024",
+                  url: "https://www.credly.com/badges/7ba87c0d-c2c5-4ba2-b494-c6e7fd7aa286",
                 },
                 {
                   name: "3 Pillar Demo Certified Sales Engineer",
@@ -279,9 +283,15 @@ export default function ResumePage() {
                       href={cert.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-sm text-tan-900/85 dark:text-tan-100/90 hover:text-racing-700 dark:hover:text-tan-300 hover:underline print:no-underline transition-colors"
+                      className="text-sm text-tan-900/85 dark:text-tan-100/90 hover:text-racing-700 dark:hover:text-tan-300 underline decoration-tan-400/60 underline-offset-2 hover:decoration-racing-700 dark:hover:decoration-tan-300 print:no-underline transition-colors"
                     >
-                      {cert.name}
+                      <span>{cert.name}</span>
+                      <span
+                        className="ml-1 text-xs text-tan-600 dark:text-tan-400 print:hidden"
+                        aria-hidden="true"
+                      >
+                        ↗
+                      </span>
                     </a>
                   ) : (
                     <span className="text-sm text-tan-900/85 dark:text-tan-100/90">{cert.name}</span>
@@ -297,12 +307,32 @@ export default function ResumePage() {
           {/* Core Competencies */}
           <div className="print-section">
             <SectionHeader>Core Competencies</SectionHeader>
-            <div className="text-sm text-tan-800 dark:text-tan-200 text-center leading-relaxed">
-              <p>Full-Cycle Sales &nbsp;|&nbsp; Pipeline Management &nbsp;|&nbsp; Quota Attainment &nbsp;|&nbsp; Net-New Revenue</p>
-              <p>Consultative Selling &nbsp;|&nbsp; Technical Discovery &nbsp;|&nbsp; Proof of Concept (POC) Design &nbsp;|&nbsp; MEDDIC / MEDDPICC</p>
-              <p>Outbound Prospecting &nbsp;|&nbsp; Territory Management &nbsp;|&nbsp; Salesforce CRM &nbsp;|&nbsp; ARR Growth</p>
-              <p>Executive Stakeholder Management &nbsp;|&nbsp; Value Selling &nbsp;|&nbsp; Solution Architecture</p>
-            </div>
+            <ul className="flex flex-wrap justify-center gap-1.5 text-xs sm:text-sm text-tan-800 dark:text-tan-200 print:gap-x-2 print:gap-y-0.5">
+              {[
+                "Full-Cycle Sales",
+                "Pipeline Management",
+                "Quota Attainment",
+                "Net-New Revenue",
+                "Consultative Selling",
+                "Technical Discovery",
+                "Proof of Concept (POC) Design",
+                "MEDDIC / MEDDPICC",
+                "Outbound Prospecting",
+                "Territory Management",
+                "Salesforce CRM",
+                "ARR Growth",
+                "Executive Stakeholder Management",
+                "Value Selling",
+                "Solution Architecture",
+              ].map((competency) => (
+                <li
+                  key={competency}
+                  className="whitespace-nowrap px-2.5 py-0.5 rounded-sm bg-tan-50/80 dark:bg-racing-900/60 border border-tan-200/80 dark:border-tan-400/20 print:border-0 print:bg-transparent print:px-0 print:py-0"
+                >
+                  {competency}
+                </li>
+              ))}
+            </ul>
           </div>
 
         </div>
@@ -336,11 +366,11 @@ function Job({
     <div className="print-section">
       <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 mb-0.5">
         <h3 className="text-sm font-bold text-racing-900 dark:text-white">{company}</h3>
-        <p className="text-xs text-tan-700 dark:text-tan-300 whitespace-nowrap">{dates}</p>
+        <p className="text-xs text-tan-700 dark:text-tan-300 whitespace-nowrap shrink-0">{dates}</p>
       </div>
       <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 mb-2 print:mb-1">
         <p className="text-sm italic text-tan-900/85 dark:text-tan-100/90">{title}</p>
-        <p className="text-xs text-tan-700 dark:text-tan-300 whitespace-nowrap">{location}</p>
+        <p className="text-xs text-tan-700 dark:text-tan-300 whitespace-nowrap shrink-0">{location}</p>
       </div>
       <ul className="space-y-1 print:space-y-0 text-sm text-tan-900/85 dark:text-tan-100/90">
         {bullets.map((b, i) => (

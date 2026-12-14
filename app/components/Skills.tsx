@@ -163,7 +163,7 @@ export default function Skills() {
 
                 <span className="h-px w-full bg-tan-200/80 dark:bg-tan-400/20 mb-5" aria-hidden="true" />
 
-                <div className="flex flex-wrap gap-2 mt-auto">
+                <div className="flex flex-wrap gap-2">
                   {group.skills.map((skill) => (
                     <span
                       key={skill}

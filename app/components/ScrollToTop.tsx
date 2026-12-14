@@ -51,7 +51,7 @@ export default function ScrollToTop() {
         onBlur={handleBlur}
         aria-label="Scroll to top"
         inert={!visible}
-        className={`fixed bottom-6 right-6 z-50 p-3 bg-racing-800 text-tan-50 rounded-full shadow-lg shadow-black/20 hover:bg-racing-700 hover:-translate-y-0.5 dark:bg-tan-400 dark:text-racing-950 dark:hover:bg-tan-300 border border-tan-400/50 dark:border-tan-300/60 transition-[opacity,transform,visibility,background-color] duration-300 cursor-pointer ${
+        className={`fixed bottom-6 right-6 z-50 p-3 bg-racing-800 text-tan-50 rounded-full shadow-lg shadow-black/20 hover:bg-racing-700 hover:-translate-y-0.5 dark:bg-tan-400 dark:text-racing-950 dark:hover:bg-tan-300 border border-tan-300/70 ring-1 ring-white/15 dark:border-tan-300/60 dark:ring-0 transition-[opacity,transform,visibility,background-color] duration-300 cursor-pointer ${
           visible
             ? "visible opacity-100 translate-y-0"
             : "invisible opacity-0 translate-y-4 pointer-events-none"
