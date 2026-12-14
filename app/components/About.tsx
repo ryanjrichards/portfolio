@@ -17,23 +17,21 @@ export default function About() {
             <p className="text-sm font-semibold tracking-widest text-tan-600 dark:text-tan-300 uppercase mb-3">
               About Me
             </p>
-            <h2 className="text-3xl md:text-4xl font-bold text-racing-900 dark:text-white mb-6">
-              Turning codebase complexity into developer context
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-racing-900 dark:text-white mb-6">
+              Built on the technical side. Proven in enterprise sales.
             </h2>
             <p className="text-tan-900/85 dark:text-tan-100/85 leading-relaxed mb-4">
-              I work with CTOs and VPs of Engineering at large enterprises in financial services,
-              insurance, healthcare, telecom, retail, and logistics as an Enterprise Account
-              Executive at CoreStory. CoreStory is a code intelligence platform that uses AI to
-              analyze enterprise codebases and build a persistent understanding of how the code
-              works, so the engineers and AI agents changing that code work from the same picture of
-              the system.
+              I partner with engineering and executive leaders across financial services, insurance,
+              healthcare, telecom, retail, and logistics as an Enterprise Account Executive at
+              CoreStory.
             </p>
             <p className="text-tan-900/85 dark:text-tan-100/85 leading-relaxed mb-4">
-              I came to sales from the technical side — starting in 2018 as an Applied Engineer at
-              Lakeside Software writing SQL and PowerShell, then progressing through Technical
-              Account Manager and Sales Engineer roles at Lakeside, Sales Engineer at Thentia,
-              Applied AI Solutions Architect at Appen, and Senior Enterprise Sales Engineer at
-              Datadog, where I was recognized as the 2025 SE Overachiever of the Year.
+              I came to enterprise sales from hands-on engineering — starting in 2018 writing SQL
+              and PowerShell as an Applied Engineer at Lakeside Software, progressing through
+              Technical Account Manager and Sales Engineer roles at Lakeside and Thentia, leading
+              AI data pipeline architecture as Appen&apos;s #1 Solutions Architect, and serving as a
+              Senior Enterprise Sales Engineer at Datadog, where I was named 2025 SE Overachiever
+              of the Year.
             </p>
             <p className="text-tan-900/85 dark:text-tan-100/85 leading-relaxed">
               Based in Greater Cleveland, Ohio. University of Pittsburgh — B.S. Information Science,
@@ -41,7 +39,7 @@ export default function About() {
             </p>
           </FadeIn>
 
-          {/* Highlights + GitHub */}
+          {/* Highlights + CoreStory */}
           <div>
             <FadeIn delay={150}>
               <div className="grid grid-cols-2 gap-4 mb-8">
@@ -60,12 +58,13 @@ export default function About() {
             <FadeIn delay={250}>
               <div className="p-6 rounded-lg border border-tan-200 dark:border-tan-400/25 bg-tan-50/80 dark:bg-racing-800/80">
                 <p className="text-xs font-semibold tracking-widest text-tan-600 dark:text-tan-300 uppercase mb-2">
-                  Current Focus · CoreStory
+                  Why CoreStory · The Context Benchmark
                 </p>
                 <p className="text-sm text-tan-900/85 dark:text-tan-100/85 leading-relaxed mb-4">
-                  Helping enterprise engineering teams map complex legacy and modern codebases into a
-                  persistent knowledge graph—giving both developers and AI coding agents accurate business
-                  context via MCP.
+                  AI coding agents write code fast, but fail without the business rules buried in
+                  enterprise codebases. In CoreStory&apos;s benchmark on hard change requests, agents
+                  with persistent codebase context via MCP fixed or flagged 40–74% of tasks
+                  compared to 4–36% without it.
                 </p>
                 <div className="flex flex-wrap items-center gap-4 text-sm font-medium">
                   <a
@@ -77,12 +76,10 @@ export default function About() {
                     Explore CoreStory →
                   </a>
                   <a
-                    href="https://www.linkedin.com/in/ryanjrichards/"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href="#insights"
                     className="text-tan-700 dark:text-tan-200 hover:text-racing-900 dark:hover:text-white transition-colors"
                   >
-                    LinkedIn Articles →
+                    Read Featured Insights ↓
                   </a>
                 </div>
               </div>

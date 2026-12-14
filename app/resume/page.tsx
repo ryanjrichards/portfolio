@@ -44,7 +44,7 @@ export default function ResumePage() {
 
           {/* Name & Contact */}
           <div className="mb-6 pb-4 print:mb-2 print:pb-1 border-b border-tan-200 dark:border-tan-400/25 text-center">
-            <h1 className="text-3xl font-bold text-racing-900 dark:text-white mb-2 print:mb-1 tracking-tight">Ryan J. Richards</h1>
+            <h1 className="font-display text-3xl font-bold text-racing-900 dark:text-white mb-2 print:mb-1 tracking-tight">Ryan J. Richards</h1>
             <div className="flex flex-wrap justify-center gap-x-3 gap-y-1 text-sm text-tan-800 dark:text-tan-200">
               <span>Cleveland, Ohio</span>
               <span className="text-tan-300 dark:text-tan-500">·</span>

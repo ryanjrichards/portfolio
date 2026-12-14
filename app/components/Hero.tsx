@@ -1,5 +1,4 @@
 import Image from "next/image";
-import FadeIn from "./FadeIn";
 
 export default function Hero() {
   return (
@@ -7,11 +6,11 @@ export default function Hero() {
       <div className="max-w-6xl mx-auto px-6 py-20">
         <div className="grid md:grid-cols-2 gap-12 items-center">
           {/* Text */}
-          <FadeIn>
+          <div>
             <p className="text-sm font-semibold tracking-widest text-tan-600 dark:text-tan-300 uppercase mb-4">
               Welcome
             </p>
-            <h1 className="text-5xl md:text-6xl font-bold text-racing-900 dark:text-white leading-tight mb-4">
+            <h1 className="font-display text-5xl md:text-6xl font-bold tracking-tight text-racing-900 dark:text-white leading-tight mb-4">
               Hi, I&apos;m <span className="text-racing-700 dark:text-tan-300">Ryan J. Richards</span>
             </h1>
             <p className="text-xl md:text-2xl text-tan-800 dark:text-tan-100 mb-4">
@@ -25,9 +24,9 @@ export default function Hero() {
             </span>
 
             <p className="text-base text-tan-900/80 dark:text-tan-100/80 max-w-xl mb-10 leading-relaxed">
-              Turning codebase complexity into continuous developer context — partnering with CTOs
-              and VPs of Engineering at large enterprises so their teams and AI agents work from a
-              shared picture of how their systems run. Based in Greater Cleveland, Ohio.
+              Partnering with CTOs and VPs of Engineering at Fortune 1000 enterprises to turn
+              complex codebases into continuous developer and AI agent context. Greater Cleveland,
+              Ohio.
             </p>
             <div className="flex flex-wrap gap-4">
               <a
@@ -78,20 +77,21 @@ export default function Hero() {
                 </svg>
               </a>
             </div>
-          </FadeIn>
+          </div>
 
           {/* Photo */}
-          <FadeIn delay={200} className="flex justify-center order-first md:order-none">
+          <div className="flex justify-center order-first md:order-none">
             <div className="relative w-48 h-48 sm:w-64 sm:h-64 md:w-80 md:h-80 rounded-2xl overflow-hidden ring-4 ring-tan-300/80 dark:ring-tan-400/40 shadow-2xl shadow-racing-950/15 bg-tan-100 dark:bg-racing-800">
               <Image
                 src="/profile.jpg"
                 alt="Ryan J. Richards"
                 fill
+                sizes="(max-width: 640px) 192px, (max-width: 768px) 256px, 320px"
                 className="object-cover"
                 priority
               />
             </div>
-          </FadeIn>
+          </div>
         </div>
       </div>
     </section>

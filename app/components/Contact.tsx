@@ -36,7 +36,7 @@ export default function Contact() {
             <p className="text-sm font-semibold tracking-widest text-tan-300 uppercase mb-3">
               Contact
             </p>
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-white mb-6">
               Let&apos;s connect
             </h2>
             <p className="text-tan-100/80 leading-relaxed mb-8">
@@ -102,7 +102,7 @@ export default function Contact() {
                   rows={5}
                   value={form.message}
                   onChange={(e) => setForm({ ...form, message: e.target.value })}
-                  placeholder="Tell me about the opportunity or how I can help..."
+                  placeholder="Tell me about your engineering team, codebase challenges, or what you'd like to discuss..."
                   className="w-full px-4 py-3 bg-racing-800/90 border border-tan-400/25 rounded text-white placeholder-tan-200/45 focus:outline-none focus:border-tan-300 transition-colors text-sm resize-none"
                 />
               </div>

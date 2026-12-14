@@ -1,6 +1,18 @@
+import type { ReactNode } from "react";
 import FadeIn from "./FadeIn";
 
-const experiences = [
+type ExperienceItem = {
+  company: string;
+  role: string;
+  period: string;
+  location: string;
+  accent: string;
+  bullets: { key: string; content: ReactNode }[];
+};
+
+const strongClass = "font-semibold text-racing-900 dark:text-white";
+
+const experiences: ExperienceItem[] = [
   {
     company: "CoreStory",
     role: "Enterprise Account Executive",
@@ -8,9 +20,36 @@ const experiences = [
     location: "Greater Cleveland, Ohio",
     accent: "bg-racing-700",
     bullets: [
-      "Partner with CTOs and VPs of Engineering across financial services, insurance, healthcare, telecom, retail, and logistics to drive enterprise adoption of CoreStory's code intelligence platform.",
-      "Lead full-cycle enterprise sales motions helping engineering organizations build a persistent, AI-analyzed understanding of complex codebases so human teams and AI agents work from the same picture of the system.",
-      "Leverage 8+ years of engineering and pre-sales experience to earn early technical credibility with architecture leaders and translate codebase modernization into executive business cases.",
+      {
+        key: "corestory-ctos",
+        content: (
+          <>
+            Partner with <strong className={strongClass}>CTOs and VPs of Engineering</strong> across
+            financial services, insurance, healthcare, telecom, retail, and logistics to drive
+            enterprise adoption of CoreStory&apos;s code intelligence platform.
+          </>
+        ),
+      },
+      {
+        key: "corestory-gtm",
+        content: (
+          <>
+            Lead full-cycle enterprise sales motions helping engineering organizations build a{" "}
+            <strong className={strongClass}>persistent, AI-analyzed understanding</strong> of
+            complex codebases so human teams and AI agents work from the same picture of the system.
+          </>
+        ),
+      },
+      {
+        key: "corestory-exp",
+        content: (
+          <>
+            Leverage <strong className={strongClass}>8+ years of engineering and pre-sales experience</strong>{" "}
+            to earn early technical credibility with architecture leaders and translate codebase
+            modernization into executive business cases.
+          </>
+        ),
+      },
     ],
   },
   {
@@ -20,9 +59,38 @@ const experiences = [
     location: "Cleveland, Ohio",
     accent: "bg-tan-500",
     bullets: [
-      "Drove deal strategy and technical qualification across 30+ enterprise and Fortune 1000 accounts, advancing six- and seven-figure opportunities from discovery through close; promoted to Senior Enterprise Sales Engineer.",
-      "Recognized as 2025 SE Overachiever of the Year and 2x SE of the Quarter (2026 Q1 at 124%, 2026 Q3 at 310%; 2025 Q2–Q4 at 309%, 153%, and 128%).",
-      "Architected complex proof-of-value engagements and sourced net-new whitespace pipeline by defining success criteria, managing multi-threaded stakeholders, and validating outcomes that generated $3M+ in pipeline.",
+      {
+        key: "datadog-accounts",
+        content: (
+          <>
+            Drove deal strategy and technical qualification across{" "}
+            <strong className={strongClass}>30+ enterprise and Fortune 1000 accounts</strong>,
+            advancing six- and seven-figure opportunities from discovery through close; promoted to{" "}
+            <strong className={strongClass}>Senior Enterprise Sales Engineer</strong>.
+          </>
+        ),
+      },
+      {
+        key: "datadog-awards",
+        content: (
+          <>
+            Recognized as{" "}
+            <strong className={strongClass}>2025 SE Overachiever of the Year</strong> and{" "}
+            <strong className={strongClass}>2x SE of the Quarter</strong> (2026 Q1 at 124%, 2026 Q3
+            at 310%; 2025 Q2–Q4 at 309%, 153%, and 128%).
+          </>
+        ),
+      },
+      {
+        key: "datadog-pipeline",
+        content: (
+          <>
+            Architected complex proof-of-value engagements and sourced net-new whitespace pipeline by
+            defining success criteria, managing multi-threaded stakeholders, and validating outcomes
+            that generated <strong className={strongClass}>$3M+ in pipeline</strong>.
+          </>
+        ),
+      },
     ],
   },
   {
@@ -32,9 +100,36 @@ const experiences = [
     location: "Cleveland, Ohio",
     accent: "bg-racing-600",
     bullets: [
-      "Drove closed-won revenue across six-figure+ AI training and evaluation programs, owning the full sales cycle from prospecting through close; ranked #1 Solutions Architect company-wide.",
-      "Crafted tailored demos and solution narratives that differentiated Appen against competitors, increasing win rates by 35% on complex enterprise opportunities.",
-      "Expanded annual account revenue by $700K+ through strategic upsell and renewal motions tied to delivery outcomes and customer success criteria.",
+      {
+        key: "appen-rank",
+        content: (
+          <>
+            Drove closed-won revenue across six-figure+ AI training and evaluation programs, owning
+            the full sales cycle from prospecting through close; ranked{" "}
+            <strong className={strongClass}>#1 Solutions Architect company-wide</strong>.
+          </>
+        ),
+      },
+      {
+        key: "appen-winrate",
+        content: (
+          <>
+            Crafted tailored demos and solution narratives that differentiated Appen against
+            competitors, increasing <strong className={strongClass}>win rates by 35%</strong> on
+            complex enterprise opportunities.
+          </>
+        ),
+      },
+      {
+        key: "appen-expansion",
+        content: (
+          <>
+            Expanded annual account revenue by <strong className={strongClass}>$700K+</strong> through
+            strategic upsell and renewal motions tied to delivery outcomes and customer success
+            criteria.
+          </>
+        ),
+      },
     ],
   },
   {
@@ -44,9 +139,34 @@ const experiences = [
     location: "Cleveland, Ohio",
     accent: "bg-tan-400",
     bullets: [
-      "Operated as sole Sales Engineer owning the technical sales cycle for multiple $1M+ ARR enterprise opportunities, from discovery and demo through contract signature.",
-      "Led executive-facing product demonstrations for regulatory and public sector buyers, addressing security, workflow, and integration requirements to close complex deals.",
-      "Automated CRM workflows and sales processes, improving pipeline rigor and forecasting accuracy while reducing manual effort.",
+      {
+        key: "thentia-arr",
+        content: (
+          <>
+            Operated as sole Sales Engineer owning the technical sales cycle for{" "}
+            <strong className={strongClass}>multiple $1M+ ARR enterprise opportunities</strong>, from
+            discovery and demo through contract signature.
+          </>
+        ),
+      },
+      {
+        key: "thentia-demos",
+        content: (
+          <>
+            Led executive-facing product demonstrations for regulatory and public sector buyers,
+            addressing security, workflow, and integration requirements to close complex deals.
+          </>
+        ),
+      },
+      {
+        key: "thentia-crm",
+        content: (
+          <>
+            Automated CRM workflows and sales processes, improving pipeline rigor and forecasting
+            accuracy while reducing manual effort.
+          </>
+        ),
+      },
     ],
   },
   {
@@ -56,9 +176,36 @@ const experiences = [
     location: "Cleveland, OH · Ann Arbor, MI",
     accent: "bg-racing-400",
     bullets: [
-      "Captured a multi-million-dollar enterprise deal through SI partner channels, contributing to 426% quota attainment by leading technical validation and co-selling motions with IBM/Kyndryl and Lenovo.",
-      "Managed a $2M+ book of business across 20 enterprise accounts as Technical Account Manager, owning renewals, expansion, and churn mitigation at a 95% retention rate.",
-      "Built product integrations including Power BI, Intel EMA, and custom data-forwarding services as Applied Engineer, expanding solution footprint and supporting cross-sell opportunities.",
+      {
+        key: "lakeside-quota",
+        content: (
+          <>
+            Captured a multi-million-dollar enterprise deal through SI partner channels, contributing
+            to <strong className={strongClass}>426% quota attainment</strong> by leading technical
+            validation and co-selling motions with IBM/Kyndryl and Lenovo.
+          </>
+        ),
+      },
+      {
+        key: "lakeside-tam",
+        content: (
+          <>
+            Managed a <strong className={strongClass}>$2M+ book of business</strong> across 20
+            enterprise accounts as Technical Account Manager, owning renewals, expansion, and churn
+            mitigation at a <strong className={strongClass}>95% retention rate</strong>.
+          </>
+        ),
+      },
+      {
+        key: "lakeside-ae",
+        content: (
+          <>
+            Built product integrations including Power BI, Intel EMA, and custom data-forwarding
+            services as Applied Engineer, expanding solution footprint and supporting cross-sell
+            opportunities.
+          </>
+        ),
+      },
     ],
   },
 ];
@@ -72,7 +219,7 @@ export default function Experience() {
             <p className="text-sm font-semibold tracking-widest text-tan-600 dark:text-tan-300 uppercase mb-3">
               Work History
             </p>
-            <h2 className="text-3xl md:text-4xl font-bold text-racing-900 dark:text-white">
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-racing-900 dark:text-white">
               Experience
             </h2>
           </div>
@@ -109,11 +256,11 @@ export default function Experience() {
                     <ul className="space-y-2">
                       {exp.bullets.map((bullet) => (
                         <li
-                          key={bullet}
+                          key={bullet.key}
                           className="flex gap-3 text-sm text-tan-900/85 dark:text-tan-100/85 leading-relaxed"
                         >
                           <span className="text-tan-500 dark:text-tan-400 shrink-0 mt-0.5">▸</span>
-                          {bullet}
+                          <span>{bullet.content}</span>
                         </li>
                       ))}
                     </ul>
