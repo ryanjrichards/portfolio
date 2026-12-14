@@ -118,10 +118,14 @@ export default function Skills() {
     <section
       id="skills"
       tabIndex={-1}
-      className="py-24 md:py-28 bg-white dark:bg-racing-900 border-t border-tan-200/70 dark:border-tan-400/15"
+      className="section-parallax-scope relative overflow-clip py-24 md:py-28 bg-white dark:bg-racing-900 border-t border-tan-200/70 dark:border-tan-400/15"
     >
-      <div className="max-w-6xl mx-auto px-6">
-        <FadeIn>
+      <div
+        aria-hidden="true"
+        className="section-parallax-layer pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 mx-auto h-[26rem] max-w-4xl rounded-full bg-[radial-gradient(ellipse_at_center,rgba(194,149,94,0.11),transparent_70%)] dark:bg-[radial-gradient(ellipse_at_center,rgba(39,105,79,0.16),transparent_70%)] blur-2xl"
+      />
+      <div className="relative z-10 max-w-6xl mx-auto px-6">
+        <FadeIn variant="section">
           <div className="mb-14">
             <div className="flex items-center gap-3 mb-4">
               <span className="h-px w-8 bg-tan-400 dark:bg-tan-400/70" aria-hidden="true" />
@@ -138,15 +142,20 @@ export default function Skills() {
           </div>
         </FadeIn>
 
-        <FadeIn delay={100}>
-          <div className="grid md:grid-cols-3 gap-6">
-            {skillGroups.map((group) => (
+        <div className="grid md:grid-cols-3 gap-6">
+          {skillGroups.map((group, idx) => (
+            <FadeIn key={group.category} stagger={idx as 0 | 1 | 2} className="flex">
               <div
-                key={group.category}
-                className="bg-tan-50/55 dark:bg-racing-950/60 border border-tan-200 dark:border-tan-400/20 rounded-xl p-7 sm:p-8 flex flex-col hover:border-tan-400/80 transition-colors"
+                data-spotlight
+                className="group surface-card surface-card-interactive relative overflow-clip bg-tan-50/65 dark:bg-racing-950/70 border border-tan-200 dark:border-tan-400/20 rounded-xl p-7 sm:p-8 flex flex-col w-full hover:border-tan-400/80"
               >
-                <div className="flex items-center justify-between gap-3 mb-5">
-                  <div className="w-10 h-10 rounded-lg bg-white dark:bg-racing-900 border border-tan-200 dark:border-tan-400/25 flex items-center justify-center text-racing-700 dark:text-tan-300 shadow-2xs">
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-racing-700/70 via-tan-400/80 to-tan-300/60"
+                />
+
+                <div className="flex items-center justify-between gap-3 mb-5 pt-1">
+                  <div className="w-10 h-10 rounded-lg bg-white dark:bg-racing-900 border border-tan-200 dark:border-tan-400/25 flex items-center justify-center text-racing-700 dark:text-tan-300 shadow-2xs transition-[transform,border-color] duration-200 group-hover:scale-105 group-hover:border-tan-400/70 motion-reduce:transform-none">
                     {group.icon}
                   </div>
                   <span className="font-display italic text-2xl text-tan-500 dark:text-tan-300">
@@ -167,7 +176,7 @@ export default function Skills() {
                   {group.skills.map((skill) => (
                     <span
                       key={skill}
-                      className="inline-flex items-center gap-2 text-sm px-3 py-1.5 border border-tan-200/90 dark:border-tan-400/25 text-racing-900 dark:text-tan-100 rounded-sm font-medium bg-white/80 dark:bg-racing-900/60 hover:bg-racing-900 hover:text-tan-50 hover:border-racing-900 dark:hover:bg-tan-400 dark:hover:text-racing-950 dark:hover:border-tan-400 transition-colors"
+                      className="inline-flex items-center gap-2 text-sm px-3 py-1.5 border border-tan-200/90 dark:border-tan-400/25 text-racing-900 dark:text-tan-100 rounded-sm font-medium bg-white/80 dark:bg-racing-900/60 hover:-translate-y-0.5 hover:bg-racing-900 hover:text-tan-50 hover:border-racing-900 dark:hover:bg-tan-400 dark:hover:text-racing-950 dark:hover:border-tan-400 transition-[transform,background-color,color,border-color] duration-200 motion-reduce:transform-none"
                     >
                       <span
                         className="w-1 h-1 rounded-full bg-tan-400 shrink-0"
@@ -178,9 +187,9 @@ export default function Skills() {
                   ))}
                 </div>
               </div>
-            ))}
-          </div>
-        </FadeIn>
+            </FadeIn>
+          ))}
+        </div>
       </div>
     </section>
   );

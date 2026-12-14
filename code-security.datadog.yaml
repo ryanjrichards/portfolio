@@ -1,4 +1,4 @@
-schema-version: v1.7
+schema-version: v1.5
 sast:
   use-rulesets:
     - tsx-react
@@ -8,10 +8,11 @@ sast:
     - typescript-common-security
     - typescript-express
     - typescript-node-security
-  ignore-paths:
-    - .next/**
-    - node_modules/**
-    - public/**
+  global-config:
+    ignore-paths:
+      - .next/**
+      - node_modules/**
+      - public/**
 sca:
   ignore-paths:
     - .next/**

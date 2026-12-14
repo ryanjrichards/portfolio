@@ -85,7 +85,7 @@ export default function Faq() {
               <details
                 key={item.question}
                 name="faq"
-                className="faq-item group rounded-xl border border-tan-200/90 dark:border-tan-400/20 bg-tan-50/55 dark:bg-racing-950/60 open:border-tan-400/80 dark:open:border-tan-400/45 transition-colors"
+                className="faq-item surface-card group rounded-xl border border-tan-200/90 dark:border-tan-400/20 bg-tan-50/65 dark:bg-racing-950/65 hover:border-tan-400/70 open:border-tan-400/80 dark:open:border-tan-400/50 open:shadow-md"
               >
                 <summary className="list-none cursor-pointer px-6 py-5 flex items-center justify-between gap-4 text-left font-display text-lg sm:text-xl font-semibold text-racing-900 dark:text-white select-none">
                   <span>{item.question}</span>
@@ -104,7 +104,7 @@ export default function Faq() {
                     />
                   </svg>
                 </summary>
-                <div className="px-6 pb-5 pt-1 text-[15px] sm:text-base text-tan-900/85 dark:text-tan-100/85 leading-relaxed border-t border-tan-200/60 dark:border-tan-400/15">
+                <div className="faq-answer px-6 pb-5 pt-2 text-[15px] sm:text-base text-tan-900/85 dark:text-tan-100/85 leading-relaxed border-t border-tan-200/60 dark:border-tan-400/15">
                   <p>{item.answerText}</p>
                   {item.hasArchitectureLink && (
                     <p className="mt-3">

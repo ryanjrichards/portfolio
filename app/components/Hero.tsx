@@ -12,20 +12,20 @@ const heroMetrics = [
 export default function Hero() {
   const bookingUrl = getBookingUrl();
   return (
-    <section className="surface-dark relative min-h-dvh flex flex-col justify-between overflow-hidden bg-gradient-to-br from-racing-950 via-racing-900 to-racing-800 text-tan-50 pt-24">
+    <section className="hero-section surface-dark relative min-h-dvh flex flex-col justify-between overflow-clip bg-gradient-to-br from-racing-950 via-racing-900 to-racing-800 text-tan-50 pt-24">
       {/* Subtle radial emerald & saddle-tan ambient glows */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-32 -left-32 h-[34rem] w-[34rem] rounded-full bg-racing-500/20 blur-3xl"
+        className="hero-parallax-orb-a pointer-events-none absolute -top-32 -left-32 h-[34rem] w-[34rem] rounded-full bg-racing-500/20 blur-3xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/3 -right-24 h-[28rem] w-[28rem] rounded-full bg-tan-400/12 blur-3xl"
+        className="hero-parallax-orb-b pointer-events-none absolute top-1/3 -right-24 h-[28rem] w-[28rem] rounded-full bg-tan-400/12 blur-3xl"
       />
       {/* Architectural hairline grid & faint luxury grain overlay */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-architectural-grid-dark"
+        className="hero-parallax-grid pointer-events-none absolute inset-0 bg-architectural-grid-dark"
       />
       <div
         aria-hidden="true"
@@ -154,14 +154,14 @@ export default function Hero() {
 
           {/* Editorial Portrait with offset double-hairline tan frame + credential plate */}
           <div className="md:col-span-5 flex justify-center order-first md:order-none">
-            <div className="relative">
+            <div className="group relative">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 translate-x-3 translate-y-3 rounded-2xl border border-tan-400/40"
+                className="hero-frame-back pointer-events-none absolute inset-0 translate-x-3 translate-y-3 rounded-2xl border border-tan-400/40 transition-transform duration-500 ease-out group-hover:translate-x-4 group-hover:translate-y-4 motion-reduce:transform-none"
               />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 -translate-x-2 -translate-y-2 rounded-2xl border border-tan-300/20"
+                className="hero-frame-front pointer-events-none absolute inset-0 -translate-x-2 -translate-y-2 rounded-2xl border border-tan-300/20 transition-transform duration-500 ease-out group-hover:-translate-x-3 group-hover:-translate-y-3 motion-reduce:transform-none"
               />
               <div className="relative w-60 h-60 sm:w-72 sm:h-72 md:w-[21rem] md:h-[21rem] lg:w-[25rem] lg:h-[25rem] rounded-2xl overflow-hidden border border-tan-300/50 bg-racing-900 shadow-2xl shadow-black/40">
                 <Image
@@ -169,7 +169,7 @@ export default function Hero() {
                   alt="Ryan J. Richards, Enterprise Account Executive at CoreStory"
                   fill
                   sizes="(max-width: 640px) 240px, (max-width: 768px) 288px, (max-width: 1024px) 336px, 400px"
-                  className="object-cover"
+                  className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02] motion-reduce:transform-none"
                   priority
                   fetchPriority="high"
                 />
@@ -180,13 +180,14 @@ export default function Hero() {
       </div>
 
       {/* Full-width 4-metric architectural serif ribbon */}
-      <div className="relative z-10 w-full border-t border-tan-400/25 bg-racing-950/35">
+      <div className="relative z-10 w-full border-t border-tan-400/25 bg-racing-950/55 backdrop-blur-md shadow-[inset_0_1px_0_rgba(212,180,136,0.14)]">
         <div className="max-w-6xl mx-auto px-6">
           <dl className="grid grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-tan-400/25">
             {heroMetrics.map((metric, idx) => (
               <div
                 key={metric.label}
-                className={`flex flex-col-reverse justify-end py-5 sm:py-6 pr-4 lg:px-8 hover:bg-racing-900/50 transition-colors ${
+                data-spotlight
+                className={`overflow-clip flex flex-col-reverse justify-end py-5 sm:py-6 pr-4 lg:px-8 hover:bg-racing-900/50 transition-colors ${
                   idx >= 2 ? "border-t border-tan-400/20 lg:border-t-0" : ""
                 } ${
                   idx % 2 === 1 ? "border-l border-tan-400/20 pl-4 sm:pl-6 lg:border-l-0" : "pl-0"

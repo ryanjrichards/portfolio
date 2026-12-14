@@ -53,6 +53,17 @@ html {
   --foreground: light-dark(#0a241b, #faf6ef);
   --scrollbar-track: light-dark(#f2e8d9, #061812);
   --scrollbar-thumb: light-dark(#8f6130, #c2955e);
+  --card-specular: light-dark(rgba(255, 255, 255, 0.85), rgba(212, 180, 136, 0.14));
+  --card-shadow: light-dark(0 1px 2px rgba(6, 24, 18, 0.05), 0 1px 2px rgba(0, 0, 0, 0.35));
+  --card-shadow-deep: light-dark(
+    0 10px 26px -14px rgba(6, 24, 18, 0.14),
+    0 14px 32px -16px rgba(0, 0, 0, 0.55)
+  );
+  --card-shadow-hover: light-dark(
+    0 18px 36px -16px rgba(6, 24, 18, 0.2),
+    0 22px 44px -16px rgba(0, 0, 0, 0.72)
+  );
+  --spot-color: light-dark(rgba(194, 149, 94, 0.11), rgba(212, 180, 136, 0.13));
   scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
   accent-color: light-dark(#134130, #c2955e);
 }
@@ -74,6 +85,86 @@ body {
   color-scheme: dark;
   accent-color: #c2955e;
   scrollbar-color: #c2955e #061812;
+  --spot-color: rgba(212, 180, 136, 0.14);
+}
+
+/* Layered surface elevation, specular rim lighting, and pointer-follow spotlight */
+.surface-card {
+  box-shadow:
+    inset 0 1px 0 var(--card-specular),
+    var(--card-shadow),
+    var(--card-shadow-deep);
+  transition:
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 250ms ease,
+    box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 250ms ease;
+}
+
+.surface-card-dark {
+  --spot-color: rgba(212, 180, 136, 0.14);
+  background-image: linear-gradient(
+    180deg,
+    rgba(19, 65, 48, 0.42) 0%,
+    rgba(10, 36, 27, 0.78) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(212, 180, 136, 0.16),
+    0 22px 48px -18px rgba(0, 0, 0, 0.55);
+  transition:
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 250ms ease,
+    box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 250ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .surface-card.surface-card-interactive:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      inset 0 1px 0 var(--card-specular),
+      0 4px 10px -2px rgba(6, 24, 18, 0.08),
+      var(--card-shadow-hover);
+  }
+
+  .surface-card-dark.surface-card-interactive:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      inset 0 1px 0 rgba(212, 180, 136, 0.24),
+      0 28px 56px -18px rgba(0, 0, 0, 0.72);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .surface-card.surface-card-interactive:hover,
+  .surface-card-dark.surface-card-interactive:hover {
+    transform: none;
+  }
+}
+
+[data-spotlight] {
+  position: relative;
+}
+
+[data-spotlight]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    400px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    var(--spot-color),
+    transparent 65%
+  );
+  transition: opacity 0.35s ease;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  [data-spotlight]:hover::after {
+    opacity: 1;
+  }
 }
 
 h1,
@@ -179,19 +270,233 @@ blockquote {
     @keyframes fade-in-up {
       from {
         opacity: 0;
-        transform: translateY(1.5rem);
+        transform: translate3d(0, 26px, 0) scale(0.975);
       }
       to {
         opacity: 1;
-        transform: translateY(0);
+        transform: translate3d(0, 0, 0) scale(1);
       }
     }
 
     .fade-in-reveal {
-      animation: fade-in-up auto ease-out both;
+      animation: fade-in-up auto cubic-bezier(0.22, 1, 0.36, 1) both;
       animation-timeline: view();
-      animation-range: entry 0% entry 35%;
+      animation-range: entry 0% entry 55%;
     }
+
+    .reveal-section {
+      animation-range: entry 0% entry 40%;
+    }
+
+    .reveal-stagger-0 {
+      animation-range: entry 0% entry 65%;
+    }
+
+    .reveal-stagger-1 {
+      animation-range: entry 8% entry 75%;
+    }
+
+    .reveal-stagger-2 {
+      animation-range: entry 16% entry 85%;
+    }
+
+    .reveal-stagger-3 {
+      animation-range: entry 22% entry 92%;
+    }
+
+    /* Hero scroll-driven parallax (runs over exit range so scrollY=0 stays aligned) */
+    .hero-section {
+      view-timeline: --hero-view block;
+    }
+
+    @keyframes hero-parallax-grid-shift {
+      from {
+        transform: translate3d(0, 0, 0);
+      }
+      to {
+        transform: translate3d(0, 64px, 0);
+      }
+    }
+
+    @keyframes hero-parallax-orb-a-shift {
+      from {
+        transform: translate3d(0, 0, 0);
+      }
+      to {
+        transform: translate3d(24px, 110px, 0);
+      }
+    }
+
+    @keyframes hero-parallax-orb-b-shift {
+      from {
+        transform: translate3d(0, 0, 0);
+      }
+      to {
+        transform: translate3d(-24px, -75px, 0);
+      }
+    }
+
+    @keyframes hero-frame-back-shift {
+      from {
+        transform: translate3d(0, 0, 0);
+      }
+      to {
+        transform: translate3d(10px, 26px, 0);
+      }
+    }
+
+    @keyframes hero-frame-front-shift {
+      from {
+        transform: translate3d(0, 0, 0);
+      }
+      to {
+        transform: translate3d(-8px, -18px, 0);
+      }
+    }
+
+    .hero-parallax-grid {
+      animation: hero-parallax-grid-shift auto linear both;
+      animation-timeline: --hero-view;
+      animation-range: exit 0% exit 100%;
+    }
+
+    .hero-parallax-orb-a {
+      animation: hero-parallax-orb-a-shift auto linear both;
+      animation-timeline: --hero-view;
+      animation-range: exit 0% exit 100%;
+    }
+
+    .hero-parallax-orb-b {
+      animation: hero-parallax-orb-b-shift auto linear both;
+      animation-timeline: --hero-view;
+      animation-range: exit 0% exit 100%;
+    }
+
+    .hero-frame-back {
+      animation: hero-frame-back-shift auto linear both;
+      animation-timeline: --hero-view;
+      animation-range: exit 0% exit 100%;
+    }
+
+    .hero-frame-front {
+      animation: hero-frame-front-shift auto linear both;
+      animation-timeline: --hero-view;
+      animation-range: exit 0% exit 100%;
+    }
+
+    /* Section atmospheric backdrop parallax */
+    .section-parallax-scope {
+      view-timeline: --sec-view block;
+    }
+
+    @keyframes section-backdrop-shift {
+      from {
+        transform: translate3d(0, -32px, 0);
+      }
+      to {
+        transform: translate3d(0, 32px, 0);
+      }
+    }
+
+    .section-parallax-layer {
+      animation: section-backdrop-shift auto linear both;
+      animation-timeline: --sec-view;
+      animation-range: cover 0% cover 100%;
+    }
+
+    /* Career Arc horizontal progress rail */
+    @keyframes line-draw-x {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    .career-arc-rail {
+      transform-origin: left center;
+      animation: line-draw-x auto cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-timeline: view();
+      animation-range: cover 8% cover 34%;
+    }
+
+    /* CoreStory Context Benchmark bars */
+    @keyframes bar-grow-x {
+      from {
+        transform: scaleX(0.08);
+        opacity: 0.45;
+      }
+      to {
+        transform: scaleX(1);
+        opacity: 1;
+      }
+    }
+
+    .benchmark-bar-baseline {
+      transform-origin: left center;
+      animation: bar-grow-x auto cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-timeline: view();
+      animation-range: cover 6% cover 32%;
+    }
+
+    .benchmark-bar-mcp {
+      transform-origin: left center;
+      animation: bar-grow-x auto cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-timeline: view();
+      animation-range: cover 12% cover 38%;
+    }
+
+    /* Experience vertical timeline progress spine */
+    .experience-timeline {
+      view-timeline: --exp-timeline block;
+    }
+
+    @keyframes spine-grow-y {
+      from {
+        transform: scaleY(0);
+      }
+      to {
+        transform: scaleY(1);
+      }
+    }
+
+    .experience-spine-fill {
+      transform-origin: top center;
+      animation: spine-grow-y auto linear both;
+      animation-timeline: --exp-timeline;
+      animation-range: cover 12% cover 78%;
+    }
+  }
+
+  @keyframes cert-card-in {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 10px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  .cert-card-enter {
+    animation: cert-card-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes faq-open {
+    from {
+      opacity: 0;
+      transform: translate3d(0, -4px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  .faq-item[open] .faq-answer {
+    animation: faq-open 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 }
 
@@ -366,6 +671,10 @@ form[data-tool-active="true"] {
 @media (forced-colors: active) {
   .bg-luxury-grain {
     background-image: none;
+  }
+
+  [data-spotlight]::after {
+    display: none;
   }
 
   header,

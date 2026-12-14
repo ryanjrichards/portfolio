@@ -79,7 +79,7 @@ export default function Certifications() {
                     type="button"
                     aria-pressed={isSelected}
                     onClick={() => setActiveDomain(domain.label)}
-                    className={`inline-flex items-center gap-2 px-3.5 py-2.5 min-h-10 rounded-lg text-sm font-semibold tracking-wide border transition-colors cursor-pointer ${
+                    className={`inline-flex items-center gap-2 px-3.5 py-2.5 min-h-10 rounded-lg text-sm font-semibold tracking-wide border active:scale-[0.98] transition-[transform,background-color,border-color,box-shadow] cursor-pointer motion-reduce:transform-none ${
                       isSelected
                         ? "bg-racing-900 text-tan-50 border-racing-900 border-b-2 border-b-tan-400 dark:bg-tan-400 dark:text-racing-950 dark:border-tan-400 dark:border-b-racing-950 shadow-xs"
                         : "bg-white/80 text-racing-900/80 border-tan-200 hover:border-tan-400 dark:bg-racing-900/60 dark:text-tan-200/80 dark:border-tan-400/20 dark:hover:border-tan-300/60"
@@ -110,10 +110,12 @@ export default function Certifications() {
 
         <FadeIn delay={100}>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {filtered.map((cert) => (
+            {filtered.map((cert, idx) => (
               <article
-                key={cert.name}
-                className="bg-white dark:bg-racing-900/75 border border-tan-200/90 dark:border-tan-400/20 rounded-xl p-5 flex flex-col justify-between gap-4 hover:border-tan-400/80 hover:shadow-sm transition-[border-color,box-shadow]"
+                key={`${activeDomain}-${cert.name}`}
+                data-spotlight
+                style={{ animationDelay: `${Math.min(idx * 35, 245)}ms` }}
+                className="cert-card-enter surface-card surface-card-interactive overflow-clip bg-white dark:bg-racing-900/75 border border-tan-200/90 dark:border-tan-400/20 rounded-xl p-5 flex flex-col justify-between gap-4 hover:border-tan-400/80"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-2.5">

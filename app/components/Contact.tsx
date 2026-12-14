@@ -169,12 +169,12 @@ export default function Contact() {
     <section
       id="contact"
       tabIndex={-1}
-      className="surface-dark relative overflow-hidden py-24 bg-gradient-to-br from-racing-950 via-racing-900 to-racing-900 border-t border-tan-400/25"
+      className="section-parallax-scope surface-dark relative overflow-clip py-24 bg-gradient-to-br from-racing-950 via-racing-900 to-racing-900 border-t border-tan-400/25"
     >
       {/* Ambient radial glow + subtle luxury grain */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(194,149,94,0.12),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(39,105,79,0.22),transparent_60%)]"
+        className="section-parallax-layer pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(194,149,94,0.12),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(39,105,79,0.22),transparent_60%)]"
       />
       <div
         aria-hidden="true"
@@ -265,18 +265,22 @@ export default function Contact() {
           </FadeIn>
 
           {/* Form */}
-          <FadeIn delay={150}>
-            <form
-              action="https://formspree.io/f/mkoqyawr"
-              method="POST"
-              onSubmit={handleSubmit}
-              data-tool-active={toolActive ? "true" : undefined}
-              className="space-y-5"
-              {...({
-                toolname: "send-contact-message",
-                tooldescription: "Send a contact message to Ryan J. Richards.",
-              } as Record<string, string>)}
+          <FadeIn stagger={1}>
+            <div
+              data-spotlight
+              className="surface-card-dark overflow-clip rounded-2xl p-6 sm:p-8 border border-tan-400/25 backdrop-blur-sm"
             >
+              <form
+                action="https://formspree.io/f/mkoqyawr"
+                method="POST"
+                onSubmit={handleSubmit}
+                data-tool-active={toolActive ? "true" : undefined}
+                className="space-y-5"
+                {...({
+                  toolname: "send-contact-message",
+                  tooldescription: "Send a contact message to Ryan J. Richards.",
+                } as Record<string, string>)}
+              >
               <input
                 type="text"
                 name="_gotcha"
@@ -416,7 +420,8 @@ export default function Contact() {
                 Messages are delivered via Formspree. Site interactions and form submission
                 telemetry are measured with Datadog.
               </p>
-            </form>
+              </form>
+            </div>
           </FadeIn>
         </div>
       </div>

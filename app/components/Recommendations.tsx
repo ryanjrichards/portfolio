@@ -44,9 +44,16 @@ export default function Recommendations() {
 
         <div className="grid md:grid-cols-2 gap-6 mb-10">
           {quotes.map((q, i) => (
-            <FadeIn key={q.name} delay={i * 80} className="flex">
-              <figure className="bg-white/90 dark:bg-racing-900/70 border border-tan-200 dark:border-tan-400/20 rounded-2xl p-7 sm:p-9 shadow-xs flex flex-col w-full h-full">
-                <div className="flex items-start justify-between gap-4 mb-4">
+            <FadeIn key={q.name} stagger={i as 0 | 1} className="flex">
+              <figure
+                data-spotlight
+                className="surface-card surface-card-interactive relative overflow-clip bg-white/90 dark:bg-racing-900/75 border border-tan-200 dark:border-tan-400/20 rounded-2xl p-7 sm:p-9 flex flex-col w-full h-full hover:border-tan-400/80"
+              >
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-racing-700/70 via-tan-400/80 to-tan-300/60"
+                />
+                <div className="flex items-start justify-between gap-4 mb-4 pt-1">
                   <span className="inline-flex items-center px-2.5 py-1 rounded-sm text-xs font-semibold tracking-[0.12em] uppercase bg-tan-50 dark:bg-racing-950/80 text-tan-700 dark:text-tan-300 border border-tan-200 dark:border-tan-400/25">
                     {q.focus}
                   </span>
