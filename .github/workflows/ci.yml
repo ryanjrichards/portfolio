@@ -10,8 +10,13 @@ jobs:
   frontend:
     name: Frontend (lint, typecheck, build)
     runs-on: ubuntu-latest
+    env:
+      DD_GITHUB_JOB_NAME: Frontend (lint, typecheck, build)
+      DATADOG_API_KEY: ${{ secrets.DATADOG_API_KEY }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-node@v4
         with:
@@ -28,4 +33,31 @@ jobs:
         run: npm run typecheck
 
       - name: Build
+        env:
+          NEXT_PUBLIC_APP_VERSION: ${{ github.sha }}
         run: npm run build
+
+      - name: Install Datadog CI CLI
+        if: ${{ env.DATADOG_API_KEY != '' }}
+        uses: DataDog/install-datadog-ci-github-action@v2
+
+      - name: Tag CI pipeline & job in Datadog
+        if: ${{ env.DATADOG_API_KEY != '' }}
+        continue-on-error: true
+        env:
+          DATADOG_API_KEY: ${{ secrets.DATADOG_API_KEY }}
+          DATADOG_SITE: datadoghq.com
+        run: |
+          datadog-ci tag --level pipeline --tags "service:portfolio" --tags "env:ci"
+          datadog-ci tag --level job --tags "node.version:22" --tags "git.branch:${{ github.ref_name }}"
+
+      - name: Upload Next.js source maps to Datadog
+        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && env.DATADOG_API_KEY != '' }}
+        env:
+          DATADOG_API_KEY: ${{ secrets.DATADOG_API_KEY }}
+          DATADOG_SITE: datadoghq.com
+        run: |
+          datadog-ci sourcemaps upload .next/static \
+            --service=portfolio \
+            --release-version="${{ github.sha }}" \
+            --minified-path-prefix=https://ryanjrichards.io/_next/static

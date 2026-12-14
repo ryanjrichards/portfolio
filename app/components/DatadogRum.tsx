@@ -8,8 +8,22 @@ type RumUser = {
   email?: string;
 };
 
-let initialized = false;
+type LogLevel = "debug" | "info" | "warn" | "error";
+
+const ALLOWED_LOG_LEVELS = new Set<LogLevel>(["debug", "info", "warn", "error"]);
+
+const CLIENT_TOKEN = "pubb64caf2b317cae7c8c8f97049374fcf6";
+const SITE = "datadoghq.com";
+const SERVICE = "portfolio";
+const ENV = process.env.NODE_ENV ?? "production";
+const VERSION = process.env.NEXT_PUBLIC_APP_VERSION || "1.0.0";
+
+const UTM_PARAMS = ["utm_source", "utm_medium", "utm_campaign"] as const;
+
+let rumInitialized = false;
+let logsInitialized = false;
 let rumModulePromise: Promise<typeof import("@datadog/browser-rum")> | null = null;
+let logsModulePromise: Promise<typeof import("@datadog/browser-logs")> | null = null;
 
 function getRum() {
   if (!rumModulePromise) {
@@ -18,37 +32,72 @@ function getRum() {
   return rumModulePromise;
 }
 
+function getLogs() {
+  if (!logsModulePromise) {
+    logsModulePromise = import("@datadog/browser-logs");
+  }
+  return logsModulePromise;
+}
+
+function applyUtmContext(target: {
+  setGlobalContextProperty: (key: string, value: string) => void;
+}) {
+  const params = new URLSearchParams(window.location.search);
+  for (const key of UTM_PARAMS) {
+    const value = params.get(key);
+    if (value) {
+      target.setGlobalContextProperty(key, value);
+    }
+  }
+}
+
 export default function DatadogRum() {
   useEffect(() => {
     let active = true;
 
-    getRum().then(({ datadogRum }) => {
-      if (!active || initialized) return;
-      initialized = true;
+    getRum()
+      .then(({ datadogRum }) => {
+        if (!active || rumInitialized) return;
+        rumInitialized = true;
 
-      datadogRum.init({
-        applicationId: "f64eea10-d872-4f64-a263-a07392cf97b9",
-        clientToken: "pubb64caf2b317cae7c8c8f97049374fcf6",
-        site: "datadoghq.com",
-        service: "portfolio",
-        env: process.env.NODE_ENV ?? "production",
-        version: "1.0.0",
-        sessionSampleRate: 100,
-        sessionReplaySampleRate: 100,
-        trackUserInteractions: true,
-        trackResources: true,
-        trackLongTasks: true,
-        defaultPrivacyLevel: "mask-user-input",
-      });
+        datadogRum.init({
+          applicationId: "f64eea10-d872-4f64-a263-a07392cf97b9",
+          clientToken: CLIENT_TOKEN,
+          site: SITE,
+          service: SERVICE,
+          env: ENV,
+          version: VERSION,
+          sessionSampleRate: 100,
+          sessionReplaySampleRate: 100,
+          trackUserInteractions: true,
+          trackResources: true,
+          trackLongTasks: true,
+          defaultPrivacyLevel: "mask-user-input",
+        });
 
-      const params = new URLSearchParams(window.location.search);
-      for (const key of ["utm_source", "utm_medium", "utm_campaign"] as const) {
-        const value = params.get(key);
-        if (value) {
-          datadogRum.setGlobalContextProperty(key, value);
-        }
-      }
-    });
+        applyUtmContext(datadogRum);
+      })
+      .catch(() => {});
+
+    getLogs()
+      .then(({ datadogLogs }) => {
+        if (!active || logsInitialized) return;
+        logsInitialized = true;
+
+        datadogLogs.init({
+          clientToken: CLIENT_TOKEN,
+          site: SITE,
+          service: SERVICE,
+          env: ENV,
+          version: VERSION,
+          sessionSampleRate: 100,
+          forwardErrorsToLogs: true,
+          forwardConsoleLogs: ["error", "warn"],
+        });
+
+        applyUtmContext(datadogLogs);
+      })
+      .catch(() => {});
 
     const handleClick = (event: MouseEvent) => {
       const target = event.target;
@@ -60,9 +109,11 @@ export default function DatadogRum() {
       if (!actionName) return;
 
       const href = actionEl.getAttribute("href") ?? undefined;
-      getRum().then(({ datadogRum }) => {
-        datadogRum.addAction(actionName, { href });
-      });
+      getRum()
+        .then(({ datadogRum }) => {
+          datadogRum.addAction(actionName, { href });
+        })
+        .catch(() => {});
     };
 
     const handleCustomAction = (event: Event) => {
@@ -76,13 +127,24 @@ export default function DatadogRum() {
 
       const user = customEvent.detail?.user;
       const context = customEvent.detail?.context ?? {};
+      const hasUser = Boolean(user && (user.id || user.name || user.email));
 
-      getRum().then(({ datadogRum }) => {
-        if (user && (user.id || user.name || user.email)) {
-          datadogRum.setUser(user);
-        }
-        datadogRum.addAction(actionName, context);
-      });
+      getRum()
+        .then(({ datadogRum }) => {
+          if (hasUser && user) {
+            datadogRum.setUser(user);
+          }
+          datadogRum.addAction(actionName, context);
+        })
+        .catch(() => {});
+
+      if (hasUser && user) {
+        getLogs()
+          .then(({ datadogLogs }) => {
+            datadogLogs.setUser(user);
+          })
+          .catch(() => {});
+      }
     };
 
     const handleCustomUser = (event: Event) => {
@@ -94,20 +156,53 @@ export default function DatadogRum() {
           : (detail as RumUser | undefined);
       if (!user || (!user.id && !user.name && !user.email)) return;
 
-      getRum().then(({ datadogRum }) => {
-        datadogRum.setUser(user);
-      });
+      getRum()
+        .then(({ datadogRum }) => {
+          datadogRum.setUser(user);
+        })
+        .catch(() => {});
+
+      getLogs()
+        .then(({ datadogLogs }) => {
+          datadogLogs.setUser(user);
+        })
+        .catch(() => {});
+    };
+
+    const handleCustomLog = (event: Event) => {
+      const customEvent = event as CustomEvent<{
+        level?: LogLevel;
+        message?: string;
+        context?: Record<string, unknown>;
+      }>;
+      const message = customEvent.detail?.message;
+      if (typeof message !== "string" || message.trim() === "") return;
+
+      const requestedLevel = customEvent.detail?.level;
+      const level: LogLevel =
+        requestedLevel && ALLOWED_LOG_LEVELS.has(requestedLevel)
+          ? requestedLevel
+          : "info";
+      const context = customEvent.detail?.context;
+
+      getLogs()
+        .then(({ datadogLogs }) => {
+          datadogLogs.logger[level](message, context);
+        })
+        .catch(() => {});
     };
 
     document.addEventListener("click", handleClick);
     window.addEventListener("dd:rum-action", handleCustomAction);
     window.addEventListener("dd:rum-user", handleCustomUser);
+    window.addEventListener("dd:log", handleCustomLog);
 
     return () => {
       active = false;
       document.removeEventListener("click", handleClick);
       window.removeEventListener("dd:rum-action", handleCustomAction);
       window.removeEventListener("dd:rum-user", handleCustomUser);
+      window.removeEventListener("dd:log", handleCustomLog);
     };
   }, []);
 
