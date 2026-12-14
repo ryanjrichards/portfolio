@@ -12,6 +12,7 @@ const newsreader = Newsreader({
   variable: "--font-serif",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
 });
 
 export const metadata: Metadata = {
@@ -92,6 +93,7 @@ const jsonLd = {
       "@id": "https://ryanjrichards.io/#profilepage",
       url: "https://ryanjrichards.io",
       name: "Ryan J. Richards | Enterprise Account Executive at CoreStory",
+      dateModified: "2026-12-13",
       mainEntity: { "@id": "https://ryanjrichards.io/#person" },
     },
     {
@@ -212,6 +214,12 @@ export default function RootLayout({
         />
       </head>
       <body className={`${geist.variable} ${newsreader.variable} font-sans antialiased bg-white text-racing-900 dark:bg-racing-950 dark:text-tan-50`}>
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-tan-400 focus:text-racing-950 focus:rounded focus:font-semibold"
+        >
+          Skip to content
+        </a>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

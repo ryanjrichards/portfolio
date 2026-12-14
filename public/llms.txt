@@ -38,6 +38,12 @@
 - **Datadog:** APM & Distributed Tracing Fundamentals (Nov 2024), Log Management Fundamentals (Oct 2024), Datadog Fundamentals (Sep 2024)
 - **Education:** University of Pittsburgh — B.S. in Information Science (Networks & Security Concentration; Minor in Mandarin Chinese; 4x Dean's List)
 
+## Featured Insights
+
+- [CoreStory Platform Overview & Demo (YouTube)](https://www.youtube.com/watch?v=xaYDAcL4Q0E): Video walkthrough of how CoreStory maps enterprise codebases into a persistent knowledge graph for engineering teams and AI agents.
+- [CoreStory for Dummies: Plain Language Guide](https://corestory.ai/post/corestory-for-dummies-plain-language-guide): Plain-language explanation of persistent code intelligence and how it differs from vector search and RAG on complex enterprise systems.
+- [The Context about Context](https://corestory.ai/post/the-context-about-context-enterprise-ai-rediscovery): Why enterprise AI initiatives overspend on re-discovery every session, and how persistent system context changes the economics.
+
 ## Pages & Authoritative Links
 
 - [Portfolio](https://ryanjrichards.io/): Executive overview, career timeline, skills, technical certifications, and contact form.

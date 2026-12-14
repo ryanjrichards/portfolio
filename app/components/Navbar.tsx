@@ -12,6 +12,7 @@ const navLinks = [
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
   const [dark, setDark] = useState(false);
@@ -25,8 +26,15 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", onScroll);
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 40);
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (y / docHeight) * 100)) : 0;
+      setScrollProgress(pct);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
@@ -57,12 +65,28 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-shadow duration-300 bg-tan-50/95 backdrop-blur dark:bg-racing-950/95 border-b border-tan-200/80 dark:border-tan-400/20 ${
-        scrolled ? "shadow-md shadow-racing-950/5 dark:shadow-black/30" : ""
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        scrolled
+          ? "bg-tan-50/90 dark:bg-racing-950/90 backdrop-blur-md border-b border-tan-200/80 dark:border-tan-400/20 shadow-md shadow-racing-950/5 dark:shadow-black/30"
+          : "bg-transparent border-b border-transparent"
       }`}
     >
+      {/* Razor-thin 2px saddle-tan scroll progress bar */}
+      <div
+        aria-hidden="true"
+        className="absolute top-0 left-0 h-[2px] bg-tan-400 transition-[width] duration-75"
+        style={{ width: `${scrollProgress}%` }}
+      />
+
       <nav className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-        <a href="#" className="font-display text-lg font-semibold text-racing-900 dark:text-tan-50 tracking-tight">
+        <a
+          href="#"
+          className={`font-display text-lg font-semibold tracking-tight transition-colors ${
+            scrolled
+              ? "text-racing-900 dark:text-tan-50"
+              : "text-tan-50 hover:text-tan-200"
+          }`}
+        >
           Ryan J. Richards
         </a>
 
@@ -74,9 +98,13 @@ export default function Navbar() {
                 <a
                   href={link.href}
                   className={`text-sm font-medium transition-colors ${
-                    isActive
-                      ? "text-tan-600 dark:text-tan-300"
-                      : "text-racing-800/80 dark:text-tan-100/80 hover:text-racing-950 dark:hover:text-white"
+                    scrolled
+                      ? isActive
+                        ? "text-tan-600 dark:text-tan-300"
+                        : "text-racing-800/80 dark:text-tan-100/80 hover:text-racing-950 dark:hover:text-white"
+                      : isActive
+                        ? "text-tan-300"
+                        : "text-tan-100/85 hover:text-white"
                   }`}
                 >
                   {link.label}
@@ -88,7 +116,11 @@ export default function Navbar() {
             <button
               onClick={toggleDark}
               aria-label="Toggle dark mode"
-              className="p-2 text-tan-700 dark:text-tan-300 hover:text-racing-900 dark:hover:text-white transition-colors"
+              className={`p-2 transition-colors ${
+                scrolled
+                  ? "text-tan-700 dark:text-tan-300 hover:text-racing-900 dark:hover:text-white"
+                  : "text-tan-200 hover:text-white"
+              }`}
             >
               {dark ? (
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -104,7 +136,7 @@ export default function Navbar() {
           <li>
             <a
               href="#contact"
-              className="text-sm font-medium px-4 py-2 rounded bg-racing-700 text-white hover:bg-racing-800 dark:bg-tan-400 dark:text-racing-950 dark:hover:bg-tan-300 dark:font-semibold transition-colors"
+              className="text-sm font-semibold px-4 py-2 rounded bg-tan-400 text-racing-950 hover:bg-tan-300 transition-colors"
             >
               Contact
             </a>
@@ -115,7 +147,9 @@ export default function Navbar() {
           <button
             onClick={toggleDark}
             aria-label="Toggle dark mode"
-            className="p-2 text-tan-700 dark:text-tan-300"
+            className={`p-2 transition-colors ${
+              scrolled ? "text-tan-700 dark:text-tan-300" : "text-tan-200"
+            }`}
           >
             {dark ? (
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -128,9 +162,12 @@ export default function Navbar() {
             )}
           </button>
           <button
-            className="p-2 text-racing-800 dark:text-tan-200"
+            className={`p-2 transition-colors ${
+              scrolled ? "text-racing-800 dark:text-tan-200" : "text-tan-100"
+            }`}
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label="Toggle menu"
+            aria-expanded={menuOpen}
           >
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               {menuOpen ? (
@@ -144,25 +181,38 @@ export default function Navbar() {
       </nav>
 
       {menuOpen && (
-        <div className="md:hidden bg-tan-50 dark:bg-racing-950 border-t border-tan-200 dark:border-tan-400/20 px-6 py-4 flex flex-col gap-4">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              onClick={() => setMenuOpen(false)}
-              className={`text-sm font-medium transition-colors ${
-                activeSection === link.href.replace("#", "")
-                  ? "text-tan-600 dark:text-tan-300"
-                  : "text-racing-800/80 dark:text-tan-100/80 hover:text-racing-950 dark:hover:text-white"
-              }`}
-            >
-              {link.label}
-            </a>
-          ))}
+        <div
+          className={`md:hidden border-t px-6 py-4 flex flex-col gap-4 backdrop-blur-md ${
+            scrolled
+              ? "bg-tan-50/95 dark:bg-racing-950/95 border-tan-200 dark:border-tan-400/20"
+              : "bg-racing-950/95 border-tan-400/20"
+          }`}
+        >
+          {navLinks.map((link) => {
+            const isActive = activeSection === link.href.replace("#", "");
+            return (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={() => setMenuOpen(false)}
+                className={`text-sm font-medium transition-colors ${
+                  scrolled
+                    ? isActive
+                      ? "text-tan-600 dark:text-tan-300"
+                      : "text-racing-800/80 dark:text-tan-100/80 hover:text-racing-950 dark:hover:text-white"
+                    : isActive
+                      ? "text-tan-300"
+                      : "text-tan-100/85 hover:text-white"
+                }`}
+              >
+                {link.label}
+              </a>
+            );
+          })}
           <a
             href="#contact"
             onClick={() => setMenuOpen(false)}
-            className="text-sm font-medium bg-racing-700 text-white dark:bg-tan-400 dark:text-racing-950 px-4 py-2 rounded text-center hover:bg-racing-800 dark:hover:bg-tan-300 transition-colors"
+            className="text-sm font-semibold bg-tan-400 text-racing-950 px-4 py-2 rounded text-center hover:bg-tan-300 transition-colors"
           >
             Contact
           </a>

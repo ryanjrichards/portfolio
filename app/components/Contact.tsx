@@ -4,21 +4,52 @@ import { useState, FormEvent } from "react";
 import FadeIn from "./FadeIn";
 
 export default function Contact() {
-  const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    message: "",
+    _gotcha: "",
+  });
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+
+    if (form._gotcha.trim() !== "") {
+      setStatus("sent");
+      setForm({ name: "", email: "", message: "", _gotcha: "" });
+      return;
+    }
+
+    const submittedName = form.name.trim();
+    const submittedEmail = form.email.trim().toLowerCase();
+
     setStatus("sending");
     try {
       const res = await fetch("https://formspree.io/f/mkoqyawr", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({
+          name: submittedName,
+          email: submittedEmail,
+          message: form.message,
+        }),
       });
       if (res.ok) {
         setStatus("sent");
-        setForm({ name: "", email: "", message: "" });
+        setForm({ name: "", email: "", message: "", _gotcha: "" });
+        window.dispatchEvent(
+          new CustomEvent("dd:rum-action", {
+            detail: {
+              name: "contact_form_submitted",
+              user: {
+                id: submittedEmail,
+                name: submittedName,
+                email: submittedEmail,
+              },
+            },
+          })
+        );
       } else {
         setStatus("error");
       }
@@ -28,28 +59,50 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-24 bg-racing-900 dark:bg-racing-900 border-t border-tan-400/25">
-      <div className="max-w-6xl mx-auto px-6">
+    <section
+      id="contact"
+      className="relative overflow-hidden py-24 bg-gradient-to-br from-racing-950 via-racing-900 to-racing-900 border-t border-tan-400/25"
+    >
+      {/* Ambient radial glow + subtle luxury grain */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(194,149,94,0.12),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(39,105,79,0.22),transparent_60%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-luxury-grain"
+      />
+
+      <div className="relative max-w-6xl mx-auto px-6">
         <div className="grid md:grid-cols-2 gap-16 items-start">
           {/* Left */}
           <FadeIn>
-            <p className="text-sm font-semibold tracking-widest text-tan-300 uppercase mb-3">
-              Contact
-            </p>
+            <div className="flex items-center gap-3 mb-4">
+              <span className="text-[11px] font-semibold tracking-[0.22em] text-tan-300 uppercase">
+                07 / CONTACT
+              </span>
+              <span className="h-px w-10 bg-tan-400/50" aria-hidden="true" />
+            </div>
             <h2 className="font-display text-3xl md:text-4xl font-bold text-white mb-6">
-              Let&apos;s connect
+              Let&apos;s <span className="italic text-tan-300">connect</span>
             </h2>
             <p className="text-tan-100/80 leading-relaxed mb-8">
               If you lead an engineering organization and want to talk about how your teams and AI
               agents understand your codebase — or want to connect on enterprise sales and developer
               tools — reach out and I&apos;ll get back to you soon.
             </p>
-            <div className="space-y-4">
-              <div className="flex items-center gap-3 text-tan-100">
+            <div className="space-y-4 pt-2 border-t border-tan-400/20">
+              <div className="flex items-center gap-3 text-tan-100 pt-4">
                 <svg className="w-5 h-5 text-tan-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                 </svg>
-                <span className="text-sm">ryan@ryanjrichards.io</span>
+                <a
+                  href="mailto:ryan@ryanjrichards.io"
+                  data-rum-action="contact_email"
+                  className="text-sm hover:text-tan-300 transition-colors"
+                >
+                  ryan@ryanjrichards.io
+                </a>
               </div>
               <div className="flex items-center gap-3 text-tan-100">
                 <svg className="w-5 h-5 text-tan-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -64,6 +117,16 @@ export default function Contact() {
           {/* Form */}
           <FadeIn delay={150}>
             <form onSubmit={handleSubmit} className="space-y-5">
+              <input
+                type="text"
+                name="_gotcha"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                value={form._gotcha}
+                onChange={(e) => setForm({ ...form, _gotcha: e.target.value })}
+                className="hidden"
+              />
               <div>
                 <label htmlFor="name" className="block text-sm font-medium text-tan-200 mb-1.5">
                   Name
@@ -75,7 +138,7 @@ export default function Contact() {
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
                   placeholder="Jane Smith"
-                  className="w-full px-4 py-3 bg-racing-800/90 border border-tan-400/25 rounded text-white placeholder-tan-200/45 focus:outline-none focus:border-tan-300 transition-colors text-sm"
+                  className="w-full px-4 py-3 bg-racing-800/80 border border-tan-400/25 rounded text-white placeholder-tan-200/45 focus:outline-none focus:border-tan-300 transition-colors text-sm"
                 />
               </div>
               <div>
@@ -89,7 +152,7 @@ export default function Contact() {
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
                   placeholder="jane@company.com"
-                  className="w-full px-4 py-3 bg-racing-800/90 border border-tan-400/25 rounded text-white placeholder-tan-200/45 focus:outline-none focus:border-tan-300 transition-colors text-sm"
+                  className="w-full px-4 py-3 bg-racing-800/80 border border-tan-400/25 rounded text-white placeholder-tan-200/45 focus:outline-none focus:border-tan-300 transition-colors text-sm"
                 />
               </div>
               <div>
@@ -103,13 +166,13 @@ export default function Contact() {
                   value={form.message}
                   onChange={(e) => setForm({ ...form, message: e.target.value })}
                   placeholder="Tell me about your engineering team, codebase challenges, or what you'd like to discuss..."
-                  className="w-full px-4 py-3 bg-racing-800/90 border border-tan-400/25 rounded text-white placeholder-tan-200/45 focus:outline-none focus:border-tan-300 transition-colors text-sm resize-none"
+                  className="w-full px-4 py-3 bg-racing-800/80 border border-tan-400/25 rounded text-white placeholder-tan-200/45 focus:outline-none focus:border-tan-300 transition-colors text-sm resize-none"
                 />
               </div>
               <button
                 type="submit"
                 disabled={status === "sending" || status === "sent"}
-                className="w-full px-6 py-3 bg-tan-400 text-racing-950 font-semibold rounded hover:bg-tan-300 disabled:opacity-60 disabled:cursor-not-allowed transition-colors text-sm"
+                className="w-full px-6 py-3 bg-tan-400 text-racing-950 font-semibold rounded hover:bg-tan-300 hover:-translate-y-0.5 disabled:hover:translate-y-0 disabled:opacity-60 disabled:cursor-not-allowed transition-all shadow-lg shadow-black/20 text-sm cursor-pointer"
               >
                 {status === "sending"
                   ? "Sending..."
@@ -117,16 +180,18 @@ export default function Contact() {
                   ? "Message Sent!"
                   : "Send Message"}
               </button>
-              {status === "sent" && (
-                <p className="text-sm text-tan-300 text-center">
-                  Thanks! I&apos;ll be in touch soon.
-                </p>
-              )}
-              {status === "error" && (
-                <p className="text-sm text-red-300 text-center">
-                  Something went wrong. Please try again.
-                </p>
-              )}
+              <div aria-live="polite" className="min-h-[1.25rem]">
+                {status === "sent" && (
+                  <p className="text-sm text-tan-300 text-center">
+                    Thanks! I&apos;ll be in touch soon.
+                  </p>
+                )}
+                {status === "error" && (
+                  <p className="text-sm text-red-300 text-center">
+                    Something went wrong. Please try again.
+                  </p>
+                )}
+              </div>
             </form>
           </FadeIn>
         </div>
