@@ -1,4 +1,4 @@
-schema-version: v1.0
+schema-version: v1.7
 sast:
   use-rulesets:
     - tsx-react
@@ -8,3 +8,25 @@ sast:
     - typescript-common-security
     - typescript-express
     - typescript-node-security
+  ignore-paths:
+    - .next/**
+    - node_modules/**
+    - public/**
+sca:
+  ignore-paths:
+    - .next/**
+    - out/**
+    - coverage/**
+iac:
+  global-config:
+    only-paths:
+      - Dockerfile
+      - docker-compose.yml
+      - .github/workflows/**
+secrets:
+  global-config:
+    use-gitignore: true
+    ignore-generated-files: true
+    ignore-paths:
+      - package-lock.json
+      - docs/**

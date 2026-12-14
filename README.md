@@ -7,7 +7,7 @@ Personal portfolio site for **Ryan J. Richards** — Enterprise Account Executiv
 - **Framework:** Next.js 15 (App Router), React 19, TypeScript
 - **Styling & Typography:** Tailwind CSS v4 (`Newsreader` display serif + `Geist` sans) with a British Racing Green & Saddle Tan palette and `localStorage`-persisted light/dark mode
 - **Living Intelligence Layer:** CoreStory v3 local knowledge graph exposed to coding agents via MCP (`.mcp.json`)
-- **Observability & Code Security:** Datadog Browser RUM & Session Replay (`@datadog/browser-rum` v7) + Datadog Static Analysis / SAST (`code-security.datadog.yaml`)
+- **Observability & Code Security:** Datadog Browser RUM, Session Replay & Browser Logs (`@datadog/browser-rum` v7, `@datadog/browser-logs` v7), Error Tracking source maps, CI Visibility & Synthetics (`datadog-ci.json`), and Datadog Code Security v1.7 — SAST, SCA, IaC, and Secret Scanning (`code-security.datadog.yaml`)
 - **Contact Form:** Formspree (with honeypot spam protection)
 - **Hosting & Edge:** Self-hosted Docker container behind a reverse proxy and Cloudflare (SSL/TLS Full Strict, `www` → apex `301` redirect)
 
@@ -27,11 +27,14 @@ Personal portfolio site for **Ryan J. Richards** — Enterprise Account Executiv
     corestory init
     corestory ingest
     ```
-- **Datadog Observability & SAST (`app/components/DatadogRum.tsx`, `code-security.datadog.yaml`):**
-  - Lazy-loads `@datadog/browser-rum` v7 (`service: "portfolio"`) with 100% session & session replay sampling, `defaultPrivacyLevel: "mask-user-input"`, and tracking for user interactions, resources, and long tasks.
-  - Captures `utm_source`, `utm_medium`, and `utm_campaign` query parameters into RUM global context (`setGlobalContextProperty`).
-  - Uses declarative `[data-rum-action]` click delegation, custom `dd:rum-action` / `dd:rum-user` events, and `datadogRum.setUser(...)` identity attribution when the Contact form is submitted (`contact_form_submitted`).
-  - Configures 7 Datadog SAST rulesets in [`code-security.datadog.yaml`](code-security.datadog.yaml) (`tsx-react`, `typescript-best-practices`, `typescript-browser-security`, `typescript-code-style`, `typescript-common-security`, `typescript-express`, `typescript-node-security`).
+- **Datadog Observability & Code Security (`app/components/DatadogRum.tsx`, `code-security.datadog.yaml`):**
+  - Lazy-loads `@datadog/browser-rum` v7 and `@datadog/browser-logs` v7 (`service: "portfolio"`, `site: "datadoghq.com"`, `version` injected dynamically via `NEXT_PUBLIC_APP_VERSION`, defaulting to `"1.0.0"`).
+  - **RUM & Session Replay:** 100% session & session replay sampling, `defaultPrivacyLevel: "mask-user-input"`, and tracking for user interactions, resources, and long tasks; uses declarative `[data-rum-action]` click delegation and custom `dd:rum-action` / `dd:rum-user` events.
+  - **Browser Logs:** 100% session sample rate with `forwardErrorsToLogs: true`, `forwardConsoleLogs: ["error", "warn"]`, and a `dd:log` custom event listener used by [`Contact.tsx`](app/components/Contact.tsx) to emit structured logs (honeypot triggers, submission status, network errors) with no PII.
+  - **Shared Context & Attribution:** Captures `utm_source`, `utm_medium`, and `utm_campaign` query parameters (`setGlobalContextProperty`) and propagates `setUser(...)` identity attribution on Contact form submission (`contact_form_submitted`) across both RUM and Browser Logs.
+  - **Error Tracking Source Maps:** [`next.config.ts`](next.config.ts) enables `productionBrowserSourceMaps: true` so `next build` emits `.js.map` files under `.next/static`; CI uploads them to Datadog with `--release-version` matching `NEXT_PUBLIC_APP_VERSION`, while [`Dockerfile`](Dockerfile) deletes `*.map` files before shipping the production image.
+  - **Code Security v1.7 (`code-security.datadog.yaml`):** Configures Datadog SAST (7 TypeScript/React rulesets excluding `.next/**`, `node_modules/**`, `public/**`), SCA (excluding `.next/**`, `out/**`, `coverage/**`), IaC (`Dockerfile`, `docker-compose.yml`, `.github/workflows/**`), and Secret Scanning (`use-gitignore: true`, `ignore-generated-files: true`, excluding `package-lock.json` and `docs/**`).
+  - See [`docs/datadog-setup.md`](docs/datadog-setup.md) for the GitHub secrets, Datadog GitHub App, and Synthetic test setup checklist.
 
 ## What's on the site
 
@@ -62,8 +65,8 @@ npm run dev
 
 ## CI/CD & Deployment
 
-- **CI (`.github/workflows/ci.yml`):** Runs on every push and pull request to `main` using Node 22 (`npm ci` → `lint` → `typecheck` → `build`).
-- **Deploy (`.github/workflows/deploy.yml`):** Triggers automatically after `CI` passes on `main` (or via manual `workflow_dispatch`) on a self-hosted runner, syncs clean project files (preserving `.env*` files), runs `docker compose up -d --build`, and prunes old images (`docker image prune -f`).
+- **CI (`.github/workflows/ci.yml`):** Runs on every push and pull request to `main` using Node 22 (`fetch-depth: 0` for git metadata and `DD_GITHUB_JOB_NAME` for CI Visibility). Executes `npm ci` → `lint` → `typecheck` → `build` (setting `NEXT_PUBLIC_APP_VERSION` to `github.sha`). When `DATADOG_API_KEY` is set, installs `datadog-ci`, tags the pipeline/job (`service:portfolio`, `env:ci`, `node.version:22`, `git.branch`), and on `main` pushes uploads `.next/static` source maps to Datadog.
+- **Deploy (`.github/workflows/deploy.yml`):** Triggers automatically after `CI` passes on `main` (or via manual `workflow_dispatch`) on a self-hosted Synology runner. Checks out the exact CI-tested commit SHA, syncs clean project files (preserving `.env*`), passes `NEXT_PUBLIC_APP_VERSION` into `docker compose up -d --build` (via [`docker-compose.yml`](docker-compose.yml) build args), and prunes old images (`docker image prune -f`). A post-deploy `synthetics` job tags the production deploy (`env:production`, `release.version`) and runs Datadog Synthetic tests tagged `service:portfolio` using [`datadog-ci.json`](datadog-ci.json) when `DATADOG_API_KEY` and `DATADOG_APP_KEY` are configured (workflows stay green when unset; see [`docs/datadog-setup.md`](docs/datadog-setup.md)).
 
 ## Project Structure
 
@@ -72,8 +75,8 @@ app/
   components/
     About.tsx            # Career arc + CoreStory context benchmark
     Certifications.tsx   # 9 technical certifications (GCP, AWS, Azure, HF MCP, Datadog)
-    Contact.tsx          # Contact details, Formspree form, honeypot protection & RUM user attribution
-    DatadogRum.tsx       # Lazy Datadog Browser RUM init, UTM context & custom action/user events
+    Contact.tsx          # Contact details, Formspree form, honeypot protection & RUM/log events
+    DatadogRum.tsx       # Lazy Datadog Browser RUM & Logs init, UTM context & custom action/log/user events
     Experience.tsx       # Career timeline (CoreStory, Datadog, Appen, Thentia, Lakeside)
     FadeIn.tsx           # Scroll-reveal animation wrapper
     Featured.tsx         # CoreStory video & article insights
@@ -100,13 +103,15 @@ public/
   profile.jpg            # Optimized 800x800 portrait
 .github/
   workflows/
-    ci.yml               # Lint, typecheck, build pipeline
-    deploy.yml           # Self-hosted Docker deployment
+    ci.yml               # Lint, typecheck, build, CI Visibility & source map upload
+    deploy.yml           # Self-hosted Docker deployment & post-deploy Synthetics
 docs/
   architecture.svg       # System architecture & CoreStory graph illustration
+  datadog-setup.md       # Datadog GitHub secrets, GitHub App & Synthetics setup checklist
 .mcp.json                # CoreStory stdio MCP server configuration
-code-security.datadog.yaml  # Datadog SAST rulesets
-Dockerfile               # Multi-stage Node 22 Alpine build
-docker-compose.yml       # Container configuration
-next.config.ts           # Security headers, redirects & Next.js config
+code-security.datadog.yaml  # Datadog Code Security v1.7 (SAST, SCA, IaC, Secrets)
+datadog-ci.json          # Datadog Synthetics CI runner configuration
+Dockerfile               # Multi-stage Node 22 Alpine build (strips *.map files)
+docker-compose.yml       # Container configuration & build args
+next.config.ts           # Security headers, redirects, browser source maps & Next.js config
 ```

@@ -3,6 +3,18 @@
 import { useState, FormEvent } from "react";
 import FadeIn from "./FadeIn";
 
+function dispatchLog(
+  level: "debug" | "info" | "warn" | "error",
+  message: string,
+  context: Record<string, unknown>
+) {
+  window.dispatchEvent(
+    new CustomEvent("dd:log", {
+      detail: { level, message, context },
+    })
+  );
+}
+
 export default function Contact() {
   const [form, setForm] = useState({
     name: "",
@@ -16,6 +28,7 @@ export default function Contact() {
     e.preventDefault();
 
     if (form._gotcha.trim() !== "") {
+      dispatchLog("warn", "Contact form honeypot triggered", { form: "contact" });
       setStatus("sent");
       setForm({ name: "", email: "", message: "", _gotcha: "" });
       return;
@@ -50,11 +63,23 @@ export default function Contact() {
             },
           })
         );
+        dispatchLog("info", "Contact form submitted", {
+          form: "contact",
+          status: res.status,
+        });
       } else {
         setStatus("error");
+        dispatchLog("error", "Contact form submission failed", {
+          form: "contact",
+          status: res.status,
+        });
       }
-    } catch {
+    } catch (err) {
       setStatus("error");
+      dispatchLog("error", "Contact form network error", {
+        form: "contact",
+        error: err instanceof Error ? err.message : "unknown",
+      });
     }
   };
 

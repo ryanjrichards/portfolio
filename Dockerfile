@@ -3,7 +3,9 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm ci
 COPY . .
-RUN npm run build && npm prune --omit=dev
+ARG NEXT_PUBLIC_APP_VERSION=1.0.0
+ENV NEXT_PUBLIC_APP_VERSION=$NEXT_PUBLIC_APP_VERSION
+RUN npm run build && find .next/static -name "*.map" -type f -delete && npm prune --omit=dev
 
 FROM node:22-alpine AS runner
 WORKDIR /app

@@ -1,0 +1,8 @@
+{
+  "datadogSite": "datadoghq.com",
+  "failOnCriticalErrors": false,
+  "failOnTimeout": true,
+  "global": {
+    "startUrl": "https://ryanjrichards.io"
+  }
+}
