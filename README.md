@@ -6,18 +6,13 @@ Personal portfolio site for **Ryan J. Richards** — Enterprise Account Executiv
 
 - **Framework:** Next.js 15 (App Router), React 19, TypeScript
 - **Styling & Typography:** Tailwind CSS v4 (`Newsreader` display serif + `Geist` sans) with a British Racing Green & Saddle Tan palette and `localStorage`-persisted light/dark mode
-- **Observability & Code Security:** Datadog Browser RUM & Session Replay (`@datadog/browser-rum` v7) + Datadog Static Analysis / SAST (`code-security.datadog.yaml`)
 - **Living Intelligence Layer:** CoreStory v3 local knowledge graph exposed to coding agents via MCP (`.mcp.json`)
-- **Contact Form:** Formspree (with silent `_gotcha` honeypot spam protection)
-- **Hosting & Edge:** Docker on Synology NAS (`3005:3000`) behind Synology DSM Reverse Proxy and Cloudflare (SSL/TLS Full Strict, `www` → apex `301` redirect)
+- **Observability & Code Security:** Datadog Browser RUM & Session Replay (`@datadog/browser-rum` v7) + Datadog Static Analysis / SAST (`code-security.datadog.yaml`)
+- **Contact Form:** Formspree (with honeypot spam protection)
+- **Hosting & Edge:** Self-hosted Docker container behind a reverse proxy and Cloudflare (SSL/TLS Full Strict, `www` → apex `301` redirect)
 
-## Observability & Living Intelligence
+## Living Intelligence & Observability
 
-- **Datadog Observability & SAST (`app/components/DatadogRum.tsx`, `code-security.datadog.yaml`):**
-  - Lazy-loads `@datadog/browser-rum` v7 (`service: "portfolio"`) with 100% session & session replay sampling, `defaultPrivacyLevel: "mask-user-input"`, and tracking for user interactions, resources, and long tasks.
-  - Captures `utm_source`, `utm_medium`, and `utm_campaign` query parameters into RUM global context (`setGlobalContextProperty`).
-  - Uses declarative `[data-rum-action]` click delegation, custom `dd:rum-action` / `dd:rum-user` events, and `datadogRum.setUser(...)` identity attribution when the Contact form is submitted (`contact_form_submitted`).
-  - Configures 7 Datadog SAST rulesets in [`code-security.datadog.yaml`](code-security.datadog.yaml) (`tsx-react`, `typescript-best-practices`, `typescript-browser-security`, `typescript-code-style`, `typescript-common-security`, `typescript-express`, `typescript-node-security`).
 - **CoreStory Living Intelligence (`.mcp.json`, `.corestory/`):**
   - Indexes the repository into a persistent CoreStory v3 knowledge graph (mapping 41 files, 11 capabilities, 13 feature findings, 216 source-verified rules, and 407 symbols in the latest snapshot) so developers and AI coding agents work from the same architecture and business-rule context without rediscovery.
   - Served over stdio MCP via [`corestory mcp`](.mcp.json) while keeping machine-local artifacts (`.corestory/`, `.cursor/`, `.agents/`) excluded in `.gitignore` and `.dockerignore`.
@@ -26,10 +21,15 @@ Personal portfolio site for **Ryan J. Richards** — Enterprise Account Executiv
     corestory init
     corestory ingest
     ```
+- **Datadog Observability & SAST (`app/components/DatadogRum.tsx`, `code-security.datadog.yaml`):**
+  - Lazy-loads `@datadog/browser-rum` v7 (`service: "portfolio"`) with 100% session & session replay sampling, `defaultPrivacyLevel: "mask-user-input"`, and tracking for user interactions, resources, and long tasks.
+  - Captures `utm_source`, `utm_medium`, and `utm_campaign` query parameters into RUM global context (`setGlobalContextProperty`).
+  - Uses declarative `[data-rum-action]` click delegation, custom `dd:rum-action` / `dd:rum-user` events, and `datadogRum.setUser(...)` identity attribution when the Contact form is submitted (`contact_form_submitted`).
+  - Configures 7 Datadog SAST rulesets in [`code-security.datadog.yaml`](code-security.datadog.yaml) (`tsx-react`, `typescript-best-practices`, `typescript-browser-security`, `typescript-code-style`, `typescript-common-security`, `typescript-express`, `typescript-node-security`).
 
 ## What's on the site
 
-- **Landing page (`/`):** Hero, About + CoreStory context benchmark, Experience timeline, 3-pillar Skills, 9 technical Certifications, Featured Insights, Peer Recommendations, and Contact form (silent `_gotcha` honeypot + Datadog RUM user attribution)
+- **Landing page (`/`):** Hero, About + CoreStory context benchmark, Experience timeline, 3-pillar Skills, 9 technical Certifications, Featured Insights, Peer Recommendations, and Contact form (honeypot spam protection + Datadog RUM user attribution)
 - **Navigation & Theme (`app/components/Navbar.tsx`):** Reading scroll-progress bar, `40px` scroll elevation threshold, `IntersectionObserver` active-section highlighting, and `localStorage` / `prefers-color-scheme` dark mode
 - **Printable Resume (`/resume`):** Full career summary, experience, education, certifications, and print-ready PDF export
 - **Custom 404 Page (`app/not-found.tsx`):** Branded error page with Datadog RUM action tracking (`not_found_home`, `not_found_resume`)
@@ -57,7 +57,7 @@ npm run dev
 ## CI/CD & Deployment
 
 - **CI (`.github/workflows/ci.yml`):** Runs on every push and pull request to `main` using Node 22 (`npm ci` → `lint` → `typecheck` → `build`).
-- **Synology Deploy (`.github/workflows/deploy.yml`):** Triggers automatically after `CI` passes on `main` (or via manual `workflow_dispatch`) on a self-hosted Synology runner, syncs clean project files to `/volume1/docker/portfolio` (preserving `.env*` files on the NAS), runs `docker compose up -d --build` (exposing port `3005:3000`), and prunes old images (`docker image prune -f`).
+- **Deploy (`.github/workflows/deploy.yml`):** Triggers automatically after `CI` passes on `main` (or via manual `workflow_dispatch`) on a self-hosted runner, syncs clean project files (preserving `.env*` files), runs `docker compose up -d --build`, and prunes old images (`docker image prune -f`).
 
 ## Project Structure
 
@@ -66,7 +66,7 @@ app/
   components/
     About.tsx            # Career arc + CoreStory context benchmark
     Certifications.tsx   # 9 technical certifications (GCP, AWS, Azure, HF MCP, Datadog)
-    Contact.tsx          # Contact details, Formspree form, _gotcha honeypot & RUM user attribution
+    Contact.tsx          # Contact details, Formspree form, honeypot protection & RUM user attribution
     DatadogRum.tsx       # Lazy Datadog Browser RUM init, UTM context & custom action/user events
     Experience.tsx       # Career timeline (CoreStory, Datadog, Appen, Thentia, Lakeside)
     FadeIn.tsx           # Scroll-reveal animation wrapper
@@ -95,10 +95,10 @@ public/
 .github/
   workflows/
     ci.yml               # Lint, typecheck, build pipeline
-    deploy.yml           # Synology Docker deployment
+    deploy.yml           # Self-hosted Docker deployment
 .mcp.json                # CoreStory stdio MCP server configuration
 code-security.datadog.yaml  # Datadog SAST rulesets
 Dockerfile               # Multi-stage Node 22 Alpine build
-docker-compose.yml       # Container config (3005:3000)
+docker-compose.yml       # Container configuration
 next.config.ts           # Security headers, redirects & Next.js config
 ```
