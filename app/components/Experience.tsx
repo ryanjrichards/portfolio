@@ -7,6 +7,7 @@ type ExperienceItem = {
   period: string;
   location: string;
   accent: string;
+  highlight?: string;
   bullets: { key: string; content: ReactNode }[];
 };
 
@@ -18,7 +19,8 @@ const experiences: ExperienceItem[] = [
     role: "Enterprise Account Executive",
     period: "Nov 2026 – Present",
     location: "Greater Cleveland, Ohio",
-    accent: "bg-racing-700",
+    accent: "bg-racing-700 dark:bg-tan-300",
+    highlight: "Current Role",
     bullets: [
       {
         key: "corestory-ctos",
@@ -44,7 +46,10 @@ const experiences: ExperienceItem[] = [
         key: "corestory-exp",
         content: (
           <>
-            Leverage <strong className={strongClass}>8+ years of engineering and pre-sales experience</strong>{" "}
+            Leverage{" "}
+            <strong className={strongClass}>
+              8+ years of engineering and pre-sales experience
+            </strong>{" "}
             to earn early technical credibility with architecture leaders and translate codebase
             modernization into executive business cases.
           </>
@@ -57,7 +62,8 @@ const experiences: ExperienceItem[] = [
     role: "Senior Enterprise Sales Engineer → Enterprise Sales Engineer",
     period: "Jul 2024 – Nov 2026",
     location: "Cleveland, Ohio",
-    accent: "bg-tan-500",
+    accent: "bg-tan-500 dark:bg-tan-400",
+    highlight: "2025 SE Overachiever of the Year",
     bullets: [
       {
         key: "datadog-accounts",
@@ -98,7 +104,8 @@ const experiences: ExperienceItem[] = [
     role: "Applied AI Solutions Architect (Pre-Sales)",
     period: "Feb 2022 – Jul 2024",
     location: "Cleveland, Ohio",
-    accent: "bg-racing-600",
+    accent: "bg-racing-600 dark:bg-racing-400",
+    highlight: "#1 Solutions Architect",
     bullets: [
       {
         key: "appen-rank",
@@ -124,9 +131,9 @@ const experiences: ExperienceItem[] = [
         key: "appen-expansion",
         content: (
           <>
-            Expanded annual account revenue by <strong className={strongClass}>$700K+</strong> through
-            strategic upsell and renewal motions tied to delivery outcomes and customer success
-            criteria.
+            Expanded annual account revenue by <strong className={strongClass}>$700K+</strong>{" "}
+            through strategic upsell and renewal motions tied to delivery outcomes and customer
+            success criteria.
           </>
         ),
       },
@@ -144,8 +151,8 @@ const experiences: ExperienceItem[] = [
         content: (
           <>
             Operated as sole Sales Engineer owning the technical sales cycle for{" "}
-            <strong className={strongClass}>multiple $1M+ ARR enterprise opportunities</strong>, from
-            discovery and demo through contract signature.
+            <strong className={strongClass}>multiple $1M+ ARR enterprise opportunities</strong>,
+            from discovery and demo through contract signature.
           </>
         ),
       },
@@ -175,6 +182,7 @@ const experiences: ExperienceItem[] = [
     period: "Jun 2018 – May 2021",
     location: "Cleveland, OH · Ann Arbor, MI",
     accent: "bg-racing-400",
+    highlight: "426% Quota Attainment",
     bullets: [
       {
         key: "lakeside-quota",
@@ -212,63 +220,86 @@ const experiences: ExperienceItem[] = [
 
 export default function Experience() {
   return (
-    <section id="experience" className="py-24 bg-tan-50 dark:bg-racing-950">
+    <section
+      id="experience"
+      className="py-24 md:py-28 bg-tan-50 dark:bg-racing-950 border-t border-tan-200/70 dark:border-tan-400/15"
+    >
       <div className="max-w-6xl mx-auto px-6">
         <FadeIn>
           <div className="mb-14">
-            <p className="text-sm font-semibold tracking-widest text-tan-600 dark:text-tan-300 uppercase mb-3">
-              Work History
-            </p>
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-racing-900 dark:text-white">
-              Experience
+            <div className="flex items-center gap-3 mb-4">
+              <span className="h-px w-8 bg-tan-400 dark:bg-tan-400/70" aria-hidden="true" />
+              <p className="text-[11px] font-semibold tracking-[0.22em] uppercase text-tan-600 dark:text-tan-300">
+                02 / EXPERIENCE
+              </p>
+            </div>
+            <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-racing-900 dark:text-white">
+              A career built on{" "}
+              <em className="italic font-medium text-racing-700 dark:text-tan-300">
+                technical credibility.
+              </em>
             </h2>
           </div>
         </FadeIn>
 
-        <div className="relative">
-          {/* Timeline line */}
-          <div className="absolute left-8 top-2 bottom-2 w-px bg-tan-300/80 dark:bg-tan-400/25 hidden md:block" />
+        <div className="border-y border-tan-200 dark:border-tan-400/20 divide-y divide-tan-200 dark:divide-tan-400/20">
+          {experiences.map((exp, i) => (
+            <FadeIn key={exp.company + exp.role} delay={i * 70}>
+              <article className="grid md:grid-cols-12 gap-6 md:gap-10 py-8 md:py-10 px-3 sm:px-5 -mx-3 sm:-mx-5 rounded-lg hover:bg-white/60 dark:hover:bg-racing-900/50 transition-colors">
+                {/* Left Column: Metadata Ledger */}
+                <div className="md:col-span-4 flex flex-col items-start">
+                  <p className="text-xs font-semibold tracking-[0.14em] uppercase text-tan-700 dark:text-tan-300/90 tabular-nums">
+                    {exp.period}
+                  </p>
 
-          <div className="space-y-8">
-            {experiences.map((exp, i) => (
-              <FadeIn key={exp.company + exp.role} delay={i * 80}>
-                <div className="md:pl-20 relative">
-                  {/* Timeline dot */}
-                  <div
-                    className={`hidden md:block absolute left-[26px] top-5 w-5 h-5 rounded-full border-2 border-tan-50 dark:border-racing-950 shadow-md ${exp.accent}`}
-                  />
-
-                  <div className="bg-white dark:bg-racing-900 border border-tan-200 dark:border-tan-400/20 rounded-xl p-6 shadow-sm shadow-tan-900/5">
-                    <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 mb-4">
-                      <div>
-                        <h3 className="text-base font-bold text-racing-900 dark:text-white leading-snug">
-                          {exp.role}
-                        </h3>
-                        <p className="text-racing-700 dark:text-tan-300 font-semibold text-sm mt-0.5">
-                          {exp.company}
-                        </p>
-                      </div>
-                      <div className="sm:text-right shrink-0">
-                        <p className="text-sm text-tan-700 dark:text-tan-200">{exp.period}</p>
-                        <p className="text-xs text-tan-600/80 dark:text-tan-300/70 mt-0.5">{exp.location}</p>
-                      </div>
-                    </div>
-                    <ul className="space-y-2">
-                      {exp.bullets.map((bullet) => (
-                        <li
-                          key={bullet.key}
-                          className="flex gap-3 text-sm text-tan-900/85 dark:text-tan-100/85 leading-relaxed"
-                        >
-                          <span className="text-tan-500 dark:text-tan-400 shrink-0 mt-0.5">▸</span>
-                          <span>{bullet.content}</span>
-                        </li>
-                      ))}
-                    </ul>
+                  <div className="mt-2 flex items-center gap-2.5">
+                    <span
+                      className={`w-2 h-2 rounded-full shrink-0 ${exp.accent}`}
+                      aria-hidden="true"
+                    />
+                    <h3 className="font-display text-xl sm:text-2xl font-semibold text-racing-900 dark:text-white leading-tight">
+                      {exp.company}
+                    </h3>
                   </div>
+
+                  <p className="mt-1.5 text-xs text-tan-700/80 dark:text-tan-200/70">
+                    {exp.location}
+                  </p>
+
+                  {exp.highlight && (
+                    <span className="mt-3 inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[11px] font-medium tracking-wide text-racing-800 dark:text-tan-200 border border-tan-300/80 dark:border-tan-400/30 rounded-sm bg-white/70 dark:bg-racing-900/60">
+                      <span
+                        className="w-1 h-1 rounded-full bg-tan-500 dark:bg-tan-300"
+                        aria-hidden="true"
+                      />
+                      {exp.highlight}
+                    </span>
+                  )}
                 </div>
-              </FadeIn>
-            ))}
-          </div>
+
+                {/* Right Column: Role & Outcomes */}
+                <div className="md:col-span-8">
+                  <h4 className="text-base sm:text-lg font-semibold text-racing-900 dark:text-white leading-snug mb-4">
+                    {exp.role}
+                  </h4>
+                  <ul className="space-y-2.5">
+                    {exp.bullets.map((bullet) => (
+                      <li
+                        key={bullet.key}
+                        className="flex gap-3 text-sm text-tan-900/85 dark:text-tan-100/85 leading-relaxed"
+                      >
+                        <span
+                          className="w-2.5 h-px bg-tan-500 dark:bg-tan-400 shrink-0 mt-2.5"
+                          aria-hidden="true"
+                        />
+                        <span>{bullet.content}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </article>
+            </FadeIn>
+          ))}
         </div>
       </div>
     </section>
