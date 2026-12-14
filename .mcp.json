@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "corestory": {
+      "type": "stdio",
+      "command": "corestory",
+      "args": ["mcp"]
+    }
+  }
+}

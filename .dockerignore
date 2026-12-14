@@ -6,4 +6,5 @@ node_modules
 *.log
 .corestory
 .cursor
+.agents
 *.tsbuildinfo
