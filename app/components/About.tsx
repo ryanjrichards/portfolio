@@ -54,91 +54,85 @@ export default function About() {
 
             {/* 3-Column Architectural Fact Strip */}
             <dl className="grid sm:grid-cols-3 gap-5 mt-9 pt-6 border-t border-tan-200 dark:border-tan-400/20">
-              <div className="flex items-start gap-2.5">
-                <svg
-                  className="w-4 h-4 text-tan-500 dark:text-tan-300 shrink-0 mt-0.5"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={1.75}
-                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
-                  />
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={1.75}
-                    d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
-                  />
-                </svg>
-                <div>
-                  <dt className="text-[10px] font-semibold tracking-[0.18em] uppercase text-tan-600 dark:text-tan-300">
-                    Location
-                  </dt>
-                  <dd className="mt-1 text-xs font-medium text-racing-900 dark:text-tan-100 leading-snug">
-                    Greater Cleveland, Ohio
-                  </dd>
-                </div>
+              <div>
+                <dt className="flex items-center gap-2 text-[10px] font-semibold tracking-[0.18em] uppercase text-tan-600 dark:text-tan-300">
+                  <svg
+                    className="w-4 h-4 text-tan-500 dark:text-tan-300 shrink-0"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={1.75}
+                      d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                    />
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={1.75}
+                      d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                    />
+                  </svg>
+                  <span>Location</span>
+                </dt>
+                <dd className="mt-1 pl-6 text-xs font-medium text-racing-900 dark:text-tan-100 leading-snug">
+                  Greater Cleveland, Ohio
+                </dd>
               </div>
 
-              <div className="flex items-start gap-2.5">
-                <svg
-                  className="w-4 h-4 text-tan-500 dark:text-tan-300 shrink-0 mt-0.5"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={1.75}
-                    d="M12 14l9-5-9-5-9 5 9 5z"
-                  />
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={1.75}
-                    d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"
-                  />
-                </svg>
-                <div>
-                  <dt className="text-[10px] font-semibold tracking-[0.18em] uppercase text-tan-600 dark:text-tan-300">
-                    Education
-                  </dt>
-                  <dd className="mt-1 text-xs font-medium text-racing-900 dark:text-tan-100 leading-snug">
-                    U. of Pittsburgh · B.S. Info. Science, Networks &amp; Security
-                  </dd>
-                </div>
+              <div>
+                <dt className="flex items-center gap-2 text-[10px] font-semibold tracking-[0.18em] uppercase text-tan-600 dark:text-tan-300">
+                  <svg
+                    className="w-4 h-4 text-tan-500 dark:text-tan-300 shrink-0"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={1.75}
+                      d="M12 14l9-5-9-5-9 5 9 5z"
+                    />
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={1.75}
+                      d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"
+                    />
+                  </svg>
+                  <span>Education</span>
+                </dt>
+                <dd className="mt-1 pl-6 text-xs font-medium text-racing-900 dark:text-tan-100 leading-snug">
+                  U. of Pittsburgh · B.S. Info. Science, Networks &amp; Security
+                </dd>
               </div>
 
-              <div className="flex items-start gap-2.5">
-                <svg
-                  className="w-4 h-4 text-tan-500 dark:text-tan-300 shrink-0 mt-0.5"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={1.75}
-                    d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"
-                  />
-                </svg>
-                <div>
-                  <dt className="text-[10px] font-semibold tracking-[0.18em] uppercase text-tan-600 dark:text-tan-300">
-                    Language
-                  </dt>
-                  <dd className="mt-1 text-xs font-medium text-racing-900 dark:text-tan-100 leading-snug">
-                    Mandarin Chinese Minor
-                  </dd>
-                </div>
+              <div>
+                <dt className="flex items-center gap-2 text-[10px] font-semibold tracking-[0.18em] uppercase text-tan-600 dark:text-tan-300">
+                  <svg
+                    className="w-4 h-4 text-tan-500 dark:text-tan-300 shrink-0"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={1.75}
+                      d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"
+                    />
+                  </svg>
+                  <span>Language</span>
+                </dt>
+                <dd className="mt-1 pl-6 text-xs font-medium text-racing-900 dark:text-tan-100 leading-snug">
+                  Mandarin Chinese Minor
+                </dd>
               </div>
             </dl>
           </FadeIn>
