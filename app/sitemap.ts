@@ -15,7 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
-      url: "https://ryanjrichards.io/projects/computer-vision",
+      url: "https://ryanjrichards.io/llms.txt",
       lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.7,

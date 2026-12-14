@@ -5,6 +5,9 @@ export default function Footer() {
       <div className="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-tan-200/70">
         <span>© {year} Ryan J. Richards. All rights reserved.</span>
         <div className="flex items-center gap-6">
+          <a href="/resume" className="hover:text-tan-200 transition-colors">
+            Resume
+          </a>
           <a href="https://github.com/ryanjrichards" target="_blank" rel="noopener noreferrer" className="hover:text-tan-200 transition-colors">
             GitHub
           </a>

@@ -28,7 +28,7 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-24 bg-racing-900 dark:bg-racing-950 border-t border-tan-400/25">
+    <section id="contact" className="py-24 bg-racing-900 dark:bg-racing-900 border-t border-tan-400/25">
       <div className="max-w-6xl mx-auto px-6">
         <div className="grid md:grid-cols-2 gap-16 items-start">
           {/* Left */}

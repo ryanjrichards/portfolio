@@ -27,18 +27,8 @@ const certifications = [
     issued: "Dec 2024",
   },
   {
-    name: "3 Pillar Demo Certified Sales Engineer",
-    issuer: "Datadog",
-    issued: "Nov 2024",
-  },
-  {
     name: "AWS Certified Cloud Practitioner",
     issuer: "Amazon Web Services",
-    issued: "Nov 2024",
-  },
-  {
-    name: "LinkedIn Fundamentals Course",
-    issuer: "LinkedIn",
     issued: "Nov 2024",
   },
   {
@@ -56,11 +46,6 @@ const certifications = [
     issuer: "Datadog",
     issued: "Sep 2024",
   },
-  {
-    name: "Appen Data Annotation Platform (ADAP) Bootcamp",
-    issuer: "Appen",
-    issued: "Mar 2022",
-  },
 ];
 
 const issuerColors: Record<string, string> = {
@@ -69,8 +54,6 @@ const issuerColors: Record<string, string> = {
   "Microsoft": "bg-tan-100 text-tan-800 border border-tan-300/70 dark:bg-racing-800 dark:text-tan-200 dark:border-tan-400/30",
   "Datadog": "bg-racing-50 text-racing-700 border border-racing-200 dark:bg-racing-800/90 dark:text-tan-300 dark:border-racing-600",
   "Hugging Face": "bg-tan-100 text-tan-900 border border-tan-300 dark:bg-tan-600/25 dark:text-tan-200 dark:border-tan-500/40",
-  "LinkedIn": "bg-racing-50 text-racing-800 dark:bg-racing-800 dark:text-tan-100",
-  "Appen": "bg-tan-50 text-tan-800 border border-tan-200 dark:bg-racing-800 dark:text-tan-200 dark:border-tan-400/25",
 };
 
 export default function Certifications() {

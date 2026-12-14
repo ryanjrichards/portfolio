@@ -2,28 +2,16 @@ import FadeIn from "./FadeIn";
 
 const skillGroups = [
   {
-    category: "Enterprise Sales",
-    skills: ["Full-Cycle Enterprise Sales", "MEDDIC/MEDDPICC", "Value-Based Discovery", "Executive Alignment", "Multi-Threading", "Deal Strategy"],
+    category: "Code Intelligence & AI",
+    skills: ["Code Intelligence", "MCP & Agentic Context", "Enterprise AI Adoption", "LLM Evaluation", "AI Data Pipelines", "SQL"],
   },
   {
-    category: "AI & Code Intelligence",
-    skills: ["Code Intelligence", "MCP & Agentic Context", "AI Training & Evaluation", "LLM Evaluation", "SQL", "Power BI"],
+    category: "Cloud & Observability",
+    skills: ["AWS", "Microsoft Azure", "Google Cloud", "Datadog", "APM & Distributed Tracing", "Cloud Modernization"],
   },
   {
-    category: "Observability & Monitoring",
-    skills: ["Datadog", "APM & Distributed Tracing", "Log Management", "Infrastructure Monitoring", "Real User Monitoring", "MTTR Reduction"],
-  },
-  {
-    category: "Presentation & Value Selling",
-    skills: ["Live Demos", "POV/POC Management", "Executive QBRs", "ROI Modeling", "Business Case Development", "Technical Storytelling"],
-  },
-  {
-    category: "Cloud & Architecture",
-    skills: ["AWS", "Microsoft Azure", "Google Cloud", "SaaS Architecture", "Cloud Modernization"],
-  },
-  {
-    category: "CRM & Sales Tools",
-    skills: ["Salesforce", "Gong", "Outreach", "LinkedIn Sales Navigator", "ZoomInfo"],
+    category: "Enterprise GTM & Value",
+    skills: ["Full-Cycle Enterprise Sales", "MEDDIC / MEDDPICC", "Executive Alignment", "Value-Based Discovery", "ROI & Business Cases", "Technical Storytelling"],
   },
 ];
 

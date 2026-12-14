@@ -9,10 +9,9 @@ Personal portfolio site for Ryan J. Richards — Enterprise Account Executive at
 
 ## What's on the site
 
-- Landing sections: About, Experience, Skills, Certifications, Projects, Contact
-- Printable resume page with PDF export
-- Computer Vision demo (TensorFlow.js, COCO-SSD)
-- SEO: OpenGraph, Twitter cards, JSON-LD, sitemap, web manifest
+- Landing sections: About, Experience, Skills, Certifications, Contact
+- Printable resume page (`/resume`) with PDF export
+- SEO & Agent SEO: OpenGraph, Twitter cards, Schema.org `@graph` JSON-LD, `/llms.txt`, AI-crawler-friendly `robots.txt`, sitemap, web manifest
 - Dark mode with `localStorage` persistence
 
 ## Development
@@ -32,8 +31,8 @@ GitHub Actions runs on every push and pull request to `main`: lint → typecheck
 app/
   components/         # Page sections and UI
   resume/             # Printable resume page
-  projects/
-    computer-vision/  # TensorFlow.js object detection demo
+public/
+  llms.txt            # Agent SEO profile summary
 .github/
   workflows/
     ci.yml            # CI pipeline
