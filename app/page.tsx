@@ -15,7 +15,7 @@ const profilePageJsonLd = {
   "@id": "https://ryanjrichards.io/#profilepage",
   url: "https://ryanjrichards.io",
   name: "Ryan J. Richards | Enterprise Account Executive at CoreStory",
-  dateModified: "2026-12-14",
+  dateModified: "2026-12-14T10:10:00-05:00",
   isPartOf: { "@id": "https://ryanjrichards.io/#website" },
   mainEntity: { "@id": "https://ryanjrichards.io/#person" },
 };
