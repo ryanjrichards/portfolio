@@ -3,7 +3,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import ThemeToggle from "../../components/ThemeToggle";
 import { getBookingUrl } from "../../lib/booking";
-import { formatPostDate, getAllPosts, getPostBySlug } from "../../lib/writing";
+import {
+  formatPostDate,
+  getAllPosts,
+  getPostBySlug,
+  getPostWordCount,
+} from "../../lib/writing";
 
 export function generateStaticParams() {
   return getAllPosts().map((post) => ({ slug: post.slug }));
@@ -73,6 +78,7 @@ export default async function WritingPostPage({
         description: post.description,
         datePublished: post.publishedAt,
         dateModified: post.updatedAt,
+        wordCount: getPostWordCount(post),
         url: `https://ryanjrichards.io/writing/${post.slug}`,
         mainEntityOfPage: `https://ryanjrichards.io/writing/${post.slug}`,
         keywords: post.tags.join(", "),
@@ -202,6 +208,56 @@ export default async function WritingPostPage({
                 {section.paragraphs.map((paragraph, idx) => (
                   <p
                     key={idx}
+                    className="text-[15.5px] sm:text-base text-tan-900/90 dark:text-tan-100/85 leading-[1.8]"
+                  >
+                    {paragraph}
+                  </p>
+                ))}
+                {section.bullets && section.bullets.length > 0 && (
+                  <ul className="space-y-3 my-5 pl-1">
+                    {section.bullets.map((bullet, idx) => (
+                      <li key={idx} className="flex items-start gap-3">
+                        <span
+                          aria-hidden="true"
+                          className="w-1.5 h-1.5 rounded-full bg-tan-400 mt-2.5 shrink-0"
+                        />
+                        <span className="text-[15.5px] sm:text-base text-tan-900/90 dark:text-tan-100/85 leading-[1.75]">
+                          {bullet.label && (
+                            <strong className="font-semibold text-racing-900 dark:text-white">
+                              {bullet.label}:{" "}
+                            </strong>
+                          )}
+                          {bullet.text}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {section.codeBlock && (
+                  <figure className="my-5">
+                    {section.codeBlock.label && (
+                      <figcaption className="text-[11px] font-mono uppercase tracking-[0.12em] text-tan-700 dark:text-tan-300 mb-2">
+                        {section.codeBlock.label}
+                      </figcaption>
+                    )}
+                    <pre className="overflow-x-auto rounded-xl border border-tan-200 dark:border-tan-400/25 bg-racing-950 text-tan-100 px-5 py-4 text-[13px] leading-relaxed font-mono">
+                      <code>{section.codeBlock.code}</code>
+                    </pre>
+                  </figure>
+                )}
+                {section.callout && (
+                  <aside className="rounded-xl border border-tan-200/80 dark:border-tan-400/20 border-l-4 border-l-tan-400 bg-tan-50/80 dark:bg-racing-900/80 px-5 py-4 my-5">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-tan-700 dark:text-tan-300 mb-1.5">
+                      {section.callout.title}
+                    </p>
+                    <p className="text-[15px] text-racing-900 dark:text-tan-100/90 leading-relaxed">
+                      {section.callout.body}
+                    </p>
+                  </aside>
+                )}
+                {section.closingParagraphs?.map((paragraph, idx) => (
+                  <p
+                    key={`close-${idx}`}
                     className="text-[15.5px] sm:text-base text-tan-900/90 dark:text-tan-100/85 leading-[1.8]"
                   >
                     {paragraph}
