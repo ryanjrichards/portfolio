@@ -2,7 +2,7 @@ import FadeIn from "./FadeIn";
 
 const highlights = [
   { value: "8+", label: "Years in Enterprise Tech" },
-  { value: "12", label: "Certifications Earned" },
+  { value: "9", label: "Cloud, AI & Tech Certs" },
   { value: "$8M+", label: "Closed/Won Enterprise Business" },
   { value: "2025", label: "Datadog SE Overachiever" },
 ];
@@ -58,15 +58,34 @@ export default function About() {
             </FadeIn>
 
             <FadeIn delay={250}>
-              <p className="text-xs font-semibold tracking-widest text-tan-600 dark:text-tan-300 uppercase mb-3">
-                GitHub Activity
-              </p>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="https://ghchart.rshah.org/134130/ryanjrichards"
-                alt="Ryan J. Richards GitHub contribution graph"
-                className="w-full rounded bg-white p-2 border border-tan-200 dark:border-tan-400/30 dark:bg-tan-50/95"
-              />
+              <div className="p-6 rounded-lg border border-tan-200 dark:border-tan-400/25 bg-tan-50/80 dark:bg-racing-800/80">
+                <p className="text-xs font-semibold tracking-widest text-tan-600 dark:text-tan-300 uppercase mb-2">
+                  Current Focus · CoreStory
+                </p>
+                <p className="text-sm text-tan-900/85 dark:text-tan-100/85 leading-relaxed mb-4">
+                  Helping enterprise engineering teams map complex legacy and modern codebases into a
+                  persistent knowledge graph—giving both developers and AI coding agents accurate business
+                  context via MCP.
+                </p>
+                <div className="flex flex-wrap items-center gap-4 text-sm font-medium">
+                  <a
+                    href="https://corestory.ai"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-racing-700 dark:text-tan-300 hover:text-racing-900 dark:hover:text-tan-100 transition-colors"
+                  >
+                    Explore CoreStory →
+                  </a>
+                  <a
+                    href="https://www.linkedin.com/in/ryanjrichards/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-tan-700 dark:text-tan-200 hover:text-racing-900 dark:hover:text-white transition-colors"
+                  >
+                    LinkedIn Articles →
+                  </a>
+                </div>
+              </div>
             </FadeIn>
           </div>
         </div>

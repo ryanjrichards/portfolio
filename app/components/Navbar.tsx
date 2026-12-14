@@ -7,8 +7,6 @@ const navLinks = [
   { label: "Experience", href: "#experience" },
   { label: "Skills", href: "#skills" },
   { label: "Certifications", href: "#certifications" },
-  { label: "Projects", href: "#projects" },
-  { label: "Contact", href: "#contact" },
 ];
 
 export default function Navbar() {
@@ -104,10 +102,10 @@ export default function Navbar() {
           </li>
           <li>
             <a
-              href="/resume"
-              className="text-sm font-medium px-4 py-2 rounded border border-racing-800 dark:border-tan-300 text-racing-900 dark:text-tan-100 hover:bg-racing-800 dark:hover:bg-tan-300 hover:text-white dark:hover:text-racing-950 transition-colors"
+              href="#contact"
+              className="text-sm font-medium px-4 py-2 rounded bg-racing-700 text-white hover:bg-racing-800 dark:bg-tan-400 dark:text-racing-950 dark:hover:bg-tan-300 dark:font-semibold transition-colors"
             >
-              Resume
+              Contact
             </a>
           </li>
         </ul>
@@ -161,10 +159,11 @@ export default function Navbar() {
             </a>
           ))}
           <a
-            href="/resume"
-            className="text-sm font-medium text-racing-900 dark:text-tan-100 border border-racing-800 dark:border-tan-300 px-4 py-2 rounded text-center hover:bg-racing-800 dark:hover:bg-tan-300 hover:text-white dark:hover:text-racing-950 transition-colors"
+            href="#contact"
+            onClick={() => setMenuOpen(false)}
+            className="text-sm font-medium bg-racing-700 text-white dark:bg-tan-400 dark:text-racing-950 px-4 py-2 rounded text-center hover:bg-racing-800 dark:hover:bg-tan-300 transition-colors"
           >
-            Resume
+            Contact
           </a>
         </div>
       )}

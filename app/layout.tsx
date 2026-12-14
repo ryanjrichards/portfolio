@@ -9,11 +9,35 @@ const geist = Geist({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://ryanjrichards.io"),
-  title: "Ryan J. Richards | Enterprise Account Executive",
+  title: {
+    default: "Ryan J. Richards | Enterprise Account Executive at CoreStory",
+    template: "%s | Ryan J. Richards",
+  },
   description:
     "Ryan J. Richards is an Enterprise Account Executive at CoreStory based in Greater Cleveland, Ohio, helping engineering leaders turn codebase complexity into continuous developer context.",
+  keywords: [
+    "Ryan J. Richards",
+    "Ryan Richards",
+    "Enterprise Account Executive",
+    "CoreStory",
+    "Code Intelligence",
+    "AI Coding Agents",
+    "Model Context Protocol",
+    "MCP",
+    "Enterprise Sales",
+    "Datadog",
+    "Cleveland Ohio",
+    "Sales Engineering",
+    "MEDDIC",
+  ],
+  authors: [{ name: "Ryan J. Richards", url: "https://ryanjrichards.io" }],
+  creator: "Ryan J. Richards",
+  publisher: "Ryan J. Richards",
   alternates: {
     canonical: "/",
+    types: {
+      "text/markdown": "/llms.txt",
+    },
   },
   robots: {
     index: true,
@@ -22,57 +46,149 @@ export const metadata: Metadata = {
       index: true,
       follow: true,
       "max-image-preview": "large",
+      "max-snippet": -1,
     },
   },
   openGraph: {
-    title: "Ryan J. Richards | Enterprise Account Executive",
+    title: "Ryan J. Richards | Enterprise Account Executive at CoreStory",
     description:
       "Ryan J. Richards is an Enterprise Account Executive at CoreStory based in Greater Cleveland, Ohio, helping engineering leaders turn codebase complexity into continuous developer context.",
     type: "website",
     siteName: "Ryan J. Richards",
     url: "/",
     locale: "en_US",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Ryan J. Richards | Enterprise Account Executive" }],
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Ryan J. Richards | Enterprise Account Executive at CoreStory" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ryan J. Richards | Enterprise Account Executive",
+    title: "Ryan J. Richards | Enterprise Account Executive at CoreStory",
     description:
       "Ryan J. Richards is an Enterprise Account Executive at CoreStory based in Greater Cleveland, Ohio, helping engineering leaders turn codebase complexity into continuous developer context.",
     images: ["/opengraph-image"],
   },
 };
 
-const jsonLd = [
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name: "Ryan J. Richards",
-    jobTitle: "Enterprise Account Executive",
-    worksFor: {
-      "@type": "Organization",
-      name: "CoreStory",
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://ryanjrichards.io/#website",
+      name: "Ryan J. Richards",
+      url: "https://ryanjrichards.io",
+      description:
+        "Personal site of Ryan J. Richards, Enterprise Account Executive at CoreStory.",
+      publisher: { "@id": "https://ryanjrichards.io/#person" },
     },
-    email: "ryanjrichards0@gmail.com",
-    url: "https://ryanjrichards.io",
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Mentor",
-      addressRegion: "Ohio",
-      addressCountry: "US",
+    {
+      "@type": "ProfilePage",
+      "@id": "https://ryanjrichards.io/#profilepage",
+      url: "https://ryanjrichards.io",
+      name: "Ryan J. Richards | Enterprise Account Executive at CoreStory",
+      mainEntity: { "@id": "https://ryanjrichards.io/#person" },
     },
-    sameAs: [
-      "https://github.com/ryanjrichards",
-      "https://www.linkedin.com/in/ryanjrichards/",
-    ],
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: "Ryan J. Richards",
-    url: "https://ryanjrichards.io",
-  },
-];
+    {
+      "@type": "Person",
+      "@id": "https://ryanjrichards.io/#person",
+      name: "Ryan J. Richards",
+      alternateName: "Ryan Richards",
+      givenName: "Ryan",
+      familyName: "Richards",
+      jobTitle: "Enterprise Account Executive",
+      description:
+        "Enterprise Account Executive at CoreStory partnering with CTOs and VPs of Engineering to turn enterprise codebase complexity into continuous developer and AI agent context. Former Senior Enterprise Sales Engineer at Datadog (2025 SE Overachiever of the Year).",
+      worksFor: {
+        "@type": "Organization",
+        name: "CoreStory",
+        url: "https://corestory.ai",
+      },
+      alumniOf: {
+        "@type": "CollegeOrUniversity",
+        name: "University of Pittsburgh",
+        url: "https://www.pitt.edu/",
+      },
+      email: "mailto:ryanjrichards0@gmail.com",
+      url: "https://ryanjrichards.io",
+      image: "https://ryanjrichards.io/profile.jpg",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Mentor",
+        addressRegion: "Ohio",
+        addressCountry: "US",
+      },
+      sameAs: [
+        "https://www.linkedin.com/in/ryanjrichards/",
+        "https://github.com/ryanjrichards",
+      ],
+      knowsLanguage: ["English", "Mandarin Chinese"],
+      knowsAbout: [
+        "Code Intelligence",
+        "AI Coding Agents",
+        "Model Context Protocol (MCP)",
+        "Enterprise Software Sales",
+        "Observability",
+        "Datadog",
+        "Google Cloud",
+        "Amazon Web Services (AWS)",
+        "Microsoft Azure",
+        "MEDDIC / MEDDPICC",
+        "Applied AI",
+      ],
+      award: [
+        "2025 Datadog SE Overachiever of the Year",
+        "2x Datadog SE of the Quarter (2026 Q1, 2026 Q3)",
+        "#1 Solutions Architect Company-Wide at Appen",
+      ],
+      hasCredential: [
+        {
+          "@type": "EducationalOccupationalCredential",
+          name: "Associate Cloud Engineer Certification",
+          recognizedBy: { "@type": "Organization", name: "Google Cloud" },
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          name: "MCP: Automation in Production",
+          recognizedBy: { "@type": "Organization", name: "Hugging Face" },
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          name: "Fundamentals of MCP",
+          recognizedBy: { "@type": "Organization", name: "Hugging Face" },
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          name: "AWS Certified AI Practitioner Early Adopter",
+          recognizedBy: { "@type": "Organization", name: "Amazon Web Services" },
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          name: "Microsoft Certified: Azure Fundamentals",
+          recognizedBy: { "@type": "Organization", name: "Microsoft" },
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          name: "AWS Certified Cloud Practitioner",
+          recognizedBy: { "@type": "Organization", name: "Amazon Web Services" },
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          name: "Datadog Certified: APM & Distributed Tracing Fundamentals",
+          recognizedBy: { "@type": "Organization", name: "Datadog" },
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          name: "Datadog Certified: Log Management Fundamentals",
+          recognizedBy: { "@type": "Organization", name: "Datadog" },
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          name: "Datadog Certified: Datadog Fundamentals",
+          recognizedBy: { "@type": "Organization", name: "Datadog" },
+        },
+      ],
+    },
+  ],
+};
 
 export default function RootLayout({
   children,

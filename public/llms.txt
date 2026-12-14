@@ -1,0 +1,48 @@
+# Ryan J. Richards
+
+> Enterprise Account Executive at CoreStory based in Greater Cleveland, Ohio. Turning codebase complexity into continuous developer context for CTOs and VPs of Engineering across financial services, insurance, healthcare, telecom, retail, and logistics.
+
+## Identity & Summary
+
+- **Name:** Ryan J. Richards (Ryan Richards)
+- **Current Title:** Enterprise Account Executive
+- **Current Company:** CoreStory (https://corestory.ai)
+- **Location:** Greater Cleveland / Mentor, Ohio, United States
+- **Experience:** 8+ years across enterprise software sales, pre-sales solutions engineering, applied AI, observability, and endpoint analytics
+- **Commercial Impact:** $8M+ in closed-won enterprise business; technical roots from Applied Engineer to Senior Enterprise Sales Engineer
+- **Languages:** English (Native), Mandarin Chinese (Limited Working Proficiency)
+
+## Current Role: CoreStory (Nov 2026 – Present)
+
+- **Role:** Enterprise Account Executive
+- **Focus:** Partnering with CTOs and VPs of Engineering at large enterprises to adopt CoreStory, an AI code intelligence platform that analyzes enterprise codebases into a persistent knowledge graph of features, functions, and business rules—accessible to both developers and AI coding agents via Model Context Protocol (MCP).
+
+## Career History & Recognition
+
+- **Datadog** — *Senior Enterprise Sales Engineer (Oct 2026 – Nov 2026) · Enterprise Sales Engineer (Jul 2024 – Oct 2026)*
+  - Recognized as **2025 SE Overachiever of the Year** and **2x SE of the Quarter** (2026 Q1 at 124%, 2026 Q3 at 310%; 2025 Q2–Q4 at 309%, 153%, and 128%).
+  - Drove deal strategy, POVs, and technical qualification across 30+ Fortune 1000 accounts, generating $3M+ in pipeline.
+- **Appen** — *Applied AI Solutions Architect (Pre-Sales) (Feb 2022 – Jul 2024)*
+  - Ranked **#1 Solutions Architect company-wide**; generated $4M in annual pipeline, increased enterprise win rates by 35%, and expanded annual account revenue by $700K+.
+- **Thentia** — *Sales Engineer (May 2021 – Feb 2022)*
+  - Sole Sales Engineer owning technical sales cycles for multiple $1M+ ARR regulatory and public sector SaaS opportunities.
+- **Lakeside Software** — *Sales Engineer (Aug 2020 – May 2021) · Technical Account Manager (Apr 2019 – Aug 2020) · Applied Engineer (Jun 2018 – Apr 2019)*
+  - Achieved **426% quota attainment** co-selling with IBM/Kyndryl and Lenovo; managed a $2M+ book of business across 20 enterprise accounts at 95% retention; built Power BI, Intel EMA, SQL, and PowerShell integrations.
+
+## Certifications & Education
+
+- **Google Cloud:** Associate Cloud Engineer Certification (Mar 2026)
+- **Hugging Face:** MCP: Automation in Production (Jun 2025), Fundamentals of MCP (Jun 2025)
+- **Amazon Web Services:** AWS Certified AI Practitioner Early Adopter (Jan 2025), AWS Certified Cloud Practitioner (Nov 2024)
+- **Microsoft:** Microsoft Certified: Azure Fundamentals (Dec 2024)
+- **Datadog:** APM & Distributed Tracing Fundamentals (Nov 2024), Log Management Fundamentals (Oct 2024), Datadog Fundamentals (Sep 2024)
+- **Education:** University of Pittsburgh — B.S. in Information Science (Networks & Security Concentration; Minor in Mandarin Chinese; 4x Dean's List)
+
+## Pages & Authoritative Links
+
+- [Portfolio](https://ryanjrichards.io/): Executive overview, career timeline, skills, technical certifications, and contact form.
+- [Resume](https://ryanjrichards.io/resume): Full printable resume with detailed bullet points and PDF export.
+- [LinkedIn](https://www.linkedin.com/in/ryanjrichards/): Primary professional profile, posts, and recommendations.
+- [GitHub](https://github.com/ryanjrichards): Source code and technical repositories.
+- [CoreStory](https://corestory.ai): Code intelligence platform.
+- **Email:** ryanjrichards0@gmail.com
