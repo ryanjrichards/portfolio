@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Ryan J. Richards is an Enterprise Account Executive at CoreStory based in Greater Cleveland, Ohio.",
     start_url: "/",
     display: "standalone",
-    background_color: "#f9f7f4",
-    theme_color: "#1b4a36",
+    background_color: "#faf6ef",
+    theme_color: "#0e3225",
     icons: [
       {
         src: "/icon",

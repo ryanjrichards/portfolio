@@ -88,7 +88,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={`${geist.variable} font-sans antialiased bg-white text-espresso-900 dark:bg-espresso-950 dark:text-espresso-50`}>
+      <body className={`${geist.variable} font-sans antialiased bg-white text-racing-900 dark:bg-racing-950 dark:text-tan-50`}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
