@@ -1,0 +1,29 @@
+name: Deploy Portfolio to Synology NAS
+
+on:
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: [self-hosted, synology]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Sync project files to /volume1/docker/portfolio
+        run: |
+          mkdir -p /volume1/docker/portfolio
+          find /volume1/docker/portfolio -mindepth 1 -maxdepth 1 ! -name '.env*' -exec rm -rf {} +
+          tar --exclude='.git' --exclude='.env*' -cf - . | (cd /volume1/docker/portfolio && tar -xf -)
+
+      - name: Rebuild and restart containers on Synology
+        working-directory: /volume1/docker/portfolio
+        run: |
+          docker compose up -d --build
+          docker image prune -f

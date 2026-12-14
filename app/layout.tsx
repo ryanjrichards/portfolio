@@ -1,11 +1,6 @@
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
 import "./globals.css";
-import DatadogRum from "./components/DatadogRum";
-import Providers from "./components/Providers";
-import PageViewTracker from "./components/PageViewTracker";
-import ReferrerCapture from "./components/ReferrerCapture";
-import Chat from "./components/Chat";
 
 const geist = Geist({
   variable: "--font-geist-sans",
@@ -14,9 +9,9 @@ const geist = Geist({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://ryanjrichards.io"),
-  title: "Ryan J. Richards | Enterprise Sales Engineer",
+  title: "Ryan J. Richards | Enterprise Account Executive",
   description:
-    "Ryan J. Richards is an Enterprise Sales Engineer based in Greater Cleveland, Ohio, helping organizations identify and adopt technology solutions that drive real business outcomes.",
+    "Ryan J. Richards is an Enterprise Account Executive at CoreStory based in Greater Cleveland, Ohio, helping engineering leaders turn codebase complexity into continuous developer context.",
   alternates: {
     canonical: "/",
   },
@@ -30,20 +25,20 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Ryan J. Richards | Enterprise Sales Engineer",
+    title: "Ryan J. Richards | Enterprise Account Executive",
     description:
-      "Ryan J. Richards is an Enterprise Sales Engineer based in Greater Cleveland, Ohio, helping organizations identify and adopt technology solutions that drive real business outcomes.",
+      "Ryan J. Richards is an Enterprise Account Executive at CoreStory based in Greater Cleveland, Ohio, helping engineering leaders turn codebase complexity into continuous developer context.",
     type: "website",
     siteName: "Ryan J. Richards",
     url: "/",
     locale: "en_US",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Ryan J. Richards | Enterprise Sales Engineer" }],
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Ryan J. Richards | Enterprise Account Executive" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ryan J. Richards | Enterprise Sales Engineer",
+    title: "Ryan J. Richards | Enterprise Account Executive",
     description:
-      "Ryan J. Richards is an Enterprise Sales Engineer based in Greater Cleveland, Ohio, helping organizations identify and adopt technology solutions that drive real business outcomes.",
+      "Ryan J. Richards is an Enterprise Account Executive at CoreStory based in Greater Cleveland, Ohio, helping engineering leaders turn codebase complexity into continuous developer context.",
     images: ["/opengraph-image"],
   },
 };
@@ -53,7 +48,11 @@ const jsonLd = [
     "@context": "https://schema.org",
     "@type": "Person",
     name: "Ryan J. Richards",
-    jobTitle: "Enterprise Sales Engineer",
+    jobTitle: "Enterprise Account Executive",
+    worksFor: {
+      "@type": "Organization",
+      name: "CoreStory",
+    },
     email: "ryan@ryanjrichards.io",
     url: "https://ryanjrichards.io",
     address: {
@@ -72,14 +71,6 @@ const jsonLd = [
     "@type": "WebSite",
     name: "Ryan J. Richards",
     url: "https://ryanjrichards.io",
-    potentialAction: {
-      "@type": "SearchAction",
-      target: {
-        "@type": "EntryPoint",
-        urlTemplate: "https://ryanjrichards.io/?q={search_term_string}",
-      },
-      "query-input": "required name=search_term_string",
-    },
   },
 ];
 
@@ -97,16 +88,12 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={`${geist.variable} font-sans antialiased bg-white text-gray-900`}>
+      <body className={`${geist.variable} font-sans antialiased bg-white text-espresso-900 dark:bg-espresso-950 dark:text-espresso-50`}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <DatadogRum />
-        <ReferrerCapture />
-        <PageViewTracker />
-        <Providers>{children}</Providers>
-        <Chat />
+        {children}
       </body>
     </html>
   );

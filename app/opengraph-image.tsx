@@ -7,7 +7,7 @@ export default function OGImage() {
   return new ImageResponse(
     <div
       style={{
-        background: "#0f172a",
+        background: "#18120e",
         width: "100%",
         height: "100%",
         display: "flex",
@@ -22,7 +22,7 @@ export default function OGImage() {
         style={{
           width: 72,
           height: 6,
-          background: "#1d4ed8",
+          background: "#2f7556",
           marginBottom: 48,
           borderRadius: 3,
         }}
@@ -42,12 +42,12 @@ export default function OGImage() {
       <div
         style={{
           fontSize: 40,
-          color: "#94a3b8",
+          color: "#cbbba6",
           marginBottom: 56,
           fontWeight: 400,
         }}
       >
-        Enterprise Sales Engineer
+        Enterprise Account Executive · CoreStory
       </div>
       <div
         style={{
@@ -60,7 +60,7 @@ export default function OGImage() {
           style={{
             width: 44,
             height: 44,
-            background: "#1d4ed8",
+            background: "#1b4a36",
             borderRadius: 8,
             display: "flex",
             alignItems: "center",
@@ -72,7 +72,7 @@ export default function OGImage() {
         >
           RR
         </div>
-        <span style={{ color: "#475569", fontSize: 28 }}>Greater Cleveland, Ohio</span>
+        <span style={{ color: "#a8937a", fontSize: 28 }}>Greater Cleveland, Ohio</span>
       </div>
     </div>,
     { ...size }

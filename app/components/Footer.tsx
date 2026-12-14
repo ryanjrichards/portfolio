@@ -1,17 +1,17 @@
 export default function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="bg-slate-950 py-6 border-t border-slate-800">
-      <div className="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
+    <footer className="bg-espresso-950 py-6 border-t border-espresso-800">
+      <div className="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-espresso-400">
         <span>© {year} Ryan J. Richards. All rights reserved.</span>
         <div className="flex items-center gap-6">
-          <a href="https://github.com/ryanjrichards" target="_blank" rel="noopener noreferrer" className="hover:text-slate-300 transition-colors">
+          <a href="https://github.com/ryanjrichards" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
             GitHub
           </a>
-          <a href="https://www.linkedin.com/in/ryanjrichards/" target="_blank" rel="noopener noreferrer" className="hover:text-slate-300 transition-colors">
+          <a href="https://www.linkedin.com/in/ryanjrichards/" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
             LinkedIn
           </a>
-          <a href="mailto:ryan@ryanjrichards.io" className="hover:text-slate-300 transition-colors">
+          <a href="mailto:ryan@ryanjrichards.io" className="hover:text-white transition-colors">
             Email
           </a>
         </div>
