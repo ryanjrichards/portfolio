@@ -1,10 +1,16 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
+import { Geist, Newsreader } from "next/font/google";
 import "./globals.css";
 
 const geist = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
+});
+
+const newsreader = Newsreader({
+  variable: "--font-serif",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
@@ -107,7 +113,7 @@ const jsonLd = {
         name: "University of Pittsburgh",
         url: "https://www.pitt.edu/",
       },
-      email: "mailto:ryanjrichards0@gmail.com",
+      email: "mailto:ryan@ryanjrichards.io",
       url: "https://ryanjrichards.io",
       image: "https://ryanjrichards.io/profile.jpg",
       address: {
@@ -204,7 +210,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={`${geist.variable} font-sans antialiased bg-white text-racing-900 dark:bg-racing-950 dark:text-tan-50`}>
+      <body className={`${geist.variable} ${newsreader.variable} font-sans antialiased bg-white text-racing-900 dark:bg-racing-950 dark:text-tan-50`}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

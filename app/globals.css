@@ -3,6 +3,9 @@
 @variant dark (&:where(.dark, .dark *));
 
 @theme {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-serif), ui-serif, Georgia, serif;
+
   /* British Racing Green */
   --color-racing-50: #eef5f1;
   --color-racing-100: #d5e7dd;

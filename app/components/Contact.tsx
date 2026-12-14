@@ -36,7 +36,7 @@ export default function Contact() {
             <p className="text-sm font-semibold tracking-widest text-tan-300 uppercase mb-3">
               Contact
             </p>
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-white mb-6">
               Let&apos;s connect
             </h2>
             <p className="text-tan-100/80 leading-relaxed mb-8">
@@ -49,7 +49,7 @@ export default function Contact() {
                 <svg className="w-5 h-5 text-tan-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                 </svg>
-                <span className="text-sm">ryanjrichards0@gmail.com</span>
+                <span className="text-sm">ryan@ryanjrichards.io</span>
               </div>
               <div className="flex items-center gap-3 text-tan-100">
                 <svg className="w-5 h-5 text-tan-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -102,7 +102,7 @@ export default function Contact() {
                   rows={5}
                   value={form.message}
                   onChange={(e) => setForm({ ...form, message: e.target.value })}
-                  placeholder="Tell me about the opportunity or how I can help..."
+                  placeholder="Tell me about your engineering team, codebase challenges, or what you'd like to discuss..."
                   className="w-full px-4 py-3 bg-racing-800/90 border border-tan-400/25 rounded text-white placeholder-tan-200/45 focus:outline-none focus:border-tan-300 transition-colors text-sm resize-none"
                 />
               </div>

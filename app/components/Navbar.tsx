@@ -7,6 +7,7 @@ const navLinks = [
   { label: "Experience", href: "#experience" },
   { label: "Skills", href: "#skills" },
   { label: "Certifications", href: "#certifications" },
+  { label: "Insights", href: "#insights" },
 ];
 
 export default function Navbar() {
@@ -61,7 +62,7 @@ export default function Navbar() {
       }`}
     >
       <nav className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-        <a href="#" className="text-lg font-semibold text-racing-900 dark:text-tan-50 tracking-tight">
+        <a href="#" className="font-display text-lg font-semibold text-racing-900 dark:text-tan-50 tracking-tight">
           Ryan J. Richards
         </a>
 

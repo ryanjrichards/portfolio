@@ -45,4 +45,4 @@
 - [LinkedIn](https://www.linkedin.com/in/ryanjrichards/): Primary professional profile, posts, and recommendations.
 - [GitHub](https://github.com/ryanjrichards): Source code and technical repositories.
 - [CoreStory](https://corestory.ai): Code intelligence platform.
-- **Email:** ryanjrichards0@gmail.com
+- **Email:** ryan@ryanjrichards.io

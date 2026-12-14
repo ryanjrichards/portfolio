@@ -24,7 +24,7 @@ export default function Skills() {
             <p className="text-sm font-semibold tracking-widest text-tan-600 dark:text-tan-300 uppercase mb-3">
               Skills
             </p>
-            <h2 className="text-3xl md:text-4xl font-bold text-racing-900 dark:text-white">
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-racing-900 dark:text-white">
               What I Bring to the Table
             </h2>
           </div>
