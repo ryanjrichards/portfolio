@@ -1,0 +1,227 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import ThemeToggle from "../components/ThemeToggle";
+import { formatPostDate, getAllPosts } from "../lib/writing";
+
+export const metadata: Metadata = {
+  title: "Writing",
+  description:
+    "Essays and field notes by Ryan J. Richards on enterprise code intelligence, Model Context Protocol (MCP), Fortune 1000 technical discovery, and production web engineering.",
+  alternates: {
+    canonical: "/writing",
+    types: {
+      "application/rss+xml": "/feed.xml",
+    },
+  },
+  openGraph: {
+    title: "Writing | Ryan J. Richards",
+    description:
+      "Essays and field notes on enterprise code intelligence, MCP, technical discovery, and production web instrumentation.",
+    siteName: "Ryan J. Richards",
+    url: "/writing",
+    locale: "en_US",
+    type: "website",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Writing | Ryan J. Richards",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Writing | Ryan J. Richards",
+    description:
+      "Essays and field notes on enterprise code intelligence, MCP, technical discovery, and production web instrumentation.",
+    images: ["/opengraph-image"],
+  },
+};
+
+export default function WritingIndexPage() {
+  const posts = getAllPosts();
+
+  const collectionJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": "https://ryanjrichards.io/writing#webpage",
+        url: "https://ryanjrichards.io/writing",
+        name: "Writing | Ryan J. Richards",
+        description:
+          "Original essays on enterprise code intelligence, MCP, technical discovery, and production web engineering.",
+        isPartOf: { "@id": "https://ryanjrichards.io/#website" },
+        about: { "@id": "https://ryanjrichards.io/#person" },
+        mainEntity: {
+          "@type": "ItemList",
+          itemListElement: posts.map((post, index) => ({
+            "@type": "ListItem",
+            position: index + 1,
+            url: `https://ryanjrichards.io/writing/${post.slug}`,
+            name: post.title,
+          })),
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: "https://ryanjrichards.io",
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Writing",
+            item: "https://ryanjrichards.io/writing",
+          },
+        ],
+      },
+    ],
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(collectionJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+
+      {/* Sticky Header */}
+      <div className="fixed top-0 left-0 right-0 z-50 bg-tan-50/95 dark:bg-racing-950/95 backdrop-blur-md border-b border-tan-200 dark:border-tan-400/20">
+        <div className="max-w-4xl mx-auto px-6 py-3 flex items-center justify-between gap-4">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 text-sm font-medium text-tan-800 dark:text-tan-200 hover:text-racing-900 dark:hover:text-white transition-colors"
+          >
+            <svg
+              className="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M10 19l-7-7m0 0l7-7m-7 7h18"
+              />
+            </svg>
+            Back to Portfolio
+          </Link>
+
+          <div className="flex items-center gap-2">
+            <ThemeToggle className="p-2 min-w-10 min-h-10 inline-flex items-center justify-center rounded text-tan-700 dark:text-tan-300 hover:text-racing-900 dark:hover:text-white transition-colors cursor-pointer" />
+            <a
+              href="/feed.xml"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 border border-tan-300 dark:border-tan-400/35 text-xs font-semibold uppercase tracking-[0.12em] rounded text-racing-800 dark:text-tan-200 hover:border-tan-400 hover:text-racing-950 dark:hover:text-white transition-colors"
+            >
+              <span>RSS Feed</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="pt-24 pb-20 bg-white dark:bg-racing-950 min-h-dvh"
+      >
+        <div className="max-w-4xl mx-auto px-6">
+          <div className="mb-12">
+            <div className="flex items-center gap-3 mb-4">
+              <span className="h-px w-8 bg-tan-400 dark:bg-tan-400/70" aria-hidden="true" />
+              <p className="text-[11px] font-semibold tracking-[0.22em] uppercase text-tan-600 dark:text-tan-300">
+                WRITING &amp; FIELD NOTES
+              </p>
+            </div>
+            <h1 className="font-display text-4xl sm:text-5xl font-semibold tracking-tight text-racing-900 dark:text-white leading-[1.1] mb-4">
+              Notes on Code Intelligence{" "}
+              <em className="italic font-medium text-racing-700 dark:text-tan-300">
+                &amp; Enterprise GTM.
+              </em>
+            </h1>
+            <p className="text-base sm:text-lg text-tan-900/80 dark:text-tan-100/80 max-w-2xl leading-relaxed">
+              Practical perspectives on enterprise AI coding agents, Model Context Protocol (MCP),
+              technical discovery, and shipping production systems.
+            </p>
+          </div>
+
+          <div className="space-y-6">
+            {posts.map((post) => (
+              <article
+                key={post.slug}
+                className="rounded-2xl border border-tan-200/90 dark:border-tan-400/20 bg-tan-50/50 dark:bg-racing-900/65 p-6 sm:p-8 hover:border-tan-400/80 transition-colors"
+              >
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-tan-700 dark:text-tan-300 mb-3">
+                  <time dateTime={post.publishedAt} className="font-medium tabular-nums">
+                    {formatPostDate(post.publishedAt)}
+                  </time>
+                  <span aria-hidden="true" className="text-tan-300 dark:text-tan-500/70">
+                    ·
+                  </span>
+                  <span>{post.readingTime}</span>
+                  <span aria-hidden="true" className="text-tan-300 dark:text-tan-500/70">
+                    ·
+                  </span>
+                  <div className="flex flex-wrap gap-1.5">
+                    {post.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.1em] rounded-sm bg-white/80 dark:bg-racing-950/70 border border-tan-200/80 dark:border-tan-400/25 text-racing-800 dark:text-tan-200"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <h2 className="font-display text-2xl sm:text-[1.75rem] font-semibold text-racing-900 dark:text-white leading-snug mb-2">
+                  <Link
+                    href={`/writing/${post.slug}`}
+                    className="hover:text-racing-700 dark:hover:text-tan-300 transition-colors"
+                  >
+                    {post.title}
+                  </Link>
+                </h2>
+
+                <p className="text-sm sm:text-[15px] text-tan-900/80 dark:text-tan-100/80 leading-relaxed mb-5">
+                  {post.description}
+                </p>
+
+                <div className="pt-4 border-t border-tan-200/80 dark:border-tan-400/15 flex flex-wrap items-center justify-between gap-4 text-sm font-medium">
+                  <Link
+                    href={`/writing/${post.slug}`}
+                    className="group inline-flex items-center gap-1.5 text-racing-700 dark:text-tan-300 hover:text-racing-900 dark:hover:text-white transition-colors"
+                  >
+                    <span>Read Article</span>
+                    <span
+                      className="inline-block transition-transform duration-200 group-hover:translate-x-1"
+                      aria-hidden="true"
+                    >
+                      →
+                    </span>
+                  </Link>
+                  <a
+                    href={`/writing/${post.slug}/md`}
+                    className="text-xs font-mono text-tan-700/85 dark:text-tan-300/80 hover:text-racing-900 dark:hover:text-white transition-colors"
+                  >
+                    Markdown ↗
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </main>
+    </>
+  );
+}

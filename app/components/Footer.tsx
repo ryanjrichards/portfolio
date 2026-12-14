@@ -17,6 +17,22 @@ export default function Footer() {
             Resume
           </Link>
           <span className="h-3.5 w-px bg-tan-400/25" aria-hidden="true" />
+          <Link
+            href="/writing"
+            data-rum-action="footer_writing"
+            className="hover:text-tan-200 transition-colors"
+          >
+            Writing
+          </Link>
+          <span className="h-3.5 w-px bg-tan-400/25" aria-hidden="true" />
+          <Link
+            href="/architecture"
+            data-rum-action="footer_architecture"
+            className="hover:text-tan-200 transition-colors"
+          >
+            Architecture
+          </Link>
+          <span className="h-3.5 w-px bg-tan-400/25" aria-hidden="true" />
           <a
             href="https://github.com/ryanjrichards"
             target="_blank"

@@ -11,7 +11,15 @@ const navLinks = [
   { label: "Insights", href: "#insights" },
 ];
 
-const SCROLLSPY_IDS = ["about", "experience", "skills", "certifications", "insights", "contact"];
+const SCROLLSPY_IDS = [
+  "about",
+  "experience",
+  "skills",
+  "certifications",
+  "insights",
+  "faq",
+  "contact",
+];
 
 let cachedDisplayTransitionSupport: boolean | undefined;
 

@@ -2,6 +2,7 @@
 
 import { useState, FormEvent } from "react";
 import FadeIn from "./FadeIn";
+import { getBookingUrl } from "../lib/booking";
 
 type FieldName = "name" | "email" | "message";
 
@@ -24,6 +25,7 @@ function dispatchLog(
 }
 
 export default function Contact() {
+  const bookingUrl = getBookingUrl();
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -134,7 +136,7 @@ export default function Contact() {
             <div className="flex items-center gap-3 mb-4">
               <span className="h-px w-8 bg-tan-400/70" aria-hidden="true" />
               <p className="text-[11px] font-semibold tracking-[0.22em] text-tan-300 uppercase">
-                07 / CONTACT
+                08 / CONTACT
               </p>
             </div>
             <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-white mb-6">
@@ -193,6 +195,20 @@ export default function Contact() {
                 </svg>
                 <span className="text-sm">Greater Cleveland, Ohio</span>
               </div>
+              {bookingUrl && (
+                <div className="pt-2">
+                  <a
+                    href={bookingUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-rum-action="contact_booking_click"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded border border-tan-300/45 text-sm font-medium text-tan-100 hover:bg-tan-50 hover:text-racing-950 hover:border-tan-50 transition-colors"
+                  >
+                    <span>Schedule a 15-Min Call</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              )}
             </div>
           </FadeIn>
 

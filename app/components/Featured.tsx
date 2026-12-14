@@ -2,7 +2,9 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import FadeIn from "./FadeIn";
+import { formatPostDate, getAllPosts } from "../lib/writing";
 
 const DEMO_VIDEO_ID = "xaYDAcL4Q0E";
 
@@ -260,6 +262,58 @@ export default function Featured() {
             ))}
           </div>
         </div>
+
+        {/* Original Writing Preview */}
+        <FadeIn delay={200}>
+          <div className="mt-14 pt-10 border-t border-tan-400/20">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+              <div>
+                <p className="text-[11px] font-semibold tracking-[0.2em] uppercase text-tan-300 mb-2">
+                  ORIGINAL WRITING &amp; FIELD NOTES
+                </p>
+                <h3 className="font-display text-2xl font-semibold text-white">
+                  Perspectives on MCP, Enterprise GTM &amp;{" "}
+                  <em className="italic font-medium text-tan-300">Production Engineering</em>
+                </h3>
+              </div>
+              <Link
+                href="/writing"
+                className="group inline-flex items-center gap-1.5 text-sm font-medium text-tan-300 hover:text-white transition-colors shrink-0"
+              >
+                <span>Browse all writing &amp; RSS</span>
+                <span
+                  className="inline-block transition-transform duration-200 group-hover:translate-x-1"
+                  aria-hidden="true"
+                >
+                  →
+                </span>
+              </Link>
+            </div>
+
+            <div className="grid md:grid-cols-3 gap-5">
+              {getAllPosts().map((post) => (
+                <Link
+                  key={post.slug}
+                  href={`/writing/${post.slug}`}
+                  className="group rounded-xl border border-tan-400/25 bg-racing-900/60 p-5 flex flex-col hover:border-tan-300/75 hover:-translate-y-0.5 hover:bg-racing-900/85 transition-[transform,border-color,background-color]"
+                >
+                  <p className="text-[11px] font-medium text-tan-300/85 mb-2 tabular-nums">
+                    {formatPostDate(post.publishedAt)} · {post.readingTime}
+                  </p>
+                  <h4 className="font-display text-lg font-semibold text-white leading-snug mb-2 group-hover:text-tan-300 transition-colors">
+                    {post.title}
+                  </h4>
+                  <p className="text-xs text-tan-100/75 leading-relaxed flex-1 mb-4">
+                    {post.subtitle}
+                  </p>
+                  <span className="text-xs font-medium text-tan-300 group-hover:text-white transition-colors">
+                    Read article →
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </FadeIn>
       </div>
     </section>
   );

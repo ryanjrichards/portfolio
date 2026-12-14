@@ -6,6 +6,7 @@ import Certifications from "./components/Certifications";
 import Skills from "./components/Skills";
 import Featured from "./components/Featured";
 import Recommendations from "./components/Recommendations";
+import Faq from "./components/Faq";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import ScrollToTop from "./components/ScrollToTop";
@@ -38,6 +39,7 @@ export default function Home() {
         <Certifications />
         <Featured />
         <Recommendations />
+        <Faq />
         <Contact />
       </main>
       <Footer />

@@ -1,0 +1,302 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import ThemeToggle from "../components/ThemeToggle";
+
+export const metadata: Metadata = {
+  title: "Architecture",
+  description:
+    "How ryanjrichards.io is built and instrumented like a production system: CoreStory v3 living intelligence, Datadog Browser RUM, Logs, Source Maps & Code Security, strict CSP/HSTS, and 100×4 Lighthouse performance.",
+  alternates: {
+    canonical: "/architecture",
+  },
+  openGraph: {
+    title: "Architecture | Ryan J. Richards",
+    description:
+      "CoreStory v3 living intelligence, Datadog Browser RUM & Code Security, strict edge security, and 100×4 Lighthouse + 3/3 Agentic Browsing.",
+    siteName: "Ryan J. Richards",
+    url: "/architecture",
+    locale: "en_US",
+    type: "website",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Architecture | Ryan J. Richards",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Architecture | Ryan J. Richards",
+    description:
+      "CoreStory v3 living intelligence, Datadog Browser RUM & Code Security, strict edge security, and 100×4 Lighthouse + 3/3 Agentic Browsing.",
+    images: ["/opengraph-image"],
+  },
+};
+
+const architectureJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://ryanjrichards.io/architecture#webpage",
+      url: "https://ryanjrichards.io/architecture",
+      name: "Architecture | Ryan J. Richards",
+      description:
+        "Production system architecture of ryanjrichards.io featuring CoreStory v3 knowledge graphs, Datadog observability and code security, and agentic SEO.",
+      isPartOf: { "@id": "https://ryanjrichards.io/#website" },
+      about: { "@id": "https://ryanjrichards.io/#person" },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://ryanjrichards.io",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Architecture",
+          item: "https://ryanjrichards.io/architecture",
+        },
+      ],
+    },
+  ],
+};
+
+const proofMetrics = [
+  { value: "100×4", label: "PageSpeed Insights (Desktop & Mobile)" },
+  { value: "3 / 3", label: "Lighthouse Agentic Browsing" },
+  { value: "48 / 304", label: "CoreStory Files & Extracted Rules" },
+  { value: "100%", label: "Datadog RUM & Logs Coverage" },
+];
+
+const pillars = [
+  {
+    index: "01",
+    title: "CoreStory v3 Living Intelligence",
+    summary:
+      "The repository is indexed into a local CoreStory v3 knowledge graph exposed to coding agents over stdio MCP (.mcp.json) so changes respect real architectural rules rather than guesswork.",
+    details: [
+      "48 files mapped across 6 capabilities and 23 feature findings",
+      "304 extracted business/architecture rules with line-level source evidence",
+      "647 symbols, 299 call resolutions, and 5,555 total graph entities",
+    ],
+  },
+  {
+    index: "02",
+    title: "Datadog Observability & Code Security",
+    summary:
+      "Full-stack telemetry and security scanning modeled after production enterprise workloads, with zero render-blocking impact on Core Web Vitals.",
+    details: [
+      "Lazy-loaded @datadog/browser-rum v7 & Logs v7 via requestIdleCallback",
+      "100% session replay with mask-user-input privacy & UTM attribution",
+      "CI source map upload tagged to git SHA (Dockerfile strips *.map files)",
+    ],
+  },
+  {
+    index: "03",
+    title: "Edge Security & Modern Web Platform",
+    summary:
+      "Self-hosted Node 22 Alpine container behind Synology reverse proxy and Cloudflare SSL/TLS Full (Strict), shipping modern baseline HTML/CSS.",
+    details: [
+      "Single 1-year HSTS preload, X-Frame-Options: DENY, CORP same-origin",
+      "Strict CSP allowing Formspree, Datadog intake, and youtube-nocookie embeds",
+      "Next.js 16 App Router, React 19, Tailwind v4, native Popover & <details>",
+    ],
+  },
+  {
+    index: "04",
+    title: "SEO & Agentic Discoverability",
+    summary:
+      "Designed so both human engineering leaders and AI coding/research agents retrieve accurate, verifiable facts in a single pass.",
+    details: [
+      "Route-scoped Schema.org JSON-LD (ProfilePage, Person, Article, FAQPage)",
+      "Bidirectional sameAs links & verified credential IDs across 9 badges",
+      "/llms.txt, /llms-full.txt, per-post Markdown routes, and /feed.xml RSS",
+    ],
+  },
+];
+
+export default function ArchitecturePage() {
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(architectureJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+
+      {/* Sticky Header */}
+      <div className="fixed top-0 left-0 right-0 z-50 bg-tan-50/95 dark:bg-racing-950/95 backdrop-blur-md border-b border-tan-200 dark:border-tan-400/20">
+        <div className="max-w-5xl mx-auto px-6 py-3 flex items-center justify-between gap-4">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 text-sm font-medium text-tan-800 dark:text-tan-200 hover:text-racing-900 dark:hover:text-white transition-colors"
+          >
+            <svg
+              className="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M10 19l-7-7m0 0l7-7m-7 7h18"
+              />
+            </svg>
+            Back to Portfolio
+          </Link>
+
+          <div className="flex items-center gap-2">
+            <ThemeToggle className="p-2 min-w-10 min-h-10 inline-flex items-center justify-center rounded text-tan-700 dark:text-tan-300 hover:text-racing-900 dark:hover:text-white transition-colors cursor-pointer" />
+            <a
+              href="https://github.com/ryanjrichards/portfolio"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-rum-action="architecture_github_source"
+              className="inline-flex items-center gap-1.5 px-4 py-2 bg-racing-700 text-white text-sm font-medium rounded hover:bg-racing-800 dark:bg-tan-400 dark:text-racing-950 dark:hover:bg-tan-300 transition-colors"
+            >
+              <span>View Source</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="pt-24 pb-20 bg-white dark:bg-racing-950 min-h-dvh"
+      >
+        <div className="max-w-5xl mx-auto px-6">
+          {/* Editorial Header */}
+          <div className="mb-12">
+            <div className="flex items-center gap-3 mb-4">
+              <span className="h-px w-8 bg-tan-400 dark:bg-tan-400/70" aria-hidden="true" />
+              <p className="text-[11px] font-semibold tracking-[0.22em] uppercase text-tan-600 dark:text-tan-300">
+                SYSTEM ARCHITECTURE
+              </p>
+            </div>
+            <h1 className="font-display text-4xl sm:text-5xl font-semibold tracking-tight text-racing-900 dark:text-white leading-[1.1] mb-4">
+              Built like production.{" "}
+              <em className="italic font-medium text-racing-700 dark:text-tan-300">
+                Measured like production.
+              </em>
+            </h1>
+            <p className="text-base sm:text-lg text-tan-900/80 dark:text-tan-100/80 max-w-2xl leading-relaxed">
+              A look under the hood at how ryanjrichards.io combines CoreStory v3 living codebase
+              intelligence, Datadog observability and code security, and strict edge hardening.
+            </p>
+          </div>
+
+          {/* Proof Ribbon */}
+          <dl className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
+            {proofMetrics.map((item) => (
+              <div
+                key={item.label}
+                className="flex flex-col-reverse justify-end rounded-xl border border-tan-200 dark:border-tan-400/20 bg-tan-50/70 dark:bg-racing-900/75 p-5"
+              >
+                <dt className="mt-1.5 text-xs text-tan-800/80 dark:text-tan-200/80 leading-snug">
+                  {item.label}
+                </dt>
+                <dd className="font-display text-2xl sm:text-3xl font-semibold text-racing-800 dark:text-tan-300 tracking-tight tabular-nums">
+                  {item.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+
+          {/* System Architecture Diagram */}
+          <figure className="mb-14">
+            <div className="rounded-2xl overflow-hidden border border-tan-300/60 dark:border-tan-400/30 bg-racing-950 shadow-xl shadow-racing-950/15">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/architecture.svg"
+                alt="ryanjrichards.io System Architecture and CoreStory v3 Living Intelligence"
+                width={1200}
+                height={780}
+                className="w-full h-auto block"
+              />
+            </div>
+            <figcaption className="mt-3 text-xs text-tan-700/80 dark:text-tan-300/75 text-center">
+              System architecture mapped from CoreStory v3 snapshot{" "}
+              <code className="font-mono text-[11px]">01a27536</code> and verified against source.
+            </figcaption>
+          </figure>
+
+          {/* 4-Pillar Breakdown */}
+          <div className="grid md:grid-cols-2 gap-6 mb-14">
+            {pillars.map((pillar) => (
+              <section
+                key={pillar.index}
+                className="rounded-xl border border-tan-200/90 dark:border-tan-400/20 bg-tan-50/50 dark:bg-racing-900/60 p-6 sm:p-7"
+              >
+                <div className="flex items-center justify-between gap-3 mb-3">
+                  <span className="text-[11px] font-semibold tracking-[0.2em] uppercase text-tan-600 dark:text-tan-300">
+                    {pillar.index} / LAYER
+                  </span>
+                </div>
+                <h2 className="font-display text-2xl font-semibold text-racing-900 dark:text-white mb-3">
+                  {pillar.title}
+                </h2>
+                <p className="text-sm text-tan-900/80 dark:text-tan-100/80 leading-relaxed mb-4">
+                  {pillar.summary}
+                </p>
+                <ul className="space-y-2 border-t border-tan-200/80 dark:border-tan-400/15 pt-4">
+                  {pillar.details.map((detail) => (
+                    <li
+                      key={detail}
+                      className="flex gap-2.5 text-xs sm:text-sm text-tan-900/85 dark:text-tan-100/85 leading-relaxed"
+                    >
+                      <span
+                        className="w-2 h-px bg-tan-500 dark:bg-tan-400 shrink-0 mt-2.5"
+                        aria-hidden="true"
+                      />
+                      <span>{detail}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </div>
+
+          {/* Footer CTA */}
+          <div className="rounded-2xl border border-racing-800 dark:border-tan-400/30 bg-racing-950 text-tan-50 p-7 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+            <div>
+              <h2 className="font-display text-2xl font-semibold text-white mb-1.5">
+                Curious how CoreStory maps enterprise codebases?
+              </h2>
+              <p className="text-sm text-tan-100/80">
+                Read the deep dive or reach out to walk through how this scales to multi-million-line
+                repositories.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3 shrink-0">
+              <Link
+                href="/writing/instrumenting-a-personal-site-like-production"
+                className="px-5 py-2.5 rounded border border-tan-300/45 text-sm font-medium text-tan-50 hover:bg-tan-50 hover:text-racing-950 transition-colors"
+              >
+                Read Deep Dive
+              </Link>
+              <Link
+                href="/#contact"
+                className="px-5 py-2.5 rounded bg-tan-400 text-racing-950 text-sm font-semibold hover:bg-tan-300 transition-colors"
+              >
+                Get In Touch
+              </Link>
+            </div>
+          </div>
+        </div>
+      </main>
+    </>
+  );
+}

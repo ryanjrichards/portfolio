@@ -5,6 +5,8 @@ RUN npm ci
 COPY . .
 ARG NEXT_PUBLIC_APP_VERSION=1.0.0
 ENV NEXT_PUBLIC_APP_VERSION=$NEXT_PUBLIC_APP_VERSION
+ARG NEXT_PUBLIC_BOOKING_URL=
+ENV NEXT_PUBLIC_BOOKING_URL=$NEXT_PUBLIC_BOOKING_URL
 RUN npm run build && find .next/static -name "*.map" -type f -delete && npm prune --omit=dev
 
 FROM node:22-alpine AS runner

@@ -47,6 +47,14 @@ const nextConfig: NextConfig = {
         source: "/resume",
         headers: [{ key: "Cross-Origin-Resource-Policy", value: "same-origin" }],
       },
+      {
+        source: "/architecture",
+        headers: [{ key: "Cross-Origin-Resource-Policy", value: "same-origin" }],
+      },
+      {
+        source: "/writing(.*)",
+        headers: [{ key: "Cross-Origin-Resource-Policy", value: "same-origin" }],
+      },
     ];
   },
   async redirects() {

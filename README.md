@@ -8,7 +8,7 @@ Personal portfolio site for **Ryan J. Richards** — Enterprise Account Executiv
 - **Styling & Typography:** Tailwind CSS v4 (`Newsreader` display serif + `Geist` sans) with a British Racing Green & Saddle Tan palette and `localStorage`-persisted light/dark mode
 - **Living Intelligence Layer:** CoreStory v3 local knowledge graph exposed to coding agents via MCP (`.mcp.json`)
 - **Observability & Code Security:** Datadog Browser RUM, Session Replay & Browser Logs (`@datadog/browser-rum` v7, `@datadog/browser-logs` v7), Error Tracking source maps, CI Visibility & Synthetics (`datadog-ci.json`), and Datadog Code Security v1.7 — SAST, SCA, IaC, and Secret Scanning (`code-security.datadog.yaml`)
-- **Contact Form:** Formspree (with honeypot spam protection)
+- **Contact & Booking:** Formspree (with honeypot spam protection) plus optional env-driven calendar CTA (`NEXT_PUBLIC_BOOKING_URL`)
 - **Hosting & Edge:** Self-hosted Docker container behind a reverse proxy and Cloudflare (SSL/TLS Full Strict, `www` → apex `301` redirect)
 
 ## Architecture
@@ -45,16 +45,18 @@ Personal portfolio site for **Ryan J. Richards** — Enterprise Account Executiv
 
 ## What's on the site
 
-- **Landing page (`/`):** Hero, About + CoreStory context benchmark, Experience timeline, 3-pillar Skills, 9 technical Certifications, Featured Insights, Peer Recommendations, and Contact form (honeypot spam protection + Datadog RUM user attribution)
-- **Navigation & Theme (`app/components/Navbar.tsx`):** Reading scroll-progress bar, `40px` scroll elevation threshold, `IntersectionObserver` active-section highlighting, and `localStorage` / `prefers-color-scheme` dark mode
-- **Printable Resume (`/resume`):** Full career summary, experience, education, certifications, and print-ready PDF export
+- **Landing page (`/`):** Hero, About + CoreStory context benchmark + 3 enterprise use-case patterns, Experience timeline, 3-pillar Skills, 9 technical Certifications, Featured Insights + Original Writing preview, Peer Recommendations, native exclusive FAQ accordion (`<details name="faq">`), and Contact form (honeypot spam protection, optional `NEXT_PUBLIC_BOOKING_URL` booking CTA, and Datadog RUM attribution)
+- **Navigation & Theme (`app/components/Navbar.tsx`, `app/components/ThemeToggle.tsx`):** Reading scroll-progress bar, `40px` scroll elevation threshold, `IntersectionObserver` active-section highlighting, and `localStorage` / `prefers-color-scheme` dark mode synced via `<meta name="color-scheme">`
+- **System Architecture (`/architecture`):** Public showcase featuring the CoreStory-mapped architecture diagram, 100×4 Lighthouse + 3/3 Agentic Browsing metrics, and stack breakdown
+- **Writing & Field Notes (`/writing`, `/writing/[slug]`, `/writing/[slug]/md`, `/feed.xml`):** Long-form essays with `Article` JSON-LD, standalone Markdown endpoints for AI agents, and an RSS 2.0 feed
+- **Printable Resume (`/resume`):** Full career summary, experience, education, verified certifications, theme toggle, and print-ready PDF export
 - **Custom 404 Page (`app/not-found.tsx`):** Branded error page with Datadog RUM action tracking (`not_found_home`, `not_found_resume`)
 - **SEO & Agent SEO:**
-  - Schema.org `@graph` JSON-LD (`WebSite`, `ProfilePage`, `WebPage`, `BreadcrumbList`, and `Person` with credentials, awards, and skills)
-  - [`/llms.txt`](public/llms.txt) and [`/llms-full.txt`](public/llms-full.txt) structured profile summaries linked via `<link rel="alternate" type="text/markdown">`
+  - Route-scoped Schema.org JSON-LD (`WebSite`, `ProfilePage`, `WebPage`, `CollectionPage`, `Article`, `FAQPage`, `BreadcrumbList`, and `Person` with `sameAs` profiles and verified `hasCredential` URLs/IDs)
+  - [`/llms.txt`](public/llms.txt), [`/llms-full.txt`](public/llms-full.txt), per-article `/writing/<slug>/md`, and `/feed.xml` linked via `<link rel="alternate">`
   - AI-crawler-friendly `robots.txt` (`GPTBot`, `OAI-SearchBot`, `ClaudeBot`, `PerplexityBot`, `Google-Extended`, `Applebot-Extended`, `Googlebot`, `Bingbot`)
   - Dynamic `/icon`, `/apple-icon`, `/opengraph-image`, `/manifest.webmanifest`, and `/sitemap.xml`
-  - Hardened headers & redirects in [`next.config.ts`](next.config.ts) (`poweredByHeader: false`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, and a permanent redirect from `/projects/computer-vision` → `/`)
+  - Hardened headers & redirects in [`next.config.ts`](next.config.ts) (`poweredByHeader: false`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Resource-Policy: same-origin` on pages, and a permanent redirect from `/projects/computer-vision` → `/`)
 
 ## Development
 
@@ -79,23 +81,38 @@ npm run dev
 
 ```text
 app/
+  architecture/
+    page.tsx             # /architecture system showcase
   components/
-    About.tsx            # Career arc + CoreStory context benchmark
+    About.tsx            # Career arc, CoreStory benchmark & enterprise use cases
     Certifications.tsx   # 9 technical certifications with domain filter & verified credential links
-    Contact.tsx          # Contact details, Formspree form, honeypot protection & RUM/log events
+    Contact.tsx          # Contact details, Formspree form, optional booking CTA & RUM/log events
     DatadogRum.tsx       # Lazy Datadog Browser RUM & Logs init, UTM context & custom action/log/user events
     Experience.tsx       # Career timeline (CoreStory, Datadog, Appen, Thentia, Lakeside)
     FadeIn.tsx           # Scroll-reveal animation wrapper
-    Featured.tsx         # CoreStory video & article insights
-    Footer.tsx           # Footer links including /resume
+    Faq.tsx              # Exclusive <details name="faq"> accordion + FAQPage JSON-LD
+    Featured.tsx         # CoreStory video & article insights + Original Writing preview
+    Footer.tsx           # Footer links including /resume, /writing & /architecture
     Hero.tsx             # Above-the-fold intro & portrait
-    Navbar.tsx           # Sticky nav, scroll progress, active section tracking & dark mode
+    Navbar.tsx           # Sticky nav, scroll progress, active section tracking & mobile popover
     Recommendations.tsx  # LinkedIn colleague endorsements
     ScrollToTop.tsx      # Floating scroll-to-top button
     Skills.tsx           # 3-pillar capabilities grid
+    ThemeToggle.tsx      # Shared Light/Dark <meta name="color-scheme"> switcher
+  feed.xml/
+    route.ts             # Static RSS 2.0 feed for /writing
+  lib/
+    booking.ts           # Optional HTTPS NEXT_PUBLIC_BOOKING_URL helper
+    writing.ts           # Original articles data & Markdown serializer
   resume/
     layout.tsx           # Resume page metadata
     page.tsx             # Printable resume + PDF export
+  writing/
+    [slug]/
+      md/
+        route.ts         # Static text/markdown endpoint per article
+      page.tsx           # Individual article page + Article JSON-LD
+    page.tsx             # Writing index + CollectionPage JSON-LD
   globals.css            # Tailwind v4 theme tokens (racing & tan)
   apple-icon.tsx         # Dynamic Apple touch icon (180x180)
   icon.tsx               # Dynamic favicon (96x96)
@@ -105,8 +122,9 @@ app/
   opengraph-image.tsx    # Dynamic OG card
   page.tsx               # Landing page composition
   robots.ts              # Search & AI crawler rules
-  sitemap.ts             # XML sitemap (/, /resume)
+  sitemap.ts             # XML sitemap (/, /resume, /architecture, /writing, /writing/*)
 public/
+  architecture.svg       # System architecture diagram served on /architecture
   llms.txt               # Agent SEO summary
   llms-full.txt          # Full Agent SEO profile & resume
   profile.jpg            # Optimized 800x800 portrait
