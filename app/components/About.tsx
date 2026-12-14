@@ -52,9 +52,9 @@ export default function About() {
 
             <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.65rem] font-semibold tracking-tight text-racing-900 dark:text-white leading-[1.15] mb-8">
               Built on the technical side. Proven in{" "}
-              <em className="italic font-medium text-racing-700 dark:text-tan-300">
+              <span className="text-racing-700 dark:text-tan-300">
                 enterprise sales.
-              </em>
+              </span>
             </h2>
 
             <div className="space-y-5 text-[15.5px] text-tan-900/85 dark:text-tan-100/85 leading-[1.75]">
@@ -129,7 +129,7 @@ export default function About() {
                   <span>Education</span>
                 </dt>
                 <dd className="mt-1 pl-6 text-xs font-medium text-racing-900 dark:text-tan-100 leading-snug">
-                  U. of Pittsburgh · B.S. Info. Science, Networks &amp; Security
+                  University of Pittsburgh
                 </dd>
               </div>
 
@@ -171,102 +171,134 @@ export default function About() {
                 />
 
                 <div className="relative">
-                  <div className="flex items-center justify-between gap-3 mb-5">
+                  <div className="flex items-center justify-between gap-3 mb-2">
                     <p className="text-[11px] font-semibold tracking-[0.22em] uppercase text-tan-300">
                       CoreStory · The Context Benchmark
                     </p>
-                    <span className="h-px flex-1 bg-tan-400/30" aria-hidden="true" />
+                    <span className="px-2.5 py-0.5 rounded-full bg-tan-400/15 border border-tan-400/35 text-[11px] font-semibold text-tan-300 tabular-nums whitespace-nowrap">
+                      2×–3×+ Lift
+                    </span>
                   </div>
 
-                  {/* Visual 0–100% Range Comparison Chart */}
-                  <div className="border-y border-tan-400/25 py-5 mb-5">
+                  <p className="text-xs text-tan-100/75 leading-relaxed mb-4">
+                    Hidden cross-file business rules caught or fixed across legacy repos (up to
+                    250k+ LOC)
+                  </p>
+
+                  {/* Before -> After Range Comparison Chart */}
+                  <figure className="border-y border-tan-400/25 py-5 mb-5">
+                    <div className="space-y-4">
+                      {/* Track 1 (Before): Agents Alone */}
+                      <div>
+                        <div className="flex items-baseline justify-between gap-3 mb-2">
+                          <div className="flex items-baseline gap-2 min-w-0">
+                            <span className="text-xs font-medium text-tan-100/85">
+                              Agents Alone
+                            </span>
+                            <span className="text-[11px] text-tan-200/60 truncate">
+                              No persistent context
+                            </span>
+                          </div>
+                          <span className="font-display text-xl sm:text-2xl font-normal tracking-tight text-tan-100/65 leading-none tabular-nums whitespace-nowrap shrink-0">
+                            4–36%
+                          </span>
+                        </div>
+                        <div
+                          className="h-4 rounded-full bg-racing-900/90 border border-tan-400/15 relative overflow-hidden"
+                          role="img"
+                          aria-label="Agents alone: 4 to 36 percent of hidden business rules caught or fixed"
+                        >
+                          <span
+                            aria-hidden="true"
+                            className="absolute inset-y-0 left-1/4 w-px bg-tan-400/15"
+                          />
+                          <span
+                            aria-hidden="true"
+                            className="absolute inset-y-0 left-1/2 w-px bg-tan-400/15"
+                          />
+                          <span
+                            aria-hidden="true"
+                            className="absolute inset-y-0 left-3/4 w-px bg-tan-400/15"
+                          />
+                          <span
+                            aria-hidden="true"
+                            className="absolute inset-y-0 left-[36%] border-l border-dashed border-tan-200/35"
+                          />
+                          <span
+                            aria-hidden="true"
+                            className="absolute inset-y-0.5 left-[4%] w-[32%] rounded-full bg-tan-100/25 border border-tan-200/45 flex items-center justify-between px-1"
+                          >
+                            <span className="w-1.5 h-1.5 rounded-full bg-tan-100/80" />
+                            <span className="w-1.5 h-1.5 rounded-full bg-tan-100/80" />
+                          </span>
+                        </div>
+                      </div>
+
+                      {/* Track 2 (After): + CoreStory MCP */}
+                      <div>
+                        <div className="flex items-baseline justify-between gap-3 mb-2">
+                          <div className="flex items-center gap-2 min-w-0">
+                            <span
+                              aria-hidden="true"
+                              className="w-2 h-2 rounded-full bg-tan-300 shrink-0"
+                            />
+                            <span className="text-xs font-semibold text-white">
+                              + CoreStory MCP
+                            </span>
+                            <span className="text-[11px] text-tan-300/80 truncate">
+                              Persistent knowledge graph
+                            </span>
+                          </div>
+                          <span className="font-display text-2xl sm:text-[1.75rem] font-semibold tracking-tight text-tan-300 leading-none tabular-nums whitespace-nowrap shrink-0">
+                            40–74%
+                          </span>
+                        </div>
+                        <div
+                          className="h-4 rounded-full bg-racing-900/90 border border-tan-400/25 relative overflow-hidden"
+                          role="img"
+                          aria-label="With CoreStory MCP: 40 to 74 percent of hidden business rules caught or fixed"
+                        >
+                          <span
+                            aria-hidden="true"
+                            className="absolute inset-y-0 left-1/4 w-px bg-tan-400/15"
+                          />
+                          <span
+                            aria-hidden="true"
+                            className="absolute inset-y-0 left-1/2 w-px bg-tan-400/15"
+                          />
+                          <span
+                            aria-hidden="true"
+                            className="absolute inset-y-0 left-3/4 w-px bg-tan-400/15"
+                          />
+                          <span
+                            aria-hidden="true"
+                            className="absolute inset-y-0 left-[36%] border-l border-dashed border-tan-200/35"
+                          />
+                          <span
+                            aria-hidden="true"
+                            className="absolute inset-y-0.5 left-[40%] w-[34%] rounded-full bg-gradient-to-r from-tan-400 to-tan-300 shadow-[0_0_16px_rgba(212,180,136,0.45)] flex items-center justify-between px-1"
+                          >
+                            <span className="w-1.5 h-1.5 rounded-full bg-racing-950/75" />
+                            <span className="w-1.5 h-1.5 rounded-full bg-racing-950/75" />
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+
                     <div
                       aria-hidden="true"
-                      className="flex justify-between text-[10px] font-medium tracking-wider text-tan-200/75 tabular-nums mb-3"
+                      className="mt-3 flex justify-between text-[10px] font-medium tracking-wider text-tan-200/75 tabular-nums"
                     >
                       {scaleTicks.map((tick) => (
                         <span key={tick}>{tick}</span>
                       ))}
                     </div>
 
-                    <div className="space-y-4">
-                      {/* Track 1: With persistent MCP context */}
-                      <div>
-                        <div className="flex items-baseline justify-between gap-3 mb-1.5">
-                          <span className="text-xs font-medium text-tan-100">
-                            With persistent MCP context
-                          </span>
-                          <span className="font-display text-2xl sm:text-[1.75rem] font-semibold tracking-tight text-tan-300 leading-none tabular-nums whitespace-nowrap shrink-0">
-                            40–74%
-                          </span>
-                        </div>
-                        <div
-                          className="h-3 rounded-full bg-racing-900/90 border border-tan-400/15 relative overflow-hidden"
-                          role="img"
-                          aria-label="40 to 74 percent fixed or flagged with persistent MCP context"
-                        >
-                          <span
-                            aria-hidden="true"
-                            className="absolute inset-y-0 left-1/4 w-px bg-tan-400/15"
-                          />
-                          <span
-                            aria-hidden="true"
-                            className="absolute inset-y-0 left-1/2 w-px bg-tan-400/15"
-                          />
-                          <span
-                            aria-hidden="true"
-                            className="absolute inset-y-0 left-3/4 w-px bg-tan-400/15"
-                          />
-                          <span
-                            aria-hidden="true"
-                            className="absolute inset-y-0 left-0 w-[40%] bg-tan-400/20"
-                          />
-                          <span
-                            aria-hidden="true"
-                            className="absolute inset-y-0 left-[40%] w-[34%] bg-gradient-to-r from-tan-400 to-tan-300 rounded-full shadow-[0_0_12px_rgba(212,180,136,0.45)]"
-                          />
-                        </div>
-                      </div>
-
-                      {/* Track 2: Without persistent codebase context */}
-                      <div>
-                        <div className="flex items-baseline justify-between gap-3 mb-1.5">
-                          <span className="text-xs text-tan-100/65">
-                            Without persistent codebase context
-                          </span>
-                          <span className="font-display text-2xl sm:text-[1.75rem] font-normal tracking-tight text-tan-100/55 leading-none tabular-nums whitespace-nowrap shrink-0">
-                            4–36%
-                          </span>
-                        </div>
-                        <div
-                          className="h-3 rounded-full bg-racing-900/90 border border-tan-400/15 relative overflow-hidden"
-                          role="img"
-                          aria-label="4 to 36 percent fixed or flagged without persistent codebase context"
-                        >
-                          <span
-                            aria-hidden="true"
-                            className="absolute inset-y-0 left-1/4 w-px bg-tan-400/15"
-                          />
-                          <span
-                            aria-hidden="true"
-                            className="absolute inset-y-0 left-1/2 w-px bg-tan-400/15"
-                          />
-                          <span
-                            aria-hidden="true"
-                            className="absolute inset-y-0 left-3/4 w-px bg-tan-400/15"
-                          />
-                          <span
-                            aria-hidden="true"
-                            className="absolute inset-y-0 left-[4%] w-[32%] bg-tan-200/30 rounded-full"
-                          />
-                        </div>
-                      </div>
-                    </div>
-
-                    <p className="mt-4 text-[11px] font-medium tracking-wide text-tan-300/85">
-                      Up to 2×+ architectural coverage across complex enterprise repos
-                    </p>
-                  </div>
+                    <figcaption className="mt-4 rounded-lg bg-racing-900/75 border border-tan-400/20 px-3.5 py-2.5 text-xs text-tan-100/90 leading-relaxed">
+                      <strong className="font-semibold text-tan-300">No overlap:</strong> even the
+                      40% floor with MCP clears the 36% ceiling of agents working alone.
+                    </figcaption>
+                  </figure>
 
                   <p className="text-sm text-tan-100/80 leading-relaxed mb-6">
                     AI coding agents write code fast, but fail without the business rules buried in
@@ -330,9 +362,9 @@ export default function About() {
                 </p>
                 <h3 className="font-display text-2xl sm:text-[1.75rem] font-semibold tracking-tight text-racing-900 dark:text-white">
                   Three enterprise patterns where{" "}
-                  <em className="italic font-medium text-racing-700 dark:text-tan-300">
+                  <span className="text-racing-700 dark:text-tan-300">
                     persistent context pays off.
-                  </em>
+                  </span>
                 </h3>
               </div>
             </div>

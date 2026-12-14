@@ -131,9 +131,9 @@ export default function Skills() {
             </div>
             <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-racing-900 dark:text-white">
               What I bring{" "}
-              <em className="italic font-medium text-racing-700 dark:text-tan-300">
+              <span className="text-racing-700 dark:text-tan-300">
                 to the table.
-              </em>
+              </span>
             </h2>
           </div>
         </FadeIn>

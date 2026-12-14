@@ -1,4 +1,5 @@
 import Link from "next/link";
+import BrandLogo from "../components/BrandLogo";
 import ThemeToggle from "../components/ThemeToggle";
 import ExportPdfButton from "./ExportPdfButton";
 
@@ -277,25 +278,28 @@ export default function ResumePage() {
                 },
                 { name: "Datadog Certified: Datadog Fundamentals", issuer: "Datadog", date: "Sep 2024" },
               ].map((cert: { name: string; issuer: string; date: string; url?: string }) => (
-                <div key={cert.name} className="flex items-baseline justify-between gap-4">
-                  {cert.url ? (
-                    <a
-                      href={cert.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-sm text-tan-900/85 dark:text-tan-100/90 hover:text-racing-700 dark:hover:text-tan-300 underline decoration-tan-400/60 underline-offset-2 hover:decoration-racing-700 dark:hover:decoration-tan-300 print:no-underline transition-colors"
-                    >
-                      <span>{cert.name}</span>
-                      <span
-                        className="ml-1 text-xs text-tan-600 dark:text-tan-400 print:hidden"
-                        aria-hidden="true"
+                <div key={cert.name} className="flex items-center justify-between gap-4">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <BrandLogo name={cert.issuer} size="sm" />
+                    {cert.url ? (
+                      <a
+                        href={cert.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-sm text-tan-900/85 dark:text-tan-100/90 hover:text-racing-700 dark:hover:text-tan-300 underline decoration-tan-400/60 underline-offset-2 hover:decoration-racing-700 dark:hover:decoration-tan-300 print:no-underline transition-colors"
                       >
-                        ↗
-                      </span>
-                    </a>
-                  ) : (
-                    <span className="text-sm text-tan-900/85 dark:text-tan-100/90">{cert.name}</span>
-                  )}
+                        <span>{cert.name}</span>
+                        <span
+                          className="ml-1 text-xs text-tan-600 dark:text-tan-400 print:hidden"
+                          aria-hidden="true"
+                        >
+                          ↗
+                        </span>
+                      </a>
+                    ) : (
+                      <span className="text-sm text-tan-900/85 dark:text-tan-100/90">{cert.name}</span>
+                    )}
+                  </div>
                   <span className="text-sm text-tan-700 dark:text-tan-300 whitespace-nowrap shrink-0">
                     {cert.issuer} — {cert.date}
                   </span>
@@ -368,8 +372,11 @@ function Job({
 }) {
   return (
     <div className="print-section">
-      <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 mb-0.5">
-        <h3 className="text-sm font-bold text-racing-900 dark:text-white">{company}</h3>
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 mb-0.5">
+        <div className="flex items-center gap-2">
+          <BrandLogo name={company} size="sm" />
+          <h3 className="text-sm font-bold text-racing-900 dark:text-white">{company}</h3>
+        </div>
         <p className="text-xs text-tan-700 dark:text-tan-300 whitespace-nowrap shrink-0">{dates}</p>
       </div>
       <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 mb-2 print:mb-1">

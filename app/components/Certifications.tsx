@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useState } from "react";
+import BrandLogo from "./BrandLogo";
 import FadeIn from "./FadeIn";
 import { certifications, type Domain } from "../lib/certifications";
 
@@ -33,66 +34,6 @@ const issuerColors: Record<string, string> = {
     "bg-tan-100 text-tan-900 border border-tan-300 dark:bg-tan-600/20 dark:text-tan-200 dark:border-tan-500/40",
 };
 
-function IssuerEmblem({ issuer }: { issuer: string }): ReactNode {
-  switch (issuer) {
-    case "Google Cloud":
-      return (
-        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={1.75}
-            d="M7 18a4 4 0 01-.8-7.92A5.5 5.5 0 0116.9 8.5 4.5 4.5 0 0117.5 18H7z"
-          />
-        </svg>
-      );
-    case "Hugging Face":
-      return (
-        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="9" cy="9" r="1.5" fill="currentColor" />
-          <circle cx="15" cy="9" r="1.5" fill="currentColor" />
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={1.75}
-            d="M8.5 14.5a4.2 4.2 0 007 0M12 3a9 9 0 100 18 9 9 0 000-18z"
-          />
-        </svg>
-      );
-    case "Amazon Web Services":
-      return (
-        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={1.75}
-            d="M4 7l8-4 8 4-8 4-8-4zM4 12l8 4 8-4M4 17l8 4 8-4"
-          />
-        </svg>
-      );
-    case "Microsoft":
-      return (
-        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <rect x="4" y="4" width="6.5" height="6.5" rx="1" strokeWidth={1.75} />
-          <rect x="13.5" y="4" width="6.5" height="6.5" rx="1" strokeWidth={1.75} />
-          <rect x="4" y="13.5" width="6.5" height="6.5" rx="1" strokeWidth={1.75} />
-          <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1" strokeWidth={1.75} />
-        </svg>
-      );
-    default:
-      return (
-        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={1.75}
-            d="M3 12h3.5l2.2-5 3.6 10 2.4-6 1.8 1H21"
-          />
-        </svg>
-      );
-  }
-}
-
 export default function Certifications() {
   const [activeDomain, setActiveDomain] = useState<Domain>("All");
 
@@ -119,9 +60,9 @@ export default function Certifications() {
               </div>
               <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-racing-900 dark:text-white">
                 Licenses{" "}
-                <em className="italic font-medium text-racing-700 dark:text-tan-300">
+                <span className="text-racing-700 dark:text-tan-300">
                   &amp; Credentials
-                </em>
+                </span>
               </h2>
             </div>
 
@@ -176,9 +117,7 @@ export default function Certifications() {
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-2.5">
-                    <div className="w-8 h-8 rounded-lg bg-tan-50 dark:bg-racing-950 border border-tan-200 dark:border-tan-400/25 flex items-center justify-center text-racing-700 dark:text-tan-300 shrink-0">
-                      <IssuerEmblem issuer={cert.issuer} />
-                    </div>
+                    <BrandLogo name={cert.issuer} size="md" />
                     <span
                       className={`text-[10px] font-semibold uppercase tracking-[0.1em] px-2 py-0.5 rounded-sm ${
                         issuerColors[cert.issuer] ??

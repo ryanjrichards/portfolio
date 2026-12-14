@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import BrandLogo from "./BrandLogo";
 import FadeIn from "./FadeIn";
 
 type ExperienceItem = {
@@ -244,9 +245,9 @@ export default function Experience() {
             </div>
             <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-racing-900 dark:text-white">
               A career built on{" "}
-              <em className="italic font-medium text-racing-700 dark:text-tan-300">
+              <span className="text-racing-700 dark:text-tan-300">
                 technical credibility.
-              </em>
+              </span>
             </h2>
           </div>
         </FadeIn>
@@ -296,10 +297,7 @@ export default function Experience() {
                       </div>
 
                       <div className="mt-2 flex flex-wrap items-center gap-3">
-                        <span
-                          className={`w-2 h-2 rounded-full shrink-0 ${exp.accent}`}
-                          aria-hidden="true"
-                        />
+                        <BrandLogo name={exp.company} size="lg" />
                         <h3 className="font-display text-2xl font-semibold text-racing-900 dark:text-white leading-tight">
                           {exp.company}
                         </h3>
