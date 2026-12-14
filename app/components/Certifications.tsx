@@ -215,7 +215,7 @@ export default function Certifications() {
                     type="button"
                     aria-pressed={isSelected}
                     onClick={() => setActiveDomain(domain.label)}
-                    className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold tracking-wide border transition-colors cursor-pointer ${
+                    className={`inline-flex items-center gap-2 px-3.5 py-2.5 min-h-10 rounded-lg text-xs font-semibold tracking-wide border transition-colors cursor-pointer ${
                       isSelected
                         ? "bg-racing-900 text-tan-50 border-racing-900 border-b-2 border-b-tan-400 dark:bg-tan-400 dark:text-racing-950 dark:border-tan-400 dark:border-b-racing-950 shadow-xs"
                         : "bg-white/80 text-racing-900/80 border-tan-200 hover:border-tan-400 dark:bg-racing-900/60 dark:text-tan-200/80 dark:border-tan-400/20 dark:hover:border-tan-300/60"
@@ -284,7 +284,7 @@ export default function Certifications() {
                       rel="noopener noreferrer"
                       aria-label={`Verify ${cert.name} credential`}
                       data-rum-action="cert_verify_click"
-                      className="group inline-flex items-center gap-1 font-medium text-racing-700 dark:text-tan-300 hover:text-racing-900 dark:hover:text-white transition-colors"
+                      className="group inline-flex items-center gap-1 py-2 -my-2 px-1 -mr-1 font-medium text-racing-700 dark:text-tan-300 hover:text-racing-900 dark:hover:text-white transition-colors"
                     >
                       <span>Verify Credential</span>
                       <span

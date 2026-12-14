@@ -283,11 +283,11 @@ export default function Experience() {
                   {/* Card Top Header */}
                   <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-5 pb-6 border-b border-tan-200/80 dark:border-tan-400/15">
                     <div>
-                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+                      <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-x-3 gap-y-0.5">
                         <p className="text-xs font-semibold tracking-[0.14em] uppercase text-tan-700 dark:text-tan-300/90 tabular-nums">
                           {exp.period}
                         </p>
-                        <span className="text-tan-300 dark:text-tan-500/60" aria-hidden="true">
+                        <span className="hidden sm:inline text-tan-300 dark:text-tan-500/60" aria-hidden="true">
                           ·
                         </span>
                         <p className="text-xs text-tan-700/80 dark:text-tan-200/70">

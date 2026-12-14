@@ -61,18 +61,18 @@ export default function Hero() {
               complex codebases into continuous developer and AI agent context.
             </p>
 
-            <div className="flex flex-wrap gap-4 animate-hero-rise delay-200">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-4 animate-hero-rise delay-200">
               <a
                 href="#experience"
                 data-rum-action="hero_cta_experience"
-                className="px-7 py-3.5 rounded bg-tan-400 text-racing-950 font-semibold text-sm tracking-wide hover:bg-tan-300 hover:-translate-y-0.5 transition-[transform,background-color,color,border-color,box-shadow] shadow-lg shadow-black/20"
+                className="w-full sm:w-auto text-center px-7 py-3.5 rounded bg-tan-400 text-racing-950 font-semibold text-sm tracking-wide hover:bg-tan-300 hover:-translate-y-0.5 transition-[transform,background-color,color,border-color,box-shadow] shadow-lg shadow-black/20"
               >
                 View My Experience
               </a>
               <a
                 href="#contact"
                 data-rum-action="hero_cta_contact"
-                className="px-7 py-3.5 rounded border border-tan-200/45 text-tan-50 font-medium text-sm tracking-wide hover:bg-tan-50 hover:text-racing-950 hover:border-tan-50 hover:-translate-y-0.5 transition-[transform,background-color,color,border-color,box-shadow]"
+                className="w-full sm:w-auto text-center px-7 py-3.5 rounded border border-tan-200/45 text-tan-50 font-medium text-sm tracking-wide hover:bg-tan-50 hover:text-racing-950 hover:border-tan-50 hover:-translate-y-0.5 transition-[transform,background-color,color,border-color,box-shadow]"
               >
                 Get In Touch
               </a>
@@ -118,7 +118,7 @@ export default function Hero() {
               <Link
                 href="/resume"
                 data-rum-action="hero_resume"
-                className="text-xs font-semibold tracking-[0.14em] uppercase text-tan-300 hover:text-white transition-colors"
+                className="inline-flex items-center py-2.5 -my-2.5 px-1 text-xs font-semibold tracking-[0.14em] uppercase text-tan-300 hover:text-white transition-colors"
               >
                 Resume ↗
               </Link>
@@ -169,7 +169,7 @@ export default function Hero() {
             {heroMetrics.map((metric, idx) => (
               <div
                 key={metric.label}
-                className={`flex flex-col-reverse py-5 sm:py-6 pr-4 lg:px-8 hover:bg-racing-900/50 transition-colors ${
+                className={`flex flex-col-reverse justify-end py-5 sm:py-6 pr-4 lg:px-8 hover:bg-racing-900/50 transition-colors ${
                   idx >= 2 ? "border-t border-tan-400/20 lg:border-t-0" : ""
                 } ${
                   idx % 2 === 1 ? "border-l border-tan-400/20 pl-4 sm:pl-6 lg:border-l-0" : "pl-0"

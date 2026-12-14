@@ -132,13 +132,14 @@ export default function Contact() {
           {/* Left */}
           <FadeIn>
             <div className="flex items-center gap-3 mb-4">
-              <span className="text-[11px] font-semibold tracking-[0.22em] text-tan-300 uppercase">
+              <span className="h-px w-8 bg-tan-400/70" aria-hidden="true" />
+              <p className="text-[11px] font-semibold tracking-[0.22em] text-tan-300 uppercase">
                 07 / CONTACT
-              </span>
-              <span className="h-px w-10 bg-tan-400/50" aria-hidden="true" />
+              </p>
             </div>
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-white mb-6">
-              Let&apos;s <span className="italic text-tan-300">connect</span>
+            <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-white mb-6">
+              Let&apos;s{" "}
+              <em className="italic font-medium text-tan-300">connect</em>
             </h2>
             <p className="text-tan-100/80 leading-relaxed mb-8">
               If you lead an engineering organization and want to talk about how your teams and AI

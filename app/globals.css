@@ -200,10 +200,6 @@ blockquote {
   anchor-name: --menu-button;
 }
 
-.site-menu {
-  scroll-target-group: auto;
-}
-
 .site-menu a[aria-current="true"] {
   text-decoration: underline;
   text-underline-offset: 0.45rem;

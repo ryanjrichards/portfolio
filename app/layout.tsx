@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Newsreader } from "next/font/google";
 import "./globals.css";
 import DatadogRum from "./components/DatadogRum";
@@ -14,6 +14,10 @@ const newsreader = Newsreader({
   weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
 });
+
+export const viewport: Viewport = {
+  colorScheme: "light dark",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://ryanjrichards.io"),
@@ -227,10 +231,9 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <meta name="color-scheme" content="light dark" />
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var s=localStorage.getItem('color-scheme')||localStorage.getItem('theme');if(s==='light'||s==='dark'){var m=document.querySelector('meta[name="color-scheme"]');if(m)m.content=s;}}catch(e){}})();`,
+            __html: `(function(){try{var s=localStorage.getItem('color-scheme')||localStorage.getItem('theme');if(s==='light'||s==='dark'){var ms=document.querySelectorAll('meta[name="color-scheme"]');ms.forEach(function(m,i){if(i===0){m.content=s;}else{m.remove();}});}}catch(e){}})();`,
           }}
         />
       </head>

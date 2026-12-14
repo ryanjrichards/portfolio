@@ -20,13 +20,20 @@ Personal portfolio site for **Ryan J. Richards** — Enterprise Account Executiv
 ## Living Intelligence & Observability
 
 - **CoreStory Living Intelligence (`.mcp.json`, `.corestory/`):**
-  - Indexes the repository into a persistent CoreStory v3 knowledge graph (mapping 42 files, 11 capabilities, 13 feature findings, 50 app/infra rules (216 total including lockfile), and 412 symbols in the latest snapshot) so developers and AI coding agents work from the same architecture and business-rule context without rediscovery.
+  - Indexes the repository into a persistent CoreStory v3 knowledge graph (mapping **48 files, 6 capabilities, 23 feature findings, 304 extracted rules, 647 symbols, 299 call resolutions, and 5,555 total graph entities** in snapshot `01a27536-ba6d-7563-9a37-ceb57eed0df1`) so developers and AI coding agents work from the same architecture and business-rule context without rediscovery.
   - Served over stdio MCP via [`corestory mcp`](.mcp.json) while keeping machine-local artifacts (`.corestory/`, `.cursor/`, `.agents/`) excluded in `.gitignore` and `.dockerignore`.
   - Initialize or refresh a local graph with:
     ```bash
     corestory init
     corestory ingest
     ```
+  - **CoreStory Graph Insights (verified against source):**
+    - **6 Mapped Capabilities across 23 Feature Findings:** *Monitoring & Analytics* (`CI Pipeline Integration`, `Datadog RUM Integration`, `Log Retrieval`, `UTM Context Application`, `Synthetic Monitoring`), *UI & Display Management* (`Navbar Display`, `Popover Support`, `Top Layer Exit Support`, `Display Transition`, `Color Scheme Management`, `Fade In Animation`, `Scroll To Top`, `Home Page Display`, `Resume Display`), *Job & Deployment Management*, *Content & Export* (`OG Image Generation`, `PDF Export`), *User Experience & Recommendations*, and *Certification & Skills Management*.
+    - **Hardened Header & CSP Contracts ([`next.config.ts`](next.config.ts)):** Enforces `frame-ancestors 'none'`, `base-uri 'none'`, `object-src 'none'`, `Cross-Origin-Opener-Policy: same-origin-allow-popups`, `Cross-Origin-Resource-Policy: same-origin` on `/` and `/resume`, and explicit CSP allowlists for Formspree (`form-action`/`connect-src`), Datadog RUM (`browser-intake-datadoghq.com` + `*.browser-intake-datadoghq.com`), YouTube thumbnails (`i.ytimg.com`), and privacy-enhanced YouTube embeds (`www.youtube-nocookie.com`), plus a permanent `/projects/computer-vision` → `/` redirect.
+    - **Cross-Stage Source Map Lifecycle ([`next.config.ts`](next.config.ts) → [`ci.yml`](.github/workflows/ci.yml) → [`Dockerfile`](Dockerfile)):** `next.config.ts` emits browser source maps (`productionBrowserSourceMaps: true`), `ci.yml` uploads `.next/static` maps to Datadog on pushes to `main` when `DATADOG_API_KEY` is non-empty (tagged to `github.sha`), and `Dockerfile` strips `*.map` files before copying `.next` into the production runner image.
+    - **Privacy-First Telemetry & Silent Honeypot ([`DatadogRum.tsx`](app/components/DatadogRum.tsx), [`Contact.tsx`](app/components/Contact.tsx)):** Defers RUM/Logs initialization via `requestIdleCallback` / `scheduler.yield()` with `defaultPrivacyLevel: "mask-user-input"`, while `Contact.tsx` silently resets `_gotcha` honeypot triggers and emits a structured `dd:log` warning without forwarding spam to Formspree.
+    - **Progressive-Enhancement UI Invariants ([`Navbar.tsx`](app/components/Navbar.tsx), [`globals.css`](app/globals.css), [`ScrollToTop.tsx`](app/components/ScrollToTop.tsx)):** Probes `transition-behavior: allow-discrete` and `overlay: auto` for native Popover API exits (bounded by a `400ms` settle timeout), pairs `scroll-target-group: auto` scrollspy with a `-40% 0px -50% 0px` `IntersectionObserver` fallback, migrates legacy `theme` storage into `color-scheme` (`light dark` default), sizes the contact textarea with `field-sizing: content` (`5lh`–`16lh`), and respects `prefers-reduced-motion`.
+    - **Route-Scoped Entity SEO & Verified Credentials ([`layout.tsx`](app/layout.tsx), [`page.tsx`](app/page.tsx), [`resume/page.tsx`](app/resume/page.tsx), [`Certifications.tsx`](app/components/Certifications.tsx), [`robots.ts`](app/robots.ts), [`sitemap.ts`](app/sitemap.ts)):** Scopes `ProfilePage` to `/` and `WebPage` + `BreadcrumbList` to `/resume`, links bidirectional `sameAs` profiles (LinkedIn, GitHub, Credly, Hugging Face) and verified credential IDs/URLs across JSON-LD, interactive certification cards (`Verify Credential ↗`), and `llms.txt`/`llms-full.txt`, and pairs a static `2026-12-14` `sitemap.xml` with AI-crawler-friendly `robots.txt`.
 - **Datadog Observability & Code Security (`app/components/DatadogRum.tsx`, `code-security.datadog.yaml`):**
   - Lazy-loads `@datadog/browser-rum` v7 and `@datadog/browser-logs` v7 (`service: "portfolio"`, `site: "datadoghq.com"`, `version` injected dynamically via `NEXT_PUBLIC_APP_VERSION`, defaulting to `"1.0.0"`).
   - **RUM & Session Replay:** 100% session & session replay sampling, `defaultPrivacyLevel: "mask-user-input"`, and tracking for user interactions, resources, and long tasks; uses declarative `[data-rum-action]` click delegation and custom `dd:rum-action` / `dd:rum-user` events.
@@ -74,7 +81,7 @@ npm run dev
 app/
   components/
     About.tsx            # Career arc + CoreStory context benchmark
-    Certifications.tsx   # 9 technical certifications (GCP, AWS, Azure, HF MCP, Datadog)
+    Certifications.tsx   # 9 technical certifications with domain filter & verified credential links
     Contact.tsx          # Contact details, Formspree form, honeypot protection & RUM/log events
     DatadogRum.tsx       # Lazy Datadog Browser RUM & Logs init, UTM context & custom action/log/user events
     Experience.tsx       # Career timeline (CoreStory, Datadog, Appen, Thentia, Lakeside)

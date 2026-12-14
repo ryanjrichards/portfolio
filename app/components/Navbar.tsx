@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useId, useRef, useCallback } from "react";
+import ThemeToggle from "./ThemeToggle";
 
 const navLinks = [
   { label: "About", href: "#about" },
@@ -10,22 +11,7 @@ const navLinks = [
   { label: "Insights", href: "#insights" },
 ];
 
-const STORAGE_KEY = "color-scheme";
-const LEGACY_STORAGE_KEY = "theme";
-
-function getColorSchemeMeta(): HTMLMetaElement | null {
-  return document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
-}
-
-function readStoredScheme(): "light" | "dark" | null {
-  try {
-    const value =
-      localStorage.getItem(STORAGE_KEY) ?? localStorage.getItem(LEGACY_STORAGE_KEY);
-    return value === "light" || value === "dark" ? value : null;
-  } catch {
-    return null;
-  }
-}
+const SCROLLSPY_IDS = ["about", "experience", "skills", "certifications", "insights", "contact"];
 
 let cachedDisplayTransitionSupport: boolean | undefined;
 
@@ -121,38 +107,6 @@ export default function Navbar() {
     []
   );
 
-  // Sync cross-tab storage overrides & migrate legacy "theme" key
-  useEffect(() => {
-    try {
-      const legacy = localStorage.getItem(LEGACY_STORAGE_KEY);
-      if (
-        (legacy === "light" || legacy === "dark") &&
-        localStorage.getItem(STORAGE_KEY) === null
-      ) {
-        localStorage.setItem(STORAGE_KEY, legacy);
-      }
-    } catch {
-      // Ignore storage access restrictions
-    }
-
-    const syncMetaFromStorage = () => {
-      const meta = getColorSchemeMeta();
-      if (!meta) return;
-      meta.content = readStoredScheme() ?? "light dark";
-    };
-
-    syncMetaFromStorage();
-
-    const onStorage = (event: StorageEvent) => {
-      if (event.key === STORAGE_KEY || event.key === LEGACY_STORAGE_KEY || event.key === null) {
-        syncMetaFromStorage();
-      }
-    };
-
-    window.addEventListener("storage", onStorage);
-    return () => window.removeEventListener("storage", onStorage);
-  }, []);
-
   // Scrolled elevation via IntersectionObserver sentinel (no continuous scroll listener)
   useEffect(() => {
     const sentinel = sentinelRef.current;
@@ -160,7 +114,11 @@ export default function Navbar() {
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        setScrolled(!entry.isIntersecting);
+        const isAtTop = entry.isIntersecting;
+        setScrolled(!isAtTop);
+        if (isAtTop) {
+          setActiveSection("");
+        }
       },
       { threshold: 0 }
     );
@@ -195,29 +153,11 @@ export default function Navbar() {
     };
   }, []);
 
-  // Scrollspy: native CSS scroll-target-group (:target-current) or single shared IntersectionObserver
+  // Scrollspy via single shared IntersectionObserver (includes #contact to clear #insights)
   useEffect(() => {
-    const menu = menuRef.current;
-    if (!menu) return;
-
-    if (CSS.supports("scroll-target-group: auto")) {
-      const syncActiveSection = () => {
-        const currentLink = menu.querySelector<HTMLAnchorElement>("a:target-current");
-        const nextId = currentLink?.getAttribute("href")?.slice(1) ?? "";
-        setActiveSection(nextId);
-      };
-
-      const rafId = requestAnimationFrame(syncActiveSection);
-      document.addEventListener("scrollend", syncActiveSection);
-      return () => {
-        cancelAnimationFrame(rafId);
-        document.removeEventListener("scrollend", syncActiveSection);
-      };
-    }
-
-    const sections = navLinks
-      .map((l) => document.getElementById(l.href.slice(1)))
-      .filter((el): el is HTMLElement => el !== null);
+    const sections = SCROLLSPY_IDS.map((id) => document.getElementById(id)).filter(
+      (el): el is HTMLElement => el !== null
+    );
 
     if (sections.length === 0) return;
 
@@ -229,7 +169,7 @@ export default function Navbar() {
           }
         }
       },
-      { rootMargin: "-40% 0px -50% 0px" }
+      { rootMargin: "-15% 0px -70% 0px" }
     );
 
     sections.forEach((section) => observer.observe(section));
@@ -302,32 +242,6 @@ export default function Navbar() {
     };
   }, [closeMenu]);
 
-  const toggleColorScheme = () => {
-    const meta = getColorSchemeMeta();
-    const systemPref = window.matchMedia("(prefers-color-scheme: dark)").matches
-      ? "dark"
-      : "light";
-    const stored = readStoredScheme();
-    const currentRendered = stored ?? systemPref;
-    const target = currentRendered === "dark" ? "light" : "dark";
-    const nextMetaContent = target === systemPref ? "light dark" : target;
-
-    if (meta) {
-      meta.content = nextMetaContent;
-    }
-
-    try {
-      if (target === systemPref) {
-        localStorage.removeItem(STORAGE_KEY);
-        localStorage.removeItem(LEGACY_STORAGE_KEY);
-      } else {
-        localStorage.setItem(STORAGE_KEY, target);
-      }
-    } catch {
-      // Theme still applies via <meta name="color-scheme"> even when storage is blocked
-    }
-  };
-
   const handleTriggerClick = () => {
     if (supportsNativePopover()) return;
     const menu = menuRef.current;
@@ -379,50 +293,13 @@ export default function Navbar() {
           </a>
 
           <div className="flex items-center gap-3 md:gap-6">
-            <button
-              type="button"
-              onClick={toggleColorScheme}
+            <ThemeToggle
               className={`p-2 min-w-10 min-h-10 inline-flex items-center justify-center rounded transition-colors cursor-pointer ${
                 scrolled
                   ? "text-tan-700 dark:text-tan-300 hover:text-racing-900 dark:hover:text-white"
                   : "text-tan-200 hover:text-white"
               }`}
-            >
-              <span className="hidden dark:inline-flex items-center justify-center">
-                <svg
-                  className="w-5 h-5"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M17.657 17.657l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"
-                  />
-                </svg>
-                <span className="sr-only">Switch to light theme</span>
-              </span>
-              <span className="inline-flex dark:hidden items-center justify-center">
-                <svg
-                  className="w-5 h-5"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
-                  />
-                </svg>
-                <span className="sr-only">Switch to dark theme</span>
-              </span>
-            </button>
+            />
 
             <nav aria-label="Primary" className="flex items-center">
               <button

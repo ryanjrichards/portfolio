@@ -3,12 +3,12 @@ import Link from "next/link";
 export default function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="surface-dark bg-racing-950 py-7 border-t border-tan-400/20">
+    <footer className="surface-dark bg-racing-950 pt-7 pb-24 sm:py-7 border-t border-tan-400/20">
       <div className="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-tan-200/75">
-        <span className="tracking-wide">
+        <span className="tracking-wide text-center sm:text-left">
           © {year} <span className="font-display text-tan-100">Ryan J. Richards</span>. All rights reserved.
         </span>
-        <div className="flex items-center gap-6 divide-x divide-tan-400/20">
+        <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
           <Link
             href="/resume"
             data-rum-action="footer_resume"
@@ -16,28 +16,31 @@ export default function Footer() {
           >
             Resume
           </Link>
+          <span className="h-3.5 w-px bg-tan-400/25" aria-hidden="true" />
           <a
             href="https://github.com/ryanjrichards"
             target="_blank"
             rel="noopener noreferrer"
             data-rum-action="footer_github"
-            className="pl-6 hover:text-tan-200 transition-colors"
+            className="hover:text-tan-200 transition-colors"
           >
             GitHub
           </a>
+          <span className="h-3.5 w-px bg-tan-400/25" aria-hidden="true" />
           <a
             href="https://www.linkedin.com/in/ryanjrichards/"
             target="_blank"
             rel="noopener noreferrer"
             data-rum-action="footer_linkedin"
-            className="pl-6 hover:text-tan-200 transition-colors"
+            className="hover:text-tan-200 transition-colors"
           >
             LinkedIn
           </a>
+          <span className="h-3.5 w-px bg-tan-400/25" aria-hidden="true" />
           <a
             href="mailto:ryan@ryanjrichards.io"
             data-rum-action="footer_email"
-            className="pl-6 hover:text-tan-200 transition-colors"
+            className="hover:text-tan-200 transition-colors"
           >
             Email
           </a>
