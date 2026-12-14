@@ -76,7 +76,7 @@ export default function ResumePage() {
           {/* Name & Contact */}
           <div className="mb-6 pb-4 print:mb-2 print:pb-1 border-b border-tan-200 dark:border-tan-400/25 text-center">
             <h1 className="font-display text-3xl font-bold text-racing-900 dark:text-white mb-2 print:mb-1 tracking-tight">Ryan J. Richards</h1>
-            <div className="flex flex-col sm:flex-row sm:flex-wrap items-center justify-center gap-y-1 sm:gap-x-3 text-sm text-tan-800 dark:text-tan-200">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-center justify-center gap-y-1 sm:gap-x-3 text-[15px] print:text-sm text-tan-800 dark:text-tan-200">
               <span>Cleveland, Ohio</span>
               <span aria-hidden="true" className="hidden sm:inline text-tan-300 dark:text-tan-500">·</span>
               <a href="mailto:ryan@ryanjrichards.io" className="hover:text-racing-700 dark:hover:text-tan-300 transition-colors">ryan@ryanjrichards.io</a>
@@ -95,8 +95,8 @@ export default function ResumePage() {
           {/* Professional Summary */}
           <div className="mb-6 print:mb-2 print-section">
             <SectionHeader>Professional Summary</SectionHeader>
-            <p className="text-sm text-tan-900/85 dark:text-tan-100/90 leading-relaxed print:leading-snug">
-              Enterprise Account Executive at CoreStory with 8+ years driving revenue across code intelligence, observability, AI, and enterprise SaaS, backed by $8M+ in closed-won business. Technical roots spanning Applied Engineer to Senior Enterprise Sales Engineer compress deal cycles, earn CTO/VP Engineering credibility, and deliver 35% win-rate improvement. Recognized as Datadog&apos;s 2025 SE Overachiever of the Year and 2x SE of the Quarter; ranked #1 Solutions Architect at Appen. Proven track record sourcing and closing complex enterprise deals with consultative selling and MEDDIC fluency.
+            <p className="text-[15px] print:text-sm text-tan-900/85 dark:text-tan-100/90 leading-relaxed print:leading-snug">
+              Enterprise Account Executive at CoreStory with 8+ years driving revenue across code intelligence, observability, AI, and enterprise SaaS, backed by $8M+ in closed-won business. Technical roots spanning Applied Engineer to Senior Enterprise Sales Engineer compress deal cycles, earn CTO/VP Engineering credibility, and deliver 35% win-rate improvement. Recognized as Datadog&apos;s 2025 SE Overachiever of the Year and 2x SE of the Quarter; top-performing Solutions Architect at Appen ($4M annual pipeline). Proven track record sourcing and closing complex enterprise deals with consultative selling and MEDDIC fluency.
             </p>
           </div>
 
@@ -138,7 +138,7 @@ export default function ResumePage() {
                 title="Applied AI Solutions Architect (Pre-Sales)"
                 dates="Feb 2022 – Jul 2024"
                 bullets={[
-                  "Drove closed-won revenue across six-figure+ AI training and evaluation programs, owning the full sales cycle from prospecting through negotiation and close with leading model builders and Fortune 500 enterprises; ranked #1 Solutions Architect company-wide",
+                  "Drove closed-won revenue across six-figure+ AI training and evaluation programs, owning the full sales cycle from prospecting through negotiation and close with leading model builders and Fortune 500 enterprises; led the Solutions Architect team in closed-won revenue and customer meeting volume",
                   "Directed technical discovery and qualification to shape deal strategy, scope, and commercial approach, generating $4M in annual pipeline",
                   "Crafted tailored demos and solution narratives that differentiated Appen against competitors, increasing win rates by 35% on complex enterprise opportunities",
                   "Developed ROI models and business cases leveraged in executive negotiations, influencing pricing, SOW structure, and contract terms to protect margin and accelerate deal velocity",
@@ -202,18 +202,18 @@ export default function ResumePage() {
             <SectionHeader>Education</SectionHeader>
             <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1">
               <div>
-                <p className="text-sm font-bold text-racing-900 dark:text-white">University of Pittsburgh</p>
-                <p className="text-sm italic text-tan-900/85 dark:text-tan-100/90">
+                <p className="text-[15px] print:text-sm font-bold text-racing-900 dark:text-white">University of Pittsburgh</p>
+                <p className="text-[15px] print:text-sm italic text-tan-900/85 dark:text-tan-100/90">
                   Bachelor of Science in Information Science — Pittsburgh, Pennsylvania
                 </p>
-                <p className="text-sm text-tan-700 dark:text-tan-300">
+                <p className="text-[15px] print:text-sm text-tan-700 dark:text-tan-300">
                   Concentration: Networks and Security &nbsp;|&nbsp; Minor: Mandarin (Chinese)
                 </p>
-                <p className="text-sm italic text-tan-700 dark:text-tan-300">
+                <p className="text-[15px] print:text-sm italic text-tan-700 dark:text-tan-300">
                   Dean&apos;s List: Fall 2015, Spring 2017, Fall 2017, Spring 2018
                 </p>
               </div>
-              <p className="text-sm text-tan-700 dark:text-tan-300 whitespace-nowrap sm:text-right shrink-0">2014 – 2018</p>
+              <p className="text-sm print:text-xs text-tan-700 dark:text-tan-300 whitespace-nowrap sm:text-right shrink-0">2014 – 2018</p>
             </div>
           </div>
 
@@ -286,7 +286,7 @@ export default function ResumePage() {
                         href={cert.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-sm text-tan-900/85 dark:text-tan-100/90 hover:text-racing-700 dark:hover:text-tan-300 underline decoration-tan-400/60 underline-offset-2 hover:decoration-racing-700 dark:hover:decoration-tan-300 print:no-underline transition-colors"
+                        className="text-[15px] print:text-sm text-tan-900/85 dark:text-tan-100/90 hover:text-racing-700 dark:hover:text-tan-300 underline decoration-tan-400/60 underline-offset-2 hover:decoration-racing-700 dark:hover:decoration-tan-300 print:no-underline transition-colors"
                       >
                         <span>{cert.name}</span>
                         <span
@@ -297,7 +297,7 @@ export default function ResumePage() {
                         </span>
                       </a>
                     ) : (
-                      <span className="text-sm text-tan-900/85 dark:text-tan-100/90">{cert.name}</span>
+                      <span className="text-[15px] print:text-sm text-tan-900/85 dark:text-tan-100/90">{cert.name}</span>
                     )}
                   </div>
                   <span className="text-sm text-tan-700 dark:text-tan-300 whitespace-nowrap shrink-0">
@@ -311,7 +311,7 @@ export default function ResumePage() {
           {/* Core Competencies */}
           <div className="print-section">
             <SectionHeader>Core Competencies</SectionHeader>
-            <ul className="flex flex-wrap justify-center gap-1.5 text-xs sm:text-sm text-tan-800 dark:text-tan-200 print:gap-x-2 print:gap-y-0.5">
+            <ul className="flex flex-wrap justify-center gap-1.5 text-sm text-tan-800 dark:text-tan-200 print:gap-x-2 print:gap-y-0.5">
               {[
                 "Full-Cycle Sales",
                 "Pipeline Management",
@@ -352,7 +352,7 @@ export default function ResumePage() {
 function SectionHeader({ children }: { children: React.ReactNode }) {
   return (
     <div className="mb-3 print:mb-1 pb-1 print:pb-0.5 border-b border-tan-200 dark:border-tan-400/25">
-      <h2 className="text-xs font-bold tracking-widest text-racing-700 dark:text-tan-300 uppercase">{children}</h2>
+      <h2 className="text-sm print:text-xs font-bold tracking-widest text-racing-700 dark:text-tan-300 uppercase">{children}</h2>
     </div>
   );
 }
@@ -375,15 +375,15 @@ function Job({
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 mb-0.5">
         <div className="flex items-center gap-2">
           <BrandLogo name={company} size="sm" />
-          <h3 className="text-sm font-bold text-racing-900 dark:text-white">{company}</h3>
+          <h3 className="text-[15px] print:text-sm font-bold text-racing-900 dark:text-white">{company}</h3>
         </div>
-        <p className="text-xs text-tan-700 dark:text-tan-300 whitespace-nowrap shrink-0">{dates}</p>
+        <p className="text-sm print:text-xs text-tan-700 dark:text-tan-300 whitespace-nowrap shrink-0">{dates}</p>
       </div>
       <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 mb-2 print:mb-1">
-        <p className="text-sm italic text-tan-900/85 dark:text-tan-100/90">{title}</p>
-        <p className="text-xs text-tan-700 dark:text-tan-300 whitespace-nowrap shrink-0">{location}</p>
+        <p className="text-[15px] print:text-sm italic text-tan-900/85 dark:text-tan-100/90">{title}</p>
+        <p className="text-sm print:text-xs text-tan-700 dark:text-tan-300 whitespace-nowrap shrink-0">{location}</p>
       </div>
-      <ul className="space-y-1 print:space-y-0 text-sm text-tan-900/85 dark:text-tan-100/90">
+      <ul className="space-y-1 print:space-y-0 text-[15px] print:text-sm text-tan-900/85 dark:text-tan-100/90">
         {bullets.map((b, i) => (
           <li key={i} className="flex gap-2 leading-relaxed print:leading-snug">
             <span aria-hidden="true" className="text-tan-500 dark:text-tan-400 shrink-0">•</span>

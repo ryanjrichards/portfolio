@@ -187,7 +187,7 @@ export default function Contact() {
           <FadeIn>
             <div className="flex items-center gap-3 mb-4">
               <span className="h-px w-8 bg-tan-400/70" aria-hidden="true" />
-              <p className="text-[11px] font-semibold tracking-[0.22em] text-tan-300 uppercase">
+              <p className="text-xs font-semibold tracking-[0.22em] text-tan-300 uppercase">
                 08 / CONTACT
               </p>
             </div>
@@ -195,7 +195,7 @@ export default function Contact() {
               Let&apos;s{" "}
               <span className="text-tan-300">connect</span>
             </h2>
-            <p className="text-tan-100/80 leading-relaxed mb-8">
+            <p className="text-base sm:text-[17px] text-tan-100/80 leading-relaxed mb-8">
               If you lead an engineering organization and want to talk about how your teams and AI
               agents understand your codebase — or want to connect on enterprise sales and developer
               tools — reach out and I&apos;ll get back to you soon.
@@ -219,7 +219,7 @@ export default function Contact() {
                 <a
                   href="mailto:ryan@ryanjrichards.io"
                   data-rum-action="contact_email"
-                  className="text-sm hover:text-tan-300 transition-colors"
+                  className="text-base hover:text-tan-300 transition-colors"
                 >
                   ryan@ryanjrichards.io
                 </a>
@@ -245,7 +245,7 @@ export default function Contact() {
                     d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
                   />
                 </svg>
-                <span className="text-sm">Greater Cleveland, Ohio</span>
+                <span className="text-base">Greater Cleveland, Ohio</span>
               </div>
               {bookingUrl && (
                 <div className="pt-2">
@@ -254,7 +254,7 @@ export default function Contact() {
                     target="_blank"
                     rel="noopener noreferrer"
                     data-rum-action="contact_booking_click"
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded border border-tan-300/45 text-sm font-medium text-tan-100 hover:bg-tan-50 hover:text-racing-950 hover:border-tan-50 transition-colors"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded border border-tan-300/45 text-base font-medium text-tan-100 hover:bg-tan-50 hover:text-racing-950 hover:border-tan-50 transition-colors"
                   >
                     <span>Schedule a 15-Min Call</span>
                     <span aria-hidden="true">↗</span>
@@ -288,7 +288,7 @@ export default function Contact() {
                 className="hidden"
               />
               <div>
-                <label htmlFor="name" className="block text-sm font-medium text-tan-200 mb-1.5">
+                <label htmlFor="name" className="block text-[15px] font-medium text-tan-200 mb-1.5">
                   Name <span aria-hidden="true" className="text-tan-400">*</span>
                 </label>
                 <input
@@ -320,7 +320,7 @@ export default function Contact() {
                 </p>
               </div>
               <div>
-                <label htmlFor="email" className="block text-sm font-medium text-tan-200 mb-1.5">
+                <label htmlFor="email" className="block text-[15px] font-medium text-tan-200 mb-1.5">
                   Email <span aria-hidden="true" className="text-tan-400">*</span>
                 </label>
                 <input
@@ -356,7 +356,7 @@ export default function Contact() {
                 </p>
               </div>
               <div>
-                <label htmlFor="message" className="block text-sm font-medium text-tan-200 mb-1.5">
+                <label htmlFor="message" className="block text-[15px] font-medium text-tan-200 mb-1.5">
                   Message <span aria-hidden="true" className="text-tan-400">*</span>
                 </label>
                 <textarea
@@ -392,7 +392,7 @@ export default function Contact() {
               <button
                 type="submit"
                 disabled={status === "sending" || status === "sent"}
-                className="w-full px-6 py-3 bg-tan-400 text-racing-950 font-semibold rounded hover:bg-tan-300 hover:-translate-y-0.5 disabled:hover:translate-y-0 disabled:opacity-60 disabled:cursor-not-allowed transition-[transform,background-color,opacity,box-shadow] shadow-lg shadow-black/20 text-sm cursor-pointer"
+                className="w-full px-6 py-3 bg-tan-400 text-racing-950 font-semibold rounded hover:bg-tan-300 hover:-translate-y-0.5 disabled:hover:translate-y-0 disabled:opacity-60 disabled:cursor-not-allowed transition-[transform,background-color,opacity,box-shadow] shadow-lg shadow-black/20 text-base cursor-pointer"
               >
                 {status === "sending"
                   ? "Sending..."

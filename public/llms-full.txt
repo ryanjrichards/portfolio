@@ -1,6 +1,6 @@
 # Ryan J. Richards — Full Profile & Resume
 
-> Enterprise Account Executive at CoreStory based in Greater Cleveland, Ohio. Technical depth for CTOs; commercial rigor for Fortune 1000 deals. Turning enterprise codebase complexity into continuous developer and AI agent context via Model Context Protocol (MCP).
+> Enterprise Account Executive at CoreStory based in Greater Cleveland, Ohio. Technical depth for CTOs; commercial rigor for complex enterprise deals. Turning enterprise codebase complexity into continuous developer and AI agent context via Model Context Protocol (MCP).
 
 ## Identity & Executive Summary
 
@@ -18,7 +18,7 @@
 - **Hugging Face:** https://huggingface.co/ryanjrich
 - **Languages:** English (Native), Mandarin Chinese (Minor / Limited Working Proficiency)
 
-Enterprise Account Executive at CoreStory with 8+ years driving revenue across code intelligence, observability, AI, and enterprise SaaS, backed by $8M+ in closed-won business. Technical roots spanning Applied Engineer to Senior Enterprise Sales Engineer compress deal cycles, earn CTO/VP Engineering credibility, and deliver 35% win-rate improvement. Recognized as Datadog's 2025 SE Overachiever of the Year and 2x SE of the Quarter; ranked #1 Solutions Architect at Appen. Proven track record sourcing and closing complex enterprise deals with consultative selling and MEDDIC / MEDDPICC fluency.
+Enterprise Account Executive at CoreStory with 8+ years driving revenue across code intelligence, observability, AI, and enterprise SaaS, backed by $8M+ in closed-won business. Technical roots spanning Applied Engineer to Senior Enterprise Sales Engineer compress deal cycles, earn CTO/VP Engineering credibility, and deliver 35% win-rate improvement. Recognized as Datadog's 2025 SE Overachiever of the Year and 2x SE of the Quarter; top-performing Solutions Architect at Appen ($4M annual pipeline). Proven track record sourcing and closing complex enterprise deals with consultative selling and MEDDIC / MEDDPICC fluency.
 
 ## CoreStory · The Context Benchmark
 
@@ -47,7 +47,7 @@ Enterprise Account Executive at CoreStory with 8+ years driving revenue across c
 
 ### Appen — Applied AI Solutions Architect (Pre-Sales)
 **Feb 2022 – Jul 2024 · Cleveland, Ohio**
-- Drove closed-won revenue across six-figure+ AI training and evaluation programs, owning the full sales cycle from prospecting through negotiation and close with leading model builders and Fortune 500 enterprises; ranked **#1 Solutions Architect company-wide**.
+- Drove closed-won revenue across six-figure+ AI training and evaluation programs, owning the full sales cycle from prospecting through negotiation and close with leading model builders and Fortune 500 enterprises; **led the Solutions Architect team in closed-won revenue and customer meeting volume**.
 - Directed technical discovery and qualification to shape deal strategy, scope, and commercial approach, generating $4M in annual pipeline.
 - Crafted tailored demos and solution narratives that differentiated Appen against competitors, increasing win rates by 35% on complex enterprise opportunities.
 - Developed ROI models and business cases leveraged in executive negotiations, influencing pricing, SOW structure, and contract terms to protect margin and accelerate deal velocity.

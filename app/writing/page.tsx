@@ -6,7 +6,7 @@ import { formatPostDate, getAllPosts } from "../lib/writing";
 export const metadata: Metadata = {
   title: "Writing",
   description:
-    "Essays and field notes by Ryan J. Richards on enterprise code intelligence, Model Context Protocol (MCP), Fortune 1000 technical discovery, and production web engineering.",
+    "Essays and field notes by Ryan J. Richards on enterprise code intelligence, Model Context Protocol (MCP), enterprise technical discovery, and production web engineering.",
   alternates: {
     canonical: "/writing",
     types: {
@@ -98,7 +98,7 @@ export default function WritingIndexPage() {
         <div className="max-w-4xl mx-auto px-6 py-3 flex items-center justify-between gap-4">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-sm font-medium text-tan-800 dark:text-tan-200 hover:text-racing-900 dark:hover:text-white transition-colors"
+            className="inline-flex items-center gap-2 text-[15px] font-medium text-tan-800 dark:text-tan-200 hover:text-racing-900 dark:hover:text-white transition-colors"
           >
             <svg
               className="w-4 h-4"
@@ -139,7 +139,7 @@ export default function WritingIndexPage() {
           <div className="mb-12">
             <div className="flex items-center gap-3 mb-4">
               <span className="h-px w-8 bg-tan-400 dark:bg-tan-400/70" aria-hidden="true" />
-              <p className="text-[11px] font-semibold tracking-[0.22em] uppercase text-tan-600 dark:text-tan-300">
+              <p className="text-xs font-semibold tracking-[0.22em] uppercase text-tan-600 dark:text-tan-300">
                 WRITING &amp; FIELD NOTES
               </p>
             </div>
@@ -161,7 +161,7 @@ export default function WritingIndexPage() {
                 key={post.slug}
                 className="rounded-2xl border border-tan-200/90 dark:border-tan-400/20 bg-tan-50/50 dark:bg-racing-900/65 p-6 sm:p-8 hover:border-tan-400/80 transition-colors"
               >
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-tan-700 dark:text-tan-300 mb-3">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm text-tan-700 dark:text-tan-300 mb-3">
                   <time dateTime={post.publishedAt} className="font-medium tabular-nums">
                     {formatPostDate(post.publishedAt)}
                   </time>
@@ -176,7 +176,7 @@ export default function WritingIndexPage() {
                     {post.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.1em] rounded-sm bg-white/80 dark:bg-racing-950/70 border border-tan-200/80 dark:border-tan-400/25 text-racing-800 dark:text-tan-200"
+                        className="px-2 py-0.5 text-xs font-semibold uppercase tracking-[0.08em] rounded-sm bg-white/80 dark:bg-racing-950/70 border border-tan-200/80 dark:border-tan-400/25 text-racing-800 dark:text-tan-200"
                       >
                         {tag}
                       </span>
@@ -193,11 +193,11 @@ export default function WritingIndexPage() {
                   </Link>
                 </h2>
 
-                <p className="text-sm sm:text-[15px] text-tan-900/80 dark:text-tan-100/80 leading-relaxed mb-5">
+                <p className="text-[15px] sm:text-base text-tan-900/80 dark:text-tan-100/80 leading-relaxed mb-5">
                   {post.description}
                 </p>
 
-                <div className="pt-4 border-t border-tan-200/80 dark:border-tan-400/15 flex flex-wrap items-center justify-between gap-4 text-sm font-medium">
+                <div className="pt-4 border-t border-tan-200/80 dark:border-tan-400/15 flex flex-wrap items-center justify-between gap-4 text-[15px] font-medium">
                   <Link
                     href={`/writing/${post.slug}`}
                     className="group inline-flex items-center gap-1.5 text-racing-700 dark:text-tan-300 hover:text-racing-900 dark:hover:text-white transition-colors"
@@ -212,7 +212,7 @@ export default function WritingIndexPage() {
                   </Link>
                   <a
                     href={`/writing/${post.slug}/md`}
-                    className="text-xs font-mono text-tan-700/85 dark:text-tan-300/80 hover:text-racing-900 dark:hover:text-white transition-colors"
+                    className="text-sm font-mono text-tan-700/85 dark:text-tan-300/80 hover:text-racing-900 dark:hover:text-white transition-colors"
                   >
                     Markdown ↗
                   </a>

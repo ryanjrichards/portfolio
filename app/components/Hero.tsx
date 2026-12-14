@@ -5,7 +5,7 @@ import { getBookingUrl } from "../lib/booking";
 const heroMetrics = [
   { value: "8+", label: "Years in Enterprise Tech" },
   { value: "$8M+", label: "Closed/Won Enterprise Business" },
-  { value: "2025", label: "Datadog SE Overachiever" },
+  { value: "30+", label: "Enterprise Accounts" },
   { value: "9", label: "Cloud, AI & Tech Certs" },
 ];
 
@@ -38,10 +38,10 @@ export default function Hero() {
           {/* Editorial Copy */}
           <div className="md:col-span-7">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-6">
-              <p className="text-[11px] font-semibold tracking-[0.22em] text-tan-300 uppercase">
+              <p className="text-xs font-semibold tracking-[0.22em] text-tan-300 uppercase">
                 Enterprise Account Executive · Greater Cleveland, Ohio
               </p>
-              <span className="inline-flex items-center gap-2.5 px-3.5 py-1 bg-racing-900/80 border border-tan-400/35 text-tan-200 text-xs font-medium tracking-wide rounded-full">
+              <span className="inline-flex items-center gap-2.5 px-3.5 py-1 bg-racing-900/80 border border-tan-400/35 text-tan-200 text-sm font-medium tracking-wide rounded-full">
                 <span className="w-2 h-2 rounded-full bg-tan-400 ring-4 ring-tan-400/20" aria-hidden="true" />
                 Currently @ CoreStory
               </span>
@@ -54,12 +54,12 @@ export default function Hero() {
             <p className="font-display text-2xl sm:text-[1.75rem] leading-[1.25] text-tan-100/95 mb-6 animate-hero-rise delay-100">
               Technical depth for CTOs.{" "}
               <span className="text-tan-300">
-                Commercial rigor for Fortune 1000 deals.
+                Commercial rigor for complex enterprise deals.
               </span>
             </p>
 
-            <p className="text-base sm:text-lg text-tan-100/80 max-w-xl mb-10 leading-relaxed animate-hero-rise delay-200">
-              Partnering with CTOs and VPs of Engineering at Fortune 1000 enterprises to turn
+            <p className="text-lg sm:text-xl text-tan-100/80 max-w-xl mb-10 leading-relaxed animate-hero-rise delay-200">
+              Partnering with CTOs and VPs of Engineering across growing and Fortune 2000 enterprises to turn
               complex codebases into continuous developer and AI agent context.
             </p>
 
@@ -67,14 +67,14 @@ export default function Hero() {
               <a
                 href="#experience"
                 data-rum-action="hero_cta_experience"
-                className="w-full sm:w-auto text-center px-7 py-3.5 rounded bg-tan-400 text-racing-950 font-semibold text-sm tracking-wide hover:bg-tan-300 hover:-translate-y-0.5 transition-[transform,background-color,color,border-color,box-shadow] shadow-lg shadow-black/20"
+                className="w-full sm:w-auto text-center px-7 py-3.5 rounded bg-tan-400 text-racing-950 font-semibold text-base tracking-wide hover:bg-tan-300 hover:-translate-y-0.5 transition-[transform,background-color,color,border-color,box-shadow] shadow-lg shadow-black/20"
               >
                 View My Experience
               </a>
               <a
                 href="#contact"
                 data-rum-action="hero_cta_contact"
-                className="w-full sm:w-auto text-center px-7 py-3.5 rounded border border-tan-200/45 text-tan-50 font-medium text-sm tracking-wide hover:bg-tan-50 hover:text-racing-950 hover:border-tan-50 hover:-translate-y-0.5 transition-[transform,background-color,color,border-color,box-shadow]"
+                className="w-full sm:w-auto text-center px-7 py-3.5 rounded border border-tan-200/45 text-tan-50 font-medium text-base tracking-wide hover:bg-tan-50 hover:text-racing-950 hover:border-tan-50 hover:-translate-y-0.5 transition-[transform,background-color,color,border-color,box-shadow]"
               >
                 Get In Touch
               </a>
@@ -120,21 +120,21 @@ export default function Hero() {
               <Link
                 href="/resume"
                 data-rum-action="hero_resume"
-                className="inline-flex items-center py-2.5 -my-2.5 px-1 text-xs font-semibold tracking-[0.14em] uppercase text-tan-300 hover:text-white transition-colors"
+                className="inline-flex items-center py-2.5 -my-2.5 px-1 text-sm font-semibold tracking-[0.14em] uppercase text-tan-300 hover:text-white transition-colors"
               >
                 Resume ↗
               </Link>
               <Link
                 href="/writing"
                 data-rum-action="hero_writing"
-                className="inline-flex items-center py-2.5 -my-2.5 px-1 text-xs font-semibold tracking-[0.14em] uppercase text-tan-200/85 hover:text-white transition-colors"
+                className="inline-flex items-center py-2.5 -my-2.5 px-1 text-sm font-semibold tracking-[0.14em] uppercase text-tan-200/85 hover:text-white transition-colors"
               >
                 Writing ↗
               </Link>
               <Link
                 href="/architecture"
                 data-rum-action="hero_architecture"
-                className="inline-flex items-center py-2.5 -my-2.5 px-1 text-xs font-semibold tracking-[0.14em] uppercase text-tan-200/85 hover:text-white transition-colors"
+                className="inline-flex items-center py-2.5 -my-2.5 px-1 text-sm font-semibold tracking-[0.14em] uppercase text-tan-200/85 hover:text-white transition-colors"
               >
                 Architecture ↗
               </Link>
@@ -144,7 +144,7 @@ export default function Hero() {
                   target="_blank"
                   rel="noopener noreferrer"
                   data-rum-action="hero_booking_click"
-                  className="inline-flex items-center py-2.5 -my-2.5 px-1 text-xs font-semibold tracking-[0.14em] uppercase text-tan-300 hover:text-white transition-colors"
+                  className="inline-flex items-center py-2.5 -my-2.5 px-1 text-sm font-semibold tracking-[0.14em] uppercase text-tan-300 hover:text-white transition-colors"
                 >
                   Book a Call ↗
                 </a>
@@ -174,16 +174,6 @@ export default function Hero() {
                   fetchPriority="high"
                 />
               </div>
-
-              {/* Architectural credential plate */}
-              <div className="hidden sm:block absolute -bottom-4 -left-5 bg-racing-950/90 backdrop-blur-md border border-tan-400/40 rounded-lg px-3.5 py-2.5 shadow-xl shadow-black/40">
-                <p className="text-[10px] font-semibold tracking-[0.18em] uppercase text-tan-300">
-                  Eng → SE → Enterprise AE
-                </p>
-                <p className="font-display text-xs font-medium text-tan-100 mt-0.5">
-                  2025 Datadog SE Overachiever
-                </p>
-              </div>
             </div>
           </div>
         </div>
@@ -202,7 +192,7 @@ export default function Hero() {
                   idx % 2 === 1 ? "border-l border-tan-400/20 pl-4 sm:pl-6 lg:border-l-0" : "pl-0"
                 } ${idx === 0 ? "lg:pl-0" : ""} ${idx === heroMetrics.length - 1 ? "lg:pr-0" : ""}`}
               >
-                <dt className="mt-1 text-xs sm:text-sm text-tan-100/80 tracking-wide">
+                <dt className="mt-1 text-sm sm:text-[15px] text-tan-100/80 tracking-wide">
                   {metric.label}
                 </dt>
                 <dd className="font-display text-3xl sm:text-4xl font-semibold text-tan-300 tracking-tight">

@@ -38,7 +38,7 @@ export async function GET() {
     "  <channel>",
     "    <title>Ryan J. Richards — Writing &amp; Field Notes</title>",
     "    <link>https://ryanjrichards.io/writing</link>",
-    "    <description>Essays and field notes on enterprise code intelligence, Model Context Protocol (MCP), Fortune 1000 technical discovery, and production web engineering.</description>",
+    "    <description>Essays and field notes on enterprise code intelligence, Model Context Protocol (MCP), enterprise technical discovery, and production web engineering.</description>",
     "    <language>en-us</language>",
     `    <lastBuildDate>${escapeXml(lastBuildDate)}</lastBuildDate>`,
     '    <atom:link href="https://ryanjrichards.io/feed.xml" rel="self" type="application/rss+xml" />',

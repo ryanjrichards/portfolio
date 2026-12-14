@@ -125,7 +125,7 @@ export default function Skills() {
           <div className="mb-14">
             <div className="flex items-center gap-3 mb-4">
               <span className="h-px w-8 bg-tan-400 dark:bg-tan-400/70" aria-hidden="true" />
-              <p className="text-[11px] font-semibold tracking-[0.22em] uppercase text-tan-600 dark:text-tan-300">
+              <p className="text-xs font-semibold tracking-[0.22em] uppercase text-tan-600 dark:text-tan-300">
                 03 / EXPERTISE
               </p>
             </div>
@@ -154,10 +154,10 @@ export default function Skills() {
                   </span>
                 </div>
 
-                <h3 className="text-xs font-semibold text-racing-900 dark:text-tan-100 uppercase tracking-[0.18em] mb-2">
+                <h3 className="text-sm font-semibold text-racing-900 dark:text-tan-100 uppercase tracking-[0.16em] mb-2">
                   {group.category}
                 </h3>
-                <p className="text-[13px] text-tan-800/80 dark:text-tan-200/75 leading-relaxed mb-6">
+                <p className="text-[15px] text-tan-800/85 dark:text-tan-200/80 leading-relaxed mb-6">
                   {group.subtitle}
                 </p>
 
@@ -167,7 +167,7 @@ export default function Skills() {
                   {group.skills.map((skill) => (
                     <span
                       key={skill}
-                      className="inline-flex items-center gap-2 text-[13px] px-3 py-1.5 border border-tan-200/90 dark:border-tan-400/25 text-racing-900 dark:text-tan-100 rounded-sm font-medium bg-white/80 dark:bg-racing-900/60 hover:bg-racing-900 hover:text-tan-50 hover:border-racing-900 dark:hover:bg-tan-400 dark:hover:text-racing-950 dark:hover:border-tan-400 transition-colors"
+                      className="inline-flex items-center gap-2 text-sm px-3 py-1.5 border border-tan-200/90 dark:border-tan-400/25 text-racing-900 dark:text-tan-100 rounded-sm font-medium bg-white/80 dark:bg-racing-900/60 hover:bg-racing-900 hover:text-tan-50 hover:border-racing-900 dark:hover:bg-tan-400 dark:hover:text-racing-950 dark:hover:border-tan-400 transition-colors"
                     >
                       <span
                         className="w-1 h-1 rounded-full bg-tan-400 shrink-0"

@@ -25,7 +25,7 @@ const experiences: ExperienceItem[] = [
     accent: "bg-racing-700 dark:bg-tan-300",
     highlight: "Current Role",
     isCurrent: true,
-    stat: { value: "Fortune 1000", label: "Full-Cycle Enterprise AE" },
+    stat: { value: "Full-Cycle", label: "Enterprise Account Executive" },
     bullets: [
       {
         key: "corestory-ctos",
@@ -111,7 +111,7 @@ const experiences: ExperienceItem[] = [
     period: "Feb 2022 – Jul 2024",
     location: "Cleveland, Ohio",
     accent: "bg-racing-600 dark:bg-racing-400",
-    highlight: "#1 Solutions Architect",
+    highlight: "Top-Performing SA · $4M Pipeline",
     stat: { value: "+35%", label: "Enterprise Win-Rate Lift" },
     bullets: [
       {
@@ -119,8 +119,11 @@ const experiences: ExperienceItem[] = [
         content: (
           <>
             Drove closed-won revenue across six-figure+ AI training and evaluation programs, owning
-            the full sales cycle from prospecting through close; ranked{" "}
-            <strong className={strongClass}>#1 Solutions Architect company-wide</strong>.
+            the full sales cycle from prospecting through close;{" "}
+            <strong className={strongClass}>
+              led the Solutions Architect team in closed-won revenue and customer engagement
+            </strong>
+            .
           </>
         ),
       },
@@ -239,7 +242,7 @@ export default function Experience() {
           <div className="mb-14">
             <div className="flex items-center gap-3 mb-4">
               <span className="h-px w-8 bg-tan-400 dark:bg-tan-400/70" aria-hidden="true" />
-              <p className="text-[11px] font-semibold tracking-[0.22em] uppercase text-tan-600 dark:text-tan-300">
+              <p className="text-xs font-semibold tracking-[0.22em] uppercase text-tan-600 dark:text-tan-300">
                 02 / EXPERIENCE
               </p>
             </div>
@@ -285,13 +288,13 @@ export default function Experience() {
                   <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-5 pb-6 border-b border-tan-200/80 dark:border-tan-400/15">
                     <div>
                       <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-x-3 gap-y-0.5">
-                        <p className="text-xs font-semibold tracking-[0.14em] uppercase text-tan-700 dark:text-tan-300/90 tabular-nums">
+                        <p className="text-sm font-semibold tracking-[0.12em] uppercase text-tan-700 dark:text-tan-300/90 tabular-nums">
                           {exp.period}
                         </p>
                         <span className="hidden sm:inline text-tan-300 dark:text-tan-500/60" aria-hidden="true">
                           ·
                         </span>
-                        <p className="text-xs text-tan-700/80 dark:text-tan-200/70">
+                        <p className="text-sm text-tan-700/85 dark:text-tan-200/75">
                           {exp.location}
                         </p>
                       </div>
@@ -302,7 +305,7 @@ export default function Experience() {
                           {exp.company}
                         </h3>
                         {exp.highlight && (
-                          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[11px] font-medium tracking-wide text-racing-800 dark:text-tan-200 border border-tan-300/80 dark:border-tan-400/30 rounded-sm bg-tan-50/70 dark:bg-racing-950/60">
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-medium tracking-wide text-racing-800 dark:text-tan-200 border border-tan-300/80 dark:border-tan-400/30 rounded-sm bg-tan-50/70 dark:bg-racing-950/60">
                             <span
                               className="w-1 h-1 rounded-full bg-tan-500 dark:bg-tan-300"
                               aria-hidden="true"
@@ -312,7 +315,7 @@ export default function Experience() {
                         )}
                       </div>
 
-                      <h4 className="mt-2 text-base sm:text-[17px] font-semibold text-racing-900/90 dark:text-tan-100 leading-snug">
+                      <h4 className="mt-2 text-base sm:text-lg font-semibold text-racing-900/90 dark:text-tan-100 leading-snug">
                         {exp.role}
                       </h4>
                     </div>
@@ -322,7 +325,7 @@ export default function Experience() {
                       <p className="font-display text-2xl sm:text-[1.75rem] font-semibold tracking-tight text-racing-800 dark:text-tan-300 leading-none tabular-nums">
                         {exp.stat.value}
                       </p>
-                      <p className="mt-1.5 text-[10px] font-semibold tracking-[0.14em] uppercase text-tan-700 dark:text-tan-200/80">
+                      <p className="mt-1.5 text-xs font-semibold tracking-[0.14em] uppercase text-tan-700 dark:text-tan-200/80">
                         {exp.stat.label}
                       </p>
                     </div>
@@ -333,7 +336,7 @@ export default function Experience() {
                     {exp.bullets.map((bullet) => (
                       <li
                         key={bullet.key}
-                        className="flex gap-3 text-sm text-tan-900/85 dark:text-tan-100/85 leading-relaxed"
+                        className="flex gap-3 text-[15px] sm:text-base text-tan-900/85 dark:text-tan-100/85 leading-relaxed"
                       >
                         <span
                           className="w-2.5 h-px bg-tan-500 dark:bg-tan-400 shrink-0 mt-2.5"

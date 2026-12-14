@@ -162,7 +162,7 @@ const posts: WritingPost[] = [
       {
         heading: "Why enterprise POVs drag out (and how I scope them)",
         paragraphs: [
-          "Working across 30+ Fortune 1000 accounts at Datadog and six- and seven-figure deals at Appen and Thentia, I noticed stalled trials almost always broke in week one. Giving a team sandbox credentials for 30 days to poke around leads to endless tinkering on edge cases while executive sponsorship cools off.",
+          "Working across 30+ enterprise accounts at Datadog and six- and seven-figure deals at Appen and Thentia, I noticed stalled trials almost always broke in week one. Giving a team sandbox credentials for 30 days to poke around leads to endless tinkering on edge cases while executive sponsorship cools off.",
           "If a proof-of-value is going to convert into a real deployment, everyone has to agree on what 'done' looks like before connecting a single repo. The difference between a drifting pilot and a clean one comes down to five basics:",
         ],
         bullets: [
