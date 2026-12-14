@@ -68,7 +68,7 @@ export default function Faq() {
           <div className="mb-12">
             <div className="flex items-center gap-3 mb-4">
               <span className="h-px w-8 bg-tan-400 dark:bg-tan-400/70" aria-hidden="true" />
-              <p className="text-[11px] font-semibold tracking-[0.22em] uppercase text-tan-600 dark:text-tan-300">
+              <p className="text-xs font-semibold tracking-[0.22em] uppercase text-tan-600 dark:text-tan-300">
                 07 / FAQ
               </p>
             </div>
@@ -104,7 +104,7 @@ export default function Faq() {
                     />
                   </svg>
                 </summary>
-                <div className="px-6 pb-5 pt-1 text-sm sm:text-[15px] text-tan-900/85 dark:text-tan-100/85 leading-relaxed border-t border-tan-200/60 dark:border-tan-400/15">
+                <div className="px-6 pb-5 pt-1 text-[15px] sm:text-base text-tan-900/85 dark:text-tan-100/85 leading-relaxed border-t border-tan-200/60 dark:border-tan-400/15">
                   <p>{item.answerText}</p>
                   {item.hasArchitectureLink && (
                     <p className="mt-3">

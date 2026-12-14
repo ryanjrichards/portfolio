@@ -149,7 +149,6 @@ const jsonLd = {
       award: [
         "2025 Datadog SE Overachiever of the Year",
         "2x Datadog SE of the Quarter (2026 Q1, 2026 Q3)",
-        "#1 Solutions Architect Company-Wide at Appen",
       ],
       hasCredential: [
         {
@@ -235,7 +234,7 @@ export default function RootLayout({
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var s=localStorage.getItem('color-scheme')||localStorage.getItem('theme');if(s==='light'||s==='dark'){var ms=document.querySelectorAll('meta[name="color-scheme"]');ms.forEach(function(m,i){if(i===0){m.content=s;}else{m.remove();}});}}catch(e){}})();`,
+            __html: `(function(){try{var s=localStorage.getItem('color-scheme')||localStorage.getItem('theme');if(s==='light'||s==='dark'){var ms=document.querySelectorAll('meta[name="color-scheme"]');ms.forEach(function(m){m.content=s;});}}catch(e){}})();`,
           }}
         />
       </head>

@@ -70,7 +70,7 @@ export default function Featured() {
           <div className="mb-14">
             <div className="flex items-center gap-3 mb-4">
               <span className="h-px w-8 bg-tan-400/70" aria-hidden="true" />
-              <p className="text-[11px] font-semibold tracking-[0.22em] uppercase text-tan-300">
+              <p className="text-xs font-semibold tracking-[0.22em] uppercase text-tan-300">
                 05 / INSIGHTS
               </p>
             </div>
@@ -147,7 +147,7 @@ export default function Featured() {
                           <path d="M8 5.14v14l11-7-11-7z" />
                         </svg>
                       </button>
-                      <span className="px-3 py-1 rounded-full bg-racing-950/85 border border-tan-400/35 text-[11px] font-semibold tracking-[0.16em] uppercase text-tan-200">
+                      <span className="px-3 py-1 rounded-full bg-racing-950/85 border border-tan-400/35 text-xs font-semibold tracking-[0.16em] uppercase text-tan-200">
                         Play Demo
                       </span>
                     </div>
@@ -157,7 +157,7 @@ export default function Featured() {
 
               <div className="p-6 sm:p-8 flex flex-col flex-1">
                 <div className="flex items-center justify-between gap-3 mb-4">
-                  <span className="text-[11px] font-semibold tracking-[0.16em] uppercase text-tan-300">
+                  <span className="text-xs font-semibold tracking-[0.16em] uppercase text-tan-300">
                     Video · YouTube
                   </span>
                   <span className="font-display italic text-sm text-tan-300/75 tabular-nums">
@@ -169,12 +169,12 @@ export default function Featured() {
                   CoreStory Platform Overview &amp; Demo
                 </h3>
 
-                <p className="text-sm text-tan-100/80 leading-relaxed flex-1 mb-6">
+                <p className="text-[15px] text-tan-100/80 leading-relaxed flex-1 mb-6">
                   A walkthrough of how CoreStory maps enterprise codebases into a persistent
                   knowledge graph for engineering teams and AI agents.
                 </p>
 
-                <div className="pt-4 border-t border-tan-400/20 flex flex-wrap items-center justify-between gap-4 text-sm font-medium">
+                <div className="pt-4 border-t border-tan-400/20 flex flex-wrap items-center justify-between gap-4 text-[15px] font-medium">
                   {!playing ? (
                     <button
                       type="button"
@@ -231,7 +231,7 @@ export default function Featured() {
                           />
                         </svg>
                       </span>
-                      <span className="text-[11px] font-semibold tracking-[0.16em] uppercase text-tan-300">
+                      <span className="text-xs font-semibold tracking-[0.16em] uppercase text-tan-300">
                         {item.type}
                       </span>
                     </div>
@@ -244,11 +244,11 @@ export default function Featured() {
                     {item.title}
                   </h3>
 
-                  <p className="text-sm text-tan-100/80 leading-relaxed flex-1 mb-6">
+                  <p className="text-[15px] text-tan-100/80 leading-relaxed flex-1 mb-6">
                     {item.summary}
                   </p>
 
-                  <div className="pt-4 border-t border-tan-400/20 flex items-center justify-between text-sm font-medium text-tan-300 group-hover:text-white transition-colors">
+                  <div className="pt-4 border-t border-tan-400/20 flex items-center justify-between text-[15px] font-medium text-tan-300 group-hover:text-white transition-colors">
                     <span>{item.cta}</span>
                     <span
                       className="inline-block transition-transform duration-200 group-hover:translate-x-1"
@@ -268,7 +268,7 @@ export default function Featured() {
           <div className="mt-14 pt-10 border-t border-tan-400/20">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
               <div>
-                <p className="text-[11px] font-semibold tracking-[0.2em] uppercase text-tan-300 mb-2">
+                <p className="text-xs font-semibold tracking-[0.2em] uppercase text-tan-300 mb-2">
                   ORIGINAL WRITING &amp; FIELD NOTES
                 </p>
                 <h3 className="font-display text-2xl font-semibold text-white">
@@ -278,7 +278,7 @@ export default function Featured() {
               </div>
               <Link
                 href="/writing"
-                className="group inline-flex items-center gap-1.5 text-sm font-medium text-tan-300 hover:text-white transition-colors shrink-0"
+                className="group inline-flex items-center gap-1.5 text-[15px] font-medium text-tan-300 hover:text-white transition-colors shrink-0"
               >
                 <span>Browse all writing &amp; RSS</span>
                 <span
@@ -297,16 +297,16 @@ export default function Featured() {
                   href={`/writing/${post.slug}`}
                   className="group rounded-xl border border-tan-400/25 bg-racing-900/60 p-5 flex flex-col hover:border-tan-300/75 hover:-translate-y-0.5 hover:bg-racing-900/85 transition-[transform,border-color,background-color]"
                 >
-                  <p className="text-[11px] font-medium text-tan-300/85 mb-2 tabular-nums">
+                  <p className="text-xs font-medium text-tan-300/85 mb-2 tabular-nums">
                     {formatPostDate(post.publishedAt)} · {post.readingTime}
                   </p>
                   <h4 className="font-display text-lg font-semibold text-white leading-snug mb-2 group-hover:text-tan-300 transition-colors">
                     {post.title}
                   </h4>
-                  <p className="text-xs text-tan-100/75 leading-relaxed flex-1 mb-4">
+                  <p className="text-sm text-tan-100/75 leading-relaxed flex-1 mb-4">
                     {post.subtitle}
                   </p>
-                  <span className="text-xs font-medium text-tan-300 group-hover:text-white transition-colors">
+                  <span className="text-sm font-medium text-tan-300 group-hover:text-white transition-colors">
                     Read article →
                   </span>
                 </Link>

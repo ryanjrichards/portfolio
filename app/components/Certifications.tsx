@@ -54,7 +54,7 @@ export default function Certifications() {
             <div>
               <div className="flex items-center gap-3 mb-4">
                 <span className="h-px w-8 bg-tan-400 dark:bg-tan-400/70" aria-hidden="true" />
-                <p className="text-[11px] font-semibold tracking-[0.22em] uppercase text-tan-600 dark:text-tan-300">
+                <p className="text-xs font-semibold tracking-[0.22em] uppercase text-tan-600 dark:text-tan-300">
                   04 / CREDENTIALS
                 </p>
               </div>
@@ -79,7 +79,7 @@ export default function Certifications() {
                     type="button"
                     aria-pressed={isSelected}
                     onClick={() => setActiveDomain(domain.label)}
-                    className={`inline-flex items-center gap-2 px-3.5 py-2.5 min-h-10 rounded-lg text-xs font-semibold tracking-wide border transition-colors cursor-pointer ${
+                    className={`inline-flex items-center gap-2 px-3.5 py-2.5 min-h-10 rounded-lg text-sm font-semibold tracking-wide border transition-colors cursor-pointer ${
                       isSelected
                         ? "bg-racing-900 text-tan-50 border-racing-900 border-b-2 border-b-tan-400 dark:bg-tan-400 dark:text-racing-950 dark:border-tan-400 dark:border-b-racing-950 shadow-xs"
                         : "bg-white/80 text-racing-900/80 border-tan-200 hover:border-tan-400 dark:bg-racing-900/60 dark:text-tan-200/80 dark:border-tan-400/20 dark:hover:border-tan-300/60"
@@ -93,7 +93,7 @@ export default function Certifications() {
                     )}
                     <span>{domain.label}</span>
                     <span
-                      className={`tabular-nums text-[11px] ${
+                      className={`tabular-nums text-xs ${
                         isSelected
                           ? "text-tan-300 dark:text-racing-900/80"
                           : "text-tan-600 dark:text-tan-300/70"
@@ -119,7 +119,7 @@ export default function Certifications() {
                   <div className="flex items-center gap-2.5">
                     <BrandLogo name={cert.issuer} size="md" />
                     <span
-                      className={`text-[10px] font-semibold uppercase tracking-[0.1em] px-2 py-0.5 rounded-sm ${
+                      className={`text-xs font-semibold uppercase tracking-[0.08em] px-2 py-0.5 rounded-sm ${
                         issuerColors[cert.issuer] ??
                         "bg-tan-100 text-tan-800 dark:bg-racing-800 dark:text-tan-200"
                       }`}
@@ -128,16 +128,16 @@ export default function Certifications() {
                     </span>
                   </div>
 
-                  <span className="text-[11px] font-medium text-tan-700/80 dark:text-tan-300/75 whitespace-nowrap tabular-nums">
+                  <span className="text-xs font-medium text-tan-700/80 dark:text-tan-300/75 whitespace-nowrap tabular-nums">
                     {cert.issued}
                   </span>
                 </div>
 
-                <h3 className="text-sm font-semibold text-racing-900 dark:text-white leading-snug">
+                <h3 className="text-[15px] sm:text-base font-semibold text-racing-900 dark:text-white leading-snug">
                   {cert.name}
                 </h3>
 
-                <div className="pt-3 border-t border-tan-200/70 dark:border-tan-400/15 flex items-center justify-between text-[11px] text-tan-700/80 dark:text-tan-300/75">
+                <div className="pt-3 border-t border-tan-200/70 dark:border-tan-400/15 flex items-center justify-between text-xs text-tan-700/85 dark:text-tan-300/80">
                   <span className="uppercase tracking-[0.14em] font-medium">{cert.domain}</span>
                   {cert.credentialUrl ? (
                     <a

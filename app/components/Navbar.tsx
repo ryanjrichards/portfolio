@@ -291,7 +291,7 @@ export default function Navbar() {
         <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between gap-4">
           <a
             href="#"
-            className={`font-display text-lg font-semibold tracking-tight transition-colors ${
+            className={`font-display text-xl font-semibold tracking-tight transition-colors ${
               scrolled
                 ? "text-racing-900 dark:text-tan-50"
                 : "text-tan-50 hover:text-tan-200"
@@ -352,14 +352,14 @@ export default function Navbar() {
                 id={menuId}
                 ref={menuRef}
                 popover="auto"
-                className={`site-menu flex-col gap-3 md:flex-row md:items-center md:gap-8 max-md:rounded-xl max-md:border max-md:p-5 max-md:backdrop-blur-md max-md:shadow-2xl max-md:shadow-black/25 ${
+                className={`site-menu flex-col gap-3 md:flex-row md:items-center md:gap-7 max-md:rounded-xl max-md:border max-md:p-5 max-md:backdrop-blur-md max-md:shadow-2xl max-md:shadow-black/25 ${
                   scrolled
                     ? "max-md:bg-tan-50/95 max-md:dark:bg-racing-950/95 max-md:border-tan-200 max-md:dark:border-tan-400/20"
                     : "max-md:bg-racing-950/95 max-md:border-tan-400/20"
                 }`}
               >
                 <li className="md:hidden flex items-center justify-between pb-2 mb-1 border-b border-tan-400/20">
-                  <span className="text-[11px] font-semibold tracking-[0.18em] uppercase text-tan-500 dark:text-tan-300">
+                  <span className="text-xs font-semibold tracking-[0.18em] uppercase text-tan-500 dark:text-tan-300">
                     Navigation
                   </span>
                   <button
@@ -396,7 +396,7 @@ export default function Navbar() {
                         href={link.href}
                         onClick={handleLinkClick}
                         aria-current={isActive ? "true" : undefined}
-                        className={`block py-1 text-sm font-medium transition-colors ${
+                        className={`block py-1 text-[15px] font-medium transition-colors ${
                           scrolled
                             ? isActive
                               ? "text-tan-700 dark:text-tan-300"
@@ -415,7 +415,7 @@ export default function Navbar() {
                   <a
                     href="#contact"
                     onClick={handleLinkClick}
-                    className="inline-block w-full md:w-auto text-center text-sm font-semibold px-4 py-2 rounded bg-tan-400 text-racing-950 hover:bg-tan-300 transition-colors"
+                    className="inline-block w-full md:w-auto text-center text-[15px] font-semibold px-4 py-2 rounded bg-tan-400 text-racing-950 hover:bg-tan-300 transition-colors"
                   >
                     Contact
                   </a>

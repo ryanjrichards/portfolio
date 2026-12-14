@@ -17,7 +17,7 @@ export default function NotFound() {
       />
 
       <div className="relative max-w-xl w-full text-center border border-tan-400/25 bg-racing-950/60 backdrop-blur-sm rounded-lg px-8 py-14 shadow-2xl shadow-black/30">
-        <p className="text-[11px] font-semibold tracking-[0.22em] text-tan-300 uppercase mb-5">
+        <p className="text-xs font-semibold tracking-[0.22em] text-tan-300 uppercase mb-5">
           Error / 404
         </p>
 

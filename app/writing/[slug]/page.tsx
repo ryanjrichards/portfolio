@@ -149,7 +149,7 @@ export default async function WritingPostPage({
             <ThemeToggle className="p-2 min-w-10 min-h-10 inline-flex items-center justify-center rounded text-tan-700 dark:text-tan-300 hover:text-racing-900 dark:hover:text-white transition-colors cursor-pointer" />
             <a
               href={`/writing/${post.slug}/md`}
-              className="inline-flex items-center gap-1.5 px-3 py-2 border border-tan-300 dark:border-tan-400/35 text-xs font-mono rounded text-racing-800 dark:text-tan-200 hover:border-tan-400 hover:text-racing-950 dark:hover:text-white transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-2 border border-tan-300 dark:border-tan-400/35 text-sm font-mono rounded text-racing-800 dark:text-tan-200 hover:border-tan-400 hover:text-racing-950 dark:hover:text-white transition-colors"
             >
               <span>Markdown</span>
               <span aria-hidden="true">↗</span>
@@ -165,7 +165,7 @@ export default async function WritingPostPage({
       >
         <article className="max-w-3xl mx-auto px-6">
           <header className="mb-10 pb-8 border-b border-tan-200 dark:border-tan-400/20">
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-tan-700 dark:text-tan-300 mb-4">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm text-tan-700 dark:text-tan-300 mb-4">
               <time dateTime={post.publishedAt} className="font-medium tabular-nums">
                 {formatPostDate(post.publishedAt)}
               </time>
@@ -183,7 +183,7 @@ export default async function WritingPostPage({
               {post.title}
             </h1>
 
-            <p className="text-lg text-tan-800/85 dark:text-tan-100/85 leading-relaxed mb-5">
+            <p className="text-lg sm:text-xl text-tan-800/85 dark:text-tan-100/85 leading-relaxed mb-5">
               {post.subtitle}
             </p>
 
@@ -191,7 +191,7 @@ export default async function WritingPostPage({
               {post.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.1em] rounded-sm bg-tan-50 dark:bg-racing-900 border border-tan-200/80 dark:border-tan-400/25 text-racing-800 dark:text-tan-200"
+                  className="px-2.5 py-1 text-xs font-semibold uppercase tracking-[0.08em] rounded-sm bg-tan-50 dark:bg-racing-900 border border-tan-200/80 dark:border-tan-400/25 text-racing-800 dark:text-tan-200"
                 >
                   {tag}
                 </span>
@@ -208,7 +208,7 @@ export default async function WritingPostPage({
                 {section.paragraphs.map((paragraph, idx) => (
                   <p
                     key={idx}
-                    className="text-[15.5px] sm:text-base text-tan-900/90 dark:text-tan-100/85 leading-[1.8]"
+                    className="text-base sm:text-[17.5px] text-tan-900/90 dark:text-tan-100/85 leading-[1.8]"
                   >
                     {paragraph}
                   </p>
@@ -219,9 +219,9 @@ export default async function WritingPostPage({
                       <li key={idx} className="flex items-start gap-3">
                         <span
                           aria-hidden="true"
-                          className="w-1.5 h-1.5 rounded-full bg-tan-400 mt-2.5 shrink-0"
+                          className="w-1.5 h-1.5 rounded-full bg-tan-400 mt-3 shrink-0"
                         />
-                        <span className="text-[15.5px] sm:text-base text-tan-900/90 dark:text-tan-100/85 leading-[1.75]">
+                        <span className="text-base sm:text-[17.5px] text-tan-900/90 dark:text-tan-100/85 leading-[1.75]">
                           {bullet.label && (
                             <strong className="font-semibold text-racing-900 dark:text-white">
                               {bullet.label}:{" "}
@@ -236,21 +236,21 @@ export default async function WritingPostPage({
                 {section.codeBlock && (
                   <figure className="my-5">
                     {section.codeBlock.label && (
-                      <figcaption className="text-[11px] font-mono uppercase tracking-[0.12em] text-tan-700 dark:text-tan-300 mb-2">
+                      <figcaption className="text-xs font-mono uppercase tracking-[0.12em] text-tan-700 dark:text-tan-300 mb-2">
                         {section.codeBlock.label}
                       </figcaption>
                     )}
-                    <pre className="overflow-x-auto rounded-xl border border-tan-200 dark:border-tan-400/25 bg-racing-950 text-tan-100 px-5 py-4 text-[13px] leading-relaxed font-mono">
+                    <pre className="overflow-x-auto rounded-xl border border-tan-200 dark:border-tan-400/25 bg-racing-950 text-tan-100 px-5 py-4 text-sm leading-relaxed font-mono">
                       <code>{section.codeBlock.code}</code>
                     </pre>
                   </figure>
                 )}
                 {section.callout && (
                   <aside className="rounded-xl border border-tan-200/80 dark:border-tan-400/20 border-l-4 border-l-tan-400 bg-tan-50/80 dark:bg-racing-900/80 px-5 py-4 my-5">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-tan-700 dark:text-tan-300 mb-1.5">
+                    <p className="text-xs font-semibold uppercase tracking-[0.16em] text-tan-700 dark:text-tan-300 mb-1.5">
                       {section.callout.title}
                     </p>
-                    <p className="text-[15px] text-racing-900 dark:text-tan-100/90 leading-relaxed">
+                    <p className="text-base text-racing-900 dark:text-tan-100/90 leading-relaxed">
                       {section.callout.body}
                     </p>
                   </aside>
@@ -258,7 +258,7 @@ export default async function WritingPostPage({
                 {section.closingParagraphs?.map((paragraph, idx) => (
                   <p
                     key={`close-${idx}`}
-                    className="text-[15.5px] sm:text-base text-tan-900/90 dark:text-tan-100/85 leading-[1.8]"
+                    className="text-base sm:text-[17.5px] text-tan-900/90 dark:text-tan-100/85 leading-[1.8]"
                   >
                     {paragraph}
                   </p>
@@ -270,10 +270,10 @@ export default async function WritingPostPage({
           {/* Author / Contact CTA */}
           <div className="mt-14 rounded-2xl border border-racing-800 dark:border-tan-400/30 bg-racing-950 text-tan-50 p-7 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
             <div>
-              <p className="text-[11px] font-semibold tracking-[0.2em] uppercase text-tan-300 mb-1.5">
+              <p className="text-xs font-semibold tracking-[0.2em] uppercase text-tan-300 mb-1.5">
                 RYAN J. RICHARDS · CORESTORY
               </p>
-              <p className="text-sm text-tan-100/85 leading-relaxed max-w-md">
+              <p className="text-[15px] text-tan-100/85 leading-relaxed max-w-md">
                 Leading an engineering organization navigating complex codebases or AI agent
                 adoption? Let&apos;s connect.
               </p>
@@ -312,7 +312,7 @@ export default async function WritingPostPage({
                     href={`/writing/${other.slug}`}
                     className="group rounded-xl border border-tan-200 dark:border-tan-400/20 bg-tan-50/50 dark:bg-racing-900/60 p-5 hover:border-tan-400 transition-colors"
                   >
-                    <p className="text-[11px] font-medium text-tan-700 dark:text-tan-300 mb-1.5 tabular-nums">
+                    <p className="text-xs font-medium text-tan-700 dark:text-tan-300 mb-1.5 tabular-nums">
                       {formatPostDate(other.publishedAt)} · {other.readingTime}
                     </p>
                     <h3 className="font-display text-lg font-semibold text-racing-900 dark:text-white group-hover:text-racing-700 dark:group-hover:text-tan-300 transition-colors leading-snug">

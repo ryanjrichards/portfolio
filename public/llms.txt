@@ -21,9 +21,9 @@
 
 - **Datadog** — *Senior Enterprise Sales Engineer (Oct 2026 – Nov 2026) · Enterprise Sales Engineer (Jul 2024 – Oct 2026)*
   - Recognized as **2025 SE Overachiever of the Year** and **2x SE of the Quarter** (2026 Q1 at 124%, 2026 Q3 at 310%; 2025 Q2–Q4 at 309%, 153%, and 128%).
-  - Drove deal strategy, POVs, and technical qualification across 30+ Fortune 1000 accounts, generating $3M+ in pipeline.
+  - Drove deal strategy, POVs, and technical qualification across 30+ enterprise accounts, generating $3M+ in pipeline.
 - **Appen** — *Applied AI Solutions Architect (Pre-Sales) (Feb 2022 – Jul 2024)*
-  - Ranked **#1 Solutions Architect company-wide**; generated $4M in annual pipeline, increased enterprise win rates by 35%, and expanded annual account revenue by $700K+.
+  - **Top-performing Solutions Architect** (led the team in closed-won revenue and customer engagement); generated $4M in annual pipeline, increased enterprise win rates by 35%, and expanded annual account revenue by $700K+.
 - **Thentia** — *Sales Engineer (May 2021 – Feb 2022)*
   - Sole Sales Engineer owning technical sales cycles for multiple $1M+ ARR regulatory and public sector SaaS opportunities.
 - **Lakeside Software** — *Sales Engineer (Aug 2020 – May 2021) · Technical Account Manager (Apr 2019 – Aug 2020) · Applied Engineer (Jun 2018 – Apr 2019)*
@@ -49,7 +49,7 @@
 - [Portfolio](https://ryanjrichards.io/): Executive overview, career timeline, enterprise use cases, skills, technical certifications, featured insights, FAQ, and contact form.
 - [Resume](https://ryanjrichards.io/resume): Full printable resume with detailed bullet points and PDF export.
 - [Architecture](https://ryanjrichards.io/architecture): System architecture diagram and breakdown of CoreStory v3, Datadog RUM/Logs/Source Maps/Code Security, and edge hardening.
-- [Writing](https://ryanjrichards.io/writing): Essays and field notes on enterprise code intelligence, MCP, Fortune 1000 discovery, and production web engineering.
+- [Writing](https://ryanjrichards.io/writing): Essays and field notes on enterprise code intelligence, MCP, enterprise discovery, and production web engineering.
   - [Why Enterprise AI Coding Agents Hit a Context Wall](https://ryanjrichards.io/writing/enterprise-ai-coding-agents-context-wall) ([Markdown](https://ryanjrichards.io/writing/enterprise-ai-coding-agents-context-wall/md))
   - [From Senior Enterprise SE to Enterprise AE](https://ryanjrichards.io/writing/senior-se-to-enterprise-ae-discovery) ([Markdown](https://ryanjrichards.io/writing/senior-se-to-enterprise-ae-discovery/md))
   - [Instrumenting a Personal Portfolio Like Production](https://ryanjrichards.io/writing/instrumenting-a-personal-site-like-production) ([Markdown](https://ryanjrichards.io/writing/instrumenting-a-personal-site-like-production/md))

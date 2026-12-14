@@ -24,12 +24,8 @@ function applyColorSchemeMeta(content: string): void {
     document.head.appendChild(meta);
     return;
   }
-  metas.forEach((meta, index) => {
-    if (index === 0) {
-      meta.content = content;
-    } else {
-      meta.remove();
-    }
+  metas.forEach((meta) => {
+    meta.content = content;
   });
 }
 

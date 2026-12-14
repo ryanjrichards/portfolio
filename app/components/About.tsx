@@ -45,7 +45,7 @@ export default function About() {
           <FadeIn className="lg:col-span-7">
             <div className="flex items-center gap-3 mb-4">
               <span className="h-px w-8 bg-tan-400 dark:bg-tan-400/70" aria-hidden="true" />
-              <p className="text-[11px] font-semibold tracking-[0.22em] uppercase text-tan-600 dark:text-tan-300">
+              <p className="text-xs font-semibold tracking-[0.22em] uppercase text-tan-600 dark:text-tan-300">
                 01 / ABOUT
               </p>
             </div>
@@ -57,7 +57,7 @@ export default function About() {
               </span>
             </h2>
 
-            <div className="space-y-5 text-[15.5px] text-tan-900/85 dark:text-tan-100/85 leading-[1.75]">
+            <div className="space-y-5 text-base sm:text-[17px] text-tan-900/85 dark:text-tan-100/85 leading-[1.75]">
               <p>
                 I partner with engineering and executive leaders across financial services,
                 insurance, healthcare, telecom, retail, and logistics as an Enterprise Account
@@ -67,7 +67,8 @@ export default function About() {
                 I came to enterprise sales from hands-on engineering — starting in 2018 writing SQL
                 and PowerShell as an Applied Engineer at Lakeside Software, progressing through
                 Technical Account Manager and Sales Engineer roles at Lakeside and Thentia, leading
-                AI data pipeline architecture as Appen&apos;s #1 Solutions Architect, and serving as
+                AI data pipeline architecture as a top-performing Solutions Architect at Appen ($4M
+                annual pipeline, +35% win-rate lift), and serving as
                 a Senior Enterprise Sales Engineer at Datadog, where I was named 2025 SE
                 Overachiever of the Year.
               </p>
@@ -76,7 +77,7 @@ export default function About() {
             {/* 3-Column Architectural Fact Strip */}
             <dl className="grid sm:grid-cols-3 gap-5 mt-9 pt-6 border-t border-tan-200 dark:border-tan-400/20">
               <div>
-                <dt className="flex items-center gap-2 text-[10px] font-semibold tracking-[0.18em] uppercase text-tan-600 dark:text-tan-300">
+                <dt className="flex items-center gap-2 text-xs font-semibold tracking-[0.18em] uppercase text-tan-600 dark:text-tan-300">
                   <svg
                     className="w-4 h-4 text-tan-500 dark:text-tan-300 shrink-0"
                     fill="none"
@@ -99,13 +100,13 @@ export default function About() {
                   </svg>
                   <span>Location</span>
                 </dt>
-                <dd className="mt-1 pl-6 text-xs font-medium text-racing-900 dark:text-tan-100 leading-snug">
+                <dd className="mt-1 pl-6 text-sm font-medium text-racing-900 dark:text-tan-100 leading-snug">
                   Greater Cleveland, Ohio
                 </dd>
               </div>
 
               <div>
-                <dt className="flex items-center gap-2 text-[10px] font-semibold tracking-[0.18em] uppercase text-tan-600 dark:text-tan-300">
+                <dt className="flex items-center gap-2 text-xs font-semibold tracking-[0.18em] uppercase text-tan-600 dark:text-tan-300">
                   <svg
                     className="w-4 h-4 text-tan-500 dark:text-tan-300 shrink-0"
                     fill="none"
@@ -128,13 +129,13 @@ export default function About() {
                   </svg>
                   <span>Education</span>
                 </dt>
-                <dd className="mt-1 pl-6 text-xs font-medium text-racing-900 dark:text-tan-100 leading-snug">
-                  University of Pittsburgh
+                <dd className="mt-1 pl-6 text-sm font-medium text-racing-900 dark:text-tan-100 leading-snug">
+                  University of Pittsburgh · B.S. Information Science, Networks &amp; Security
                 </dd>
               </div>
 
               <div>
-                <dt className="flex items-center gap-2 text-[10px] font-semibold tracking-[0.18em] uppercase text-tan-600 dark:text-tan-300">
+                <dt className="flex items-center gap-2 text-xs font-semibold tracking-[0.18em] uppercase text-tan-600 dark:text-tan-300">
                   <svg
                     className="w-4 h-4 text-tan-500 dark:text-tan-300 shrink-0"
                     fill="none"
@@ -151,7 +152,7 @@ export default function About() {
                   </svg>
                   <span>Language</span>
                 </dt>
-                <dd className="mt-1 pl-6 text-xs font-medium text-racing-900 dark:text-tan-100 leading-snug">
+                <dd className="mt-1 pl-6 text-sm font-medium text-racing-900 dark:text-tan-100 leading-snug">
                   Mandarin Chinese Minor
                 </dd>
               </div>
@@ -172,15 +173,15 @@ export default function About() {
 
                 <div className="relative">
                   <div className="flex items-center justify-between gap-3 mb-2">
-                    <p className="text-[11px] font-semibold tracking-[0.22em] uppercase text-tan-300">
+                    <p className="text-xs font-semibold tracking-[0.2em] uppercase text-tan-300">
                       CoreStory · The Context Benchmark
                     </p>
-                    <span className="px-2.5 py-0.5 rounded-full bg-tan-400/15 border border-tan-400/35 text-[11px] font-semibold text-tan-300 tabular-nums whitespace-nowrap">
+                    <span className="px-2.5 py-0.5 rounded-full bg-tan-400/15 border border-tan-400/35 text-xs font-semibold text-tan-300 tabular-nums whitespace-nowrap">
                       2×–3×+ Lift
                     </span>
                   </div>
 
-                  <p className="text-xs text-tan-100/75 leading-relaxed mb-4">
+                  <p className="text-sm text-tan-100/75 leading-relaxed mb-4">
                     Hidden cross-file business rules caught or fixed across legacy repos (up to
                     250k+ LOC)
                   </p>
@@ -192,10 +193,10 @@ export default function About() {
                       <div>
                         <div className="flex items-baseline justify-between gap-3 mb-2">
                           <div className="flex items-baseline gap-2 min-w-0">
-                            <span className="text-xs font-medium text-tan-100/85">
+                            <span className="text-sm font-medium text-tan-100/85">
                               Agents Alone
                             </span>
-                            <span className="text-[11px] text-tan-200/60 truncate">
+                            <span className="text-xs text-tan-200/65 truncate">
                               No persistent context
                             </span>
                           </div>
@@ -242,10 +243,10 @@ export default function About() {
                               aria-hidden="true"
                               className="w-2 h-2 rounded-full bg-tan-300 shrink-0"
                             />
-                            <span className="text-xs font-semibold text-white">
+                            <span className="text-sm font-semibold text-white">
                               + CoreStory MCP
                             </span>
-                            <span className="text-[11px] text-tan-300/80 truncate">
+                            <span className="text-xs text-tan-300/85 truncate">
                               Persistent knowledge graph
                             </span>
                           </div>
@@ -287,20 +288,20 @@ export default function About() {
 
                     <div
                       aria-hidden="true"
-                      className="mt-3 flex justify-between text-[10px] font-medium tracking-wider text-tan-200/75 tabular-nums"
+                      className="mt-3 flex justify-between text-xs font-medium tracking-wider text-tan-200/75 tabular-nums"
                     >
                       {scaleTicks.map((tick) => (
                         <span key={tick}>{tick}</span>
                       ))}
                     </div>
 
-                    <figcaption className="mt-4 rounded-lg bg-racing-900/75 border border-tan-400/20 px-3.5 py-2.5 text-xs text-tan-100/90 leading-relaxed">
+                    <figcaption className="mt-4 rounded-lg bg-racing-900/75 border border-tan-400/20 px-3.5 py-2.5 text-sm text-tan-100/90 leading-relaxed">
                       <strong className="font-semibold text-tan-300">No overlap:</strong> even the
                       40% floor with MCP clears the 36% ceiling of agents working alone.
                     </figcaption>
                   </figure>
 
-                  <p className="text-sm text-tan-100/80 leading-relaxed mb-6">
+                  <p className="text-[15px] text-tan-100/80 leading-relaxed mb-6">
                     AI coding agents write code fast, but fail without the business rules buried in
                     enterprise codebases. Persistent code intelligence via MCP turns complex
                     repositories into shared architectural truth.
@@ -308,14 +309,14 @@ export default function About() {
 
                   {/* Target Industries Strip */}
                   <div className="pt-4 border-t border-tan-400/20 mb-6">
-                    <p className="text-[10px] font-semibold tracking-[0.2em] uppercase text-tan-300/80 mb-2.5">
+                    <p className="text-xs font-semibold tracking-[0.18em] uppercase text-tan-300/85 mb-2.5">
                       Enterprise Verticals
                     </p>
                     <div className="flex flex-wrap gap-1.5">
                       {verticals.map((vertical) => (
                         <span
                           key={vertical}
-                          className="px-2.5 py-1 text-[11px] rounded bg-racing-900/80 border border-tan-400/20 text-tan-100/90"
+                          className="px-2.5 py-1 text-xs rounded bg-racing-900/80 border border-tan-400/20 text-tan-100/90"
                         >
                           {vertical}
                         </span>
@@ -323,7 +324,7 @@ export default function About() {
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-medium">
+                  <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-[15px] font-medium">
                     <a
                       href="https://corestory.ai?utm_source=ryanjrichards.io&utm_medium=referral"
                       target="_blank"
@@ -357,7 +358,7 @@ export default function About() {
           <div className="mt-16 pt-12 border-t border-tan-200 dark:border-tan-400/20">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
               <div>
-                <p className="text-[11px] font-semibold tracking-[0.22em] uppercase text-tan-600 dark:text-tan-300 mb-2">
+                <p className="text-xs font-semibold tracking-[0.22em] uppercase text-tan-600 dark:text-tan-300 mb-2">
                   WHERE I HELP ENGINEERING LEADERS
                 </p>
                 <h3 className="font-display text-2xl sm:text-[1.75rem] font-semibold tracking-tight text-racing-900 dark:text-white">
@@ -375,13 +376,13 @@ export default function About() {
                   key={useCase.title}
                   className="rounded-xl border border-tan-200/90 dark:border-tan-400/20 bg-tan-50/55 dark:bg-racing-950/60 p-6"
                 >
-                  <p className="text-[10px] font-semibold tracking-[0.16em] uppercase text-tan-700 dark:text-tan-300 mb-2">
+                  <p className="text-xs font-semibold tracking-[0.16em] uppercase text-tan-700 dark:text-tan-300 mb-2">
                     {useCase.segment}
                   </p>
-                  <h4 className="font-display text-lg font-semibold text-racing-900 dark:text-white mb-2 leading-snug">
+                  <h4 className="font-display text-xl font-semibold text-racing-900 dark:text-white mb-2 leading-snug">
                     {useCase.title}
                   </h4>
-                  <p className="text-sm text-tan-900/80 dark:text-tan-100/80 leading-relaxed">
+                  <p className="text-[15px] text-tan-900/80 dark:text-tan-100/80 leading-relaxed">
                     {useCase.summary}
                   </p>
                 </div>

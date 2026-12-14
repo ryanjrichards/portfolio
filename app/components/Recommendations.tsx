@@ -31,7 +31,7 @@ export default function Recommendations() {
           <div className="mb-14">
             <div className="flex items-center gap-3 mb-4">
               <span className="h-px w-8 bg-tan-400 dark:bg-tan-400/70" aria-hidden="true" />
-              <p className="text-[11px] font-semibold tracking-[0.22em] uppercase text-tan-600 dark:text-tan-300">
+              <p className="text-xs font-semibold tracking-[0.22em] uppercase text-tan-600 dark:text-tan-300">
                 06 / ENDORSEMENTS
               </p>
             </div>
@@ -47,7 +47,7 @@ export default function Recommendations() {
             <FadeIn key={q.name} delay={i * 80} className="flex">
               <figure className="bg-white/90 dark:bg-racing-900/70 border border-tan-200 dark:border-tan-400/20 rounded-2xl p-7 sm:p-9 shadow-xs flex flex-col w-full h-full">
                 <div className="flex items-start justify-between gap-4 mb-4">
-                  <span className="inline-flex items-center px-2.5 py-1 rounded-sm text-[10px] font-semibold tracking-[0.14em] uppercase bg-tan-50 dark:bg-racing-950/80 text-tan-700 dark:text-tan-300 border border-tan-200 dark:border-tan-400/25">
+                  <span className="inline-flex items-center px-2.5 py-1 rounded-sm text-xs font-semibold tracking-[0.12em] uppercase bg-tan-50 dark:bg-racing-950/80 text-tan-700 dark:text-tan-300 border border-tan-200 dark:border-tan-400/25">
                     {q.focus}
                   </span>
                   <span
@@ -75,10 +75,10 @@ export default function Recommendations() {
                     {q.initials}
                   </span>
                   <div>
-                    <p className="text-sm font-bold text-racing-900 dark:text-white tracking-tight">
+                    <p className="text-[15px] font-bold text-racing-900 dark:text-white tracking-tight">
                       {q.name}
                     </p>
-                    <p className="text-xs text-tan-700/85 dark:text-tan-300/80 mt-0.5">{q.role}</p>
+                    <p className="text-sm text-tan-700/85 dark:text-tan-300/80 mt-0.5">{q.role}</p>
                   </div>
                 </figcaption>
               </figure>
@@ -87,13 +87,13 @@ export default function Recommendations() {
         </div>
 
         <FadeIn delay={160}>
-          <a
-            href="https://www.linkedin.com/in/ryanjrichards/details/recommendations/"
-            target="_blank"
-            rel="noopener noreferrer"
-            data-rum-action="linkedin_recommendations"
-            className="group inline-flex items-center gap-2 text-sm font-medium text-racing-700 dark:text-tan-300 hover:text-racing-900 dark:hover:text-tan-100 transition-colors"
-          >
+            <a
+              href="https://www.linkedin.com/in/ryanjrichards/details/recommendations/"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-rum-action="linkedin_recommendations"
+              className="group inline-flex items-center gap-2 text-[15px] font-medium text-racing-700 dark:text-tan-300 hover:text-racing-900 dark:hover:text-tan-100 transition-colors"
+            >
             <span>Read all 20 recommendations on LinkedIn</span>
             <span
               className="inline-block transition-transform duration-200 group-hover:translate-x-1"

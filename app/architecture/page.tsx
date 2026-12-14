@@ -182,7 +182,7 @@ export default function ArchitecturePage() {
           <div className="mb-12">
             <div className="flex items-center gap-3 mb-4">
               <span className="h-px w-8 bg-tan-400 dark:bg-tan-400/70" aria-hidden="true" />
-              <p className="text-[11px] font-semibold tracking-[0.22em] uppercase text-tan-600 dark:text-tan-300">
+              <p className="text-xs font-semibold tracking-[0.22em] uppercase text-tan-600 dark:text-tan-300">
                 SYSTEM ARCHITECTURE
               </p>
             </div>
@@ -205,7 +205,7 @@ export default function ArchitecturePage() {
                 key={item.label}
                 className="flex flex-col-reverse justify-end rounded-xl border border-tan-200 dark:border-tan-400/20 bg-tan-50/70 dark:bg-racing-900/75 p-5"
               >
-                <dt className="mt-1.5 text-xs text-tan-800/80 dark:text-tan-200/80 leading-snug">
+                <dt className="mt-1.5 text-sm text-tan-800/80 dark:text-tan-200/80 leading-snug">
                   {item.label}
                 </dt>
                 <dd className="font-display text-2xl sm:text-3xl font-semibold text-racing-800 dark:text-tan-300 tracking-tight tabular-nums">
@@ -227,9 +227,9 @@ export default function ArchitecturePage() {
                 className="w-full h-auto block"
               />
             </div>
-            <figcaption className="mt-3 text-xs text-tan-700/80 dark:text-tan-300/75 text-center">
+            <figcaption className="mt-3 text-sm text-tan-700/80 dark:text-tan-300/75 text-center">
               System architecture mapped from CoreStory v3 snapshot{" "}
-              <code className="font-mono text-[11px]">01a27536</code> and verified against source.
+              <code className="font-mono text-xs">01a27536</code> and verified against source.
             </figcaption>
           </figure>
 
@@ -241,21 +241,21 @@ export default function ArchitecturePage() {
                 className="rounded-xl border border-tan-200/90 dark:border-tan-400/20 bg-tan-50/50 dark:bg-racing-900/60 p-6 sm:p-7"
               >
                 <div className="flex items-center justify-between gap-3 mb-3">
-                  <span className="text-[11px] font-semibold tracking-[0.2em] uppercase text-tan-600 dark:text-tan-300">
+                  <span className="text-xs font-semibold tracking-[0.2em] uppercase text-tan-600 dark:text-tan-300">
                     {pillar.index} / LAYER
                   </span>
                 </div>
                 <h2 className="font-display text-2xl font-semibold text-racing-900 dark:text-white mb-3">
                   {pillar.title}
                 </h2>
-                <p className="text-sm text-tan-900/80 dark:text-tan-100/80 leading-relaxed mb-4">
+                <p className="text-[15px] text-tan-900/80 dark:text-tan-100/80 leading-relaxed mb-4">
                   {pillar.summary}
                 </p>
                 <ul className="space-y-2 border-t border-tan-200/80 dark:border-tan-400/15 pt-4">
                   {pillar.details.map((detail) => (
                     <li
                       key={detail}
-                      className="flex gap-2.5 text-xs sm:text-sm text-tan-900/85 dark:text-tan-100/85 leading-relaxed"
+                      className="flex gap-2.5 text-sm text-tan-900/85 dark:text-tan-100/85 leading-relaxed"
                     >
                       <span
                         className="w-2 h-px bg-tan-500 dark:bg-tan-400 shrink-0 mt-2.5"
@@ -275,7 +275,7 @@ export default function ArchitecturePage() {
               <h2 className="font-display text-2xl font-semibold text-white mb-1.5">
                 Curious how CoreStory maps enterprise codebases?
               </h2>
-              <p className="text-sm text-tan-100/80">
+              <p className="text-[15px] text-tan-100/80">
                 Read the deep dive or reach out to walk through how this scales to multi-million-line
                 repositories.
               </p>
