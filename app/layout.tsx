@@ -61,7 +61,10 @@ export const metadata: Metadata = {
     title: "Ryan J. Richards | Enterprise Account Executive at CoreStory",
     description:
       "Ryan J. Richards is an Enterprise Account Executive at CoreStory based in Greater Cleveland, Ohio, helping engineering leaders turn codebase complexity into continuous developer context.",
-    type: "website",
+    type: "profile",
+    firstName: "Ryan",
+    lastName: "Richards",
+    username: "ryanjrichards",
     siteName: "Ryan J. Richards",
     url: "/",
     locale: "en_US",
@@ -87,14 +90,6 @@ const jsonLd = {
       description:
         "Personal site of Ryan J. Richards, Enterprise Account Executive at CoreStory.",
       publisher: { "@id": "https://ryanjrichards.io/#person" },
-    },
-    {
-      "@type": "ProfilePage",
-      "@id": "https://ryanjrichards.io/#profilepage",
-      url: "https://ryanjrichards.io",
-      name: "Ryan J. Richards | Enterprise Account Executive at CoreStory",
-      dateModified: "2026-12-13",
-      mainEntity: { "@id": "https://ryanjrichards.io/#person" },
     },
     {
       "@type": "Person",
@@ -128,6 +123,8 @@ const jsonLd = {
       sameAs: [
         "https://www.linkedin.com/in/ryanjrichards/",
         "https://github.com/ryanjrichards",
+        "https://www.credly.com/users/ryanjrichards",
+        "https://huggingface.co/ryanjrich",
       ],
       knowsLanguage: ["English", "Mandarin Chinese"],
       knowsAbout: [
@@ -152,41 +149,64 @@ const jsonLd = {
         {
           "@type": "EducationalOccupationalCredential",
           name: "Associate Cloud Engineer Certification",
+          identifier: "d770e50ed7864992b13055b72bd3e099",
+          url: "https://www.credly.com/badges/3df94913-02f6-4bd3-ad07-dea8c630c6b1",
           recognizedBy: { "@type": "Organization", name: "Google Cloud" },
         },
         {
           "@type": "EducationalOccupationalCredential",
           name: "MCP: Automation in Production",
+          identifier: "ryanjrichards",
+          url: "https://huggingface.co/datasets/mcp-course/certificates/resolve/main/certificates/ryanjrichards/2025-06-26.png",
           recognizedBy: { "@type": "Organization", name: "Hugging Face" },
         },
         {
           "@type": "EducationalOccupationalCredential",
           name: "Fundamentals of MCP",
+          identifier: "ryanjrichards",
+          url: "https://huggingface.co/datasets/mcp-course/certificates/resolve/main/certificates/ryanjrichards/2025-06-10.png",
           recognizedBy: { "@type": "Organization", name: "Hugging Face" },
         },
         {
           "@type": "EducationalOccupationalCredential",
           name: "AWS Certified AI Practitioner Early Adopter",
+          identifier: "609d743f-f2e9-4c64-8a3a-66bb940c46ef",
+          url: "https://www.credly.com/badges/609d743f-f2e9-4c64-8a3a-66bb940c46ef",
           recognizedBy: { "@type": "Organization", name: "Amazon Web Services" },
         },
         {
           "@type": "EducationalOccupationalCredential",
           name: "Microsoft Certified: Azure Fundamentals",
+          identifier: "C1A3FB6AB6DB3F2C",
+          url: "https://learn.microsoft.com/api/credentials/share/en-us/RyanJRichards/C1A3FB6AB6DB3F2C?sharingId",
           recognizedBy: { "@type": "Organization", name: "Microsoft" },
         },
         {
           "@type": "EducationalOccupationalCredential",
+          name: "3 Pillar Demo Certified Sales Engineer",
+          identifier: "70e10315-2573-44f8-9758-4bedbb6a924d",
+          url: "https://datadog.docebosaas.com/share/v1/gamification/assigned_badge/70e10315-2573-44f8-9758-4bedbb6a924d/shared?lang=en&t=1758286870959",
+          recognizedBy: { "@type": "Organization", name: "Datadog" },
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
           name: "AWS Certified Cloud Practitioner",
+          identifier: "7ba87c0d-c2c5-4ba2-b494-c6e7fd7aa286",
+          url: "https://www.credly.com/badges/7ba87c0d-c2c5-4ba2-b494-c6e7fd7aa286",
           recognizedBy: { "@type": "Organization", name: "Amazon Web Services" },
         },
         {
           "@type": "EducationalOccupationalCredential",
           name: "Datadog Certified: APM & Distributed Tracing Fundamentals",
+          identifier: "c8dd84d7-dd02-429a-a98d-0e1f1ccabb03",
+          url: "https://www.credly.com/badges/c8dd84d7-dd02-429a-a98d-0e1f1ccabb03",
           recognizedBy: { "@type": "Organization", name: "Datadog" },
         },
         {
           "@type": "EducationalOccupationalCredential",
           name: "Datadog Certified: Log Management Fundamentals",
+          identifier: "b9e7ea8c-3c0c-48e2-a716-24345336b98a",
+          url: "https://www.credly.com/badges/b9e7ea8c-3c0c-48e2-a716-24345336b98a",
           recognizedBy: { "@type": "Organization", name: "Datadog" },
         },
         {

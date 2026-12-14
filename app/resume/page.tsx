@@ -1,9 +1,48 @@
 import Link from "next/link";
 import ExportPdfButton from "./ExportPdfButton";
 
+const resumeJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://ryanjrichards.io/resume#webpage",
+      url: "https://ryanjrichards.io/resume",
+      name: "Resume | Ryan J. Richards",
+      description:
+        "Resume of Ryan J. Richards, Enterprise Account Executive at CoreStory based in Greater Cleveland, Ohio.",
+      isPartOf: { "@id": "https://ryanjrichards.io/#website" },
+      about: { "@id": "https://ryanjrichards.io/#person" },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://ryanjrichards.io",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Resume",
+          item: "https://ryanjrichards.io/resume",
+        },
+      ],
+    },
+  ],
+};
+
 export default function ResumePage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(resumeJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       {/* Top bar */}
       <div className="no-print fixed top-0 left-0 right-0 z-50 bg-tan-50 dark:bg-racing-950 border-b border-tan-200 dark:border-tan-400/20">
         <div className="max-w-4xl mx-auto px-6 py-3 flex items-center justify-between">
@@ -178,17 +217,75 @@ export default function ResumePage() {
             <SectionHeader>Certifications</SectionHeader>
             <div className="space-y-1 print:space-y-0">
               {[
-                { name: "Associate Cloud Engineer Certification", issuer: "Google Cloud", date: "Mar 2026" },
-                { name: "AWS Certified AI Practitioner (Early Adopter)", issuer: "AWS", date: "Jan 2025" },
-                { name: "AWS Certified Cloud Practitioner", issuer: "AWS", date: "Nov 2024" },
-                { name: "Microsoft Certified: Azure Fundamentals", issuer: "Microsoft", date: "Dec 2024" },
-                { name: "3 Pillar Demo Certified Sales Engineer", issuer: "Datadog", date: "Nov 2024" },
-                { name: "Datadog Certified: APM & Distributed Tracing Fundamentals", issuer: "Datadog", date: "Nov 2024" },
-                { name: "Datadog Certified: Log Management Fundamentals", issuer: "Datadog", date: "Oct 2024" },
+                {
+                  name: "Associate Cloud Engineer Certification",
+                  issuer: "Google Cloud",
+                  date: "Mar 2026",
+                  url: "https://www.credly.com/badges/3df94913-02f6-4bd3-ad07-dea8c630c6b1",
+                },
+                {
+                  name: "MCP: Automation in Production",
+                  issuer: "Hugging Face",
+                  date: "Jun 2025",
+                  url: "https://huggingface.co/datasets/mcp-course/certificates/resolve/main/certificates/ryanjrichards/2025-06-26.png",
+                },
+                {
+                  name: "Fundamentals of MCP",
+                  issuer: "Hugging Face",
+                  date: "Jun 2025",
+                  url: "https://huggingface.co/datasets/mcp-course/certificates/resolve/main/certificates/ryanjrichards/2025-06-10.png",
+                },
+                {
+                  name: "AWS Certified AI Practitioner (Early Adopter)",
+                  issuer: "AWS",
+                  date: "Jan 2025",
+                  url: "https://www.credly.com/badges/609d743f-f2e9-4c64-8a3a-66bb940c46ef",
+                },
+                {
+                  name: "AWS Certified Cloud Practitioner",
+                  issuer: "AWS",
+                  date: "Nov 2024",
+                  url: "https://www.credly.com/badges/7ba87c0d-c2c5-4ba2-b494-c6e7fd7aa286",
+                },
+                {
+                  name: "Microsoft Certified: Azure Fundamentals",
+                  issuer: "Microsoft",
+                  date: "Dec 2024",
+                  url: "https://learn.microsoft.com/api/credentials/share/en-us/RyanJRichards/C1A3FB6AB6DB3F2C?sharingId",
+                },
+                {
+                  name: "3 Pillar Demo Certified Sales Engineer",
+                  issuer: "Datadog",
+                  date: "Nov 2024",
+                  url: "https://datadog.docebosaas.com/share/v1/gamification/assigned_badge/70e10315-2573-44f8-9758-4bedbb6a924d/shared?lang=en&t=1758286870959",
+                },
+                {
+                  name: "Datadog Certified: APM & Distributed Tracing Fundamentals",
+                  issuer: "Datadog",
+                  date: "Nov 2024",
+                  url: "https://www.credly.com/badges/c8dd84d7-dd02-429a-a98d-0e1f1ccabb03",
+                },
+                {
+                  name: "Datadog Certified: Log Management Fundamentals",
+                  issuer: "Datadog",
+                  date: "Oct 2024",
+                  url: "https://www.credly.com/badges/b9e7ea8c-3c0c-48e2-a716-24345336b98a",
+                },
                 { name: "Datadog Certified: Datadog Fundamentals", issuer: "Datadog", date: "Sep 2024" },
-              ].map((cert) => (
+              ].map((cert: { name: string; issuer: string; date: string; url?: string }) => (
                 <div key={cert.name} className="flex items-baseline justify-between gap-4">
-                  <span className="text-sm text-tan-900/85 dark:text-tan-100/90">{cert.name}</span>
+                  {cert.url ? (
+                    <a
+                      href={cert.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sm text-tan-900/85 dark:text-tan-100/90 hover:text-racing-700 dark:hover:text-tan-300 hover:underline print:no-underline transition-colors"
+                    >
+                      {cert.name}
+                    </a>
+                  ) : (
+                    <span className="text-sm text-tan-900/85 dark:text-tan-100/90">{cert.name}</span>
+                  )}
                   <span className="text-sm text-tan-700 dark:text-tan-300 whitespace-nowrap shrink-0">
                     {cert.issuer} — {cert.date}
                   </span>

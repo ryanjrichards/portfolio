@@ -10,6 +10,7 @@ type Certification = {
   issuer: string;
   issued: string;
   domain: Exclude<Domain, "All">;
+  credentialUrl?: string;
 };
 
 const certifications: Certification[] = [
@@ -18,48 +19,59 @@ const certifications: Certification[] = [
     issuer: "Google Cloud",
     issued: "Mar 2026",
     domain: "Cloud",
+    credentialUrl: "https://www.credly.com/badges/3df94913-02f6-4bd3-ad07-dea8c630c6b1",
   },
   {
     name: "MCP: Automation in Production",
     issuer: "Hugging Face",
     issued: "Jun 2025",
     domain: "AI & MCP",
+    credentialUrl:
+      "https://huggingface.co/datasets/mcp-course/certificates/resolve/main/certificates/ryanjrichards/2025-06-26.png",
   },
   {
     name: "Fundamentals of MCP",
     issuer: "Hugging Face",
     issued: "Jun 2025",
     domain: "AI & MCP",
+    credentialUrl:
+      "https://huggingface.co/datasets/mcp-course/certificates/resolve/main/certificates/ryanjrichards/2025-06-10.png",
   },
   {
     name: "AWS Certified AI Practitioner Early Adopter",
     issuer: "Amazon Web Services",
     issued: "Jan 2025",
     domain: "AI & MCP",
+    credentialUrl: "https://www.credly.com/badges/609d743f-f2e9-4c64-8a3a-66bb940c46ef",
   },
   {
     name: "Microsoft Certified: Azure Fundamentals",
     issuer: "Microsoft",
     issued: "Dec 2024",
     domain: "Cloud",
+    credentialUrl:
+      "https://learn.microsoft.com/api/credentials/share/en-us/RyanJRichards/C1A3FB6AB6DB3F2C?sharingId",
   },
   {
     name: "AWS Certified Cloud Practitioner",
     issuer: "Amazon Web Services",
     issued: "Nov 2024",
     domain: "Cloud",
+    credentialUrl: "https://www.credly.com/badges/7ba87c0d-c2c5-4ba2-b494-c6e7fd7aa286",
   },
   {
     name: "Datadog Certified: APM & Distributed Tracing Fundamentals",
     issuer: "Datadog",
     issued: "Nov 2024",
     domain: "Observability",
+    credentialUrl: "https://www.credly.com/badges/c8dd84d7-dd02-429a-a98d-0e1f1ccabb03",
   },
   {
     name: "Datadog Certified: Log Management Fundamentals",
     issuer: "Datadog",
     issued: "Oct 2024",
     domain: "Observability",
+    credentialUrl: "https://www.credly.com/badges/b9e7ea8c-3c0c-48e2-a716-24345336b98a",
   },
   {
     name: "Datadog Certified: Datadog Fundamentals",
@@ -265,7 +277,26 @@ export default function Certifications() {
 
                 <div className="pt-3 border-t border-tan-200/70 dark:border-tan-400/15 flex items-center justify-between text-[11px] text-tan-700/80 dark:text-tan-300/75">
                   <span className="uppercase tracking-[0.14em] font-medium">{cert.domain}</span>
-                  <span>Verified Credential</span>
+                  {cert.credentialUrl ? (
+                    <a
+                      href={cert.credentialUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Verify ${cert.name} credential`}
+                      data-rum-action="cert_verify_click"
+                      className="group inline-flex items-center gap-1 font-medium text-racing-700 dark:text-tan-300 hover:text-racing-900 dark:hover:text-white transition-colors"
+                    >
+                      <span>Verify Credential</span>
+                      <span
+                        className="inline-block transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        aria-hidden="true"
+                      >
+                        ↗
+                      </span>
+                    </a>
+                  ) : (
+                    <span>Verified Credential</span>
+                  )}
                 </div>
               </article>
             ))}

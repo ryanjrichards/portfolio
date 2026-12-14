@@ -25,6 +25,5 @@ export default function robots(): MetadataRoute.Robots {
       },
     ],
     sitemap: "https://ryanjrichards.io/sitemap.xml",
-    host: "https://ryanjrichards.io",
   };
 }
