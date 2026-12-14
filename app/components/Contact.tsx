@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, FormEvent } from "react";
+import { useEffect, useState, FormEvent } from "react";
 import FadeIn from "./FadeIn";
 import { getBookingUrl } from "../lib/booking";
 
@@ -38,6 +38,34 @@ export default function Contact() {
     message: false,
   });
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [toolActive, setToolActive] = useState(false);
+
+  useEffect(() => {
+    const doc = document as Document & { modelContext?: EventTarget };
+    const ctx = doc.modelContext;
+    if (!ctx) return;
+
+    const target = "ontoolactivated" in ctx ? ctx : window;
+    const onActivated = (event: Event) => {
+      const toolEvent = event as Event & { toolName?: string };
+      if (toolEvent.toolName === "send-contact-message") {
+        setToolActive(true);
+      }
+    };
+    const onCancel = (event: Event) => {
+      const toolEvent = event as Event & { toolName?: string };
+      if (toolEvent.toolName === "send-contact-message") {
+        setToolActive(false);
+      }
+    };
+
+    target.addEventListener("toolactivated", onActivated);
+    target.addEventListener("toolcancel", onCancel);
+    return () => {
+      target.removeEventListener("toolactivated", onActivated);
+      target.removeEventListener("toolcancel", onCancel);
+    };
+  }, []);
 
   const syncFieldAria = (
     field: FieldName,
@@ -52,64 +80,88 @@ export default function Contact() {
     );
   };
 
-  const handleSubmit = async (e: FormEvent) => {
+  const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
 
-    if (form._gotcha.trim() !== "") {
-      dispatchLog("warn", "Contact form honeypot triggered", { form: "contact" });
-      setStatus("sent");
-      setForm({ name: "", email: "", message: "", _gotcha: "" });
-      setInvalidFields({ name: false, email: false, message: false });
-      return;
-    }
+    const nativeEvent = e.nativeEvent as SubmitEvent & {
+      agentInvoked?: boolean;
+      respondWith?: (promise: Promise<unknown>) => void;
+    };
 
-    const submittedName = form.name.trim();
-    const submittedEmail = form.email.trim().toLowerCase();
-
-    setStatus("sending");
-    try {
-      const res = await fetch("https://formspree.io/f/mkoqyawr", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          name: submittedName,
-          email: submittedEmail,
-          message: form.message,
-        }),
-      });
-      if (res.ok) {
+    const runSubmit = (async () => {
+      if (form._gotcha.trim() !== "") {
+        dispatchLog("warn", "Contact form honeypot triggered", { form: "contact" });
         setStatus("sent");
         setForm({ name: "", email: "", message: "", _gotcha: "" });
         setInvalidFields({ name: false, email: false, message: false });
-        window.dispatchEvent(
-          new CustomEvent("dd:rum-action", {
-            detail: {
-              name: "contact_form_submitted",
-              user: {
-                id: submittedEmail,
-                name: submittedName,
-                email: submittedEmail,
-              },
-            },
-          })
-        );
-        dispatchLog("info", "Contact form submitted", {
-          form: "contact",
-          status: res.status,
+        return "Message received.";
+      }
+
+      const submittedName = form.name.trim();
+      const submittedEmail = form.email.trim().toLowerCase();
+      const submittedMessage = form.message.trim();
+
+      const missing: string[] = [];
+      if (!submittedName) missing.push("name");
+      if (!submittedEmail) missing.push("email");
+      if (!submittedMessage) missing.push("message");
+      if (missing.length > 0) {
+        return `Validation failed: missing required fields (${missing.join(", ")}).`;
+      }
+
+      setStatus("sending");
+      try {
+        const res = await fetch("https://formspree.io/f/mkoqyawr", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            name: submittedName,
+            email: submittedEmail,
+            message: submittedMessage,
+          }),
         });
-      } else {
+        if (res.ok) {
+          setStatus("sent");
+          setForm({ name: "", email: "", message: "", _gotcha: "" });
+          setInvalidFields({ name: false, email: false, message: false });
+          window.dispatchEvent(
+            new CustomEvent("dd:rum-action", {
+              detail: {
+                name: "contact_form_submitted",
+                user: {
+                  id: submittedEmail,
+                  name: submittedName,
+                  email: submittedEmail,
+                },
+              },
+            })
+          );
+          dispatchLog("info", "Contact form submitted", {
+            form: "contact",
+            status: res.status,
+          });
+          return "Message sent to Ryan J. Richards.";
+        }
         setStatus("error");
         dispatchLog("error", "Contact form submission failed", {
           form: "contact",
           status: res.status,
         });
+        return "Failed to send message. Please try again.";
+      } catch (err) {
+        setStatus("error");
+        dispatchLog("error", "Contact form network error", {
+          form: "contact",
+          error: err instanceof Error ? err.message : "unknown",
+        });
+        return "Failed to send message due to a network error.";
+      } finally {
+        setToolActive(false);
       }
-    } catch (err) {
-      setStatus("error");
-      dispatchLog("error", "Contact form network error", {
-        form: "contact",
-        error: err instanceof Error ? err.message : "unknown",
-      });
+    })();
+
+    if (nativeEvent.agentInvoked && typeof nativeEvent.respondWith === "function") {
+      nativeEvent.respondWith(runSubmit);
     }
   };
 
@@ -218,7 +270,12 @@ export default function Contact() {
               action="https://formspree.io/f/mkoqyawr"
               method="POST"
               onSubmit={handleSubmit}
+              data-tool-active={toolActive ? "true" : undefined}
               className="space-y-5"
+              {...({
+                toolname: "send-contact-message",
+                tooldescription: "Send a contact message to Ryan J. Richards.",
+              } as Record<string, string>)}
             >
               <input
                 type="text"
@@ -319,6 +376,10 @@ export default function Contact() {
                   onInvalid={(e) => syncFieldAria("message", e.currentTarget, true)}
                   placeholder="Tell me about your engineering team, codebase challenges, or what you'd like to discuss..."
                   className="contact-field contact-textarea w-full px-4 py-3 bg-racing-800/80 border border-tan-400/35 rounded text-white placeholder-tan-200/45 focus-visible:outline-2 focus-visible:outline-tan-400 focus-visible:outline-offset-2 focus:border-tan-300 transition-colors text-base resize-y"
+                  {...({
+                    toolparamdescription:
+                      "Topic, engineering team context, or question for Ryan",
+                  } as Record<string, string>)}
                 />
                 <p
                   id={FIELD_ERROR_IDS.message}

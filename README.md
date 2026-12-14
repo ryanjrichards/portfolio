@@ -54,9 +54,10 @@ Personal portfolio site for **Ryan J. Richards** — Enterprise Account Executiv
 - **SEO & Agent SEO:**
   - Route-scoped Schema.org JSON-LD (`WebSite`, `ProfilePage`, `WebPage`, `CollectionPage`, `Article`, `FAQPage`, `BreadcrumbList`, and `Person` with `sameAs` profiles and verified `hasCredential` URLs/IDs)
   - [`/llms.txt`](public/llms.txt), [`/llms-full.txt`](public/llms-full.txt), per-article `/writing/<slug>/md`, and `/feed.xml` linked via `<link rel="alternate">`
+  - Experimental **WebMCP** support (`app/components/Contact.tsx` declarative form without `toolautosubmit` + `app/components/WebMcpTools.tsx` read-only tools via `use-webmcp-tool`)
   - AI-crawler-friendly `robots.txt` (`GPTBot`, `OAI-SearchBot`, `ClaudeBot`, `PerplexityBot`, `Google-Extended`, `Applebot-Extended`, `Googlebot`, `Bingbot`)
-  - Dynamic `/icon`, `/apple-icon`, `/opengraph-image`, `/manifest.webmanifest`, and `/sitemap.xml`
-  - Hardened headers & redirects in [`next.config.ts`](next.config.ts) (`poweredByHeader: false`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Resource-Policy: same-origin` on pages, and a permanent redirect from `/projects/computer-vision` → `/`)
+  - Dynamic `/icon`, `/apple-icon`, `/opengraph-image`, per-article `/writing/[slug]/opengraph-image`, `/manifest.webmanifest`, and `/sitemap.xml`
+  - Hardened headers, `/.well-known/security.txt`, and redirects in [`next.config.ts`](next.config.ts) (`poweredByHeader: false`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Resource-Policy: same-origin` on pages, and a permanent redirect from `/projects/computer-vision` → `/`)
 
 ## Development
 
@@ -99,10 +100,12 @@ app/
     ScrollToTop.tsx      # Floating scroll-to-top button
     Skills.tsx           # 3-pillar capabilities grid
     ThemeToggle.tsx      # Shared Light/Dark <meta name="color-scheme"> switcher
+    WebMcpTools.tsx      # Read-only browser WebMCP tools via use-webmcp-tool
   feed.xml/
     route.ts             # Static RSS 2.0 feed for /writing
   lib/
     booking.ts           # Optional HTTPS NEXT_PUBLIC_BOOKING_URL helper
+    certifications.ts    # Shared verified certification metadata
     writing.ts           # Original articles data & Markdown serializer
   resume/
     layout.tsx           # Resume page metadata
@@ -111,6 +114,7 @@ app/
     [slug]/
       md/
         route.ts         # Static text/markdown endpoint per article
+      opengraph-image.tsx  # Dynamic per-article 1200x630 OG card
       page.tsx           # Individual article page + Article JSON-LD
     page.tsx             # Writing index + CollectionPage JSON-LD
   globals.css            # Tailwind v4 theme tokens (racing & tan)
@@ -124,6 +128,8 @@ app/
   robots.ts              # Search & AI crawler rules
   sitemap.ts             # XML sitemap (/, /resume, /architecture, /writing, /writing/*)
 public/
+  .well-known/
+    security.txt         # RFC 9116 security contact file
   architecture.svg       # System architecture diagram served on /architecture
   llms.txt               # Agent SEO summary
   llms-full.txt          # Full Agent SEO profile & resume

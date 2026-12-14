@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Newsreader } from "next/font/google";
 import "./globals.css";
 import DatadogRum from "./components/DatadogRum";
+import WebMcpTools from "./components/WebMcpTools";
 
 const geist = Geist({
   variable: "--font-geist-sans",
@@ -250,6 +251,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
         />
         <DatadogRum />
+        <WebMcpTools />
         {children}
       </body>
     </html>
