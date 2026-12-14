@@ -53,7 +53,7 @@ export default function About() {
             </div>
 
             {/* 3-Column Architectural Fact Strip */}
-            <div className="grid sm:grid-cols-3 gap-5 mt-9 pt-6 border-t border-tan-200 dark:border-tan-400/20">
+            <dl className="grid sm:grid-cols-3 gap-5 mt-9 pt-6 border-t border-tan-200 dark:border-tan-400/20">
               <div className="flex items-start gap-2.5">
                 <svg
                   className="w-4 h-4 text-tan-500 dark:text-tan-300 shrink-0 mt-0.5"
@@ -76,12 +76,12 @@ export default function About() {
                   />
                 </svg>
                 <div>
-                  <p className="text-[10px] font-semibold tracking-[0.18em] uppercase text-tan-600 dark:text-tan-300">
+                  <dt className="text-[10px] font-semibold tracking-[0.18em] uppercase text-tan-600 dark:text-tan-300">
                     Location
-                  </p>
-                  <p className="mt-1 text-xs font-medium text-racing-900 dark:text-tan-100 leading-snug">
+                  </dt>
+                  <dd className="mt-1 text-xs font-medium text-racing-900 dark:text-tan-100 leading-snug">
                     Greater Cleveland, Ohio
-                  </p>
+                  </dd>
                 </div>
               </div>
 
@@ -107,12 +107,12 @@ export default function About() {
                   />
                 </svg>
                 <div>
-                  <p className="text-[10px] font-semibold tracking-[0.18em] uppercase text-tan-600 dark:text-tan-300">
+                  <dt className="text-[10px] font-semibold tracking-[0.18em] uppercase text-tan-600 dark:text-tan-300">
                     Education
-                  </p>
-                  <p className="mt-1 text-xs font-medium text-racing-900 dark:text-tan-100 leading-snug">
+                  </dt>
+                  <dd className="mt-1 text-xs font-medium text-racing-900 dark:text-tan-100 leading-snug">
                     U. of Pittsburgh · B.S. Info. Science, Networks &amp; Security
-                  </p>
+                  </dd>
                 </div>
               </div>
 
@@ -132,15 +132,15 @@ export default function About() {
                   />
                 </svg>
                 <div>
-                  <p className="text-[10px] font-semibold tracking-[0.18em] uppercase text-tan-600 dark:text-tan-300">
+                  <dt className="text-[10px] font-semibold tracking-[0.18em] uppercase text-tan-600 dark:text-tan-300">
                     Language
-                  </p>
-                  <p className="mt-1 text-xs font-medium text-racing-900 dark:text-tan-100 leading-snug">
+                  </dt>
+                  <dd className="mt-1 text-xs font-medium text-racing-900 dark:text-tan-100 leading-snug">
                     Mandarin Chinese Minor
-                  </p>
+                  </dd>
                 </div>
               </div>
-            </div>
+            </dl>
           </FadeIn>
 
           {/* CoreStory · The Context Benchmark Panel */}

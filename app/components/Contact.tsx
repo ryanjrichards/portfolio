@@ -253,6 +253,7 @@ export default function Contact() {
                   id="email"
                   name="email"
                   type="email"
+                  inputMode="email"
                   required
                   autoComplete="email"
                   autoCorrect="off"

@@ -68,7 +68,6 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
-  const [supportsNativeScrollspy, setSupportsNativeScrollspy] = useState(false);
 
   const rawId = useId();
   const menuId = `site-menu-${rawId.replace(/[^a-zA-Z0-9_-]/g, "")}`;
@@ -196,27 +195,24 @@ export default function Navbar() {
     };
   }, []);
 
-  // Scrollspy: native CSS scroll-target-group + aria-current sync, or single shared IntersectionObserver
+  // Scrollspy: native CSS scroll-target-group (:target-current) or single shared IntersectionObserver
   useEffect(() => {
     const menu = menuRef.current;
     if (!menu) return;
 
     if (CSS.supports("scroll-target-group: auto")) {
-      setSupportsNativeScrollspy(true);
-      const syncAriaCurrent = () => {
+      const syncActiveSection = () => {
         const currentLink = menu.querySelector<HTMLAnchorElement>("a:target-current");
-        menu.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((link) => {
-          if (link === currentLink) {
-            link.setAttribute("aria-current", "true");
-          } else {
-            link.removeAttribute("aria-current");
-          }
-        });
+        const nextId = currentLink?.getAttribute("href")?.slice(1) ?? "";
+        setActiveSection(nextId);
       };
 
-      syncAriaCurrent();
-      document.addEventListener("scrollend", syncAriaCurrent);
-      return () => document.removeEventListener("scrollend", syncAriaCurrent);
+      const rafId = requestAnimationFrame(syncActiveSection);
+      document.addEventListener("scrollend", syncActiveSection);
+      return () => {
+        cancelAnimationFrame(rafId);
+        document.removeEventListener("scrollend", syncActiveSection);
+      };
     }
 
     const sections = navLinks
@@ -508,8 +504,7 @@ export default function Navbar() {
                   </button>
                 </li>
                 {navLinks.map((link) => {
-                  const isActive =
-                    !supportsNativeScrollspy && activeSection === link.href.slice(1);
+                  const isActive = activeSection === link.href.slice(1);
                   return (
                     <li key={link.href}>
                       <a

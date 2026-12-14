@@ -45,7 +45,7 @@ export default function Recommendations() {
         <div className="grid md:grid-cols-2 gap-6 mb-10">
           {quotes.map((q, i) => (
             <FadeIn key={q.name} delay={i * 80} className="flex">
-              <blockquote className="bg-white/90 dark:bg-racing-900/70 border border-tan-200 dark:border-tan-400/20 rounded-2xl p-7 sm:p-9 shadow-xs flex flex-col w-full h-full">
+              <figure className="bg-white/90 dark:bg-racing-900/70 border border-tan-200 dark:border-tan-400/20 rounded-2xl p-7 sm:p-9 shadow-xs flex flex-col w-full h-full">
                 <div className="flex items-start justify-between gap-4 mb-4">
                   <span className="inline-flex items-center px-2.5 py-1 rounded-sm text-[10px] font-semibold tracking-[0.14em] uppercase bg-tan-50 dark:bg-racing-950/80 text-tan-700 dark:text-tan-300 border border-tan-200 dark:border-tan-400/25">
                     {q.focus}
@@ -58,11 +58,16 @@ export default function Recommendations() {
                   </span>
                 </div>
 
-                <p className="font-display italic text-lg sm:text-[1.2rem] text-racing-900 dark:text-tan-50 leading-relaxed flex-1 mb-8">
-                  {q.quote}
-                </p>
+                <blockquote
+                  cite="https://www.linkedin.com/in/ryanjrichards/details/recommendations/"
+                  className="flex-1 mb-8"
+                >
+                  <p className="font-display italic text-lg sm:text-[1.2rem] text-racing-900 dark:text-tan-50 leading-relaxed">
+                    {q.quote}
+                  </p>
+                </blockquote>
 
-                <footer className="pt-5 border-t border-tan-200 dark:border-tan-400/20 flex items-center gap-3.5">
+                <figcaption className="pt-5 border-t border-tan-200 dark:border-tan-400/20 flex items-center gap-3.5">
                   <span
                     aria-hidden="true"
                     className="w-10 h-10 rounded-full bg-racing-900 text-tan-200 dark:bg-tan-400/15 dark:text-tan-200 border border-tan-400/35 flex items-center justify-center font-display text-sm font-semibold shrink-0"
@@ -75,8 +80,8 @@ export default function Recommendations() {
                     </p>
                     <p className="text-xs text-tan-700/85 dark:text-tan-300/80 mt-0.5">{q.role}</p>
                   </div>
-                </footer>
-              </blockquote>
+                </figcaption>
+              </figure>
             </FadeIn>
           ))}
         </div>

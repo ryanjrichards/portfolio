@@ -34,7 +34,7 @@ export default function Hero() {
       <div className="relative z-10 max-w-6xl w-full mx-auto px-6 py-12 sm:py-16 lg:py-20 my-auto">
         <div className="grid md:grid-cols-12 gap-12 lg:gap-16 items-center">
           {/* Editorial Copy */}
-          <div className="md:col-span-7 animate-hero-rise">
+          <div className="md:col-span-7">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-6">
               <p className="text-[11px] font-semibold tracking-[0.22em] text-tan-300 uppercase">
                 Enterprise Account Executive · Greater Cleveland, Ohio
@@ -126,7 +126,7 @@ export default function Hero() {
           </div>
 
           {/* Editorial Portrait with offset double-hairline tan frame + credential plate */}
-          <div className="md:col-span-5 flex justify-center order-first md:order-none animate-hero-rise delay-100">
+          <div className="md:col-span-5 flex justify-center order-first md:order-none">
             <div className="relative">
               <div
                 aria-hidden="true"
@@ -139,11 +139,12 @@ export default function Hero() {
               <div className="relative w-48 h-48 sm:w-64 sm:h-64 md:w-80 md:h-80 rounded-2xl overflow-hidden border border-tan-300/50 bg-racing-900 shadow-2xl shadow-black/40">
                 <Image
                   src="/profile.jpg"
-                  alt="Ryan J. Richards"
+                  alt="Ryan J. Richards, Enterprise Account Executive at CoreStory"
                   fill
                   sizes="(max-width: 640px) 192px, (max-width: 768px) 256px, 320px"
                   className="object-cover"
                   priority
+                  fetchPriority="high"
                 />
               </div>
 

@@ -4,7 +4,7 @@ Personal portfolio site for **Ryan J. Richards** — Enterprise Account Executiv
 
 ## Stack
 
-- **Framework:** Next.js 15 (App Router), React 19, TypeScript
+- **Framework:** Next.js 16 (App Router), React 19, TypeScript
 - **Styling & Typography:** Tailwind CSS v4 (`Newsreader` display serif + `Geist` sans) with a British Racing Green & Saddle Tan palette and `localStorage`-persisted light/dark mode
 - **Living Intelligence Layer:** CoreStory v3 local knowledge graph exposed to coding agents via MCP (`.mcp.json`)
 - **Observability & Code Security:** Datadog Browser RUM, Session Replay & Browser Logs (`@datadog/browser-rum` v7, `@datadog/browser-logs` v7), Error Tracking source maps, CI Visibility & Synthetics (`datadog-ci.json`), and Datadog Code Security v1.7 — SAST, SCA, IaC, and Secret Scanning (`code-security.datadog.yaml`)
@@ -43,11 +43,11 @@ Personal portfolio site for **Ryan J. Richards** — Enterprise Account Executiv
 - **Printable Resume (`/resume`):** Full career summary, experience, education, certifications, and print-ready PDF export
 - **Custom 404 Page (`app/not-found.tsx`):** Branded error page with Datadog RUM action tracking (`not_found_home`, `not_found_resume`)
 - **SEO & Agent SEO:**
-  - Schema.org `@graph` JSON-LD (`WebSite`, `ProfilePage`, `Person` with credentials, awards, and skills)
-  - [`/llms.txt`](public/llms.txt) structured profile summary linked via `<link rel="alternate" type="text/markdown">`
+  - Schema.org `@graph` JSON-LD (`WebSite`, `ProfilePage`, `WebPage`, `BreadcrumbList`, and `Person` with credentials, awards, and skills)
+  - [`/llms.txt`](public/llms.txt) and [`/llms-full.txt`](public/llms-full.txt) structured profile summaries linked via `<link rel="alternate" type="text/markdown">`
   - AI-crawler-friendly `robots.txt` (`GPTBot`, `OAI-SearchBot`, `ClaudeBot`, `PerplexityBot`, `Google-Extended`, `Applebot-Extended`, `Googlebot`, `Bingbot`)
-  - Dynamic `/icon`, `/opengraph-image`, `/manifest.webmanifest`, and `/sitemap.xml`
-  - Hardened headers & redirects in [`next.config.ts`](next.config.ts) (`poweredByHeader: false`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy`, `Permissions-Policy`, and a permanent redirect from `/projects/computer-vision` → `/`)
+  - Dynamic `/icon`, `/apple-icon`, `/opengraph-image`, `/manifest.webmanifest`, and `/sitemap.xml`
+  - Hardened headers & redirects in [`next.config.ts`](next.config.ts) (`poweredByHeader: false`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, and a permanent redirect from `/projects/computer-vision` → `/`)
 
 ## Development
 
@@ -90,16 +90,18 @@ app/
     layout.tsx           # Resume page metadata
     page.tsx             # Printable resume + PDF export
   globals.css            # Tailwind v4 theme tokens (racing & tan)
-  icon.tsx               # Dynamic favicon
+  apple-icon.tsx         # Dynamic Apple touch icon (180x180)
+  icon.tsx               # Dynamic favicon (96x96)
   layout.tsx             # Root layout, fonts, metadata, JSON-LD, Datadog RUM
   manifest.ts            # Web app manifest
   not-found.tsx          # Custom branded 404 page with RUM tracking
   opengraph-image.tsx    # Dynamic OG card
   page.tsx               # Landing page composition
   robots.ts              # Search & AI crawler rules
-  sitemap.ts             # XML sitemap (/, /resume, /llms.txt)
+  sitemap.ts             # XML sitemap (/, /resume)
 public/
   llms.txt               # Agent SEO summary
+  llms-full.txt          # Full Agent SEO profile & resume
   profile.jpg            # Optimized 800x800 portrait
 .github/
   workflows/
