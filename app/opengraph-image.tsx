@@ -7,7 +7,7 @@ export default function OGImage() {
   return new ImageResponse(
     <div
       style={{
-        background: "#18120e",
+        background: "#0a241b",
         width: "100%",
         height: "100%",
         display: "flex",
@@ -22,7 +22,7 @@ export default function OGImage() {
         style={{
           width: 72,
           height: 6,
-          background: "#2f7556",
+          background: "#c2955e",
           marginBottom: 48,
           borderRadius: 3,
         }}
@@ -42,7 +42,7 @@ export default function OGImage() {
       <div
         style={{
           fontSize: 40,
-          color: "#cbbba6",
+          color: "#e5d2b5",
           marginBottom: 56,
           fontWeight: 400,
         }}
@@ -60,19 +60,19 @@ export default function OGImage() {
           style={{
             width: 44,
             height: 44,
-            background: "#1b4a36",
+            background: "#c2955e",
             borderRadius: 8,
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
             fontSize: 18,
             fontWeight: 700,
-            color: "white",
+            color: "#061812",
           }}
         >
           RR
         </div>
-        <span style={{ color: "#a8937a", fontSize: 28 }}>Greater Cleveland, Ohio</span>
+        <span style={{ color: "#d4b488", fontSize: 28 }}>Greater Cleveland, Ohio</span>
       </div>
     </div>,
     { ...size }

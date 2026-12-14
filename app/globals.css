@@ -3,28 +3,31 @@
 @variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --color-forest-50: #eff6f2;
-  --color-forest-100: #d8eadf;
-  --color-forest-200: #b3d5c2;
-  --color-forest-300: #80b89b;
-  --color-forest-400: #4f9673;
-  --color-forest-500: #2f7556;
-  --color-forest-600: #235d44;
-  --color-forest-700: #1b4a36;
-  --color-forest-800: #15392a;
-  --color-forest-900: #102d21;
+  /* British Racing Green */
+  --color-racing-50: #eef5f1;
+  --color-racing-100: #d5e7dd;
+  --color-racing-200: #abcbbc;
+  --color-racing-300: #78aa95;
+  --color-racing-400: #49876e;
+  --color-racing-500: #27694f;
+  --color-racing-600: #1a523c;
+  --color-racing-700: #134130;
+  --color-racing-800: #0e3225;
+  --color-racing-900: #0a241b;
+  --color-racing-950: #061812;
 
-  --color-espresso-50: #f9f7f4;
-  --color-espresso-100: #f1ece5;
-  --color-espresso-200: #e2d8cb;
-  --color-espresso-300: #cbbba6;
-  --color-espresso-400: #a8937a;
-  --color-espresso-500: #87715a;
-  --color-espresso-600: #6b5643;
-  --color-espresso-700: #524032;
-  --color-espresso-800: #382b22;
-  --color-espresso-900: #241b15;
-  --color-espresso-950: #18120e;
+  /* Saddle Tan / Cognac Leather */
+  --color-tan-50: #faf6ef;
+  --color-tan-100: #f2e8d9;
+  --color-tan-200: #e5d2b5;
+  --color-tan-300: #d4b488;
+  --color-tan-400: #c2955e;
+  --color-tan-500: #ad7b42;
+  --color-tan-600: #8f6130;
+  --color-tan-700: #704a25;
+  --color-tan-800: #55381d;
+  --color-tan-900: #3a2614;
+  --color-tan-950: #24170c;
 }
 
 html {
@@ -33,12 +36,12 @@ html {
 
 :root {
   --background: #ffffff;
-  --foreground: #241b15;
+  --foreground: #0a241b;
 }
 
 .dark {
-  --background: #18120e;
-  --foreground: #f9f7f4;
+  --background: #061812;
+  --foreground: #faf6ef;
 }
 
 body {

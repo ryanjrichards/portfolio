@@ -58,12 +58,12 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-shadow duration-300 bg-white/95 backdrop-blur dark:bg-espresso-950/95 border-b border-espresso-100 dark:border-espresso-800/80 ${
-        scrolled ? "shadow-md shadow-espresso-900/5 dark:shadow-black/30" : ""
+      className={`fixed top-0 left-0 right-0 z-50 transition-shadow duration-300 bg-tan-50/95 backdrop-blur dark:bg-racing-950/95 border-b border-tan-200/80 dark:border-tan-400/20 ${
+        scrolled ? "shadow-md shadow-racing-950/5 dark:shadow-black/30" : ""
       }`}
     >
       <nav className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-        <a href="#" className="text-lg font-semibold text-espresso-900 dark:text-white tracking-tight">
+        <a href="#" className="text-lg font-semibold text-racing-900 dark:text-tan-50 tracking-tight">
           Ryan J. Richards
         </a>
 
@@ -76,8 +76,8 @@ export default function Navbar() {
                   href={link.href}
                   className={`text-sm font-medium transition-colors ${
                     isActive
-                      ? "text-forest-700 dark:text-forest-300"
-                      : "text-espresso-600 dark:text-espresso-300 hover:text-espresso-900 dark:hover:text-white"
+                      ? "text-tan-600 dark:text-tan-300"
+                      : "text-racing-800/80 dark:text-tan-100/80 hover:text-racing-950 dark:hover:text-white"
                   }`}
                 >
                   {link.label}
@@ -89,7 +89,7 @@ export default function Navbar() {
             <button
               onClick={toggleDark}
               aria-label="Toggle dark mode"
-              className="p-2 text-espresso-500 dark:text-espresso-300 hover:text-espresso-900 dark:hover:text-white transition-colors"
+              className="p-2 text-tan-700 dark:text-tan-300 hover:text-racing-900 dark:hover:text-white transition-colors"
             >
               {dark ? (
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -105,7 +105,7 @@ export default function Navbar() {
           <li>
             <a
               href="/resume"
-              className="text-sm font-medium px-4 py-2 rounded border border-espresso-800 dark:border-white/80 text-espresso-900 dark:text-white hover:bg-espresso-900 dark:hover:bg-white hover:text-white dark:hover:text-espresso-950 transition-colors"
+              className="text-sm font-medium px-4 py-2 rounded border border-racing-800 dark:border-tan-300 text-racing-900 dark:text-tan-100 hover:bg-racing-800 dark:hover:bg-tan-300 hover:text-white dark:hover:text-racing-950 transition-colors"
             >
               Resume
             </a>
@@ -116,7 +116,7 @@ export default function Navbar() {
           <button
             onClick={toggleDark}
             aria-label="Toggle dark mode"
-            className="p-2 text-espresso-500 dark:text-espresso-300"
+            className="p-2 text-tan-700 dark:text-tan-300"
           >
             {dark ? (
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -129,7 +129,7 @@ export default function Navbar() {
             )}
           </button>
           <button
-            className="p-2 text-espresso-700 dark:text-espresso-200"
+            className="p-2 text-racing-800 dark:text-tan-200"
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label="Toggle menu"
           >
@@ -145,7 +145,7 @@ export default function Navbar() {
       </nav>
 
       {menuOpen && (
-        <div className="md:hidden bg-white dark:bg-espresso-950 border-t border-espresso-100 dark:border-espresso-800 px-6 py-4 flex flex-col gap-4">
+        <div className="md:hidden bg-tan-50 dark:bg-racing-950 border-t border-tan-200 dark:border-tan-400/20 px-6 py-4 flex flex-col gap-4">
           {navLinks.map((link) => (
             <a
               key={link.href}
@@ -153,8 +153,8 @@ export default function Navbar() {
               onClick={() => setMenuOpen(false)}
               className={`text-sm font-medium transition-colors ${
                 activeSection === link.href.replace("#", "")
-                  ? "text-forest-700 dark:text-forest-300"
-                  : "text-espresso-600 dark:text-espresso-300 hover:text-espresso-900 dark:hover:text-white"
+                  ? "text-tan-600 dark:text-tan-300"
+                  : "text-racing-800/80 dark:text-tan-100/80 hover:text-racing-950 dark:hover:text-white"
               }`}
             >
               {link.label}
@@ -162,7 +162,7 @@ export default function Navbar() {
           ))}
           <a
             href="/resume"
-            className="text-sm font-medium text-espresso-900 dark:text-white border border-espresso-800 dark:border-white/80 px-4 py-2 rounded text-center hover:bg-espresso-900 dark:hover:bg-white hover:text-white dark:hover:text-espresso-950 transition-colors"
+            className="text-sm font-medium text-racing-900 dark:text-tan-100 border border-racing-800 dark:border-tan-300 px-4 py-2 rounded text-center hover:bg-racing-800 dark:hover:bg-tan-300 hover:text-white dark:hover:text-racing-950 transition-colors"
           >
             Resume
           </a>

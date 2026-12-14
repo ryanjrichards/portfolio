@@ -29,14 +29,14 @@ const skillGroups = [
 
 export default function Skills() {
   return (
-    <section id="skills" className="py-24 bg-white dark:bg-espresso-900 border-t border-espresso-100 dark:border-espresso-800">
+    <section id="skills" className="py-24 bg-white dark:bg-racing-900 border-t border-tan-200/70 dark:border-tan-400/15">
       <div className="max-w-6xl mx-auto px-6">
         <FadeIn>
           <div className="mb-14">
-            <p className="text-sm font-semibold tracking-widest text-espresso-500 dark:text-espresso-400 uppercase mb-3">
+            <p className="text-sm font-semibold tracking-widest text-tan-600 dark:text-tan-300 uppercase mb-3">
               Skills
             </p>
-            <h2 className="text-3xl md:text-4xl font-bold text-espresso-900 dark:text-white">
+            <h2 className="text-3xl md:text-4xl font-bold text-racing-900 dark:text-white">
               What I Bring to the Table
             </h2>
           </div>
@@ -47,16 +47,16 @@ export default function Skills() {
             {skillGroups.map((group) => (
               <div
                 key={group.category}
-                className="border border-espresso-200/80 dark:border-espresso-700/80 bg-espresso-50/50 dark:bg-espresso-800/50 rounded-lg p-6"
+                className="border border-tan-200 dark:border-tan-400/25 bg-tan-50/80 dark:bg-racing-800/70 rounded-lg p-6"
               >
-                <h3 className="text-sm font-semibold text-forest-700 dark:text-forest-300 uppercase tracking-widest mb-4">
+                <h3 className="text-sm font-semibold text-racing-700 dark:text-tan-300 uppercase tracking-widest mb-4">
                   {group.category}
                 </h3>
                 <div className="flex flex-wrap gap-2">
                   {group.skills.map((skill) => (
                     <span
                       key={skill}
-                      className="text-sm px-3 py-1.5 bg-white dark:bg-espresso-900 border border-espresso-200/80 dark:border-espresso-700 text-espresso-800 dark:text-espresso-100 rounded font-medium"
+                      className="text-sm px-3 py-1.5 bg-white dark:bg-racing-950/80 border border-tan-200/90 dark:border-tan-400/25 text-racing-900 dark:text-tan-100 rounded font-medium"
                     >
                       {skill}
                     </span>
