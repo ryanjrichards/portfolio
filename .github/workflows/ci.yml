@@ -15,7 +15,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
 
       - name: Install dependencies
@@ -25,33 +25,7 @@ jobs:
         run: npm run lint
 
       - name: Typecheck
-        run: npx tsc --noEmit
+        run: npm run typecheck
 
       - name: Build
         run: npm run build
-        env:
-          # Provide dummy values so the build doesn't fail on missing env vars
-          AUTH_SECRET: ${{ secrets.AUTH_SECRET || 'ci-placeholder' }}
-          AUTH_GOOGLE_ID: ${{ secrets.AUTH_GOOGLE_ID || 'ci-placeholder' }}
-          AUTH_GOOGLE_SECRET: ${{ secrets.AUTH_GOOGLE_SECRET || 'ci-placeholder' }}
-          ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL || 'ci@example.com' }}
-
-  agent:
-    name: Agent (install, syntax check)
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.13"
-          cache: pip
-          cache-dependency-path: agent/requirements.txt
-
-      - name: Install dependencies
-        run: pip install -r agent/requirements.txt
-        working-directory: agent
-
-      - name: Syntax check
-        run: python -m py_compile main.py context.py
-        working-directory: agent

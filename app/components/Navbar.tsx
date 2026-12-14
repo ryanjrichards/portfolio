@@ -16,7 +16,6 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
   const [dark, setDark] = useState(false);
-  const [loggedIn, setLoggedIn] = useState(false);
 
   useEffect(() => {
     const saved = localStorage.getItem("theme");
@@ -24,7 +23,6 @@ export default function Navbar() {
     const isDark = saved ? saved === "dark" : prefersDark;
     setDark(isDark);
     document.documentElement.classList.toggle("dark", isDark);
-    setLoggedIn(sessionStorage.getItem("portfolio_auth") === "1");
   }, []);
 
   useEffect(() => {
@@ -40,7 +38,9 @@ export default function Navbar() {
       const el = document.getElementById(id);
       if (!el) return;
       const obs = new IntersectionObserver(
-        ([entry]) => { if (entry.isIntersecting) setActiveSection(id); },
+        ([entry]) => {
+          if (entry.isIntersecting) setActiveSection(id);
+        },
         { rootMargin: "-40% 0px -50% 0px" }
       );
       obs.observe(el);
@@ -56,23 +56,17 @@ export default function Navbar() {
     localStorage.setItem("theme", next ? "dark" : "light");
   };
 
-  const handleLogout = () => {
-    sessionStorage.removeItem("portfolio_auth");
-    setLoggedIn(false);
-  };
-
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-shadow duration-300 bg-white dark:bg-slate-900 ${
-        scrolled ? "shadow-md dark:shadow-slate-800" : ""
+      className={`fixed top-0 left-0 right-0 z-50 transition-shadow duration-300 bg-white/95 backdrop-blur dark:bg-espresso-950/95 border-b border-espresso-100 dark:border-espresso-800/80 ${
+        scrolled ? "shadow-md shadow-espresso-900/5 dark:shadow-black/30" : ""
       }`}
     >
       <nav className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-        <a href="#" className="text-lg font-semibold text-slate-800 dark:text-white tracking-tight">
+        <a href="#" className="text-lg font-semibold text-espresso-900 dark:text-white tracking-tight">
           Ryan J. Richards
         </a>
 
-        {/* Desktop links */}
         <ul className="hidden md:flex items-center gap-8">
           {navLinks.map((link) => {
             const isActive = activeSection === link.href.replace("#", "");
@@ -82,8 +76,8 @@ export default function Navbar() {
                   href={link.href}
                   className={`text-sm font-medium transition-colors ${
                     isActive
-                      ? "text-blue-700 dark:text-blue-400"
-                      : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
+                      ? "text-forest-700 dark:text-forest-300"
+                      : "text-espresso-600 dark:text-espresso-300 hover:text-espresso-900 dark:hover:text-white"
                   }`}
                 >
                   {link.label}
@@ -95,7 +89,7 @@ export default function Navbar() {
             <button
               onClick={toggleDark}
               aria-label="Toggle dark mode"
-              className="p-2 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white transition-colors"
+              className="p-2 text-espresso-500 dark:text-espresso-300 hover:text-espresso-900 dark:hover:text-white transition-colors"
             >
               {dark ? (
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -111,40 +105,18 @@ export default function Navbar() {
           <li>
             <a
               href="/resume"
-              className="text-sm font-medium px-4 py-2 rounded border border-slate-800 dark:border-slate-300 text-slate-800 dark:text-slate-300 hover:bg-slate-800 dark:hover:bg-slate-300 hover:text-white dark:hover:text-slate-900 transition-colors"
+              className="text-sm font-medium px-4 py-2 rounded border border-espresso-800 dark:border-white/80 text-espresso-900 dark:text-white hover:bg-espresso-900 dark:hover:bg-white hover:text-white dark:hover:text-espresso-950 transition-colors"
             >
               Resume
             </a>
           </li>
-          {loggedIn && (
-            <li>
-              <div className="flex items-center gap-2">
-                <a
-                  href="/admin"
-                  className="p-2 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white transition-colors"
-                  aria-label="Admin dashboard"
-                >
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0z" />
-                  </svg>
-                </a>
-                <button
-                  onClick={handleLogout}
-                  className="text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white transition-colors"
-                >
-                  Sign out
-                </button>
-              </div>
-            </li>
-          )}
         </ul>
 
-        {/* Mobile right side */}
         <div className="md:hidden flex items-center gap-2">
           <button
             onClick={toggleDark}
             aria-label="Toggle dark mode"
-            className="p-2 text-slate-500 dark:text-slate-400"
+            className="p-2 text-espresso-500 dark:text-espresso-300"
           >
             {dark ? (
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -157,7 +129,7 @@ export default function Navbar() {
             )}
           </button>
           <button
-            className="p-2 text-slate-600 dark:text-slate-300"
+            className="p-2 text-espresso-700 dark:text-espresso-200"
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label="Toggle menu"
           >
@@ -172,9 +144,8 @@ export default function Navbar() {
         </div>
       </nav>
 
-      {/* Mobile menu */}
       {menuOpen && (
-        <div className="md:hidden bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-700 px-6 py-4 flex flex-col gap-4">
+        <div className="md:hidden bg-white dark:bg-espresso-950 border-t border-espresso-100 dark:border-espresso-800 px-6 py-4 flex flex-col gap-4">
           {navLinks.map((link) => (
             <a
               key={link.href}
@@ -182,8 +153,8 @@ export default function Navbar() {
               onClick={() => setMenuOpen(false)}
               className={`text-sm font-medium transition-colors ${
                 activeSection === link.href.replace("#", "")
-                  ? "text-blue-700 dark:text-blue-400"
-                  : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
+                  ? "text-forest-700 dark:text-forest-300"
+                  : "text-espresso-600 dark:text-espresso-300 hover:text-espresso-900 dark:hover:text-white"
               }`}
             >
               {link.label}
@@ -191,23 +162,10 @@ export default function Navbar() {
           ))}
           <a
             href="/resume"
-            className="text-sm font-medium text-slate-800 dark:text-slate-300 border border-slate-800 dark:border-slate-300 px-4 py-2 rounded text-center hover:bg-slate-800 dark:hover:bg-slate-300 hover:text-white dark:hover:text-slate-900 transition-colors"
+            className="text-sm font-medium text-espresso-900 dark:text-white border border-espresso-800 dark:border-white/80 px-4 py-2 rounded text-center hover:bg-espresso-900 dark:hover:bg-white hover:text-white dark:hover:text-espresso-950 transition-colors"
           >
             Resume
           </a>
-          {loggedIn && (
-            <div className="flex items-center justify-between">
-              <a href="/admin" className="text-sm font-medium text-slate-600 dark:text-slate-300">
-                Dashboard
-              </a>
-              <button
-                onClick={handleLogout}
-                className="text-sm font-medium text-slate-500 dark:text-slate-400"
-              >
-                Sign out
-              </button>
-            </div>
-          )}
         </div>
       )}
     </header>

@@ -2,6 +2,11 @@ import FadeIn from "./FadeIn";
 
 const certifications = [
   {
+    name: "Associate Cloud Engineer Certification",
+    issuer: "Google Cloud",
+    issued: "Mar 2026",
+  },
+  {
     name: "MCP: Automation in Production",
     issuer: "Hugging Face",
     issued: "Jun 2025",
@@ -59,24 +64,25 @@ const certifications = [
 ];
 
 const issuerColors: Record<string, string> = {
-  "Amazon Web Services": "bg-orange-100 text-orange-700 dark:bg-orange-900/40 dark:text-orange-300",
-  "Microsoft": "bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300",
-  "Datadog": "bg-purple-100 text-purple-700 dark:bg-purple-900/40 dark:text-purple-300",
-  "Hugging Face": "bg-yellow-100 text-yellow-800 dark:bg-yellow-900/40 dark:text-yellow-300",
-  "LinkedIn": "bg-sky-100 text-sky-700 dark:bg-sky-900/40 dark:text-sky-300",
-  "Appen": "bg-slate-100 text-slate-600 dark:bg-slate-700 dark:text-slate-300",
+  "Google Cloud": "bg-forest-100 text-forest-800 dark:bg-forest-900/60 dark:text-forest-200",
+  "Amazon Web Services": "bg-amber-100/80 text-amber-900 dark:bg-amber-900/40 dark:text-amber-200",
+  "Microsoft": "bg-espresso-100 text-espresso-800 dark:bg-espresso-800 dark:text-espresso-200",
+  "Datadog": "bg-forest-50 text-forest-700 border border-forest-200 dark:bg-forest-900/40 dark:text-forest-300 dark:border-forest-700",
+  "Hugging Face": "bg-amber-50 text-amber-900 border border-amber-200 dark:bg-amber-900/30 dark:text-amber-200 dark:border-amber-800",
+  "LinkedIn": "bg-espresso-100 text-espresso-700 dark:bg-espresso-800 dark:text-espresso-200",
+  "Appen": "bg-espresso-50 text-espresso-700 border border-espresso-200 dark:bg-espresso-800 dark:text-espresso-300 dark:border-espresso-700",
 };
 
 export default function Certifications() {
   return (
-    <section id="certifications" className="py-24 bg-slate-50 dark:bg-slate-800">
+    <section id="certifications" className="py-24 bg-espresso-50 dark:bg-espresso-950">
       <div className="max-w-6xl mx-auto px-6">
         <FadeIn>
           <div className="mb-14">
-            <p className="text-sm font-semibold tracking-widest text-slate-400 dark:text-slate-500 uppercase mb-3">
+            <p className="text-sm font-semibold tracking-widest text-espresso-500 dark:text-espresso-400 uppercase mb-3">
               Certifications
             </p>
-            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white">
+            <h2 className="text-3xl md:text-4xl font-bold text-espresso-900 dark:text-white">
               Licenses &amp; Credentials
             </h2>
           </div>
@@ -87,17 +93,17 @@ export default function Certifications() {
             {certifications.map((cert) => (
               <div
                 key={cert.name}
-                className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg p-5 flex flex-col gap-3"
+                className="bg-white dark:bg-espresso-900 border border-espresso-200/80 dark:border-espresso-800 rounded-lg p-5 flex flex-col gap-3"
               >
                 <span
                   className={`self-start text-xs font-semibold px-2.5 py-1 rounded-full ${
-                    issuerColors[cert.issuer] ?? "bg-slate-100 text-slate-600 dark:bg-slate-700 dark:text-slate-300"
+                    issuerColors[cert.issuer] ?? "bg-espresso-100 text-espresso-700 dark:bg-espresso-800 dark:text-espresso-200"
                   }`}
                 >
                   {cert.issuer}
                 </span>
-                <p className="text-sm font-medium text-slate-800 dark:text-slate-100 leading-snug">{cert.name}</p>
-                <p className="text-xs text-slate-400 dark:text-slate-500 mt-auto">Issued {cert.issued}</p>
+                <p className="text-sm font-medium text-espresso-900 dark:text-white leading-snug">{cert.name}</p>
+                <p className="text-xs text-espresso-400 dark:text-espresso-400 mt-auto">Issued {cert.issued}</p>
               </div>
             ))}
           </div>
