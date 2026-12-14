@@ -11,10 +11,16 @@ Personal portfolio site for **Ryan J. Richards** — Enterprise Account Executiv
 - **Contact Form:** Formspree (with honeypot spam protection)
 - **Hosting & Edge:** Self-hosted Docker container behind a reverse proxy and Cloudflare (SSL/TLS Full Strict, `www` → apex `301` redirect)
 
+## Architecture
+
+![ryanjrichards.io System Architecture](docs/architecture.svg)
+
+*System architecture mapped from the CoreStory v3 knowledge graph and verified against source.*
+
 ## Living Intelligence & Observability
 
 - **CoreStory Living Intelligence (`.mcp.json`, `.corestory/`):**
-  - Indexes the repository into a persistent CoreStory v3 knowledge graph (mapping 41 files, 11 capabilities, 13 feature findings, 216 source-verified rules, and 407 symbols in the latest snapshot) so developers and AI coding agents work from the same architecture and business-rule context without rediscovery.
+  - Indexes the repository into a persistent CoreStory v3 knowledge graph (mapping 42 files, 11 capabilities, 13 feature findings, 50 app/infra rules (216 total including lockfile), and 412 symbols in the latest snapshot) so developers and AI coding agents work from the same architecture and business-rule context without rediscovery.
   - Served over stdio MCP via [`corestory mcp`](.mcp.json) while keeping machine-local artifacts (`.corestory/`, `.cursor/`, `.agents/`) excluded in `.gitignore` and `.dockerignore`.
   - Initialize or refresh a local graph with:
     ```bash
@@ -96,6 +102,8 @@ public/
   workflows/
     ci.yml               # Lint, typecheck, build pipeline
     deploy.yml           # Self-hosted Docker deployment
+docs/
+  architecture.svg       # System architecture & CoreStory graph illustration
 .mcp.json                # CoreStory stdio MCP server configuration
 code-security.datadog.yaml  # Datadog SAST rulesets
 Dockerfile               # Multi-stage Node 22 Alpine build
