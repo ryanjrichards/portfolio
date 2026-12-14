@@ -9,10 +9,13 @@ const verticals = [
   "Logistics",
 ];
 
+const scaleTicks = ["0%", "25%", "50%", "75%", "100%"];
+
 export default function About() {
   return (
     <section
       id="about"
+      tabIndex={-1}
       className="py-24 md:py-28 bg-white dark:bg-racing-900 border-t border-tan-200/70 dark:border-tan-400/15"
     >
       <div className="max-w-6xl mx-auto px-6">
@@ -49,12 +52,94 @@ export default function About() {
               </p>
             </div>
 
-            <div className="mt-8 pt-6 border-t border-tan-200 dark:border-tan-400/20 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 text-xs tracking-wide text-tan-700 dark:text-tan-200/80">
-              <span>Greater Cleveland, Ohio</span>
-              <span>
-                University of Pittsburgh · B.S. Information Science, Networks &amp; Security · Minor
-                in Mandarin Chinese
-              </span>
+            {/* 3-Column Architectural Fact Strip */}
+            <div className="grid sm:grid-cols-3 gap-5 mt-9 pt-6 border-t border-tan-200 dark:border-tan-400/20">
+              <div className="flex items-start gap-2.5">
+                <svg
+                  className="w-4 h-4 text-tan-500 dark:text-tan-300 shrink-0 mt-0.5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={1.75}
+                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                  />
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={1.75}
+                    d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                  />
+                </svg>
+                <div>
+                  <p className="text-[10px] font-semibold tracking-[0.18em] uppercase text-tan-600 dark:text-tan-300">
+                    Location
+                  </p>
+                  <p className="mt-1 text-xs font-medium text-racing-900 dark:text-tan-100 leading-snug">
+                    Greater Cleveland, Ohio
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-2.5">
+                <svg
+                  className="w-4 h-4 text-tan-500 dark:text-tan-300 shrink-0 mt-0.5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={1.75}
+                    d="M12 14l9-5-9-5-9 5 9 5z"
+                  />
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={1.75}
+                    d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"
+                  />
+                </svg>
+                <div>
+                  <p className="text-[10px] font-semibold tracking-[0.18em] uppercase text-tan-600 dark:text-tan-300">
+                    Education
+                  </p>
+                  <p className="mt-1 text-xs font-medium text-racing-900 dark:text-tan-100 leading-snug">
+                    U. of Pittsburgh · B.S. Info. Science, Networks &amp; Security
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-2.5">
+                <svg
+                  className="w-4 h-4 text-tan-500 dark:text-tan-300 shrink-0 mt-0.5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={1.75}
+                    d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"
+                  />
+                </svg>
+                <div>
+                  <p className="text-[10px] font-semibold tracking-[0.18em] uppercase text-tan-600 dark:text-tan-300">
+                    Language
+                  </p>
+                  <p className="mt-1 text-xs font-medium text-racing-900 dark:text-tan-100 leading-snug">
+                    Mandarin Chinese Minor
+                  </p>
+                </div>
+              </div>
             </div>
           </FadeIn>
 
@@ -63,7 +148,7 @@ export default function About() {
             <FadeIn delay={150}>
               <aside
                 aria-label="CoreStory Context Benchmark"
-                className="relative overflow-hidden rounded-xl border border-racing-800 dark:border-tan-400/30 bg-racing-950 text-tan-50 p-7 sm:p-8 shadow-xl shadow-racing-950/15 bg-luxury-grain"
+                className="surface-dark relative overflow-hidden rounded-xl border border-racing-800 dark:border-tan-400/30 bg-racing-950 text-tan-50 p-7 sm:p-8 shadow-xl shadow-racing-950/15 bg-luxury-grain"
               >
                 <div
                   className="pointer-events-none absolute -top-20 -right-20 h-56 w-56 rounded-full bg-tan-400/10 blur-3xl"
@@ -78,24 +163,94 @@ export default function About() {
                     <span className="h-px flex-1 bg-tan-400/30" aria-hidden="true" />
                   </div>
 
-                  {/* Oversized Serif Benchmark Numerals */}
-                  <div className="grid grid-cols-2 divide-x divide-tan-400/25 border-y border-tan-400/25 py-5 mb-5">
-                    <div className="pr-4">
-                      <p className="font-display text-4xl sm:text-[2.75rem] font-semibold tracking-tight text-tan-300 leading-none tabular-nums">
-                        40–74%
-                      </p>
-                      <p className="mt-2 text-xs leading-snug text-tan-100/90">
-                        Fixed or flagged with persistent MCP context
-                      </p>
+                  {/* Visual 0–100% Range Comparison Chart */}
+                  <div className="border-y border-tan-400/25 py-5 mb-5">
+                    <div
+                      aria-hidden="true"
+                      className="flex justify-between text-[10px] font-medium tracking-wider text-tan-200/45 tabular-nums mb-3"
+                    >
+                      {scaleTicks.map((tick) => (
+                        <span key={tick}>{tick}</span>
+                      ))}
                     </div>
-                    <div className="pl-5">
-                      <p className="font-display text-4xl sm:text-[2.75rem] font-normal tracking-tight text-tan-100/45 leading-none tabular-nums">
-                        4–36%
-                      </p>
-                      <p className="mt-2 text-xs leading-snug text-tan-100/60">
-                        Without persistent codebase context
-                      </p>
+
+                    <div className="space-y-4">
+                      {/* Track 1: With persistent MCP context */}
+                      <div>
+                        <div className="flex items-baseline justify-between gap-3 mb-1.5">
+                          <span className="text-xs font-medium text-tan-100">
+                            With persistent MCP context
+                          </span>
+                          <span className="font-display text-2xl sm:text-[1.75rem] font-semibold tracking-tight text-tan-300 leading-none tabular-nums">
+                            40–74%
+                          </span>
+                        </div>
+                        <div
+                          className="h-3 rounded-full bg-racing-900/90 border border-tan-400/15 relative overflow-hidden"
+                          role="img"
+                          aria-label="40 to 74 percent fixed or flagged with persistent MCP context"
+                        >
+                          <span
+                            aria-hidden="true"
+                            className="absolute inset-y-0 left-1/4 w-px bg-tan-400/15"
+                          />
+                          <span
+                            aria-hidden="true"
+                            className="absolute inset-y-0 left-1/2 w-px bg-tan-400/15"
+                          />
+                          <span
+                            aria-hidden="true"
+                            className="absolute inset-y-0 left-3/4 w-px bg-tan-400/15"
+                          />
+                          <span
+                            aria-hidden="true"
+                            className="absolute inset-y-0 left-0 w-[40%] bg-tan-400/20"
+                          />
+                          <span
+                            aria-hidden="true"
+                            className="absolute inset-y-0 left-[40%] w-[34%] bg-gradient-to-r from-tan-400 to-tan-300 rounded-full shadow-[0_0_12px_rgba(212,180,136,0.45)]"
+                          />
+                        </div>
+                      </div>
+
+                      {/* Track 2: Without persistent codebase context */}
+                      <div>
+                        <div className="flex items-baseline justify-between gap-3 mb-1.5">
+                          <span className="text-xs text-tan-100/65">
+                            Without persistent codebase context
+                          </span>
+                          <span className="font-display text-2xl sm:text-[1.75rem] font-normal tracking-tight text-tan-100/55 leading-none tabular-nums">
+                            4–36%
+                          </span>
+                        </div>
+                        <div
+                          className="h-3 rounded-full bg-racing-900/90 border border-tan-400/15 relative overflow-hidden"
+                          role="img"
+                          aria-label="4 to 36 percent fixed or flagged without persistent codebase context"
+                        >
+                          <span
+                            aria-hidden="true"
+                            className="absolute inset-y-0 left-1/4 w-px bg-tan-400/15"
+                          />
+                          <span
+                            aria-hidden="true"
+                            className="absolute inset-y-0 left-1/2 w-px bg-tan-400/15"
+                          />
+                          <span
+                            aria-hidden="true"
+                            className="absolute inset-y-0 left-3/4 w-px bg-tan-400/15"
+                          />
+                          <span
+                            aria-hidden="true"
+                            className="absolute inset-y-0 left-[4%] w-[32%] bg-tan-200/30 rounded-full"
+                          />
+                        </div>
+                      </div>
                     </div>
+
+                    <p className="mt-4 text-[11px] font-medium tracking-wide text-tan-300/85">
+                      Up to 2×+ architectural coverage across complex enterprise repos
+                    </p>
                   </div>
 
                   <p className="text-sm text-tan-100/80 leading-relaxed mb-6">
@@ -106,12 +261,19 @@ export default function About() {
 
                   {/* Target Industries Strip */}
                   <div className="pt-4 border-t border-tan-400/20 mb-6">
-                    <p className="text-[10px] font-semibold tracking-[0.2em] uppercase text-tan-300/80 mb-2">
+                    <p className="text-[10px] font-semibold tracking-[0.2em] uppercase text-tan-300/80 mb-2.5">
                       Enterprise Verticals
                     </p>
-                    <p className="text-xs text-tan-100/85 leading-relaxed">
-                      {verticals.join(" · ")}
-                    </p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {verticals.map((vertical) => (
+                        <span
+                          key={vertical}
+                          className="px-2.5 py-1 text-[11px] rounded bg-racing-900/80 border border-tan-400/20 text-tan-100/90"
+                        >
+                          {vertical}
+                        </span>
+                      ))}
+                    </div>
                   </div>
 
                   <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-medium">

@@ -1,6 +1,16 @@
 @import "tailwindcss";
 
-@variant dark (&:where(.dark, .dark *));
+@custom-variant dark {
+  &:where(:root:has(> head > meta[name="color-scheme"][content="dark"]) *) {
+    @slot;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:has(> head > meta[name="color-scheme"][content="light dark"]) *) {
+      @slot;
+    }
+  }
+}
 
 @theme {
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
@@ -34,23 +44,47 @@
 }
 
 html {
-  scroll-behavior: smooth;
   scroll-padding-top: 5rem;
 }
 
 :root {
-  --background: #ffffff;
-  --foreground: #0a241b;
+  color-scheme: light dark;
+  --background: light-dark(#ffffff, #061812);
+  --foreground: light-dark(#0a241b, #faf6ef);
+  --scrollbar-track: light-dark(#f2e8d9, #061812);
+  --scrollbar-thumb: light-dark(#8f6130, #c2955e);
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  accent-color: light-dark(#134130, #c2955e);
 }
 
-.dark {
-  --background: #061812;
-  --foreground: #faf6ef;
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
+}
+
+.surface-dark {
+  color-scheme: dark;
+  accent-color: #c2955e;
+  scrollbar-color: #c2955e #061812;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p,
+blockquote {
+  text-wrap: pretty;
 }
 
 :focus-visible {
@@ -68,4 +102,301 @@ body {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.055'/%3E%3C/svg%3E");
   background-repeat: repeat;
   background-size: 200px 200px;
+}
+
+.bg-architectural-grid {
+  background-image:
+    linear-gradient(90deg, rgba(194, 149, 94, 0.08) 1px, transparent 1px),
+    linear-gradient(rgba(194, 149, 94, 0.08) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-architectural-grid-dark {
+  background-image:
+    linear-gradient(90deg, rgba(212, 180, 136, 0.07) 1px, transparent 1px),
+    linear-gradient(rgba(212, 180, 136, 0.07) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(80% 70% at 50% 40%, #000 35%, transparent 100%);
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-hero-rise {
+    animation: hero-rise 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .delay-100 {
+    animation-delay: 0.1s;
+  }
+  .delay-200 {
+    animation-delay: 0.2s;
+  }
+  .delay-300 {
+    animation-delay: 0.3s;
+  }
+}
+
+.scroll-progress-bar {
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @view-transition {
+    navigation: auto;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    @keyframes grow-progress {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    .scroll-progress-bar {
+      animation: grow-progress auto linear;
+      animation-timeline: scroll(root block);
+    }
+  }
+
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes fade-in-up {
+      from {
+        opacity: 0;
+        transform: translateY(1.5rem);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .fade-in-reveal {
+      animation: fade-in-up auto ease-out both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+
+/* Responsive popover navigation + scrollspy */
+.nav-menu-trigger {
+  anchor-name: --menu-button;
+}
+
+.site-menu {
+  scroll-target-group: auto;
+}
+
+.site-menu a[aria-current="true"] {
+  text-decoration: underline;
+  text-underline-offset: 0.45rem;
+  text-decoration-thickness: 2px;
+}
+
+@media (max-width: 767px) {
+  .site-menu[popover] {
+    position: fixed;
+    inset-block-start: 4.5rem;
+    inset-block-start: anchor(--menu-button bottom);
+    inset-inline: 1rem;
+    inset-block-end: auto;
+    margin: 0;
+    margin-block-start: 0.5rem;
+    inline-size: auto;
+    max-inline-size: calc(100dvw - 2rem);
+    block-size: fit-content;
+    max-block-size: calc(100dvh - 5.5rem);
+    overflow: auto;
+    overscroll-behavior: contain;
+
+    opacity: 0;
+    transition-property: opacity, translate, display, overlay;
+    transition-duration: 0.22s;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    /* Separate declaration so older browsers do not discard the entire transition */
+    transition-behavior: allow-discrete;
+  }
+
+  .site-menu[popover]::backdrop {
+    background-color: rgb(6 24 18 / 0);
+    overflow: hidden;
+    overscroll-behavior: contain;
+    transition-property: background-color, display, overlay;
+    transition-duration: 0.22s;
+    transition-timing-function: ease-out;
+    transition-behavior: allow-discrete;
+  }
+
+  /* Scope display: flex to open state only so closed UA display: none is never overridden */
+  .site-menu[popover]:is(:popover-open, [data-popover-open="true"]) {
+    display: flex;
+  }
+
+  .site-menu[popover]:is(:popover-open, [data-popover-open="true"]):where(:not([data-closing])) {
+    opacity: 1;
+  }
+
+  .site-menu[popover]:is(:popover-open, [data-popover-open="true"]):where(:not([data-closing]))::backdrop {
+    background-color: rgb(6 24 18 / 0.45);
+    backdrop-filter: blur(2px);
+  }
+
+  @starting-style {
+    .site-menu[popover]:is(:popover-open, [data-popover-open="true"]):where(:not([data-closing])) {
+      opacity: 0;
+    }
+
+    .site-menu[popover]:is(:popover-open, [data-popover-open="true"]):where(:not([data-closing]))::backdrop {
+      background-color: rgb(6 24 18 / 0);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .site-menu[popover] {
+      translate: 0 -0.4rem;
+    }
+
+    .site-menu[popover]:is(:popover-open, [data-popover-open="true"]):where(:not([data-closing])) {
+      translate: 0 0;
+    }
+
+    @starting-style {
+      .site-menu[popover]:is(:popover-open, [data-popover-open="true"]):where(:not([data-closing])) {
+        translate: 0 -0.4rem;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-menu[popover],
+    .site-menu[popover]::backdrop {
+      transition-duration: 0.1s;
+    }
+  }
+
+  @supports not selector(:popover-open) {
+    .site-menu[popover]:not([data-popover-open="true"]) {
+      display: none;
+    }
+
+    .site-menu[popover][data-popover-open="true"] {
+      display: flex;
+      z-index: 60;
+    }
+  }
+}
+
+@media (min-width: 768px) {
+  .site-menu {
+    position: static;
+    display: flex;
+    inset: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    overflow: visible;
+    max-block-size: none;
+    opacity: 1;
+    translate: none;
+  }
+
+  .site-menu::backdrop {
+    display: none;
+  }
+}
+
+/* Contact form validation & auto-sizing */
+.field-error {
+  display: none;
+}
+
+.contact-field:user-invalid {
+  border-color: #fca5a5;
+}
+
+.contact-field:user-invalid + .field-error {
+  display: flex;
+}
+
+.contact-field:user-valid {
+  border-color: #78aa95;
+}
+
+.contact-textarea {
+  field-sizing: content;
+  min-block-size: 5lh;
+  max-block-size: 16lh;
+}
+
+@media (forced-colors: active) {
+  .bg-luxury-grain {
+    background-image: none;
+  }
+
+  header,
+  aside,
+  article,
+  button,
+  a,
+  input,
+  textarea {
+    forced-color-adjust: auto;
+  }
+
+  .site-menu[popover],
+  aside,
+  article,
+  .contact-field {
+    border: 1px solid CanvasText;
+  }
+
+  .site-menu a[aria-current="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: white !important;
+    color: black !important;
+    font-size: 9.5pt !important;
+    line-height: 1.25 !important;
+  }
+
+  main {
+    padding-top: 0 !important;
+  }
+
+  .print-section {
+    break-inside: avoid;
+  }
+
+  @page {
+    margin: 0.3in;
+    size: letter;
+  }
 }

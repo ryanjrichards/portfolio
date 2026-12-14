@@ -10,15 +10,27 @@ interface FadeInProps {
 
 export default function FadeIn({ children, className = "", delay = 0 }: FadeInProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
+  const [fallbackHidden, setFallbackHidden] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+
+    const supportsViewTimeline = CSS.supports(
+      "(animation-timeline: view()) and (animation-range: entry)"
+    );
+    const prefersMotion = window.matchMedia("(prefers-reduced-motion: no-preference)").matches;
+
+    if (supportsViewTimeline || !prefersMotion) return;
+
+    if (el.getBoundingClientRect().top <= window.innerHeight) return;
+
+    setFallbackHidden(true);
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setVisible(true);
+          setFallbackHidden(false);
           observer.disconnect();
         }
       },
@@ -31,8 +43,8 @@ export default function FadeIn({ children, className = "", delay = 0 }: FadeInPr
   return (
     <div
       ref={ref}
-      className={`transition-all duration-700 ease-out motion-reduce:transition-none motion-reduce:opacity-100 motion-reduce:translate-y-0 ${
-        visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
+      className={`fade-in-reveal transition-[opacity,transform] duration-700 ease-out motion-reduce:transition-none ${
+        fallbackHidden ? "opacity-0 translate-y-6" : "opacity-100 translate-y-0"
       } ${className}`}
       style={{ transitionDelay: `${delay}ms` }}
     >

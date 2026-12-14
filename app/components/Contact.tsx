@@ -3,6 +3,14 @@
 import { useState, FormEvent } from "react";
 import FadeIn from "./FadeIn";
 
+type FieldName = "name" | "email" | "message";
+
+const FIELD_ERROR_IDS: Record<FieldName, string> = {
+  name: "name-error",
+  email: "email-error",
+  message: "message-error",
+};
+
 function dispatchLog(
   level: "debug" | "info" | "warn" | "error",
   message: string,
@@ -22,7 +30,25 @@ export default function Contact() {
     message: "",
     _gotcha: "",
   });
+  const [invalidFields, setInvalidFields] = useState<Record<FieldName, boolean>>({
+    name: false,
+    email: false,
+    message: false,
+  });
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+
+  const syncFieldAria = (
+    field: FieldName,
+    el: HTMLInputElement | HTMLTextAreaElement,
+    forceShowInvalid = false
+  ) => {
+    const isInvalid = forceShowInvalid
+      ? !el.validity.valid
+      : el.matches(":user-invalid");
+    setInvalidFields((prev) =>
+      prev[field] === isInvalid ? prev : { ...prev, [field]: isInvalid }
+    );
+  };
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -31,6 +57,7 @@ export default function Contact() {
       dispatchLog("warn", "Contact form honeypot triggered", { form: "contact" });
       setStatus("sent");
       setForm({ name: "", email: "", message: "", _gotcha: "" });
+      setInvalidFields({ name: false, email: false, message: false });
       return;
     }
 
@@ -51,6 +78,7 @@ export default function Contact() {
       if (res.ok) {
         setStatus("sent");
         setForm({ name: "", email: "", message: "", _gotcha: "" });
+        setInvalidFields({ name: false, email: false, message: false });
         window.dispatchEvent(
           new CustomEvent("dd:rum-action", {
             detail: {
@@ -86,7 +114,8 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="relative overflow-hidden py-24 bg-gradient-to-br from-racing-950 via-racing-900 to-racing-900 border-t border-tan-400/25"
+      tabIndex={-1}
+      className="surface-dark relative overflow-hidden py-24 bg-gradient-to-br from-racing-950 via-racing-900 to-racing-900 border-t border-tan-400/25"
     >
       {/* Ambient radial glow + subtle luxury grain */}
       <div
@@ -118,8 +147,19 @@ export default function Contact() {
             </p>
             <div className="space-y-4 pt-2 border-t border-tan-400/20">
               <div className="flex items-center gap-3 text-tan-100 pt-4">
-                <svg className="w-5 h-5 text-tan-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                <svg
+                  className="w-5 h-5 text-tan-300 shrink-0"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                  />
                 </svg>
                 <a
                   href="mailto:ryan@ryanjrichards.io"
@@ -130,9 +170,25 @@ export default function Contact() {
                 </a>
               </div>
               <div className="flex items-center gap-3 text-tan-100">
-                <svg className="w-5 h-5 text-tan-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                <svg
+                  className="w-5 h-5 text-tan-300 shrink-0"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                  />
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                  />
                 </svg>
                 <span className="text-sm">Greater Cleveland, Ohio</span>
               </div>
@@ -141,7 +197,12 @@ export default function Contact() {
 
           {/* Form */}
           <FadeIn delay={150}>
-            <form onSubmit={handleSubmit} className="space-y-5">
+            <form
+              action="https://formspree.io/f/mkoqyawr"
+              method="POST"
+              onSubmit={handleSubmit}
+              className="space-y-5"
+            >
               <input
                 type="text"
                 name="_gotcha"
@@ -154,50 +215,105 @@ export default function Contact() {
               />
               <div>
                 <label htmlFor="name" className="block text-sm font-medium text-tan-200 mb-1.5">
-                  Name
+                  Name <span aria-hidden="true" className="text-tan-400">*</span>
                 </label>
                 <input
                   id="name"
+                  name="name"
                   type="text"
                   required
+                  autoComplete="name"
+                  enterKeyHint="next"
                   value={form.name}
-                  onChange={(e) => setForm({ ...form, name: e.target.value })}
+                  aria-invalid={invalidFields.name}
+                  aria-describedby={invalidFields.name ? FIELD_ERROR_IDS.name : undefined}
+                  data-error={FIELD_ERROR_IDS.name}
+                  onChange={(e) => {
+                    setForm({ ...form, name: e.target.value });
+                    if (invalidFields.name) syncFieldAria("name", e.currentTarget, true);
+                  }}
+                  onBlur={(e) => syncFieldAria("name", e.currentTarget)}
+                  onInvalid={(e) => syncFieldAria("name", e.currentTarget, true)}
                   placeholder="Jane Smith"
-                  className="w-full px-4 py-3 bg-racing-800/80 border border-tan-400/25 rounded text-white placeholder-tan-200/45 focus:outline-none focus:border-tan-300 transition-colors text-sm"
+                  className="contact-field w-full px-4 py-3 bg-racing-800/80 border border-tan-400/35 rounded text-white placeholder-tan-200/45 focus-visible:outline-2 focus-visible:outline-tan-400 focus-visible:outline-offset-2 focus:border-tan-300 transition-colors text-base"
                 />
+                <p
+                  id={FIELD_ERROR_IDS.name}
+                  className="field-error items-center gap-1.5 mt-1.5 text-xs text-red-300"
+                >
+                  <span aria-hidden="true">⚠</span>
+                  <span>Error: Please enter your name.</span>
+                </p>
               </div>
               <div>
                 <label htmlFor="email" className="block text-sm font-medium text-tan-200 mb-1.5">
-                  Email
+                  Email <span aria-hidden="true" className="text-tan-400">*</span>
                 </label>
                 <input
                   id="email"
+                  name="email"
                   type="email"
                   required
+                  autoComplete="email"
+                  autoCorrect="off"
+                  autoCapitalize="none"
+                  spellCheck={false}
+                  enterKeyHint="next"
                   value={form.email}
-                  onChange={(e) => setForm({ ...form, email: e.target.value })}
+                  aria-invalid={invalidFields.email}
+                  aria-describedby={invalidFields.email ? FIELD_ERROR_IDS.email : undefined}
+                  data-error={FIELD_ERROR_IDS.email}
+                  onChange={(e) => {
+                    setForm({ ...form, email: e.target.value });
+                    if (invalidFields.email) syncFieldAria("email", e.currentTarget, true);
+                  }}
+                  onBlur={(e) => syncFieldAria("email", e.currentTarget)}
+                  onInvalid={(e) => syncFieldAria("email", e.currentTarget, true)}
                   placeholder="jane@company.com"
-                  className="w-full px-4 py-3 bg-racing-800/80 border border-tan-400/25 rounded text-white placeholder-tan-200/45 focus:outline-none focus:border-tan-300 transition-colors text-sm"
+                  className="contact-field w-full px-4 py-3 bg-racing-800/80 border border-tan-400/35 rounded text-white placeholder-tan-200/45 focus-visible:outline-2 focus-visible:outline-tan-400 focus-visible:outline-offset-2 focus:border-tan-300 transition-colors text-base"
                 />
+                <p
+                  id={FIELD_ERROR_IDS.email}
+                  className="field-error items-center gap-1.5 mt-1.5 text-xs text-red-300"
+                >
+                  <span aria-hidden="true">⚠</span>
+                  <span>Error: Enter an email address in the format you@example.com.</span>
+                </p>
               </div>
               <div>
                 <label htmlFor="message" className="block text-sm font-medium text-tan-200 mb-1.5">
-                  Message
+                  Message <span aria-hidden="true" className="text-tan-400">*</span>
                 </label>
                 <textarea
                   id="message"
+                  name="message"
                   required
                   rows={5}
                   value={form.message}
-                  onChange={(e) => setForm({ ...form, message: e.target.value })}
+                  aria-invalid={invalidFields.message}
+                  aria-describedby={invalidFields.message ? FIELD_ERROR_IDS.message : undefined}
+                  data-error={FIELD_ERROR_IDS.message}
+                  onChange={(e) => {
+                    setForm({ ...form, message: e.target.value });
+                    if (invalidFields.message) syncFieldAria("message", e.currentTarget, true);
+                  }}
+                  onBlur={(e) => syncFieldAria("message", e.currentTarget)}
+                  onInvalid={(e) => syncFieldAria("message", e.currentTarget, true)}
                   placeholder="Tell me about your engineering team, codebase challenges, or what you'd like to discuss..."
-                  className="w-full px-4 py-3 bg-racing-800/80 border border-tan-400/25 rounded text-white placeholder-tan-200/45 focus:outline-none focus:border-tan-300 transition-colors text-sm resize-none"
+                  className="contact-field contact-textarea w-full px-4 py-3 bg-racing-800/80 border border-tan-400/35 rounded text-white placeholder-tan-200/45 focus-visible:outline-2 focus-visible:outline-tan-400 focus-visible:outline-offset-2 focus:border-tan-300 transition-colors text-base resize-y"
                 />
+                <p
+                  id={FIELD_ERROR_IDS.message}
+                  className="field-error items-center gap-1.5 mt-1.5 text-xs text-red-300"
+                >
+                  <span aria-hidden="true">⚠</span>
+                  <span>Error: Please enter a message.</span>
+                </p>
               </div>
               <button
                 type="submit"
                 disabled={status === "sending" || status === "sent"}
-                className="w-full px-6 py-3 bg-tan-400 text-racing-950 font-semibold rounded hover:bg-tan-300 hover:-translate-y-0.5 disabled:hover:translate-y-0 disabled:opacity-60 disabled:cursor-not-allowed transition-all shadow-lg shadow-black/20 text-sm cursor-pointer"
+                className="w-full px-6 py-3 bg-tan-400 text-racing-950 font-semibold rounded hover:bg-tan-300 hover:-translate-y-0.5 disabled:hover:translate-y-0 disabled:opacity-60 disabled:cursor-not-allowed transition-[transform,background-color,opacity,box-shadow] shadow-lg shadow-black/20 text-sm cursor-pointer"
               >
                 {status === "sending"
                   ? "Sending..."
@@ -205,18 +321,22 @@ export default function Contact() {
                   ? "Message Sent!"
                   : "Send Message"}
               </button>
-              <div aria-live="polite" className="min-h-[1.25rem]">
+              <div className="min-h-[1.25rem]">
                 {status === "sent" && (
-                  <p className="text-sm text-tan-300 text-center">
+                  <p role="status" aria-live="polite" className="text-sm text-tan-300 text-center">
                     Thanks! I&apos;ll be in touch soon.
                   </p>
                 )}
                 {status === "error" && (
-                  <p className="text-sm text-red-300 text-center">
+                  <p role="alert" className="text-sm text-red-300 text-center">
                     Something went wrong. Please try again.
                   </p>
                 )}
               </div>
+              <p className="text-xs text-tan-200/65 text-center leading-relaxed">
+                Messages are delivered via Formspree. Site interactions and form submission
+                telemetry are measured with Datadog.
+              </p>
             </form>
           </FadeIn>
         </div>

@@ -1,20 +1,9 @@
-"use client";
-
 import Link from "next/link";
+import ExportPdfButton from "./ExportPdfButton";
 
 export default function ResumePage() {
   return (
     <>
-      <style>{`
-        @media print {
-          .no-print { display: none !important; }
-          body { background: white !important; color: black !important; font-size: 9.5pt !important; line-height: 1.25 !important; }
-          main { padding-top: 0 !important; }
-          .print-section { break-inside: avoid; }
-          @page { margin: 0.3in; size: letter; }
-        }
-      `}</style>
-
       {/* Top bar */}
       <div className="no-print fixed top-0 left-0 right-0 z-50 bg-tan-50 dark:bg-racing-950 border-b border-tan-200 dark:border-tan-400/20">
         <div className="max-w-4xl mx-auto px-6 py-3 flex items-center justify-between">
@@ -22,25 +11,22 @@ export default function ResumePage() {
             href="/"
             className="flex items-center gap-2 text-sm font-medium text-tan-800 dark:text-tan-200 hover:text-racing-900 dark:hover:text-white transition-colors"
           >
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg
+              className="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
             </svg>
             Back to Portfolio
           </Link>
-          <button
-            onClick={() => window.print()}
-            data-rum-action="resume_pdf_exported"
-            className="flex items-center gap-2 px-4 py-2 bg-racing-700 text-white text-sm font-medium rounded hover:bg-racing-800 dark:bg-tan-400 dark:text-racing-950 dark:hover:bg-tan-300 transition-colors cursor-pointer"
-          >
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-            </svg>
-            Export PDF
-          </button>
+          <ExportPdfButton />
         </div>
       </div>
 
-      <main id="main-content" className="pt-16 pb-16 bg-white dark:bg-racing-950 min-h-screen">
+      <main id="main-content" tabIndex={-1} className="pt-16 pb-16 bg-white dark:bg-racing-950 min-h-dvh">
         <div className="max-w-3xl mx-auto px-6 py-10 print:py-0">
 
           {/* Name & Contact */}
@@ -48,10 +34,17 @@ export default function ResumePage() {
             <h1 className="font-display text-3xl font-bold text-racing-900 dark:text-white mb-2 print:mb-1 tracking-tight">Ryan J. Richards</h1>
             <div className="flex flex-wrap justify-center gap-x-3 gap-y-1 text-sm text-tan-800 dark:text-tan-200">
               <span>Cleveland, Ohio</span>
-              <span className="text-tan-300 dark:text-tan-500">·</span>
+              <span aria-hidden="true" className="text-tan-300 dark:text-tan-500">·</span>
               <a href="mailto:ryan@ryanjrichards.io" className="hover:text-racing-700 dark:hover:text-tan-300 transition-colors">ryan@ryanjrichards.io</a>
-              <span className="text-tan-300 dark:text-tan-500">·</span>
-              <a href="https://www.linkedin.com/in/ryanjrichards/" className="hover:text-racing-700 dark:hover:text-tan-300 transition-colors">linkedin.com/in/ryanjrichards</a>
+              <span aria-hidden="true" className="text-tan-300 dark:text-tan-500">·</span>
+              <a
+                href="https://www.linkedin.com/in/ryanjrichards/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-racing-700 dark:hover:text-tan-300 transition-colors"
+              >
+                linkedin.com/in/ryanjrichards
+              </a>
             </div>
           </div>
 
@@ -245,7 +238,7 @@ function Job({
   return (
     <div className="print-section">
       <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 mb-0.5">
-        <p className="text-sm font-bold text-racing-900 dark:text-white">{company}</p>
+        <h3 className="text-sm font-bold text-racing-900 dark:text-white">{company}</h3>
         <p className="text-xs text-tan-700 dark:text-tan-300 whitespace-nowrap">{dates}</p>
       </div>
       <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 mb-2 print:mb-1">
@@ -255,7 +248,7 @@ function Job({
       <ul className="space-y-1 print:space-y-0 text-sm text-tan-900/85 dark:text-tan-100/90">
         {bullets.map((b, i) => (
           <li key={i} className="flex gap-2 leading-relaxed print:leading-snug">
-            <span className="text-tan-500 dark:text-tan-400 shrink-0">•</span>
+            <span aria-hidden="true" className="text-tan-500 dark:text-tan-400 shrink-0">•</span>
             <span>{b}</span>
           </li>
         ))}
