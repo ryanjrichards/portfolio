@@ -6,9 +6,17 @@ interface FadeInProps {
   children: React.ReactNode;
   className?: string;
   delay?: number;
+  stagger?: 0 | 1 | 2 | 3;
+  variant?: "default" | "section";
 }
 
-export default function FadeIn({ children, className = "", delay = 0 }: FadeInProps) {
+export default function FadeIn({
+  children,
+  className = "",
+  delay = 0,
+  stagger,
+  variant = "default",
+}: FadeInProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [fallbackHidden, setFallbackHidden] = useState(false);
 
@@ -40,13 +48,21 @@ export default function FadeIn({ children, className = "", delay = 0 }: FadeInPr
     return () => observer.disconnect();
   }, []);
 
+  const revealModifier =
+    stagger !== undefined
+      ? `reveal-stagger-${stagger}`
+      : variant === "section"
+      ? "reveal-section"
+      : "";
+  const effectiveDelay = delay || (stagger !== undefined ? stagger * 90 : 0);
+
   return (
     <div
       ref={ref}
-      className={`fade-in-reveal transition-[opacity,transform] duration-700 ease-out motion-reduce:transition-none ${
+      className={`fade-in-reveal ${revealModifier} transition-[opacity,transform] duration-700 ease-out motion-reduce:transition-none ${
         fallbackHidden ? "opacity-0 translate-y-6" : "opacity-100 translate-y-0"
       } ${className}`}
-      style={{ transitionDelay: `${delay}ms` }}
+      style={effectiveDelay ? { transitionDelay: `${effectiveDelay}ms` } : undefined}
     >
       {children}
     </div>

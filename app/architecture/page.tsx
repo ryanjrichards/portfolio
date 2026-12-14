@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import FadeIn from "../components/FadeIn";
 import ThemeToggle from "../components/ThemeToggle";
 
 export const metadata: Metadata = {
@@ -134,6 +135,10 @@ export default function ArchitecturePage() {
 
       {/* Sticky Header */}
       <div className="fixed top-0 left-0 right-0 z-50 bg-tan-50/95 dark:bg-racing-950/95 backdrop-blur-md border-b border-tan-200 dark:border-tan-400/20">
+        <div
+          aria-hidden="true"
+          className="scroll-progress-bar absolute top-0 left-0 w-full h-[2px] bg-tan-400"
+        />
         <div className="max-w-5xl mx-auto px-6 py-3 flex items-center justify-between gap-4">
           <Link
             href="/"
@@ -175,9 +180,17 @@ export default function ArchitecturePage() {
       <main
         id="main-content"
         tabIndex={-1}
-        className="pt-24 pb-20 bg-white dark:bg-racing-950 min-h-dvh"
+        className="section-parallax-scope relative overflow-clip pt-24 pb-20 bg-white dark:bg-racing-950 min-h-dvh"
       >
-        <div className="max-w-5xl mx-auto px-6">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 right-0 h-[30rem] w-[30rem] rounded-full bg-tan-300/15 dark:bg-tan-400/10 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="section-parallax-layer pointer-events-none absolute inset-0 bg-architectural-grid opacity-45 dark:opacity-20 [mask-image:radial-gradient(85%_75%_at_50%_30%,#000_25%,transparent_100%)]"
+        />
+        <div className="relative z-10 max-w-5xl mx-auto px-6">
           {/* Editorial Header */}
           <div className="mb-12">
             <div className="flex items-center gap-3 mb-4">
@@ -200,24 +213,26 @@ export default function ArchitecturePage() {
 
           {/* Proof Ribbon */}
           <dl className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
-            {proofMetrics.map((item) => (
-              <div
-                key={item.label}
-                className="flex flex-col-reverse justify-end rounded-xl border border-tan-200 dark:border-tan-400/20 bg-tan-50/70 dark:bg-racing-900/75 p-5"
-              >
-                <dt className="mt-1.5 text-sm text-tan-800/80 dark:text-tan-200/80 leading-snug">
-                  {item.label}
-                </dt>
-                <dd className="font-display text-2xl sm:text-3xl font-semibold text-racing-800 dark:text-tan-300 tracking-tight tabular-nums">
-                  {item.value}
-                </dd>
-              </div>
+            {proofMetrics.map((item, idx) => (
+              <FadeIn key={item.label} stagger={idx as 0 | 1 | 2 | 3} className="flex">
+                <div
+                  data-spotlight
+                  className="surface-card surface-card-interactive overflow-clip flex flex-col-reverse justify-end rounded-xl border border-tan-200 dark:border-tan-400/20 bg-tan-50/70 dark:bg-racing-900/75 p-5 w-full hover:border-tan-400/80"
+                >
+                  <dt className="mt-1.5 text-sm text-tan-800/80 dark:text-tan-200/80 leading-snug">
+                    {item.label}
+                  </dt>
+                  <dd className="font-display text-2xl sm:text-3xl font-semibold text-racing-800 dark:text-tan-300 tracking-tight tabular-nums">
+                    {item.value}
+                  </dd>
+                </div>
+              </FadeIn>
             ))}
           </dl>
 
           {/* System Architecture Diagram */}
           <figure className="mb-14">
-            <div className="rounded-2xl overflow-hidden border border-tan-300/60 dark:border-tan-400/30 bg-racing-950 shadow-xl shadow-racing-950/15">
+            <div className="surface-card-dark rounded-2xl overflow-clip border border-tan-300/60 dark:border-tan-400/30 bg-racing-950">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/architecture.svg"
@@ -235,42 +250,51 @@ export default function ArchitecturePage() {
 
           {/* 4-Pillar Breakdown */}
           <div className="grid md:grid-cols-2 gap-6 mb-14">
-            {pillars.map((pillar) => (
-              <section
-                key={pillar.index}
-                className="rounded-xl border border-tan-200/90 dark:border-tan-400/20 bg-tan-50/50 dark:bg-racing-900/60 p-6 sm:p-7"
-              >
-                <div className="flex items-center justify-between gap-3 mb-3">
-                  <span className="text-xs font-semibold tracking-[0.2em] uppercase text-tan-600 dark:text-tan-300">
-                    {pillar.index} / LAYER
-                  </span>
-                </div>
-                <h2 className="font-display text-2xl font-semibold text-racing-900 dark:text-white mb-3">
-                  {pillar.title}
-                </h2>
-                <p className="text-[15px] text-tan-900/80 dark:text-tan-100/80 leading-relaxed mb-4">
-                  {pillar.summary}
-                </p>
-                <ul className="space-y-2 border-t border-tan-200/80 dark:border-tan-400/15 pt-4">
-                  {pillar.details.map((detail) => (
-                    <li
-                      key={detail}
-                      className="flex gap-2.5 text-sm text-tan-900/85 dark:text-tan-100/85 leading-relaxed"
-                    >
-                      <span
-                        className="w-2 h-px bg-tan-500 dark:bg-tan-400 shrink-0 mt-2.5"
-                        aria-hidden="true"
-                      />
-                      <span>{detail}</span>
-                    </li>
-                  ))}
-                </ul>
-              </section>
+            {pillars.map((pillar, idx) => (
+              <FadeIn key={pillar.index} stagger={(idx % 2) as 0 | 1} className="flex">
+                <section
+                  data-spotlight
+                  className="surface-card surface-card-interactive relative overflow-clip rounded-xl border border-tan-200/90 dark:border-tan-400/20 bg-tan-50/60 dark:bg-racing-900/65 p-6 sm:p-7 w-full hover:border-tan-400/80"
+                >
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-racing-700/70 via-tan-400/80 to-tan-300/60"
+                  />
+                  <div className="flex items-center justify-between gap-3 mb-3 pt-1">
+                    <span className="text-xs font-semibold tracking-[0.2em] uppercase text-tan-600 dark:text-tan-300">
+                      {pillar.index} / LAYER
+                    </span>
+                  </div>
+                  <h2 className="font-display text-2xl font-semibold text-racing-900 dark:text-white mb-3">
+                    {pillar.title}
+                  </h2>
+                  <p className="text-[15px] text-tan-900/80 dark:text-tan-100/80 leading-relaxed mb-4">
+                    {pillar.summary}
+                  </p>
+                  <ul className="space-y-2 border-t border-tan-200/80 dark:border-tan-400/15 pt-4">
+                    {pillar.details.map((detail) => (
+                      <li
+                        key={detail}
+                        className="flex gap-2.5 text-sm text-tan-900/85 dark:text-tan-100/85 leading-relaxed"
+                      >
+                        <span
+                          className="w-2 h-px bg-tan-500 dark:bg-tan-400 shrink-0 mt-2.5"
+                          aria-hidden="true"
+                        />
+                        <span>{detail}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              </FadeIn>
             ))}
           </div>
 
           {/* Footer CTA */}
-          <div className="rounded-2xl border border-racing-800 dark:border-tan-400/30 bg-racing-950 text-tan-50 p-7 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div
+            data-spotlight
+            className="surface-dark surface-card-dark relative overflow-clip bg-luxury-grain rounded-2xl border border-racing-800 dark:border-tan-400/30 bg-racing-950 text-tan-50 p-7 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6"
+          >
             <div>
               <h2 className="font-display text-2xl font-semibold text-white mb-1.5">
                 Curious how CoreStory maps enterprise codebases?

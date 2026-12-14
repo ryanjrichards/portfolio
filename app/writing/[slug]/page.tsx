@@ -123,6 +123,10 @@ export default async function WritingPostPage({
 
       {/* Sticky Header */}
       <div className="fixed top-0 left-0 right-0 z-50 bg-tan-50/95 dark:bg-racing-950/95 backdrop-blur-md border-b border-tan-200 dark:border-tan-400/20">
+        <div
+          aria-hidden="true"
+          className="scroll-progress-bar absolute top-0 left-0 w-full h-[2px] bg-tan-400"
+        />
         <div className="max-w-3xl mx-auto px-6 py-3 flex items-center justify-between gap-4">
           <Link
             href="/writing"
@@ -161,9 +165,13 @@ export default async function WritingPostPage({
       <main
         id="main-content"
         tabIndex={-1}
-        className="pt-24 pb-20 bg-white dark:bg-racing-950 min-h-dvh"
+        className="relative overflow-clip pt-24 pb-20 bg-white dark:bg-racing-950 min-h-dvh"
       >
-        <article className="max-w-3xl mx-auto px-6">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 h-[26rem] w-[42rem] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(194,149,94,0.11),transparent_70%)] dark:bg-[radial-gradient(ellipse_at_center,rgba(39,105,79,0.18),transparent_70%)] blur-3xl"
+        />
+        <article className="relative z-10 max-w-3xl mx-auto px-6">
           <header className="mb-10 pb-8 border-b border-tan-200 dark:border-tan-400/20">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm text-tan-700 dark:text-tan-300 mb-4">
               <time dateTime={post.publishedAt} className="font-medium tabular-nums">
@@ -240,13 +248,13 @@ export default async function WritingPostPage({
                         {section.codeBlock.label}
                       </figcaption>
                     )}
-                    <pre className="overflow-x-auto rounded-xl border border-tan-200 dark:border-tan-400/25 bg-racing-950 text-tan-100 px-5 py-4 text-sm leading-relaxed font-mono">
+                    <pre className="surface-card-dark overflow-x-auto rounded-xl border border-tan-200 dark:border-tan-400/25 bg-racing-950 text-tan-100 px-5 py-4 text-sm leading-relaxed font-mono">
                       <code>{section.codeBlock.code}</code>
                     </pre>
                   </figure>
                 )}
                 {section.callout && (
-                  <aside className="rounded-xl border border-tan-200/80 dark:border-tan-400/20 border-l-4 border-l-tan-400 bg-tan-50/80 dark:bg-racing-900/80 px-5 py-4 my-5">
+                  <aside className="surface-card rounded-xl border border-tan-200/80 dark:border-tan-400/20 border-l-4 border-l-tan-400 bg-tan-50/80 dark:bg-racing-900/80 px-5 py-4 my-5">
                     <p className="text-xs font-semibold uppercase tracking-[0.16em] text-tan-700 dark:text-tan-300 mb-1.5">
                       {section.callout.title}
                     </p>
@@ -268,7 +276,10 @@ export default async function WritingPostPage({
           </div>
 
           {/* Author / Contact CTA */}
-          <div className="mt-14 rounded-2xl border border-racing-800 dark:border-tan-400/30 bg-racing-950 text-tan-50 p-7 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div
+            data-spotlight
+            className="surface-dark surface-card-dark relative overflow-clip bg-luxury-grain mt-14 rounded-2xl border border-racing-800 dark:border-tan-400/30 bg-racing-950 text-tan-50 p-7 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6"
+          >
             <div>
               <p className="text-xs font-semibold tracking-[0.2em] uppercase text-tan-300 mb-1.5">
                 RYAN J. RICHARDS · CORESTORY
@@ -310,7 +321,8 @@ export default async function WritingPostPage({
                   <Link
                     key={other.slug}
                     href={`/writing/${other.slug}`}
-                    className="group rounded-xl border border-tan-200 dark:border-tan-400/20 bg-tan-50/50 dark:bg-racing-900/60 p-5 hover:border-tan-400 transition-colors"
+                    data-spotlight
+                    className="group surface-card surface-card-interactive overflow-clip rounded-xl border border-tan-200 dark:border-tan-400/20 bg-tan-50/50 dark:bg-racing-900/60 p-5 hover:border-tan-400"
                   >
                     <p className="text-xs font-medium text-tan-700 dark:text-tan-300 mb-1.5 tabular-nums">
                       {formatPostDate(other.publishedAt)} · {other.readingTime}

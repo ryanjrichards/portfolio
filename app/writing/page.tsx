@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import FadeIn from "../components/FadeIn";
 import ThemeToggle from "../components/ThemeToggle";
 import { formatPostDate, getAllPosts } from "../lib/writing";
 
@@ -133,9 +134,17 @@ export default function WritingIndexPage() {
       <main
         id="main-content"
         tabIndex={-1}
-        className="pt-24 pb-20 bg-white dark:bg-racing-950 min-h-dvh"
+        className="section-parallax-scope relative overflow-clip pt-24 pb-20 bg-white dark:bg-racing-950 min-h-dvh"
       >
-        <div className="max-w-4xl mx-auto px-6">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 right-0 h-[28rem] w-[28rem] rounded-full bg-tan-300/15 dark:bg-tan-400/10 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="section-parallax-layer pointer-events-none absolute inset-0 bg-architectural-grid opacity-45 dark:opacity-20 [mask-image:radial-gradient(85%_75%_at_50%_30%,#000_25%,transparent_100%)]"
+        />
+        <div className="relative z-10 max-w-4xl mx-auto px-6">
           <div className="mb-12">
             <div className="flex items-center gap-3 mb-4">
               <span className="h-px w-8 bg-tan-400 dark:bg-tan-400/70" aria-hidden="true" />
@@ -156,11 +165,16 @@ export default function WritingIndexPage() {
           </div>
 
           <div className="space-y-6">
-            {posts.map((post) => (
-              <article
-                key={post.slug}
-                className="rounded-2xl border border-tan-200/90 dark:border-tan-400/20 bg-tan-50/50 dark:bg-racing-900/65 p-6 sm:p-8 hover:border-tan-400/80 transition-colors"
-              >
+            {posts.map((post, idx) => (
+              <FadeIn key={post.slug} stagger={(idx % 3) as 0 | 1 | 2}>
+                <article
+                  data-spotlight
+                  className="surface-card surface-card-interactive relative overflow-clip rounded-2xl border border-tan-200/90 dark:border-tan-400/20 bg-tan-50/60 dark:bg-racing-900/70 p-6 sm:p-8 hover:border-tan-400/80"
+                >
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-racing-700/70 via-tan-400/80 to-tan-300/60"
+                  />
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm text-tan-700 dark:text-tan-300 mb-3">
                   <time dateTime={post.publishedAt} className="font-medium tabular-nums">
                     {formatPostDate(post.publishedAt)}
@@ -217,7 +231,8 @@ export default function WritingIndexPage() {
                     Markdown ↗
                   </a>
                 </div>
-              </article>
+                </article>
+              </FadeIn>
             ))}
           </div>
         </div>

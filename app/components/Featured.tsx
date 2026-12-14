@@ -49,16 +49,16 @@ export default function Featured() {
     <section
       id="insights"
       tabIndex={-1}
-      className="surface-dark relative overflow-hidden py-24 md:py-28 bg-gradient-to-br from-racing-950 via-racing-900 to-racing-950 text-tan-50 border-t border-tan-400/25"
+      className="section-parallax-scope surface-dark relative overflow-clip py-24 md:py-28 bg-gradient-to-br from-racing-950 via-racing-900 to-racing-950 text-tan-50 border-t border-tan-400/25"
     >
       {/* Subtle ambient glow + architectural grid + luxury grain */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(194,149,94,0.12),transparent_55%),radial-gradient(ellipse_at_bottom_right,rgba(39,105,79,0.22),transparent_60%)]"
+        className="section-parallax-layer pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(194,149,94,0.12),transparent_55%),radial-gradient(ellipse_at_bottom_right,rgba(39,105,79,0.22),transparent_60%)]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-architectural-grid-dark"
+        className="section-parallax-layer pointer-events-none absolute inset-0 bg-architectural-grid-dark"
       />
       <div
         aria-hidden="true"
@@ -83,8 +83,11 @@ export default function Featured() {
 
         <div className="grid lg:grid-cols-12 gap-6 items-stretch">
           {/* Left: Featured Interactive Video Demo Card */}
-          <FadeIn className="lg:col-span-7 flex">
-            <article className="bg-racing-900/75 border border-tan-400/30 rounded-2xl overflow-hidden flex flex-col w-full h-full shadow-2xl shadow-black/30">
+          <FadeIn stagger={0} className="lg:col-span-7 flex">
+            <article
+              data-spotlight
+              className="surface-card-dark surface-card-interactive bg-racing-900/75 border border-tan-400/30 rounded-2xl overflow-clip flex flex-col w-full h-full hover:border-tan-300/75"
+            >
               <div className="aspect-video relative bg-racing-950 overflow-hidden group">
                 {playing ? (
                   <iframe
@@ -141,7 +144,7 @@ export default function Featured() {
                         type="button"
                         onClick={handlePlay}
                         aria-label="Play CoreStory Platform Overview & Demo video"
-                        className="w-16 h-16 rounded-full bg-tan-400 text-racing-950 flex items-center justify-center shadow-xl shadow-black/40 hover:bg-tan-300 hover:scale-105 transition-[transform,background-color] cursor-pointer"
+                        className="w-16 h-16 rounded-full bg-tan-400 text-racing-950 flex items-center justify-center ring-8 ring-tan-400/20 group-hover:ring-tan-400/35 shadow-xl shadow-black/40 hover:bg-tan-300 hover:scale-105 transition-[transform,background-color,box-shadow] cursor-pointer motion-reduce:transform-none"
                       >
                         <svg className="w-6 h-6 translate-x-0.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                           <path d="M8 5.14v14l11-7-11-7z" />
@@ -211,13 +214,14 @@ export default function Featured() {
           {/* Right: Stacked Editorial Reading Cards */}
           <div className="lg:col-span-5 flex flex-col gap-6">
             {readingResources.map((item, i) => (
-              <FadeIn key={item.title} delay={(i + 1) * 80} className="flex-1 flex">
+              <FadeIn key={item.title} stagger={(i + 1) as 1 | 2} className="flex-1 flex">
                 <a
                   href={item.url}
                   target="_blank"
                   rel="noopener noreferrer"
                   data-rum-action="featured_insight_click"
-                  className="group flex-1 bg-racing-900/65 backdrop-blur-xs border border-tan-400/25 rounded-2xl p-6 sm:p-7 flex flex-col hover:border-tan-300/75 hover:-translate-y-0.5 hover:bg-racing-900/85 transition-[transform,border-color,background-color]"
+                  data-spotlight
+                  className="group surface-card-dark surface-card-interactive overflow-clip flex-1 bg-racing-900/65 backdrop-blur-xs border border-tan-400/25 rounded-2xl p-6 sm:p-7 flex flex-col hover:border-tan-300/75"
                 >
                   <div className="flex items-center justify-between gap-3 mb-4">
                     <div className="flex items-center gap-2.5">
@@ -291,25 +295,31 @@ export default function Featured() {
             </div>
 
             <div className="grid md:grid-cols-3 gap-5">
-              {getAllPosts().map((post) => (
-                <Link
+              {getAllPosts().map((post, idx) => (
+                <FadeIn
                   key={post.slug}
-                  href={`/writing/${post.slug}`}
-                  className="group rounded-xl border border-tan-400/25 bg-racing-900/60 p-5 flex flex-col hover:border-tan-300/75 hover:-translate-y-0.5 hover:bg-racing-900/85 transition-[transform,border-color,background-color]"
+                  stagger={idx as 0 | 1 | 2}
+                  className="flex"
                 >
-                  <p className="text-xs font-medium text-tan-300/85 mb-2 tabular-nums">
-                    {formatPostDate(post.publishedAt)} · {post.readingTime}
-                  </p>
-                  <h4 className="font-display text-lg font-semibold text-white leading-snug mb-2 group-hover:text-tan-300 transition-colors">
-                    {post.title}
-                  </h4>
-                  <p className="text-sm text-tan-100/75 leading-relaxed flex-1 mb-4">
-                    {post.subtitle}
-                  </p>
-                  <span className="text-sm font-medium text-tan-300 group-hover:text-white transition-colors">
-                    Read article →
-                  </span>
-                </Link>
+                  <Link
+                    href={`/writing/${post.slug}`}
+                    data-spotlight
+                    className="group surface-card-dark surface-card-interactive overflow-clip rounded-xl border border-tan-400/25 bg-racing-900/60 p-5 flex flex-col w-full hover:border-tan-300/75"
+                  >
+                    <p className="text-xs font-medium text-tan-300/85 mb-2 tabular-nums">
+                      {formatPostDate(post.publishedAt)} · {post.readingTime}
+                    </p>
+                    <h4 className="font-display text-lg font-semibold text-white leading-snug mb-2 group-hover:text-tan-300 transition-colors">
+                      {post.title}
+                    </h4>
+                    <p className="text-sm text-tan-100/75 leading-relaxed flex-1 mb-4">
+                      {post.subtitle}
+                    </p>
+                    <span className="text-sm font-medium text-tan-300 group-hover:text-white transition-colors">
+                      Read article →
+                    </span>
+                  </Link>
+                </FadeIn>
               ))}
             </div>
           </div>

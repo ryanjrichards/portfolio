@@ -235,10 +235,14 @@ export default function Experience() {
     <section
       id="experience"
       tabIndex={-1}
-      className="py-24 md:py-28 bg-tan-50 dark:bg-racing-950 border-t border-tan-200/70 dark:border-tan-400/15"
+      className="section-parallax-scope relative overflow-clip py-24 md:py-28 bg-tan-50 dark:bg-racing-950 border-t border-tan-200/70 dark:border-tan-400/15"
     >
-      <div className="max-w-6xl mx-auto px-6">
-        <FadeIn>
+      <div
+        aria-hidden="true"
+        className="section-parallax-layer pointer-events-none absolute top-24 left-1/2 -translate-x-1/2 h-[38rem] w-[52rem] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(194,149,94,0.12),transparent_65%)] dark:bg-[radial-gradient(ellipse_at_center,rgba(194,149,94,0.08),transparent_65%)] blur-2xl"
+      />
+      <div className="relative z-10 max-w-6xl mx-auto px-6">
+        <FadeIn variant="section">
           <div className="mb-14">
             <div className="flex items-center gap-3 mb-4">
               <span className="h-px w-8 bg-tan-400 dark:bg-tan-400/70" aria-hidden="true" />
@@ -255,23 +259,27 @@ export default function Experience() {
           </div>
         </FadeIn>
 
-        <div className="relative space-y-6">
-          {/* Vertical timeline spine */}
+        <div className="experience-timeline relative space-y-6">
+          {/* Muted base timeline track + scroll-drawn golden spine */}
           <div
             aria-hidden="true"
-            className="hidden md:block absolute left-[11px] top-6 bottom-6 w-px bg-tan-300/70 dark:bg-tan-400/25"
+            className="hidden md:block absolute left-[11px] top-6 bottom-6 w-px bg-tan-300/60 dark:bg-tan-400/20"
+          />
+          <div
+            aria-hidden="true"
+            className="experience-spine-fill hidden md:block absolute left-[10.5px] top-6 bottom-6 w-[2px] rounded-full bg-gradient-to-b from-tan-400 via-tan-400/80 to-racing-600/50 dark:from-tan-300 dark:via-tan-400/70 dark:to-tan-400/20"
           />
 
           {experiences.map((exp, i) => (
-            <FadeIn key={exp.company + exp.role} delay={i * 70}>
-              <div className="relative md:pl-10">
+            <FadeIn key={exp.company + exp.role} delay={i * 70} stagger={0}>
+              <div className="group relative md:pl-10">
                 {/* Timeline Node */}
                 <span
                   aria-hidden="true"
-                  className={`hidden md:flex absolute left-0 top-8 items-center justify-center rounded-full ${
+                  className={`hidden md:flex absolute items-center justify-center rounded-full transition-[transform,border-color,background-color] duration-200 group-hover:scale-125 motion-reduce:transform-none ${
                     exp.isCurrent
-                      ? "w-6 h-6 bg-tan-400/20 border border-tan-500 dark:border-tan-300"
-                      : "left-[5px] top-9 w-3.5 h-3.5 bg-tan-50 dark:bg-racing-950 border-2 border-tan-400 dark:border-tan-400/60"
+                      ? "left-0 top-8 w-6 h-6 bg-tan-400/20 border border-tan-500 dark:border-tan-300 shadow-[0_0_12px_rgba(194,149,94,0.35)]"
+                      : "left-[5px] top-9 w-3.5 h-3.5 bg-tan-50 dark:bg-racing-950 border-2 border-tan-400 dark:border-tan-400/60 group-hover:border-tan-500 group-hover:bg-tan-400/30 dark:group-hover:border-tan-300"
                   }`}
                 >
                   {exp.isCurrent && (
@@ -280,7 +288,8 @@ export default function Experience() {
                 </span>
 
                 <article
-                  className={`bg-white dark:bg-racing-900/75 border border-tan-200/90 dark:border-tan-400/20 rounded-xl p-6 sm:p-8 shadow-xs hover:border-tan-400/80 hover:shadow-md transition-[border-color,box-shadow] ${
+                  data-spotlight
+                  className={`surface-card surface-card-interactive overflow-clip bg-white dark:bg-racing-900/75 border border-tan-200/90 dark:border-tan-400/20 rounded-xl p-6 sm:p-8 hover:border-tan-400/80 ${
                     exp.isCurrent ? "border-l-2 border-l-tan-400 dark:border-l-tan-400" : ""
                   }`}
                 >
@@ -321,7 +330,7 @@ export default function Experience() {
                     </div>
 
                     {/* Prominent Impact Stat Callout Box */}
-                    <div className="bg-tan-50/80 dark:bg-racing-950/75 border border-tan-200/90 dark:border-tan-400/25 rounded-lg px-4 py-3 text-left sm:text-right shrink-0">
+                    <div className="bg-tan-50/85 dark:bg-racing-950/80 border border-tan-200/90 dark:border-tan-400/25 rounded-lg px-4 py-3 text-left sm:text-right shrink-0 shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] dark:shadow-[inset_0_1px_0_rgba(212,180,136,0.12)]">
                       <p className="font-display text-2xl sm:text-[1.75rem] font-semibold tracking-tight text-racing-800 dark:text-tan-300 leading-none tabular-nums">
                         {exp.stat.value}
                       </p>

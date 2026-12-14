@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Newsreader } from "next/font/google";
 import "./globals.css";
 import DatadogRum from "./components/DatadogRum";
+import DepthEffects from "./components/DepthEffects";
 import WebMcpTools from "./components/WebMcpTools";
 
 const geist = Geist({
@@ -251,6 +252,7 @@ export default function RootLayout({
         />
         <DatadogRum />
         <WebMcpTools />
+        <DepthEffects />
         {children}
       </body>
     </html>
