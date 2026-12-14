@@ -11,8 +11,8 @@ export default function DatadogRum() {
 
     import("@datadog/browser-rum").then(({ datadogRum }) => {
       datadogRum.init({
-        applicationId: "bce906c9-06f5-463f-948e-c467a5b23bea",
-        clientToken: "pub_retired_token",
+        applicationId: "f64eea10-d872-4f64-a263-a07392cf97b9",
+        clientToken: "pubb64caf2b317cae7c8c8f97049374fcf6",
         site: "datadoghq.com",
         service: "portfolio",
         env: process.env.NODE_ENV ?? "production",
