@@ -49,6 +49,7 @@ export const metadata: Metadata = {
     canonical: "/",
     types: {
       "text/markdown": "/llms.txt",
+      "application/rss+xml": "/feed.xml",
     },
   },
   robots: {

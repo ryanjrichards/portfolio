@@ -46,12 +46,19 @@
 
 ## Pages & Authoritative Links
 
-- [Portfolio](https://ryanjrichards.io/): Executive overview, career timeline, skills, technical certifications, and contact form.
+- [Portfolio](https://ryanjrichards.io/): Executive overview, career timeline, enterprise use cases, skills, technical certifications, featured insights, FAQ, and contact form.
 - [Resume](https://ryanjrichards.io/resume): Full printable resume with detailed bullet points and PDF export.
+- [Architecture](https://ryanjrichards.io/architecture): System architecture diagram and breakdown of CoreStory v3, Datadog RUM/Logs/Source Maps/Code Security, and edge hardening.
+- [Writing](https://ryanjrichards.io/writing): Essays and field notes on enterprise code intelligence, MCP, Fortune 1000 discovery, and production web engineering.
+  - [Why Enterprise AI Coding Agents Hit a Context Wall](https://ryanjrichards.io/writing/enterprise-ai-coding-agents-context-wall) ([Markdown](https://ryanjrichards.io/writing/enterprise-ai-coding-agents-context-wall/md))
+  - [From Senior Enterprise SE to Enterprise AE](https://ryanjrichards.io/writing/senior-se-to-enterprise-ae-discovery) ([Markdown](https://ryanjrichards.io/writing/senior-se-to-enterprise-ae-discovery/md))
+  - [Instrumenting a Personal Portfolio Like Production](https://ryanjrichards.io/writing/instrumenting-a-personal-site-like-production) ([Markdown](https://ryanjrichards.io/writing/instrumenting-a-personal-site-like-production/md))
+- [RSS Feed](https://ryanjrichards.io/feed.xml): RSS 2.0 feed of published essays.
 - [Full Profile & Resume (Markdown)](https://ryanjrichards.io/llms-full.txt): Complete work history, detailed impact bullets, certifications, core competencies, and peer endorsements in a single Markdown document.
 - [LinkedIn](https://www.linkedin.com/in/ryanjrichards/): Primary professional profile, posts, and recommendations.
 - [GitHub](https://github.com/ryanjrichards): Source code and technical repositories.
 - [Credly](https://www.credly.com/users/ryanjrichards): Verified cloud, AI, and observability credentials.
 - [Hugging Face](https://huggingface.co/ryanjrich): Profile and MCP credentials.
 - [CoreStory](https://corestory.ai): Code intelligence platform.
+- [Schedule a 15-Min Intro Call](https://calendar.app.google/yyoPY4YQosmFhcRj8): Book an intro call via Google Calendar.
 - **Email:** ryan@ryanjrichards.io

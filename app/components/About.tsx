@@ -11,6 +11,27 @@ const verticals = [
 
 const scaleTicks = ["0%", "25%", "50%", "75%", "100%"];
 
+const enterpriseUseCases = [
+  {
+    segment: "Financial Services · Insurance",
+    title: "Legacy Modernization & Monolith Risk",
+    summary:
+      "Surface hidden business rules, regulatory checks, and cross-module dependencies before touching mission-critical systems.",
+  },
+  {
+    segment: "Telecom · Healthcare · Enterprise",
+    title: "Scaling AI Coding Agents Safely",
+    summary:
+      "Replace repeated session-by-session rediscovery with persistent MCP codebase context so AI agents ship reliable changes.",
+  },
+  {
+    segment: "Retail · Logistics · High-Growth",
+    title: "M&A Integration & Engineer Onboarding",
+    summary:
+      "Compress time-to-first-commit across unfamiliar repositories by giving new and acquired teams shared architectural truth.",
+  },
+];
+
 export default function About() {
   return (
     <section
@@ -298,6 +319,44 @@ export default function About() {
             </FadeIn>
           </div>
         </div>
+
+        {/* Anonymized Enterprise Use Cases */}
+        <FadeIn delay={200}>
+          <div className="mt-16 pt-12 border-t border-tan-200 dark:border-tan-400/20">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
+              <div>
+                <p className="text-[11px] font-semibold tracking-[0.22em] uppercase text-tan-600 dark:text-tan-300 mb-2">
+                  WHERE I HELP ENGINEERING LEADERS
+                </p>
+                <h3 className="font-display text-2xl sm:text-[1.75rem] font-semibold tracking-tight text-racing-900 dark:text-white">
+                  Three enterprise patterns where{" "}
+                  <em className="italic font-medium text-racing-700 dark:text-tan-300">
+                    persistent context pays off.
+                  </em>
+                </h3>
+              </div>
+            </div>
+
+            <div className="grid md:grid-cols-3 gap-5">
+              {enterpriseUseCases.map((useCase) => (
+                <div
+                  key={useCase.title}
+                  className="rounded-xl border border-tan-200/90 dark:border-tan-400/20 bg-tan-50/55 dark:bg-racing-950/60 p-6"
+                >
+                  <p className="text-[10px] font-semibold tracking-[0.16em] uppercase text-tan-700 dark:text-tan-300 mb-2">
+                    {useCase.segment}
+                  </p>
+                  <h4 className="font-display text-lg font-semibold text-racing-900 dark:text-white mb-2 leading-snug">
+                    {useCase.title}
+                  </h4>
+                  <p className="text-sm text-tan-900/80 dark:text-tan-100/80 leading-relaxed">
+                    {useCase.summary}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </FadeIn>
       </div>
     </section>
   );

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { getBookingUrl } from "../lib/booking";
 
 const heroMetrics = [
   { value: "8+", label: "Years in Enterprise Tech" },
@@ -9,6 +10,7 @@ const heroMetrics = [
 ];
 
 export default function Hero() {
+  const bookingUrl = getBookingUrl();
   return (
     <section className="surface-dark relative min-h-dvh flex flex-col justify-between overflow-hidden bg-gradient-to-br from-racing-950 via-racing-900 to-racing-800 text-tan-50 pt-24">
       {/* Subtle radial emerald & saddle-tan ambient glows */}
@@ -122,6 +124,31 @@ export default function Hero() {
               >
                 Resume ↗
               </Link>
+              <Link
+                href="/writing"
+                data-rum-action="hero_writing"
+                className="inline-flex items-center py-2.5 -my-2.5 px-1 text-xs font-semibold tracking-[0.14em] uppercase text-tan-200/85 hover:text-white transition-colors"
+              >
+                Writing ↗
+              </Link>
+              <Link
+                href="/architecture"
+                data-rum-action="hero_architecture"
+                className="inline-flex items-center py-2.5 -my-2.5 px-1 text-xs font-semibold tracking-[0.14em] uppercase text-tan-200/85 hover:text-white transition-colors"
+              >
+                Architecture ↗
+              </Link>
+              {bookingUrl && (
+                <a
+                  href={bookingUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-rum-action="hero_booking_click"
+                  className="inline-flex items-center py-2.5 -my-2.5 px-1 text-xs font-semibold tracking-[0.14em] uppercase text-tan-300 hover:text-white transition-colors"
+                >
+                  Book a Call ↗
+                </a>
+              )}
             </div>
           </div>
 

@@ -9,6 +9,7 @@
 - **Current Company:** CoreStory (https://corestory.ai)
 - **Location:** Greater Cleveland, Ohio, United States
 - **Email:** ryan@ryanjrichards.io
+- **Schedule a 15-Min Intro Call:** https://calendar.app.google/yyoPY4YQosmFhcRj8
 - **Website:** https://ryanjrichards.io
 - **Resume:** https://ryanjrichards.io/resume
 - **LinkedIn:** https://www.linkedin.com/in/ryanjrichards/
@@ -118,3 +119,11 @@ Enterprise Account Executive at CoreStory with 8+ years driving revenue across c
 - [CoreStory Platform Overview & Demo (YouTube)](https://www.youtube.com/watch?v=xaYDAcL4Q0E): Video walkthrough of how CoreStory maps enterprise codebases into a persistent knowledge graph for engineering teams and AI agents.
 - [CoreStory for Dummies: Plain Language Guide](https://corestory.ai/post/corestory-for-dummies-plain-language-guide): Plain-language explanation of persistent code intelligence and how it differs from vector search and RAG on complex enterprise systems.
 - [The Context about Context](https://corestory.ai/post/the-context-about-context-enterprise-ai-rediscovery): Why enterprise AI initiatives overspend on re-discovery every session, and how persistent system context changes the economics.
+
+## Original Writing & Architecture
+
+- [System Architecture Showcase](https://ryanjrichards.io/architecture): CoreStory v3 living intelligence, Datadog RUM/Logs/Source Maps/Code Security, and edge hardening.
+- [Writing Index](https://ryanjrichards.io/writing) · [RSS Feed](https://ryanjrichards.io/feed.xml)
+  - [Why Enterprise AI Coding Agents Hit a Context Wall (and How MCP Changes the Economics)](https://ryanjrichards.io/writing/enterprise-ai-coding-agents-context-wall) · [Markdown](https://ryanjrichards.io/writing/enterprise-ai-coding-agents-context-wall/md)
+  - [From Senior Enterprise SE to Enterprise AE: What Engineering Leaders Actually Want in Discovery](https://ryanjrichards.io/writing/senior-se-to-enterprise-ae-discovery) · [Markdown](https://ryanjrichards.io/writing/senior-se-to-enterprise-ae-discovery/md)
+  - [Instrumenting a Personal Portfolio Like Production: CoreStory v3, Datadog RUM, and 100/100 Lighthouse](https://ryanjrichards.io/writing/instrumenting-a-personal-site-like-production) · [Markdown](https://ryanjrichards.io/writing/instrumenting-a-personal-site-like-production/md)

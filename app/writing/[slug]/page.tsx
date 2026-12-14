@@ -1,0 +1,283 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import ThemeToggle from "../../components/ThemeToggle";
+import { getBookingUrl } from "../../lib/booking";
+import { formatPostDate, getAllPosts, getPostBySlug } from "../../lib/writing";
+
+export function generateStaticParams() {
+  return getAllPosts().map((post) => ({ slug: post.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const post = getPostBySlug(slug);
+  if (!post) {
+    return { title: "Article Not Found" };
+  }
+
+  return {
+    title: post.title,
+    description: post.description,
+    alternates: {
+      canonical: `/writing/${post.slug}`,
+      types: {
+        "text/markdown": `/writing/${post.slug}/md`,
+      },
+    },
+    openGraph: {
+      title: `${post.title} | Ryan J. Richards`,
+      description: post.description,
+      siteName: "Ryan J. Richards",
+      url: `/writing/${post.slug}`,
+      locale: "en_US",
+      type: "article",
+      publishedTime: post.publishedAt,
+      modifiedTime: post.updatedAt,
+      authors: ["Ryan J. Richards"],
+      tags: post.tags,
+      images: [
+        {
+          url: "/opengraph-image",
+          width: 1200,
+          height: 630,
+          alt: post.title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${post.title} | Ryan J. Richards`,
+      description: post.description,
+      images: ["/opengraph-image"],
+    },
+  };
+}
+
+export default async function WritingPostPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const post = getPostBySlug(slug);
+  if (!post) {
+    notFound();
+  }
+
+  const bookingUrl = getBookingUrl();
+  const otherPosts = getAllPosts().filter((p) => p.slug !== post.slug);
+
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": `https://ryanjrichards.io/writing/${post.slug}#article`,
+        headline: post.title,
+        description: post.description,
+        datePublished: post.publishedAt,
+        dateModified: post.updatedAt,
+        url: `https://ryanjrichards.io/writing/${post.slug}`,
+        mainEntityOfPage: `https://ryanjrichards.io/writing/${post.slug}`,
+        keywords: post.tags.join(", "),
+        author: { "@id": "https://ryanjrichards.io/#person" },
+        publisher: { "@id": "https://ryanjrichards.io/#person" },
+        isPartOf: { "@id": "https://ryanjrichards.io/#website" },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: "https://ryanjrichards.io",
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Writing",
+            item: "https://ryanjrichards.io/writing",
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: post.title,
+            item: `https://ryanjrichards.io/writing/${post.slug}`,
+          },
+        ],
+      },
+    ],
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(articleJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+
+      {/* Sticky Header */}
+      <div className="fixed top-0 left-0 right-0 z-50 bg-tan-50/95 dark:bg-racing-950/95 backdrop-blur-md border-b border-tan-200 dark:border-tan-400/20">
+        <div className="max-w-3xl mx-auto px-6 py-3 flex items-center justify-between gap-4">
+          <Link
+            href="/writing"
+            className="inline-flex items-center gap-2 text-sm font-medium text-tan-800 dark:text-tan-200 hover:text-racing-900 dark:hover:text-white transition-colors"
+          >
+            <svg
+              className="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M10 19l-7-7m0 0l7-7m-7 7h18"
+              />
+            </svg>
+            All Writing
+          </Link>
+
+          <div className="flex items-center gap-2">
+            <ThemeToggle className="p-2 min-w-10 min-h-10 inline-flex items-center justify-center rounded text-tan-700 dark:text-tan-300 hover:text-racing-900 dark:hover:text-white transition-colors cursor-pointer" />
+            <a
+              href={`/writing/${post.slug}/md`}
+              className="inline-flex items-center gap-1.5 px-3 py-2 border border-tan-300 dark:border-tan-400/35 text-xs font-mono rounded text-racing-800 dark:text-tan-200 hover:border-tan-400 hover:text-racing-950 dark:hover:text-white transition-colors"
+            >
+              <span>Markdown</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="pt-24 pb-20 bg-white dark:bg-racing-950 min-h-dvh"
+      >
+        <article className="max-w-3xl mx-auto px-6">
+          <header className="mb-10 pb-8 border-b border-tan-200 dark:border-tan-400/20">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-tan-700 dark:text-tan-300 mb-4">
+              <time dateTime={post.publishedAt} className="font-medium tabular-nums">
+                {formatPostDate(post.publishedAt)}
+              </time>
+              <span aria-hidden="true" className="text-tan-300 dark:text-tan-500/70">
+                ·
+              </span>
+              <span>{post.readingTime}</span>
+              <span aria-hidden="true" className="text-tan-300 dark:text-tan-500/70">
+                ·
+              </span>
+              <span>Ryan J. Richards</span>
+            </div>
+
+            <h1 className="font-display text-3xl sm:text-4xl lg:text-[2.65rem] font-semibold tracking-tight text-racing-900 dark:text-white leading-[1.15] mb-4">
+              {post.title}
+            </h1>
+
+            <p className="text-lg text-tan-800/85 dark:text-tan-100/85 leading-relaxed mb-5">
+              {post.subtitle}
+            </p>
+
+            <div className="flex flex-wrap gap-2">
+              {post.tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.1em] rounded-sm bg-tan-50 dark:bg-racing-900 border border-tan-200/80 dark:border-tan-400/25 text-racing-800 dark:text-tan-200"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </header>
+
+          <div className="space-y-9">
+            {post.sections.map((section) => (
+              <section key={section.heading} className="space-y-4">
+                <h2 className="font-display text-2xl font-semibold text-racing-900 dark:text-white tracking-tight">
+                  {section.heading}
+                </h2>
+                {section.paragraphs.map((paragraph, idx) => (
+                  <p
+                    key={idx}
+                    className="text-[15.5px] sm:text-base text-tan-900/90 dark:text-tan-100/85 leading-[1.8]"
+                  >
+                    {paragraph}
+                  </p>
+                ))}
+              </section>
+            ))}
+          </div>
+
+          {/* Author / Contact CTA */}
+          <div className="mt-14 rounded-2xl border border-racing-800 dark:border-tan-400/30 bg-racing-950 text-tan-50 p-7 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+            <div>
+              <p className="text-[11px] font-semibold tracking-[0.2em] uppercase text-tan-300 mb-1.5">
+                RYAN J. RICHARDS · CORESTORY
+              </p>
+              <p className="text-sm text-tan-100/85 leading-relaxed max-w-md">
+                Leading an engineering organization navigating complex codebases or AI agent
+                adoption? Let&apos;s connect.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3 shrink-0">
+              {bookingUrl && (
+                <a
+                  href={bookingUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-rum-action="writing_booking_click"
+                  className="px-5 py-2.5 rounded border border-tan-300/45 text-sm font-medium text-tan-50 hover:bg-tan-50 hover:text-racing-950 transition-colors"
+                >
+                  Schedule a 15-Min Call ↗
+                </a>
+              )}
+              <Link
+                href="/#contact"
+                className="px-5 py-2.5 rounded bg-tan-400 text-racing-950 text-sm font-semibold hover:bg-tan-300 transition-colors"
+              >
+                Get In Touch
+              </Link>
+            </div>
+          </div>
+
+          {/* More Writing */}
+          {otherPosts.length > 0 && (
+            <aside aria-label="More Writing" className="mt-12 pt-8 border-t border-tan-200 dark:border-tan-400/20">
+              <p className="text-xs font-semibold tracking-[0.18em] uppercase text-tan-600 dark:text-tan-300 mb-4">
+                More Field Notes
+              </p>
+              <div className="grid sm:grid-cols-2 gap-4">
+                {otherPosts.map((other) => (
+                  <Link
+                    key={other.slug}
+                    href={`/writing/${other.slug}`}
+                    className="group rounded-xl border border-tan-200 dark:border-tan-400/20 bg-tan-50/50 dark:bg-racing-900/60 p-5 hover:border-tan-400 transition-colors"
+                  >
+                    <p className="text-[11px] font-medium text-tan-700 dark:text-tan-300 mb-1.5 tabular-nums">
+                      {formatPostDate(other.publishedAt)} · {other.readingTime}
+                    </p>
+                    <h3 className="font-display text-lg font-semibold text-racing-900 dark:text-white group-hover:text-racing-700 dark:group-hover:text-tan-300 transition-colors leading-snug">
+                      {other.title}
+                    </h3>
+                  </Link>
+                ))}
+              </div>
+            </aside>
+          )}
+        </article>
+      </main>
+    </>
+  );
+}
