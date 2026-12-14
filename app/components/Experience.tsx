@@ -8,6 +8,8 @@ type ExperienceItem = {
   location: string;
   accent: string;
   highlight?: string;
+  isCurrent?: boolean;
+  stat: { value: string; label: string };
   bullets: { key: string; content: ReactNode }[];
 };
 
@@ -21,6 +23,8 @@ const experiences: ExperienceItem[] = [
     location: "Greater Cleveland, Ohio",
     accent: "bg-racing-700 dark:bg-tan-300",
     highlight: "Current Role",
+    isCurrent: true,
+    stat: { value: "Fortune 1000", label: "Full-Cycle Enterprise AE" },
     bullets: [
       {
         key: "corestory-ctos",
@@ -64,6 +68,7 @@ const experiences: ExperienceItem[] = [
     location: "Cleveland, Ohio",
     accent: "bg-tan-500 dark:bg-tan-400",
     highlight: "2025 SE Overachiever of the Year",
+    stat: { value: "310%", label: "Peak Quarterly Attainment" },
     bullets: [
       {
         key: "datadog-accounts",
@@ -106,6 +111,7 @@ const experiences: ExperienceItem[] = [
     location: "Cleveland, Ohio",
     accent: "bg-racing-600 dark:bg-racing-400",
     highlight: "#1 Solutions Architect",
+    stat: { value: "+35%", label: "Enterprise Win-Rate Lift" },
     bullets: [
       {
         key: "appen-rank",
@@ -145,6 +151,7 @@ const experiences: ExperienceItem[] = [
     period: "May 2021 – Feb 2022",
     location: "Cleveland, Ohio",
     accent: "bg-tan-400",
+    stat: { value: "$1M+", label: "ARR Enterprise Deals" },
     bullets: [
       {
         key: "thentia-arr",
@@ -183,6 +190,7 @@ const experiences: ExperienceItem[] = [
     location: "Cleveland, OH · Ann Arbor, MI",
     accent: "bg-racing-400",
     highlight: "426% Quota Attainment",
+    stat: { value: "426%", label: "Quota Attainment" },
     bullets: [
       {
         key: "lakeside-quota",
@@ -222,6 +230,7 @@ export default function Experience() {
   return (
     <section
       id="experience"
+      tabIndex={-1}
       className="py-24 md:py-28 bg-tan-50 dark:bg-racing-950 border-t border-tan-200/70 dark:border-tan-400/15"
     >
       <div className="max-w-6xl mx-auto px-6">
@@ -242,47 +251,87 @@ export default function Experience() {
           </div>
         </FadeIn>
 
-        <div className="border-y border-tan-200 dark:border-tan-400/20 divide-y divide-tan-200 dark:divide-tan-400/20">
+        <div className="relative space-y-6">
+          {/* Vertical timeline spine */}
+          <div
+            aria-hidden="true"
+            className="hidden md:block absolute left-[11px] top-6 bottom-6 w-px bg-tan-300/70 dark:bg-tan-400/25"
+          />
+
           {experiences.map((exp, i) => (
             <FadeIn key={exp.company + exp.role} delay={i * 70}>
-              <article className="grid md:grid-cols-12 gap-6 md:gap-10 py-8 md:py-10 px-3 sm:px-5 -mx-3 sm:-mx-5 rounded-lg hover:bg-white/60 dark:hover:bg-racing-900/50 transition-colors">
-                {/* Left Column: Metadata Ledger */}
-                <div className="md:col-span-4 flex flex-col items-start">
-                  <p className="text-xs font-semibold tracking-[0.14em] uppercase text-tan-700 dark:text-tan-300/90 tabular-nums">
-                    {exp.period}
-                  </p>
+              <div className="relative md:pl-10">
+                {/* Timeline Node */}
+                <span
+                  aria-hidden="true"
+                  className={`hidden md:flex absolute left-0 top-8 items-center justify-center rounded-full ${
+                    exp.isCurrent
+                      ? "w-6 h-6 bg-tan-400/20 border border-tan-500 dark:border-tan-300"
+                      : "left-[5px] top-9 w-3.5 h-3.5 bg-tan-50 dark:bg-racing-950 border-2 border-tan-400 dark:border-tan-400/60"
+                  }`}
+                >
+                  {exp.isCurrent && (
+                    <span className="w-2 h-2 rounded-full bg-tan-500 dark:bg-tan-300" />
+                  )}
+                </span>
 
-                  <div className="mt-2 flex items-center gap-2.5">
-                    <span
-                      className={`w-2 h-2 rounded-full shrink-0 ${exp.accent}`}
-                      aria-hidden="true"
-                    />
-                    <h3 className="font-display text-xl sm:text-2xl font-semibold text-racing-900 dark:text-white leading-tight">
-                      {exp.company}
-                    </h3>
+                <article
+                  className={`bg-white dark:bg-racing-900/75 border border-tan-200/90 dark:border-tan-400/20 rounded-xl p-6 sm:p-8 shadow-xs hover:border-tan-400/80 hover:shadow-md transition-[border-color,box-shadow] ${
+                    exp.isCurrent ? "border-l-2 border-l-tan-400 dark:border-l-tan-400" : ""
+                  }`}
+                >
+                  {/* Card Top Header */}
+                  <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-5 pb-6 border-b border-tan-200/80 dark:border-tan-400/15">
+                    <div>
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+                        <p className="text-xs font-semibold tracking-[0.14em] uppercase text-tan-700 dark:text-tan-300/90 tabular-nums">
+                          {exp.period}
+                        </p>
+                        <span className="text-tan-300 dark:text-tan-500/60" aria-hidden="true">
+                          ·
+                        </span>
+                        <p className="text-xs text-tan-700/80 dark:text-tan-200/70">
+                          {exp.location}
+                        </p>
+                      </div>
+
+                      <div className="mt-2 flex flex-wrap items-center gap-3">
+                        <span
+                          className={`w-2 h-2 rounded-full shrink-0 ${exp.accent}`}
+                          aria-hidden="true"
+                        />
+                        <h3 className="font-display text-2xl font-semibold text-racing-900 dark:text-white leading-tight">
+                          {exp.company}
+                        </h3>
+                        {exp.highlight && (
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[11px] font-medium tracking-wide text-racing-800 dark:text-tan-200 border border-tan-300/80 dark:border-tan-400/30 rounded-sm bg-tan-50/70 dark:bg-racing-950/60">
+                            <span
+                              className="w-1 h-1 rounded-full bg-tan-500 dark:bg-tan-300"
+                              aria-hidden="true"
+                            />
+                            {exp.highlight}
+                          </span>
+                        )}
+                      </div>
+
+                      <h4 className="mt-2 text-base sm:text-[17px] font-semibold text-racing-900/90 dark:text-tan-100 leading-snug">
+                        {exp.role}
+                      </h4>
+                    </div>
+
+                    {/* Prominent Impact Stat Callout Box */}
+                    <div className="bg-tan-50/80 dark:bg-racing-950/75 border border-tan-200/90 dark:border-tan-400/25 rounded-lg px-4 py-3 text-left sm:text-right shrink-0">
+                      <p className="font-display text-2xl sm:text-[1.75rem] font-semibold tracking-tight text-racing-800 dark:text-tan-300 leading-none tabular-nums">
+                        {exp.stat.value}
+                      </p>
+                      <p className="mt-1.5 text-[10px] font-semibold tracking-[0.14em] uppercase text-tan-700 dark:text-tan-200/80">
+                        {exp.stat.label}
+                      </p>
+                    </div>
                   </div>
 
-                  <p className="mt-1.5 text-xs text-tan-700/80 dark:text-tan-200/70">
-                    {exp.location}
-                  </p>
-
-                  {exp.highlight && (
-                    <span className="mt-3 inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[11px] font-medium tracking-wide text-racing-800 dark:text-tan-200 border border-tan-300/80 dark:border-tan-400/30 rounded-sm bg-white/70 dark:bg-racing-900/60">
-                      <span
-                        className="w-1 h-1 rounded-full bg-tan-500 dark:bg-tan-300"
-                        aria-hidden="true"
-                      />
-                      {exp.highlight}
-                    </span>
-                  )}
-                </div>
-
-                {/* Right Column: Role & Outcomes */}
-                <div className="md:col-span-8">
-                  <h4 className="text-base sm:text-lg font-semibold text-racing-900 dark:text-white leading-snug mb-4">
-                    {exp.role}
-                  </h4>
-                  <ul className="space-y-2.5">
+                  {/* Outcomes */}
+                  <ul className="mt-5 space-y-2.5">
                     {exp.bullets.map((bullet) => (
                       <li
                         key={bullet.key}
@@ -296,8 +345,8 @@ export default function Experience() {
                       </li>
                     ))}
                   </ul>
-                </div>
-              </article>
+                </article>
+              </div>
             </FadeIn>
           ))}
         </div>

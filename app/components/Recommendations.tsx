@@ -3,12 +3,16 @@ import FadeIn from "./FadeIn";
 const quotes = [
   {
     name: "Romain Chapman",
+    initials: "RC",
+    focus: "Technical Storytelling & Demos",
     role: "AI Commercialisation & Value Creation · Former Colleague at Appen",
     quote:
       "Ryan's ability to effectively communicate complex technical concepts in an accessible manner was instrumental in showcasing the value of our solutions. His demos were always well-prepared and tailored to meet the specific needs of each client, which greatly contributed to our success in securing new business.",
   },
   {
     name: "Cory Holland",
+    initials: "CH",
+    focus: "Workflow Architecture Under Pressure",
     role: "Sr. Training & Quality Manager @ Innodata · Former Colleague at Appen",
     quote:
       "I always appreciated Ryan's ability to clarify what a project needed to accomplish, streamline the workflow, and design a technical solution to make it doable and user friendly—quickly understanding user-side issues and solving them under tight time pressures.",
@@ -19,6 +23,7 @@ export default function Recommendations() {
   return (
     <section
       id="recommendations"
+      tabIndex={-1}
       className="py-24 md:py-28 bg-tan-50 dark:bg-racing-950 border-t border-tan-200/70 dark:border-tan-400/15"
     >
       <div className="max-w-6xl mx-auto px-6">
@@ -37,30 +42,33 @@ export default function Recommendations() {
           </div>
         </FadeIn>
 
-        <div className="grid md:grid-cols-2 gap-12 md:gap-0 md:divide-x divide-tan-200 dark:divide-tan-400/20 border-y border-tan-200 dark:border-tan-400/20 py-10 md:py-12 mb-10">
+        <div className="grid md:grid-cols-2 gap-6 mb-10">
           {quotes.map((q, i) => (
-            <FadeIn
-              key={q.name}
-              delay={i * 80}
-              className={i === 0 ? "md:pr-12" : "md:pl-12"}
-            >
-              <blockquote className="relative flex flex-col h-full pt-4">
-                <span
-                  aria-hidden="true"
-                  className="font-display text-7xl md:text-8xl leading-none text-tan-400/45 dark:text-tan-400/25 select-none pointer-events-none -mb-6"
-                >
-                  &ldquo;
-                </span>
+            <FadeIn key={q.name} delay={i * 80} className="flex">
+              <blockquote className="bg-white/90 dark:bg-racing-900/70 border border-tan-200 dark:border-tan-400/20 rounded-2xl p-7 sm:p-9 shadow-xs flex flex-col w-full h-full">
+                <div className="flex items-start justify-between gap-4 mb-4">
+                  <span className="inline-flex items-center px-2.5 py-1 rounded-sm text-[10px] font-semibold tracking-[0.14em] uppercase bg-tan-50 dark:bg-racing-950/80 text-tan-700 dark:text-tan-300 border border-tan-200 dark:border-tan-400/25">
+                    {q.focus}
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="font-display text-6xl leading-none text-tan-400/45 dark:text-tan-400/25 select-none pointer-events-none -mt-2"
+                  >
+                    &ldquo;
+                  </span>
+                </div>
 
-                <p className="relative font-display italic text-lg md:text-xl text-racing-900 dark:text-tan-50 leading-relaxed flex-1 mb-8">
+                <p className="font-display italic text-lg sm:text-[1.2rem] text-racing-900 dark:text-tan-50 leading-relaxed flex-1 mb-8">
                   {q.quote}
                 </p>
 
-                <footer className="pt-5 border-t border-tan-200 dark:border-tan-400/20 flex items-start gap-3">
+                <footer className="pt-5 border-t border-tan-200 dark:border-tan-400/20 flex items-center gap-3.5">
                   <span
-                    className="h-px w-6 bg-tan-500 dark:bg-tan-400 mt-2.5 shrink-0"
                     aria-hidden="true"
-                  />
+                    className="w-10 h-10 rounded-full bg-racing-900 text-tan-200 dark:bg-tan-400/15 dark:text-tan-200 border border-tan-400/35 flex items-center justify-center font-display text-sm font-semibold shrink-0"
+                  >
+                    {q.initials}
+                  </span>
                   <div>
                     <p className="text-sm font-bold text-racing-900 dark:text-white tracking-tight">
                       {q.name}

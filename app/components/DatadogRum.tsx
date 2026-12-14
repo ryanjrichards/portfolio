@@ -55,49 +55,69 @@ export default function DatadogRum() {
   useEffect(() => {
     let active = true;
 
-    getRum()
-      .then(({ datadogRum }) => {
-        if (!active || rumInitialized) return;
-        rumInitialized = true;
+    const initObservability = () => {
+      if (!active) return;
 
-        datadogRum.init({
-          applicationId: "f64eea10-d872-4f64-a263-a07392cf97b9",
-          clientToken: CLIENT_TOKEN,
-          site: SITE,
-          service: SERVICE,
-          env: ENV,
-          version: VERSION,
-          sessionSampleRate: 100,
-          sessionReplaySampleRate: 100,
-          trackUserInteractions: true,
-          trackResources: true,
-          trackLongTasks: true,
-          defaultPrivacyLevel: "mask-user-input",
-        });
+      getRum()
+        .then(({ datadogRum }) => {
+          if (!active || rumInitialized) return;
+          rumInitialized = true;
 
-        applyUtmContext(datadogRum);
-      })
-      .catch(() => {});
+          datadogRum.init({
+            applicationId: "f64eea10-d872-4f64-a263-a07392cf97b9",
+            clientToken: CLIENT_TOKEN,
+            site: SITE,
+            service: SERVICE,
+            env: ENV,
+            version: VERSION,
+            sessionSampleRate: 100,
+            sessionReplaySampleRate: 100,
+            trackUserInteractions: true,
+            trackResources: true,
+            trackLongTasks: true,
+            defaultPrivacyLevel: "mask-user-input",
+          });
 
-    getLogs()
-      .then(({ datadogLogs }) => {
-        if (!active || logsInitialized) return;
-        logsInitialized = true;
+          applyUtmContext(datadogRum);
+        })
+        .catch(() => {});
 
-        datadogLogs.init({
-          clientToken: CLIENT_TOKEN,
-          site: SITE,
-          service: SERVICE,
-          env: ENV,
-          version: VERSION,
-          sessionSampleRate: 100,
-          forwardErrorsToLogs: true,
-          forwardConsoleLogs: ["error", "warn"],
-        });
+      getLogs()
+        .then(({ datadogLogs }) => {
+          if (!active || logsInitialized) return;
+          logsInitialized = true;
 
-        applyUtmContext(datadogLogs);
-      })
-      .catch(() => {});
+          datadogLogs.init({
+            clientToken: CLIENT_TOKEN,
+            site: SITE,
+            service: SERVICE,
+            env: ENV,
+            version: VERSION,
+            sessionSampleRate: 100,
+            forwardErrorsToLogs: true,
+            forwardConsoleLogs: ["error", "warn"],
+          });
+
+          applyUtmContext(datadogLogs);
+        })
+        .catch(() => {});
+    };
+
+    let idleHandle: number | undefined;
+    let timeoutHandle: ReturnType<typeof setTimeout> | undefined;
+
+    if (typeof window.requestIdleCallback === "function") {
+      idleHandle = window.requestIdleCallback(initObservability, { timeout: 2000 });
+    } else {
+      const schedulerApi = (
+        window as Window & { scheduler?: { yield?: () => Promise<void> } }
+      ).scheduler;
+      if (schedulerApi && typeof schedulerApi.yield === "function") {
+        schedulerApi.yield().then(initObservability).catch(() => {});
+      } else {
+        timeoutHandle = setTimeout(initObservability, 0);
+      }
+    }
 
     const handleClick = (event: MouseEvent) => {
       const target = event.target;
@@ -199,6 +219,12 @@ export default function DatadogRum() {
 
     return () => {
       active = false;
+      if (idleHandle !== undefined && typeof window.cancelIdleCallback === "function") {
+        window.cancelIdleCallback(idleHandle);
+      }
+      if (timeoutHandle !== undefined) {
+        clearTimeout(timeoutHandle);
+      }
       document.removeEventListener("click", handleClick);
       window.removeEventListener("dd:rum-action", handleCustomAction);
       window.removeEventListener("dd:rum-user", handleCustomUser);

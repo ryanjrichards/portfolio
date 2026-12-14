@@ -4,7 +4,8 @@ export default function NotFound() {
   return (
     <main
       id="main-content"
-      className="relative min-h-screen overflow-hidden bg-gradient-to-br from-racing-950 via-racing-900 to-racing-800 text-tan-50 flex items-center justify-center px-6 py-24"
+      tabIndex={-1}
+      className="surface-dark relative min-h-dvh overflow-hidden bg-gradient-to-br from-racing-950 via-racing-900 to-racing-800 text-tan-50 flex items-center justify-center px-6 py-24"
     >
       <div
         aria-hidden="true"
@@ -39,14 +40,14 @@ export default function NotFound() {
           <Link
             href="/"
             data-rum-action="not_found_home"
-            className="w-full sm:w-auto px-6 py-3 bg-tan-400 text-racing-950 font-semibold rounded hover:bg-tan-300 hover:-translate-y-0.5 transition-all shadow-lg shadow-black/20 text-sm"
+            className="w-full sm:w-auto px-6 py-3 bg-tan-400 text-racing-950 font-semibold rounded hover:bg-tan-300 hover:-translate-y-0.5 transition-[transform,background-color,border-color,box-shadow] shadow-lg shadow-black/20 text-sm"
           >
             Back to Portfolio
           </Link>
           <Link
             href="/resume"
             data-rum-action="not_found_resume"
-            className="w-full sm:w-auto px-6 py-3 border border-tan-300/45 text-tan-100 font-medium rounded hover:border-tan-300 hover:bg-racing-800/60 hover:-translate-y-0.5 transition-all text-sm"
+            className="w-full sm:w-auto px-6 py-3 border border-tan-300/45 text-tan-100 font-medium rounded hover:border-tan-300 hover:bg-racing-800/60 hover:-translate-y-0.5 transition-[transform,background-color,border-color,box-shadow] text-sm"
           >
             View Resume
           </Link>

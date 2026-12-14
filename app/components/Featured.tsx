@@ -1,15 +1,12 @@
+"use client";
+
+import { useState } from "react";
+import Image from "next/image";
 import FadeIn from "./FadeIn";
 
-const resources = [
-  {
-    index: "01",
-    type: "Video · YouTube",
-    title: "CoreStory Platform Overview & Demo",
-    summary:
-      "A walkthrough of how CoreStory maps enterprise codebases into a persistent knowledge graph for engineering teams and AI agents.",
-    url: "https://www.youtube.com/watch?v=xaYDAcL4Q0E",
-    cta: "Watch Demo",
-  },
+const DEMO_VIDEO_ID = "xaYDAcL4Q0E";
+
+const readingResources = [
   {
     index: "02",
     type: "Guide · CoreStory",
@@ -31,68 +28,237 @@ const resources = [
 ];
 
 export default function Featured() {
+  const [playing, setPlaying] = useState(false);
+  const [thumbError, setThumbError] = useState(false);
+
+  const handlePlay = () => {
+    setPlaying(true);
+    window.dispatchEvent(
+      new CustomEvent("dd:rum-action", {
+        detail: {
+          name: "featured_demo_play",
+          context: { videoId: DEMO_VIDEO_ID },
+        },
+      })
+    );
+  };
+
   return (
     <section
       id="insights"
-      className="py-24 md:py-28 bg-white dark:bg-racing-900 border-t border-tan-200/70 dark:border-tan-400/15"
+      tabIndex={-1}
+      className="surface-dark relative overflow-hidden py-24 md:py-28 bg-gradient-to-br from-racing-950 via-racing-900 to-racing-950 text-tan-50 border-t border-tan-400/25"
     >
-      <div className="max-w-6xl mx-auto px-6">
+      {/* Subtle ambient glow + architectural grid + luxury grain */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(194,149,94,0.12),transparent_55%),radial-gradient(ellipse_at_bottom_right,rgba(39,105,79,0.22),transparent_60%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-architectural-grid-dark"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-luxury-grain"
+      />
+
+      <div className="relative z-10 max-w-6xl mx-auto px-6">
         <FadeIn>
           <div className="mb-14">
             <div className="flex items-center gap-3 mb-4">
-              <span className="h-px w-8 bg-tan-400 dark:bg-tan-400/70" aria-hidden="true" />
-              <p className="text-[11px] font-semibold tracking-[0.22em] uppercase text-tan-600 dark:text-tan-300">
+              <span className="h-px w-8 bg-tan-400/70" aria-hidden="true" />
+              <p className="text-[11px] font-semibold tracking-[0.22em] uppercase text-tan-300">
                 05 / INSIGHTS
               </p>
             </div>
-            <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-racing-900 dark:text-white">
+            <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-white">
               Code Intelligence{" "}
-              <em className="italic font-medium text-racing-700 dark:text-tan-300">
-                &amp; Context
-              </em>
+              <em className="italic font-medium text-tan-300">&amp; Context</em>
             </h2>
           </div>
         </FadeIn>
 
-        <div className="grid md:grid-cols-3 gap-6">
-          {resources.map((item, i) => (
-            <FadeIn key={item.title} delay={i * 80}>
-              <a
-                href={item.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-rum-action="featured_insight_click"
-                className="group bg-tan-50/50 dark:bg-racing-950/60 border border-tan-200 dark:border-tan-400/20 rounded-xl p-7 flex flex-col h-full hover:-translate-y-0.5 hover:border-tan-400 dark:hover:border-tan-400/70 hover:shadow-md hover:shadow-racing-950/10 dark:hover:shadow-black/40 transition-all duration-200"
-              >
+        <div className="grid lg:grid-cols-12 gap-6 items-stretch">
+          {/* Left: Featured Interactive Video Demo Card */}
+          <FadeIn className="lg:col-span-7 flex">
+            <article className="bg-racing-900/75 border border-tan-400/30 rounded-2xl overflow-hidden flex flex-col w-full h-full shadow-2xl shadow-black/30">
+              <div className="aspect-video relative bg-racing-950 overflow-hidden group">
+                {playing ? (
+                  <iframe
+                    src={`https://www.youtube-nocookie.com/embed/${DEMO_VIDEO_ID}?autoplay=1&rel=0`}
+                    title="CoreStory Platform Overview & Demo"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                    className="absolute inset-0 w-full h-full border-0"
+                  />
+                ) : (
+                  <>
+                    {/* Sleek geometric code-graph SVG backdrop */}
+                    <svg
+                      aria-hidden="true"
+                      className="absolute inset-0 w-full h-full text-tan-400/20"
+                      viewBox="0 0 640 360"
+                      fill="none"
+                    >
+                      <defs>
+                        <pattern id="demo-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+                          <path d="M 32 0 L 0 0 0 32" stroke="currentColor" strokeWidth="0.75" opacity="0.4" />
+                        </pattern>
+                      </defs>
+                      <rect width="640" height="360" fill="url(#demo-grid)" />
+                      <circle cx="170" cy="140" r="34" stroke="currentColor" strokeWidth="1.25" />
+                      <circle cx="320" cy="95" r="24" stroke="currentColor" strokeWidth="1.25" />
+                      <circle cx="470" cy="175" r="40" stroke="currentColor" strokeWidth="1.25" />
+                      <circle cx="250" cy="245" r="28" stroke="currentColor" strokeWidth="1.25" />
+                      <path
+                        d="M202 128L297 102M342 108L434 157M191 167L232 224M276 238L433 189"
+                        stroke="currentColor"
+                        strokeWidth="1.25"
+                      />
+                    </svg>
+
+                    {!thumbError && (
+                      <Image
+                        src={`https://i.ytimg.com/vi/${DEMO_VIDEO_ID}/hqdefault.jpg`}
+                        alt="CoreStory Platform Overview & Demo thumbnail"
+                        fill
+                        unoptimized
+                        className="object-cover opacity-80 group-hover:scale-[1.03] transition-transform duration-500 motion-reduce:transform-none"
+                        onError={() => setThumbError(true)}
+                      />
+                    )}
+
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 bg-gradient-to-t from-racing-950/90 via-racing-950/30 to-racing-950/40"
+                    />
+
+                    <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-4">
+                      <button
+                        type="button"
+                        onClick={handlePlay}
+                        aria-label="Play CoreStory Platform Overview & Demo video"
+                        className="w-16 h-16 rounded-full bg-tan-400 text-racing-950 flex items-center justify-center shadow-xl shadow-black/40 hover:bg-tan-300 hover:scale-105 transition-[transform,background-color] cursor-pointer"
+                      >
+                        <svg className="w-6 h-6 translate-x-0.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M8 5.14v14l11-7-11-7z" />
+                        </svg>
+                      </button>
+                      <span className="px-3 py-1 rounded-full bg-racing-950/85 border border-tan-400/35 text-[11px] font-semibold tracking-[0.16em] uppercase text-tan-200">
+                        Play Demo
+                      </span>
+                    </div>
+                  </>
+                )}
+              </div>
+
+              <div className="p-6 sm:p-8 flex flex-col flex-1">
                 <div className="flex items-center justify-between gap-3 mb-4">
-                  <span className="text-[11px] font-semibold tracking-[0.16em] uppercase text-tan-600 dark:text-tan-300">
-                    {item.type}
+                  <span className="text-[11px] font-semibold tracking-[0.16em] uppercase text-tan-300">
+                    Video · YouTube
                   </span>
-                  <span className="font-display italic text-sm text-tan-500/80 dark:text-tan-300/70 tabular-nums">
-                    {item.index}
+                  <span className="font-display italic text-sm text-tan-300/75 tabular-nums">
+                    01
                   </span>
                 </div>
 
-                <h3 className="font-display text-xl font-semibold text-racing-900 dark:text-white leading-snug mb-3 group-hover:text-racing-700 dark:group-hover:text-tan-300 transition-colors">
-                  {item.title}
+                <h3 className="font-display text-2xl font-semibold text-white leading-snug mb-3">
+                  CoreStory Platform Overview &amp; Demo
                 </h3>
 
-                <p className="text-sm text-tan-900/80 dark:text-tan-100/80 leading-relaxed flex-1 mb-6">
-                  {item.summary}
+                <p className="text-sm text-tan-100/80 leading-relaxed flex-1 mb-6">
+                  A walkthrough of how CoreStory maps enterprise codebases into a persistent
+                  knowledge graph for engineering teams and AI agents.
                 </p>
 
-                <div className="pt-4 border-t border-tan-200/80 dark:border-tan-400/15 flex items-center justify-between text-sm font-medium text-racing-700 dark:text-tan-300 group-hover:text-racing-900 dark:group-hover:text-tan-100 transition-colors">
-                  <span>{item.cta}</span>
-                  <span
-                    className="inline-block transition-transform duration-200 group-hover:translate-x-1"
-                    aria-hidden="true"
+                <div className="pt-4 border-t border-tan-400/20 flex flex-wrap items-center justify-between gap-4 text-sm font-medium">
+                  {!playing ? (
+                    <button
+                      type="button"
+                      onClick={handlePlay}
+                      className="text-tan-300 hover:text-white transition-colors cursor-pointer"
+                    >
+                      Watch Demo Inline
+                    </button>
+                  ) : (
+                    <span className="text-xs uppercase tracking-[0.14em] text-tan-300/80">
+                      Playing Inline
+                    </span>
+                  )}
+                  <a
+                    href={`https://www.youtube.com/watch?v=${DEMO_VIDEO_ID}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-rum-action="featured_insight_click"
+                    className="group inline-flex items-center gap-1.5 text-tan-100/80 hover:text-tan-300 transition-colors"
                   >
-                    →
-                  </span>
+                    <span>Open on YouTube</span>
+                    <span
+                      className="inline-block transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      aria-hidden="true"
+                    >
+                      ↗
+                    </span>
+                  </a>
                 </div>
-              </a>
-            </FadeIn>
-          ))}
+              </div>
+            </article>
+          </FadeIn>
+
+          {/* Right: Stacked Editorial Reading Cards */}
+          <div className="lg:col-span-5 flex flex-col gap-6">
+            {readingResources.map((item, i) => (
+              <FadeIn key={item.title} delay={(i + 1) * 80} className="flex-1 flex">
+                <a
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-rum-action="featured_insight_click"
+                  className="group flex-1 bg-racing-900/65 backdrop-blur-xs border border-tan-400/25 rounded-2xl p-6 sm:p-7 flex flex-col hover:border-tan-300/75 hover:-translate-y-0.5 hover:bg-racing-900/85 transition-[transform,border-color,background-color]"
+                >
+                  <div className="flex items-center justify-between gap-3 mb-4">
+                    <div className="flex items-center gap-2.5">
+                      <span className="w-7 h-7 rounded-md bg-racing-950/80 border border-tan-400/25 flex items-center justify-center text-tan-300">
+                        <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={1.75}
+                            d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                          />
+                        </svg>
+                      </span>
+                      <span className="text-[11px] font-semibold tracking-[0.16em] uppercase text-tan-300">
+                        {item.type}
+                      </span>
+                    </div>
+                    <span className="font-display italic text-sm text-tan-300/75 tabular-nums">
+                      {item.index}
+                    </span>
+                  </div>
+
+                  <h3 className="font-display text-xl font-semibold text-white leading-snug mb-3 group-hover:text-tan-300 transition-colors">
+                    {item.title}
+                  </h3>
+
+                  <p className="text-sm text-tan-100/80 leading-relaxed flex-1 mb-6">
+                    {item.summary}
+                  </p>
+
+                  <div className="pt-4 border-t border-tan-400/20 flex items-center justify-between text-sm font-medium text-tan-300 group-hover:text-white transition-colors">
+                    <span>{item.cta}</span>
+                    <span
+                      className="inline-block transition-transform duration-200 group-hover:translate-x-1"
+                      aria-hidden="true"
+                    >
+                      →
+                    </span>
+                  </div>
+                </a>
+              </FadeIn>
+            ))}
+          </div>
         </div>
       </div>
     </section>

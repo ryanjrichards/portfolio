@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 const heroMetrics = [
   { value: "8+", label: "Years in Enterprise Tech" },
@@ -9,7 +10,7 @@ const heroMetrics = [
 
 export default function Hero() {
   return (
-    <section className="relative min-h-screen flex flex-col justify-between overflow-hidden bg-gradient-to-br from-racing-950 via-racing-900 to-racing-800 text-tan-50 pt-24">
+    <section className="surface-dark relative min-h-dvh flex flex-col justify-between overflow-hidden bg-gradient-to-br from-racing-950 via-racing-900 to-racing-800 text-tan-50 pt-24">
       {/* Subtle radial emerald & saddle-tan ambient glows */}
       <div
         aria-hidden="true"
@@ -19,7 +20,11 @@ export default function Hero() {
         aria-hidden="true"
         className="pointer-events-none absolute top-1/3 -right-24 h-[28rem] w-[28rem] rounded-full bg-tan-400/12 blur-3xl"
       />
-      {/* Faint luxury grain overlay */}
+      {/* Architectural hairline grid & faint luxury grain overlay */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-architectural-grid-dark"
+      />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-luxury-grain"
@@ -29,59 +34,61 @@ export default function Hero() {
       <div className="relative z-10 max-w-6xl w-full mx-auto px-6 py-12 sm:py-16 lg:py-20 my-auto">
         <div className="grid md:grid-cols-12 gap-12 lg:gap-16 items-center">
           {/* Editorial Copy */}
-          <div className="md:col-span-7">
-            <p className="text-[11px] font-semibold tracking-[0.22em] text-tan-300 uppercase mb-5">
-              Enterprise Account Executive · Greater Cleveland, Ohio
-            </p>
-
-            <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-tight text-tan-50 leading-[1.05] mb-6">
-              Hi, I&apos;m{" "}
-              <span className="italic font-normal text-tan-300">
-                Ryan J. Richards
-              </span>
-            </h1>
-
-            {/* Current company badge */}
-            <div className="mb-7">
-              <span className="inline-flex items-center gap-2.5 px-3.5 py-1.5 bg-racing-900/80 border border-tan-400/35 text-tan-200 text-xs font-medium tracking-wide rounded-full">
-                <span className="w-2 h-2 bg-tan-400 rounded-full animate-pulse" />
+          <div className="md:col-span-7 animate-hero-rise">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-6">
+              <p className="text-[11px] font-semibold tracking-[0.22em] text-tan-300 uppercase">
+                Enterprise Account Executive · Greater Cleveland, Ohio
+              </p>
+              <span className="inline-flex items-center gap-2.5 px-3.5 py-1 bg-racing-900/80 border border-tan-400/35 text-tan-200 text-xs font-medium tracking-wide rounded-full">
+                <span className="w-2 h-2 rounded-full bg-tan-400 ring-4 ring-tan-400/20" aria-hidden="true" />
                 Currently @ CoreStory
               </span>
             </div>
 
-            <p className="text-base sm:text-lg text-tan-100/80 max-w-xl mb-10 leading-relaxed">
+            <h1 className="font-display text-5xl sm:text-6xl lg:text-[4.5rem] font-semibold tracking-tight text-tan-50 leading-[1.03] mb-4">
+              Ryan J. Richards
+            </h1>
+
+            <p className="font-display text-2xl sm:text-[1.75rem] leading-[1.25] text-tan-100/95 mb-6 animate-hero-rise delay-100">
+              Technical depth for CTOs.{" "}
+              <em className="italic font-normal text-tan-300">
+                Commercial rigor for Fortune 1000 deals.
+              </em>
+            </p>
+
+            <p className="text-base sm:text-lg text-tan-100/80 max-w-xl mb-10 leading-relaxed animate-hero-rise delay-200">
               Partnering with CTOs and VPs of Engineering at Fortune 1000 enterprises to turn
               complex codebases into continuous developer and AI agent context.
             </p>
 
-            <div className="flex flex-wrap gap-4">
+            <div className="flex flex-wrap gap-4 animate-hero-rise delay-200">
               <a
                 href="#experience"
                 data-rum-action="hero_cta_experience"
-                className="px-7 py-3.5 rounded bg-tan-400 text-racing-950 font-semibold text-sm tracking-wide hover:bg-tan-300 hover:-translate-y-0.5 transition-all shadow-lg shadow-black/20"
+                className="px-7 py-3.5 rounded bg-tan-400 text-racing-950 font-semibold text-sm tracking-wide hover:bg-tan-300 hover:-translate-y-0.5 transition-[transform,background-color,color,border-color,box-shadow] shadow-lg shadow-black/20"
               >
                 View My Experience
               </a>
               <a
                 href="#contact"
                 data-rum-action="hero_cta_contact"
-                className="px-7 py-3.5 rounded border border-tan-200/45 text-tan-50 font-medium text-sm tracking-wide hover:bg-tan-50 hover:text-racing-950 hover:border-tan-50 hover:-translate-y-0.5 transition-all"
+                className="px-7 py-3.5 rounded border border-tan-200/45 text-tan-50 font-medium text-sm tracking-wide hover:bg-tan-50 hover:text-racing-950 hover:border-tan-50 hover:-translate-y-0.5 transition-[transform,background-color,color,border-color,box-shadow]"
               >
                 Get In Touch
               </a>
             </div>
 
-            {/* Social links */}
-            <div className="flex items-center gap-6 mt-11">
+            {/* Social links & Resume */}
+            <div className="flex flex-wrap items-center gap-6 mt-11 animate-hero-rise delay-300">
               <a
                 href="https://github.com/ryanjrichards"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub"
                 data-rum-action="social_github"
-                className="text-tan-200/75 hover:text-tan-300 transition-colors"
+                className="p-2 -m-2 inline-flex items-center justify-center text-tan-200/75 hover:text-tan-300 transition-colors"
               >
-                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
                 </svg>
               </a>
@@ -91,9 +98,9 @@ export default function Hero() {
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
                 data-rum-action="social_linkedin"
-                className="text-tan-200/75 hover:text-tan-300 transition-colors"
+                className="p-2 -m-2 inline-flex items-center justify-center text-tan-200/75 hover:text-tan-300 transition-colors"
               >
-                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
                 </svg>
               </a>
@@ -101,17 +108,25 @@ export default function Hero() {
                 href="mailto:ryan@ryanjrichards.io"
                 aria-label="Email"
                 data-rum-action="social_email"
-                className="text-tan-200/75 hover:text-tan-300 transition-colors"
+                className="p-2 -m-2 inline-flex items-center justify-center text-tan-200/75 hover:text-tan-300 transition-colors"
               >
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                 </svg>
               </a>
+              <span className="h-4 w-px bg-tan-400/30" aria-hidden="true" />
+              <Link
+                href="/resume"
+                data-rum-action="hero_resume"
+                className="text-xs font-semibold tracking-[0.14em] uppercase text-tan-300 hover:text-white transition-colors"
+              >
+                Resume ↗
+              </Link>
             </div>
           </div>
 
-          {/* Editorial Portrait with offset double-hairline tan frame */}
-          <div className="md:col-span-5 flex justify-center order-first md:order-none">
+          {/* Editorial Portrait with offset double-hairline tan frame + credential plate */}
+          <div className="md:col-span-5 flex justify-center order-first md:order-none animate-hero-rise delay-100">
             <div className="relative">
               <div
                 aria-hidden="true"
@@ -131,6 +146,16 @@ export default function Hero() {
                   priority
                 />
               </div>
+
+              {/* Architectural credential plate */}
+              <div className="hidden sm:block absolute -bottom-4 -left-5 bg-racing-950/90 backdrop-blur-md border border-tan-400/40 rounded-lg px-3.5 py-2.5 shadow-xl shadow-black/40">
+                <p className="text-[10px] font-semibold tracking-[0.18em] uppercase text-tan-300">
+                  Eng → SE → Enterprise AE
+                </p>
+                <p className="font-display text-xs font-medium text-tan-100 mt-0.5">
+                  2025 Datadog SE Overachiever
+                </p>
+              </div>
             </div>
           </div>
         </div>
@@ -143,17 +168,17 @@ export default function Hero() {
             {heroMetrics.map((metric, idx) => (
               <div
                 key={metric.label}
-                className={`py-5 sm:py-6 pr-4 lg:px-8 ${
+                className={`flex flex-col-reverse py-5 sm:py-6 pr-4 lg:px-8 hover:bg-racing-900/50 transition-colors ${
                   idx >= 2 ? "border-t border-tan-400/20 lg:border-t-0" : ""
                 } ${
                   idx % 2 === 1 ? "border-l border-tan-400/20 pl-4 sm:pl-6 lg:border-l-0" : "pl-0"
                 } ${idx === 0 ? "lg:pl-0" : ""} ${idx === heroMetrics.length - 1 ? "lg:pr-0" : ""}`}
               >
-                <dt className="font-display text-3xl sm:text-4xl font-semibold text-tan-300 tracking-tight">
-                  {metric.value}
-                </dt>
-                <dd className="mt-1 text-xs sm:text-sm text-tan-100/80 tracking-wide">
+                <dt className="mt-1 text-xs sm:text-sm text-tan-100/80 tracking-wide">
                   {metric.label}
+                </dt>
+                <dd className="font-display text-3xl sm:text-4xl font-semibold text-tan-300 tracking-tight">
+                  {metric.value}
                 </dd>
               </div>
             ))}
