@@ -188,7 +188,15 @@ export default function WebMcpTools() {
               post.subtitle,
               post.description,
               ...post.tags,
-              ...post.sections.flatMap((s) => [s.heading, ...s.paragraphs]),
+              ...post.sections.flatMap((s) => [
+                s.heading,
+                ...s.paragraphs,
+                ...(s.bullets?.flatMap((b) => [b.label ?? "", b.text]) ?? []),
+                s.callout?.title ?? "",
+                s.callout?.body ?? "",
+                s.codeBlock?.code ?? "",
+                ...(s.closingParagraphs ?? []),
+              ]),
             ]
               .join(" ")
               .toLowerCase();
