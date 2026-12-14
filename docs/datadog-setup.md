@@ -13,7 +13,7 @@ Configure these under **GitHub → Settings → Secrets and variables → Action
 | Secret | Where Used | What It Enables |
 | --- | --- | --- |
 | `DATADOG_API_KEY` | `ci.yml`, `deploy.yml` | Installs `datadog-ci`, tags CI/deploy pipelines & jobs (`service:portfolio`, `env:ci` / `env:production`, `release.version`), and uploads `.next/static` source maps on `main` pushes for Datadog Error Tracking. |
-| `DATADOG_APP_KEY` | `deploy.yml` | Pairs with `DATADOG_API_KEY` to run `DataDog/synthetics-ci-github-action@v4` post-deploy using [`datadog-ci.json`](../datadog-ci.json) (`test-search-query: 'service:portfolio'`). |
+| `DATADOG_APP_KEY` | `deploy.yml` | Pairs with `DATADOG_API_KEY` to run `DataDog/synthetics-ci-github-action@v4.1.1` post-deploy using [`datadog-ci.json`](../datadog-ci.json) (`test-search-query: 'service:portfolio'`). |
 
 ---
 
