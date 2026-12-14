@@ -2,11 +2,11 @@ import type { NextConfig } from "next";
 
 const cspDirectives = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com",
+  "script-src 'self' 'unsafe-inline'",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://i.ytimg.com",
   "font-src 'self'",
-  "connect-src 'self' https://formspree.io https://browser-intake-datadoghq.com https://*.browser-intake-datadoghq.com https://cloudflareinsights.com",
+  "connect-src 'self' https://formspree.io https://browser-intake-datadoghq.com https://*.browser-intake-datadoghq.com",
   "frame-src https://www.youtube-nocookie.com",
   "worker-src 'self' blob:",
   "object-src 'none'",
