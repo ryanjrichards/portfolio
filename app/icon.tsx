@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { getOgFonts } from "./lib/og-fonts";
 
 export const size = { width: 96, height: 96 };
 export const contentType = "image/png";
@@ -7,20 +8,49 @@ export default function Icon() {
   return new ImageResponse(
     <div
       style={{
-        background: "#0e3225",
-        border: "6px solid #c2955e",
+        background: "linear-gradient(135deg, #144332 0%, #071e16 100%)",
         width: "100%",
         height: "100%",
         display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        borderRadius: "24px",
+        padding: 6,
+        borderRadius: 22,
       }}
     >
-      <span style={{ color: "#faf6ef", fontSize: 30, fontWeight: 700, letterSpacing: "-1.5px" }}>
-        RJR
-      </span>
+      <div
+        style={{
+          width: "100%",
+          height: "100%",
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "center",
+          border: "2.5px solid rgba(194, 149, 94, 0.75)",
+          borderRadius: 17,
+        }}
+      >
+        <span
+          style={{
+            fontFamily: "Newsreader",
+            fontWeight: 700,
+            color: "#faf6ef",
+            fontSize: 48,
+            lineHeight: 0.9,
+            letterSpacing: "-2px",
+          }}
+        >
+          RR
+        </span>
+        <div
+          style={{
+            width: 24,
+            height: 3,
+            background: "#c2955e",
+            borderRadius: 2,
+            marginTop: 5,
+          }}
+        />
+      </div>
     </div>,
-    { ...size }
+    { ...size, fonts: getOgFonts() }
   );
 }

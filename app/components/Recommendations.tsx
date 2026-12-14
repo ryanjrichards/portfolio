@@ -37,7 +37,7 @@ export default function Recommendations() {
             </div>
             <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-racing-900 dark:text-white">
               What Colleagues{" "}
-              <em className="italic font-medium text-racing-700 dark:text-tan-300">Say</em>
+              <span className="text-racing-700 dark:text-tan-300">Say</span>
             </h2>
           </div>
         </FadeIn>

@@ -74,7 +74,7 @@ export default function Faq() {
             </div>
             <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-racing-900 dark:text-white">
               Common{" "}
-              <em className="italic font-medium text-racing-700 dark:text-tan-300">Questions</em>
+              <span className="text-racing-700 dark:text-tan-300">Questions</span>
             </h2>
           </div>
         </FadeIn>

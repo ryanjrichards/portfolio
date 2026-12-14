@@ -193,7 +193,7 @@ export default function Contact() {
             </div>
             <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-white mb-6">
               Let&apos;s{" "}
-              <em className="italic font-medium text-tan-300">connect</em>
+              <span className="text-tan-300">connect</span>
             </h2>
             <p className="text-tan-100/80 leading-relaxed mb-8">
               If you lead an engineering organization and want to talk about how your teams and AI

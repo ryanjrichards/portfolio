@@ -76,7 +76,7 @@ export default function Featured() {
             </div>
             <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-white">
               Code Intelligence{" "}
-              <em className="italic font-medium text-tan-300">&amp; Context</em>
+              <span className="text-tan-300">&amp; Context</span>
             </h2>
           </div>
         </FadeIn>
@@ -273,7 +273,7 @@ export default function Featured() {
                 </p>
                 <h3 className="font-display text-2xl font-semibold text-white">
                   Perspectives on MCP, Enterprise GTM &amp;{" "}
-                  <em className="italic font-medium text-tan-300">Production Engineering</em>
+                  <span className="text-tan-300">Production Engineering</span>
                 </h3>
               </div>
               <Link

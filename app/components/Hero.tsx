@@ -53,9 +53,9 @@ export default function Hero() {
 
             <p className="font-display text-2xl sm:text-[1.75rem] leading-[1.25] text-tan-100/95 mb-6 animate-hero-rise delay-100">
               Technical depth for CTOs.{" "}
-              <em className="italic font-normal text-tan-300">
+              <span className="text-tan-300">
                 Commercial rigor for Fortune 1000 deals.
-              </em>
+              </span>
             </p>
 
             <p className="text-base sm:text-lg text-tan-100/80 max-w-xl mb-10 leading-relaxed animate-hero-rise delay-200">
@@ -163,12 +163,12 @@ export default function Hero() {
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 -translate-x-2 -translate-y-2 rounded-2xl border border-tan-300/20"
               />
-              <div className="relative w-48 h-48 sm:w-64 sm:h-64 md:w-80 md:h-80 rounded-2xl overflow-hidden border border-tan-300/50 bg-racing-900 shadow-2xl shadow-black/40">
+              <div className="relative w-60 h-60 sm:w-72 sm:h-72 md:w-[21rem] md:h-[21rem] lg:w-[25rem] lg:h-[25rem] rounded-2xl overflow-hidden border border-tan-300/50 bg-racing-900 shadow-2xl shadow-black/40">
                 <Image
                   src="/profile.jpg"
                   alt="Ryan J. Richards, Enterprise Account Executive at CoreStory"
                   fill
-                  sizes="(max-width: 640px) 192px, (max-width: 768px) 256px, 320px"
+                  sizes="(max-width: 640px) 240px, (max-width: 768px) 288px, (max-width: 1024px) 336px, 400px"
                   className="object-cover"
                   priority
                   fetchPriority="high"

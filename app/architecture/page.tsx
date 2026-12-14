@@ -188,9 +188,9 @@ export default function ArchitecturePage() {
             </div>
             <h1 className="font-display text-4xl sm:text-5xl font-semibold tracking-tight text-racing-900 dark:text-white leading-[1.1] mb-4">
               Built like production.{" "}
-              <em className="italic font-medium text-racing-700 dark:text-tan-300">
+              <span className="text-racing-700 dark:text-tan-300">
                 Measured like production.
-              </em>
+              </span>
             </h1>
             <p className="text-base sm:text-lg text-tan-900/80 dark:text-tan-100/80 max-w-2xl leading-relaxed">
               A look under the hood at how ryanjrichards.io combines CoreStory v3 living codebase
