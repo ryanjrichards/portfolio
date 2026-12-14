@@ -357,6 +357,12 @@ blockquote {
   transform: rotate(180deg);
 }
 
+form[data-tool-active="true"] {
+  outline: 2px dashed var(--color-tan-400);
+  outline-offset: 6px;
+  border-radius: 0.5rem;
+}
+
 @media (forced-colors: active) {
   .bg-luxury-grain {
     background-image: none;

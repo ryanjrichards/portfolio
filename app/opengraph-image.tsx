@@ -1,5 +1,7 @@
 import { ImageResponse } from "next/og";
+import { getOgFonts } from "./lib/og-fonts";
 
+export const alt = "Ryan J. Richards | Enterprise Account Executive at CoreStory";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -15,7 +17,7 @@ export default function OGImage() {
         alignItems: "flex-start",
         justifyContent: "center",
         padding: "80px 96px",
-        fontFamily: "system-ui, sans-serif",
+        fontFamily: "Geist",
       }}
     >
       <div
@@ -29,9 +31,10 @@ export default function OGImage() {
       />
       <div
         style={{
-          fontSize: 80,
+          fontFamily: "Newsreader",
+          fontSize: 84,
           fontWeight: 700,
-          color: "white",
+          color: "#ffffff",
           lineHeight: 1.05,
           marginBottom: 24,
           letterSpacing: "-2px",
@@ -42,9 +45,9 @@ export default function OGImage() {
       <div
         style={{
           fontSize: 40,
-          color: "#e5d2b5",
+          color: "#f0e1c8",
           marginBottom: 56,
-          fontWeight: 400,
+          fontWeight: 500,
         }}
       >
         Enterprise Account Executive · CoreStory
@@ -72,9 +75,11 @@ export default function OGImage() {
         >
           RR
         </div>
-        <span style={{ color: "#d4b488", fontSize: 28 }}>Greater Cleveland, Ohio</span>
+        <span style={{ color: "#e2c79d", fontSize: 28, fontWeight: 500 }}>
+          Greater Cleveland, Ohio
+        </span>
       </div>
     </div>,
-    { ...size }
+    { ...size, fonts: getOgFonts() }
   );
 }

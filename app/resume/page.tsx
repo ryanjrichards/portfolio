@@ -335,6 +335,10 @@ export default function ResumePage() {
             </ul>
           </div>
 
+          <p className="hidden print:block mt-3 pt-2 border-t border-tan-200 text-center text-[8.5pt] text-tan-700">
+            Live portfolio, architecture &amp; verified credentials: https://ryanjrichards.io
+          </p>
+
         </div>
       </main>
     </>
