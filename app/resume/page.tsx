@@ -250,7 +250,6 @@ export default function ResumePage() {
                   name: "Microsoft Certified: Azure Fundamentals",
                   issuer: "Microsoft",
                   date: "Dec 2024",
-                  url: "https://learn.microsoft.com/api/credentials/share/en-us/RyanJRichards/C1A3FB6AB6DB3F2C?sharingId",
                 },
                 {
                   name: "AWS Certified Cloud Practitioner",

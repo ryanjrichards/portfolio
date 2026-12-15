@@ -50,8 +50,6 @@ export const certifications: Certification[] = [
     issued: "Dec 2024",
     domain: "Cloud",
     credentialId: "C1A3FB6AB6DB3F2C",
-    credentialUrl:
-      "https://learn.microsoft.com/api/credentials/share/en-us/RyanJRichards/C1A3FB6AB6DB3F2C?sharingId",
   },
   {
     name: "AWS Certified Cloud Practitioner",

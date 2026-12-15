@@ -1,20 +1,26 @@
 import type { ReactNode } from "react";
 import FadeIn from "./FadeIn";
 
+type CapabilityItem = {
+  label: string;
+  detail: string;
+};
+
 type SkillGroup = {
   numeral: string;
   category: string;
   subtitle: string;
   icon: ReactNode;
-  skills: string[];
+  capabilities: CapabilityItem[];
+  proof: string[];
 };
 
 const skillGroups: SkillGroup[] = [
   {
     numeral: "I.",
-    category: "Code Intelligence & AI",
+    category: "Code Intelligence & Agentic AI",
     subtitle:
-      "Translating complex enterprise repos into shared developer and AI agent context.",
+      "Turning legacy monoliths and undocumented business rules into grounded specs for engineers and AI coding agents.",
     icon: (
       <svg
         className="w-5 h-5"
@@ -34,20 +40,30 @@ const skillGroups: SkillGroup[] = [
         />
       </svg>
     ),
-    skills: [
-      "Code Intelligence",
-      "MCP & Agentic Context",
-      "Enterprise AI Adoption",
-      "LLM Evaluation",
-      "AI Data Pipelines",
-      "SQL",
+    capabilities: [
+      {
+        label: "MCP & Spec-Driven Context",
+        detail:
+          "Connecting Model Context Protocol servers to coding-agent workflows so AI ships against real business logic.",
+      },
+      {
+        label: "Legacy Codebase Discovery",
+        detail:
+          "Surfacing hidden cross-file rules and dependencies across complex repositories before modernization begins.",
+      },
+      {
+        label: "LLM Evaluation & Data Pipelines",
+        detail:
+          "Designing human-in-the-loop evaluation and AI data workflows honed across enterprise AI engagements at Appen.",
+      },
     ],
+    proof: ["CoreStory MCP", "Hugging Face MCP ×2", "AWS AI Practitioner", "SQL"],
   },
   {
     numeral: "II.",
-    category: "Cloud & Observability",
+    category: "Multi-Cloud & Observability",
     subtitle:
-      "Multi-cloud architecture, distributed tracing, and production reliability at scale.",
+      "Speaking the same architectural language as staff engineers, SREs, and platform leaders across AWS, Azure, and GCP.",
     icon: (
       <svg
         className="w-5 h-5"
@@ -71,20 +87,30 @@ const skillGroups: SkillGroup[] = [
         />
       </svg>
     ),
-    skills: [
-      "AWS",
-      "Microsoft Azure",
-      "Google Cloud",
-      "Datadog",
-      "APM & Distributed Tracing",
-      "Cloud Modernization",
+    capabilities: [
+      {
+        label: "Full-Stack Telemetry",
+        detail:
+          "Architecting APM, distributed tracing, log pipelines, Browser RUM, and Code Security rollouts in production.",
+      },
+      {
+        label: "Multi-Cloud Fluency",
+        detail:
+          "Certified across GCP, AWS, and Azure—able to whiteboard live architectures without punting technical depth.",
+      },
+      {
+        label: "Proof-of-Value Engineering",
+        detail:
+          "Scoping tight evaluations with measurable exit criteria that convert cleanly from sandbox to production.",
+      },
     ],
+    proof: ["GCP ACE", "AWS & Azure", "Datadog APM & Logs", "Browser RUM"],
   },
   {
     numeral: "III.",
-    category: "Enterprise GTM & Value",
+    category: "Technical Enterprise GTM",
     subtitle:
-      "Technical credibility paired with executive alignment and MEDDPICC rigor.",
+      "An AE who started as an Applied Engineer and Senior SE—earning architecture trust first, then building CFO-ready cases.",
     icon: (
       <svg
         className="w-5 h-5"
@@ -102,14 +128,24 @@ const skillGroups: SkillGroup[] = [
         />
       </svg>
     ),
-    skills: [
-      "Full-Cycle Enterprise Sales",
-      "MEDDIC / MEDDPICC",
-      "Executive Alignment",
-      "Value-Based Discovery",
-      "ROI & Business Cases",
-      "Technical Storytelling",
+    capabilities: [
+      {
+        label: "Six- & Seven-Figure Deal Rigor",
+        detail:
+          "Running MEDDPICC qualification, mutual action plans, and multi-threaded builds across mid-enterprise to Fortune 2000 accounts.",
+      },
+      {
+        label: "Codebase-to-Boardroom ROI",
+        detail:
+          "Translating AI rework, onboarding drag, and reliability risk into defensible executive business cases.",
+      },
+      {
+        label: "Whitespace Pipeline Creation",
+        detail:
+          "Generating net-new enterprise demand through technical workshops, live demos, and scoped POVs ($8M+ closed/won).",
+      },
     ],
+    proof: ["MEDDPICC", "3 Pillar Demo Certified", "2025 Datadog SE Overachiever"],
   },
 ];
 
@@ -122,7 +158,7 @@ export default function Skills() {
     >
       <div
         aria-hidden="true"
-        className="section-parallax-layer pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 mx-auto h-[26rem] max-w-4xl rounded-full bg-[radial-gradient(ellipse_at_center,rgba(194,149,94,0.11),transparent_70%)] dark:bg-[radial-gradient(ellipse_at_center,rgba(39,105,79,0.16),transparent_70%)] blur-2xl"
+        className="section-parallax-layer pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 mx-auto h-[26rem] max-w-4xl rounded-full bg-[radial-gradient(ellipse_at_center,rgba(194,149,94,0.11),transparent_70%)] dark:bg-[radial-gradient(ellipse_at_center,rgba(39,105,79,0.16),transparent_70%)]"
       />
       <div className="relative z-10 max-w-6xl mx-auto px-6">
         <FadeIn variant="section">
@@ -130,13 +166,13 @@ export default function Skills() {
             <div className="flex items-center gap-3 mb-4">
               <span className="h-px w-8 bg-tan-400 dark:bg-tan-400/70" aria-hidden="true" />
               <p className="text-xs font-semibold tracking-[0.22em] uppercase text-tan-600 dark:text-tan-300">
-                03 / EXPERTISE
+                03 / OPERATING EDGE
               </p>
             </div>
             <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-racing-900 dark:text-white">
-              What I bring{" "}
+              Where engineering depth meets{" "}
               <span className="text-racing-700 dark:text-tan-300">
-                to the table.
+                enterprise execution.
               </span>
             </h2>
           </div>
@@ -163,7 +199,7 @@ export default function Skills() {
                   </span>
                 </div>
 
-                <h3 className="text-sm font-semibold text-racing-900 dark:text-tan-100 uppercase tracking-[0.16em] mb-2">
+                <h3 className="font-display text-xl sm:text-[1.35rem] font-semibold tracking-tight text-racing-900 dark:text-white leading-snug mb-2">
                   {group.category}
                 </h3>
                 <p className="text-[15px] text-tan-800/85 dark:text-tan-200/80 leading-relaxed mb-6">
@@ -172,19 +208,36 @@ export default function Skills() {
 
                 <span className="h-px w-full bg-tan-200/80 dark:bg-tan-400/20 mb-5" aria-hidden="true" />
 
-                <div className="flex flex-wrap gap-2">
-                  {group.skills.map((skill) => (
-                    <span
-                      key={skill}
-                      className="inline-flex items-center gap-2 text-sm px-3 py-1.5 border border-tan-200/90 dark:border-tan-400/25 text-racing-900 dark:text-tan-100 rounded-sm font-medium bg-white/80 dark:bg-racing-900/60 hover:-translate-y-0.5 hover:bg-racing-900 hover:text-tan-50 hover:border-racing-900 dark:hover:bg-tan-400 dark:hover:text-racing-950 dark:hover:border-tan-400 transition-[transform,background-color,color,border-color] duration-200 motion-reduce:transform-none"
+                <ul className="space-y-4 mb-6">
+                  {group.capabilities.map((cap) => (
+                    <li
+                      key={cap.label}
+                      className="pl-3.5 border-l-2 border-tan-300/70 dark:border-tan-400/35"
                     >
-                      <span
-                        className="w-1 h-1 rounded-full bg-tan-400 shrink-0"
-                        aria-hidden="true"
-                      />
-                      <span>{skill}</span>
-                    </span>
+                      <p className="text-sm font-semibold text-racing-900 dark:text-tan-50">
+                        {cap.label}
+                      </p>
+                      <p className="text-sm text-tan-800/85 dark:text-tan-200/80 leading-relaxed mt-0.5">
+                        {cap.detail}
+                      </p>
+                    </li>
                   ))}
+                </ul>
+
+                <div className="mt-auto pt-4 border-t border-tan-200/80 dark:border-tan-400/20">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-tan-600 dark:text-tan-300/80 mb-2.5">
+                    Verified Stack &amp; Proof
+                  </p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {group.proof.map((item) => (
+                      <span
+                        key={item}
+                        className="px-2.5 py-1 text-xs font-medium bg-white/80 dark:bg-racing-900/70 border border-tan-200/90 dark:border-tan-400/20 text-racing-800 dark:text-tan-200 rounded-sm"
+                      >
+                        {item}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </div>
             </FadeIn>

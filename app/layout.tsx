@@ -184,7 +184,6 @@ const jsonLd = {
           "@type": "EducationalOccupationalCredential",
           name: "Microsoft Certified: Azure Fundamentals",
           identifier: "C1A3FB6AB6DB3F2C",
-          url: "https://learn.microsoft.com/api/credentials/share/en-us/RyanJRichards/C1A3FB6AB6DB3F2C?sharingId",
           recognizedBy: { "@type": "Organization", name: "Microsoft" },
         },
         {
