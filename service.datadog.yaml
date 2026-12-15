@@ -1,0 +1,140 @@
+apiVersion: v3
+kind: service
+metadata:
+  name: portfolio
+  displayName: ryanjrichards.io Portfolio
+  description: >-
+    Personal portfolio and architecture showcase for Ryan J. Richards
+    (Next.js 16 App Router, React 19, TypeScript) running on self-hosted
+    Synology NAS Docker behind Nginx and Cloudflare, instrumented end-to-end
+    with Datadog RUM, APM (dd-trace + AppSec/SCA), Browser & Server/Nginx
+    Logs, Synthetics, CI Visibility, and Code Security.
+  owner: ryanjrichards
+  contacts:
+    - name: Ryan J. Richards
+      type: email
+      contact: ryan@ryanjrichards.io
+  links:
+    - name: GitHub Repository
+      type: repo
+      provider: github
+      url: https://github.com/ryanjrichards/portfolio
+    - name: README
+      type: doc
+      provider: github
+      url: https://github.com/ryanjrichards/portfolio/blob/main/README.md
+    - name: Datadog Setup & Runbook
+      type: runbook
+      provider: github
+      url: https://github.com/ryanjrichards/portfolio/blob/main/docs/datadog-setup.md
+    - name: Live Architecture Showcase
+      type: doc
+      url: https://ryanjrichards.io/architecture
+    - name: Code Security Policy
+      type: doc
+      provider: github
+      url: https://github.com/ryanjrichards/portfolio/blob/main/code-security.datadog.yaml
+    - name: Production Site
+      type: other
+      url: https://ryanjrichards.io
+    - name: Datadog RUM Application
+      type: dashboard
+      provider: datadog
+      url: https://app.datadoghq.com/rum/sessions?query=%40application.id%3Af64eea10-d872-4f64-a263-a07392cf97b9
+    - name: Datadog APM Service
+      type: dashboard
+      provider: datadog
+      url: https://app.datadoghq.com/apm/entity/service%3Aportfolio
+    - name: Datadog Synthetic Tests
+      type: dashboard
+      provider: datadog
+      url: https://app.datadoghq.com/synthetics/tests?query=service%3Aportfolio
+    - name: Datadog CI Visibility Pipelines
+      type: dashboard
+      provider: datadog
+      url: https://app.datadoghq.com/ci/pipelines?query=%40ci.pipeline.name%3A%2Aportfolio%2A
+    - name: Datadog Code Security
+      type: dashboard
+      provider: datadog
+      url: https://app.datadoghq.com/security/appsec/vm/code
+  tags:
+    - service:portfolio
+    - env:production
+    - framework:nextjs
+    - runtime:nodejs-22
+    - hosting:synology-docker
+    - proxy:nginx
+    - edge:cloudflare
+    - rum-app-id:f64eea10-d872-4f64-a263-a07392cf97b9
+    - apm:dd-trace
+    - security:appsec-sca
+    - logs:browser-server-nginx
+    - synthetics:enabled
+    - ci-visibility:github-actions
+    - code-security:enabled
+spec:
+  lifecycle: production
+  tier: "1"
+  type: web
+  languages:
+    - typescript
+    - nextjs
+datadog:
+  performanceData:
+    tags:
+      - service:portfolio
+      - env:production
+  codeLocations:
+    - repositoryURL: https://github.com/ryanjrichards/portfolio
+      paths:
+        - app/**
+        - next.config.ts
+        - Dockerfile
+        - docker-compose.yml
+        - .github/workflows/**
+        - code-security.datadog.yaml
+  events:
+    - name: Production Deployments
+      query: "service:portfolio env:production event_type:deployment"
+    - name: GitHub Actions Events
+      query: "service:portfolio source:github_actions"
+  logs:
+    - name: Browser & Server Logs
+      query: "service:portfolio env:production"
+    - name: Browser & Server Errors
+      query: "service:portfolio env:production status:(error OR warn)"
+    - name: Nginx & Cloudflare Edge Logs
+      query: "(source:nginx OR source:cloudflare) (service:portfolio OR ryanjrichards.io)"
+extensions:
+  ryanjrichards.io/observability:
+    rum:
+      applicationId: f64eea10-d872-4f64-a263-a07392cf97b9
+      site: datadoghq.com
+      sessionReplay: true
+      traceCorrelation: true
+    apm:
+      tracer: dd-trace
+      appsec: true
+      runtimeSca: true
+    logs:
+      browser: true
+      server: true
+      nginx: true
+    synthetics:
+      query: service:portfolio
+      configPath: datadog-ci.json
+    ciVisibility:
+      provider: github_actions
+      workflows:
+        - .github/workflows/ci.yml
+        - .github/workflows/deploy.yml
+    codeSecurity:
+      configPath: code-security.datadog.yaml
+      scanners:
+        - sast
+        - sca
+        - iac
+        - secrets
+    edge:
+      provider: cloudflare
+      origin: synology-nas-nginx-docker
