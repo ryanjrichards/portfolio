@@ -72,7 +72,7 @@ const architectureJsonLd = {
 const proofMetrics = [
   { value: "100×4", label: "PageSpeed Insights (Desktop & Mobile)" },
   { value: "3 / 3", label: "Lighthouse Agentic Browsing" },
-  { value: "295", label: "CoreStory Rules Across 76 Files" },
+  { value: "MCP", label: "Living Spec-Driven Code Intelligence" },
   { value: "100%", label: "Datadog RUM & Logs Coverage" },
 ];
 
@@ -83,9 +83,9 @@ const pillars = [
     summary:
       "The repository is indexed into a local CoreStory v3 knowledge graph exposed to engineering coding agents over stdio MCP so changes respect real architectural rules rather than guesswork.",
     details: [
-      "76 files mapped across 11 capabilities and 28 feature findings",
-      "295 extracted business/architecture rules with line-level source evidence",
-      "708 symbols, 464 call resolutions, and 6,684 total graph entities",
+      "Extracts authoritative specs and business rules before changes begin",
+      "Supplies grounded MCP context to AI coding agents to cut hallucinations and rework",
+      "Refreshes continuously with main to keep architectural truth aligned over time",
     ],
   },
   {
