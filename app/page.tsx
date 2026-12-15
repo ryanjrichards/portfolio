@@ -23,7 +23,7 @@ const profilePageJsonLd = {
 
 export default function Home() {
   return (
-    <>
+    <div className="relative">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -44,6 +44,6 @@ export default function Home() {
       </main>
       <Footer />
       <ScrollToTop />
-    </>
+    </div>
   );
 }

@@ -3,7 +3,7 @@ import Link from "next/link";
 export default function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="cv-auto-sm surface-dark bg-racing-950 pt-7 pb-24 sm:py-7 border-t border-tan-400/20">
+    <footer className="surface-dark bg-racing-950 pt-7 pb-24 sm:py-7 border-t border-tan-400/20">
       <div className="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-tan-200/75">
         <span className="tracking-wide text-center sm:text-left">
           © {year} <span className="font-display text-tan-100">Ryan J. Richards</span>. All rights reserved.
