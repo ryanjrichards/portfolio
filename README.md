@@ -7,9 +7,9 @@ Personal portfolio site for **Ryan J. Richards** — Enterprise Account Executiv
 - **Framework:** Next.js 16 (App Router), React 19, TypeScript
 - **Styling & Typography:** Tailwind CSS v4 (`Newsreader` display serif + `Geist` sans) with a British Racing Green & Saddle Tan palette and `localStorage`-persisted light/dark mode
 - **Living Intelligence Layer:** CoreStory v3 local knowledge graph exposed to coding agents via MCP (`.mcp.json`)
-- **Observability & Code Security:** Datadog Browser RUM, Session Replay & Browser Logs (`@datadog/browser-rum` v7, `@datadog/browser-logs` v7), Error Tracking source maps, CI Visibility & Synthetics (`datadog-ci.json`), and Datadog Code Security v1.7 — SAST, SCA, IaC, and Secret Scanning (`code-security.datadog.yaml`)
+- **Observability & Code Security:** Datadog APM, Next.js OpenTelemetry spans, AppSec/ASM & Runtime SCA (`dd-trace`), Browser RUM, Session Replay & Browser Logs (`@datadog/browser-rum` v7, `@datadog/browser-logs` v7) with RUM ↔ APM distributed tracing, Software Catalog (`service.datadog.yaml`), Error Tracking source maps, CI Visibility, post-deploy Deployment Events & Synthetics (`datadog-ci.json`), and Datadog Code Security v1.7 — SAST, SCA, IaC, and Secret Scanning (`code-security.datadog.yaml`)
 - **Contact & Booking:** Formspree (with honeypot spam protection) plus optional env-driven calendar CTA (`NEXT_PUBLIC_BOOKING_URL`)
-- **Hosting & Edge:** Self-hosted Docker container behind a reverse proxy and Cloudflare (SSL/TLS Full Strict, `www` → apex `301` redirect)
+- **Hosting & Edge:** Self-hosted Docker container (`node:22-slim`) behind a reverse proxy and Cloudflare (SSL/TLS Full Strict, `www` → apex `301` redirect) integrated with Datadog for edge analytics, cache/error/threat telemetry, and optional Logpush
 
 ## Architecture
 
@@ -34,20 +34,22 @@ Personal portfolio site for **Ryan J. Richards** — Enterprise Account Executiv
     - **Privacy-First Telemetry & Silent Honeypot ([`DatadogRum.tsx`](app/components/DatadogRum.tsx), [`Contact.tsx`](app/components/Contact.tsx)):** Defers RUM/Logs initialization via `requestIdleCallback` / `scheduler.yield()` with `defaultPrivacyLevel: "mask-user-input"`, while `Contact.tsx` silently resets `_gotcha` honeypot triggers and emits a structured `dd:log` warning without forwarding spam to Formspree.
     - **Progressive-Enhancement UI Invariants ([`Navbar.tsx`](app/components/Navbar.tsx), [`globals.css`](app/globals.css), [`ScrollToTop.tsx`](app/components/ScrollToTop.tsx)):** Probes `transition-behavior: allow-discrete` and `overlay: auto` for native Popover API exits (bounded by a `400ms` settle timeout), pairs `scroll-target-group: auto` scrollspy with a `-40% 0px -50% 0px` `IntersectionObserver` fallback, migrates legacy `theme` storage into `color-scheme` (`light dark` default), sizes the contact textarea with `field-sizing: content` (`5lh`–`16lh`), and respects `prefers-reduced-motion`.
     - **Route-Scoped Entity SEO & Verified Credentials ([`layout.tsx`](app/layout.tsx), [`page.tsx`](app/page.tsx), [`resume/page.tsx`](app/resume/page.tsx), [`Certifications.tsx`](app/components/Certifications.tsx), [`robots.ts`](app/robots.ts), [`sitemap.ts`](app/sitemap.ts)):** Scopes `ProfilePage` to `/` and `WebPage` + `BreadcrumbList` to `/resume`, links bidirectional `sameAs` profiles (LinkedIn, GitHub, Credly, Hugging Face) and verified credential IDs/URLs across JSON-LD, interactive certification cards (`Verify Credential ↗`), and `llms.txt`/`llms-full.txt`, and pairs a static `2026-12-14` `sitemap.xml` with AI-crawler-friendly `robots.txt`.
-- **Datadog Observability & Code Security (`app/components/DatadogRum.tsx`, `code-security.datadog.yaml`):**
-  - Lazy-loads `@datadog/browser-rum` v7 and `@datadog/browser-logs` v7 (`service: "portfolio"`, `site: "datadoghq.com"`, `version` injected dynamically via `NEXT_PUBLIC_APP_VERSION`, defaulting to `"1.0.0"`).
-  - **RUM & Session Replay:** 100% session & session replay sampling, `defaultPrivacyLevel: "mask-user-input"`, and tracking for user interactions, resources, and long tasks; uses declarative `[data-rum-action]` click delegation and custom `dd:rum-action` / `dd:rum-user` events.
+- **Datadog Full-Stack Observability, AppSec & Edge Integration (`docker-compose.yml`, `app/components/DatadogRum.tsx`, `service.datadog.yaml`, `code-security.datadog.yaml`):**
+  - **APM, Next.js OTel Spans, AppSec/ASM & Runtime SCA (`dd-trace`):** Runs on a glibc `node:22-slim` image executing `./node_modules/.bin/next start` with `NODE_OPTIONS=--import dd-trace/initialize.mjs` and `serverExternalPackages: ["dd-trace"]` in [`next.config.ts`](next.config.ts). Enables Unified Service Tagging (`DD_SERVICE=portfolio`, `DD_ENV=production`, `DD_VERSION`), Next.js OpenTelemetry spans (`DD_TRACE_OTEL_ENABLED=true`), Node.js runtime metrics (`DD_RUNTIME_METRICS_ENABLED=true`), log-trace correlation (`DD_LOGS_INJECTION=true`), 100% trace sampling (`DD_TRACE_SAMPLE_RATE=1`), Application Security Management (`DD_APPSEC_ENABLED=true`), Runtime SCA (`DD_APPSEC_SCA_ENABLED=true`), and Docker Autodiscovery labels (`com.datadoghq.ad.logs`, `com.datadoghq.tags.*`).
+  - **RUM, Session Replay & RUM ↔ APM Distributed Tracing:** Lazy-loads `@datadog/browser-rum` v7 and `@datadog/browser-logs` v7 (`service: "portfolio"`, `site: "datadoghq.com"`, `version` injected dynamically via `NEXT_PUBLIC_APP_VERSION`, defaulting to `"1.0.0"`). Samples 100% of sessions & replays with `defaultPrivacyLevel: "mask-user-input"`, tracks user interactions/resources/long tasks with `[data-rum-action]` click delegation and custom `dd:rum-action` / `dd:rum-user` events, and configures `allowedTracingUrls` for `https://ryanjrichards.io` (plus `window.location.origin` in dev when enabled) with `propagatorTypes: ["tracecontext", "datadog"]` to correlate frontend sessions directly to backend APM traces.
   - **Browser Logs:** 100% session sample rate with `forwardErrorsToLogs: true`, `forwardConsoleLogs: ["error", "warn"]`, and a `dd:log` custom event listener used by [`Contact.tsx`](app/components/Contact.tsx) to emit structured logs (honeypot triggers, submission status, network errors) with no PII.
   - **Shared Context & Attribution:** Captures `utm_source`, `utm_medium`, and `utm_campaign` query parameters (`setGlobalContextProperty`) and propagates `setUser(...)` identity attribution on Contact form submission (`contact_form_submitted`) across both RUM and Browser Logs.
+  - **Software Catalog (`service.datadog.yaml`):** Repo-native Software Catalog v3 (`apiVersion: v3`, `kind: service`) definition uniting `service:portfolio` ownership, docs, RUM appId (`f64eea10-d872-4f64-a263-a07392cf97b9`), APM + AppSec/SCA, Logs, Synthetics, CI Visibility, Code Security, and Cloudflare edge links.
   - **Error Tracking Source Maps:** [`next.config.ts`](next.config.ts) enables `productionBrowserSourceMaps: true` so `next build` emits `.js.map` files under `.next/static`; CI uploads them to Datadog with `--release-version` matching `NEXT_PUBLIC_APP_VERSION`, while [`Dockerfile`](Dockerfile) deletes `*.map` files before shipping the production image.
   - **Code Security v1.7 (`code-security.datadog.yaml`):** Configures Datadog SAST (7 TypeScript/React rulesets excluding `.next/**`, `node_modules/**`, `public/**`), SCA (excluding `.next/**`, `out/**`, `coverage/**`), IaC (`Dockerfile`, `docker-compose.yml`, `.github/workflows/**`), and Secret Scanning (`use-gitignore: true`, `ignore-generated-files: true`, excluding `package-lock.json` and `docs/**`).
-  - See [`docs/datadog-setup.md`](docs/datadog-setup.md) for the GitHub secrets, Datadog GitHub App, and Synthetic test setup checklist.
+  - **Cloudflare Edge Integration:** Connects Cloudflare zone/account analytics to Datadog for edge traffic, cache hit ratio, 4xx/5xx error spikes, and WAF/bot threat telemetry (with optional Cloudflare Logpush → Datadog Cloudflare log pipeline).
+  - See [`docs/datadog-setup.md`](docs/datadog-setup.md) for the complete GitHub secrets, Datadog GitHub App, Synology APM Agent, Software Catalog, Deployment Events, Cloudflare integration, and Synthetic test setup checklist.
 
 ## What's on the site
 
 - **Landing page (`/`):** Hero, About + CoreStory context benchmark + 3 enterprise use-case patterns, Experience timeline, 3-pillar Skills, 9 technical Certifications, Featured Insights + Original Writing preview, Peer Recommendations, native exclusive FAQ accordion (`<details name="faq">`), and Contact form (honeypot spam protection, optional `NEXT_PUBLIC_BOOKING_URL` booking CTA, and Datadog RUM attribution)
 - **Navigation & Theme (`app/components/Navbar.tsx`, `app/components/ThemeToggle.tsx`):** Reading scroll-progress bar, `40px` scroll elevation threshold, `IntersectionObserver` active-section highlighting, and `localStorage` / `prefers-color-scheme` dark mode synced via `<meta name="color-scheme">`
-- **System Architecture (`/architecture`):** Public showcase featuring the CoreStory-mapped architecture diagram, 100×4 Lighthouse + 3/3 Agentic Browsing metrics, and stack breakdown
+- **System Architecture (`/architecture`):** Public showcase featuring the interactive zoomable CoreStory-mapped architecture diagram, 100×4 Lighthouse + 3/3 Agentic Browsing metrics, and full-stack Datadog + Cloudflare telemetry breakdown
 - **Writing & Field Notes (`/writing`, `/writing/[slug]`, `/writing/[slug]/md`, `/feed.xml`):** Long-form essays with `Article` JSON-LD, standalone Markdown endpoints for AI agents, and an RSS 2.0 feed
 - **Printable Resume (`/resume`):** Full career summary, experience, education, verified certifications, theme toggle, and print-ready PDF export
 - **Custom 404 Page (`app/not-found.tsx`):** Branded error page with Datadog RUM action tracking (`not_found_home`, `not_found_resume`)
@@ -76,7 +78,7 @@ npm run dev
 ## CI/CD & Deployment
 
 - **CI (`.github/workflows/ci.yml`):** Runs on every push and pull request to `main` using Node 22 (`fetch-depth: 0` for git metadata and `DD_GITHUB_JOB_NAME` for CI Visibility). Executes `npm ci` → `lint` → `typecheck` → `build` (setting `NEXT_PUBLIC_APP_VERSION` to `github.sha`). When `DATADOG_API_KEY` is set, installs `datadog-ci`, tags the pipeline/job (`service:portfolio`, `env:ci`, `node.version:22`, `git.branch`), and on `main` pushes uploads `.next/static` source maps to Datadog.
-- **Deploy (`.github/workflows/deploy.yml`):** Triggers automatically after `CI` passes on `main` (or via manual `workflow_dispatch`) on a self-hosted Synology runner. Checks out the exact CI-tested commit SHA, syncs clean project files (preserving `.env*`), passes `NEXT_PUBLIC_APP_VERSION` into `docker compose up -d --build` (via [`docker-compose.yml`](docker-compose.yml) build args), and prunes old images (`docker image prune -f`). A post-deploy `synthetics` job tags the production deploy (`env:production`, `release.version`) and runs Datadog Synthetic tests tagged `service:portfolio` using [`datadog-ci.json`](datadog-ci.json) when `DATADOG_API_KEY` and `DATADOG_APP_KEY` are configured (workflows stay green when unset; see [`docs/datadog-setup.md`](docs/datadog-setup.md)).
+- **Deploy (`.github/workflows/deploy.yml`):** Triggers automatically after `CI` passes on `main` (or via manual `workflow_dispatch`) on a self-hosted Synology runner. Checks out the exact CI-tested commit SHA, syncs clean project files (preserving `.env*`), passes `NEXT_PUBLIC_APP_VERSION` into `docker compose up -d --build` (via [`docker-compose.yml`](docker-compose.yml) build args), prunes old images (`docker image prune -f`), and emits a **Datadog Deployment Event** (tagged `service:portfolio`, `env:production`, `version:<sha>`, `source:github_actions`, `event_type:deployment`) when `DATADOG_API_KEY` is set. A post-deploy `synthetics` job tags the production deploy (`env:production`, `release.version`) and runs Datadog Synthetic tests tagged `service:portfolio` using [`datadog-ci.json`](datadog-ci.json) when `DATADOG_API_KEY` and `DATADOG_APP_KEY` are configured (workflows stay green when unset; see [`docs/datadog-setup.md`](docs/datadog-setup.md)).
 
 ## Project Structure
 
@@ -88,7 +90,7 @@ app/
     About.tsx            # Career arc, CoreStory benchmark & enterprise use cases
     Certifications.tsx   # 9 technical certifications with domain filter & verified credential links
     Contact.tsx          # Contact details, Formspree form, optional booking CTA & RUM/log events
-    DatadogRum.tsx       # Lazy Datadog Browser RUM & Logs init, UTM context & custom action/log/user events
+    DatadogRum.tsx       # Lazy Datadog Browser RUM & Logs init, RUM ↔ APM tracing, UTM & custom events
     Experience.tsx       # Career timeline (CoreStory, Datadog, Appen, Thentia, Lakeside)
     FadeIn.tsx           # Scroll-reveal animation wrapper
     Faq.tsx              # Exclusive <details name="faq"> accordion + FAQPage JSON-LD
@@ -137,14 +139,15 @@ public/
 .github/
   workflows/
     ci.yml               # Lint, typecheck, build, CI Visibility & source map upload
-    deploy.yml           # Self-hosted Docker deployment & post-deploy Synthetics
+    deploy.yml           # Self-hosted Docker deployment, Deployment Event & post-deploy Synthetics
 docs/
   architecture.svg       # System architecture & CoreStory graph illustration
-  datadog-setup.md       # Datadog GitHub secrets, GitHub App & Synthetics setup checklist
+  datadog-setup.md       # Datadog APM/AppSec, Catalog, Deploy Events, Cloudflare & Synthetics checklist
 .mcp.json                # CoreStory stdio MCP server configuration
 code-security.datadog.yaml  # Datadog Code Security v1.7 (SAST, SCA, IaC, Secrets)
 datadog-ci.json          # Datadog Synthetics CI runner configuration
-Dockerfile               # Multi-stage Node 22 Alpine build (strips *.map files)
-docker-compose.yml       # Container configuration & build args
-next.config.ts           # Security headers, redirects, browser source maps & Next.js config
+service.datadog.yaml     # Datadog Software Catalog definition for service:portfolio
+Dockerfile               # Multi-stage Node 22 Slim (glibc) build (strips *.map files, runs next start)
+docker-compose.yml       # Container config, dd-trace APM/AppSec/SCA env vars & Autodiscovery labels
+next.config.ts           # Security headers, redirects, serverExternalPackages, source maps & Next.js config
 ```

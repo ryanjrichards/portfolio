@@ -8,14 +8,14 @@ import { DEFAULT_OG_IMAGE_URL } from "../lib/og-url";
 export const metadata: Metadata = {
   title: "Architecture",
   description:
-    "How ryanjrichards.io is built and instrumented like a production system: CoreStory v3 living intelligence, Datadog Browser RUM, Logs, Source Maps & Code Security, strict CSP/HSTS, and 100×4 Lighthouse performance.",
+    "How ryanjrichards.io is built and instrumented like a production system: CoreStory v3 living intelligence, Datadog APM, RUM-to-APM tracing, AppSec/ASM & Runtime SCA, Software Catalog, Deployment Events, Cloudflare edge telemetry, and 100×4 Lighthouse performance.",
   alternates: {
     canonical: "/architecture",
   },
   openGraph: {
     title: "Architecture | Ryan J. Richards",
     description:
-      "CoreStory v3 living intelligence, Datadog Browser RUM & Code Security, strict edge security, and 100×4 Lighthouse + 3/3 Agentic Browsing.",
+      "CoreStory v3 living intelligence, full-stack Datadog APM, RUM, AppSec/SCA & Software Catalog, Cloudflare edge integration, and 100×4 Lighthouse + 3/3 Agentic Browsing.",
     siteName: "Ryan J. Richards",
     url: "/architecture",
     locale: "en_US",
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Architecture | Ryan J. Richards",
     description:
-      "CoreStory v3 living intelligence, Datadog Browser RUM & Code Security, strict edge security, and 100×4 Lighthouse + 3/3 Agentic Browsing.",
+      "CoreStory v3 living intelligence, full-stack Datadog APM, RUM, AppSec/SCA & Software Catalog, Cloudflare edge integration, and 100×4 Lighthouse + 3/3 Agentic Browsing.",
     images: [DEFAULT_OG_IMAGE_URL],
   },
 };
@@ -47,7 +47,7 @@ const architectureJsonLd = {
       url: "https://ryanjrichards.io/architecture",
       name: "Architecture | Ryan J. Richards",
       description:
-        "Production system architecture of ryanjrichards.io featuring CoreStory v3 knowledge graphs, Datadog observability and code security, and agentic SEO.",
+        "Production system architecture of ryanjrichards.io featuring CoreStory v3 knowledge graphs, full-stack Datadog APM, RUM-to-APM distributed tracing, AppSec/SCA, Software Catalog, Cloudflare edge integration, and agentic SEO.",
       isPartOf: { "@id": "https://ryanjrichards.io/#website" },
       about: { "@id": "https://ryanjrichards.io/#person" },
     },
@@ -75,7 +75,7 @@ const proofMetrics = [
   { value: "100×4", label: "PageSpeed Insights (Desktop & Mobile)" },
   { value: "3 / 3", label: "Lighthouse Agentic Browsing" },
   { value: "MCP", label: "CoreStory Living Spec-Driven Code Intelligence" },
-  { value: "100%", label: "Datadog RUM & Logs Coverage" },
+  { value: "100%", label: "Datadog RUM, APM & AppSec Coverage" },
 ];
 
 const pillars = [
@@ -92,24 +92,25 @@ const pillars = [
   },
   {
     index: "02",
-    title: "Datadog Observability & Code Security",
+    title: "Datadog Full-Stack Observability & AppSec",
     summary:
-      "Full-stack telemetry and security scanning modeled after production enterprise workloads, with zero render-blocking impact on Core Web Vitals.",
+      "End-to-end telemetry and runtime security modeled after production enterprise workloads — spanning browser RUM, Node.js APM, AppSec/SCA, Software Catalog, and deploy markers with zero render-blocking impact on Core Web Vitals.",
     details: [
-      "Lazy-loaded @datadog/browser-rum v7 & Logs v7 via requestIdleCallback",
-      "100% session replay with mask-user-input privacy & UTM attribution",
-      "CI source map upload tagged to release SHA (source maps stripped before production deploy)",
+      "dd-trace APM on Node 22 (node:22-slim) with Next.js OTel spans, runtime metrics & log injection",
+      "Lazy @datadog/browser-rum v7 & Logs v7 with W3C tracecontext + Datadog RUM ↔ APM tracing",
+      "Runtime AppSec/ASM & SCA (DD_APPSEC_ENABLED, DD_APPSEC_SCA_ENABLED) + static Code Security v1.7",
+      "Software Catalog (service.datadog.yaml), post-deploy Deployment Events, source maps & Synthetics",
     ],
   },
   {
     index: "03",
-    title: "Edge Security & Modern Web Platform",
+    title: "Cloudflare Edge & Modern Web Platform",
     summary:
-      "Containerized Next.js application behind a TLS-terminating reverse proxy and Cloudflare SSL/TLS Full (Strict) edge, shipping modern baseline HTML/CSS.",
+      "Containerized Next.js application behind a TLS-terminating reverse proxy and Cloudflare SSL/TLS Full (Strict) edge integrated with Datadog for edge-to-origin visibility, shipping modern baseline HTML/CSS.",
     details: [
-      "Single 1-year HSTS preload, X-Frame-Options: DENY, scoped CORP headers",
-      "Strict CSP allowing Formspree, Datadog intake, and youtube-nocookie embeds",
-      "Next.js 16 App Router, React 19, Tailwind v4, native Popover & <details>",
+      "Cloudflare Datadog integration for zone analytics, cache hit ratio, edge 4xx/5xx & WAF threats",
+      "Single 1-year HSTS preload, X-Frame-Options: DENY, scoped CORP headers & strict CSP",
+      "Next.js 16 App Router (serverExternalPackages: dd-trace), React 19, Tailwind v4, Popover & <details>",
     ],
   },
   {
@@ -122,6 +123,45 @@ const pillars = [
       "Bidirectional sameAs links & verified credential IDs across 9 badges",
       "/llms.txt, /llms-full.txt, per-post Markdown routes, and /feed.xml RSS",
     ],
+  },
+];
+
+const datadogStack = [
+  {
+    eyebrow: "SERVER APM & OTEL",
+    title: "dd-trace + Next.js OTel Spans",
+    description:
+      "Preloaded via NODE_OPTIONS on node:22-slim with DD_TRACE_OTEL_ENABLED, Node.js runtime metrics, log-trace injection, and Docker Autodiscovery labels.",
+  },
+  {
+    eyebrow: "DISTRIBUTED TRACING",
+    title: "RUM ↔ APM Trace Correlation",
+    description:
+      "Lazy-loaded @datadog/browser-rum v7 & Logs v7 propagate W3C tracecontext and Datadog headers across Cloudflare and reverse proxy to backend spans.",
+  },
+  {
+    eyebrow: "RUNTIME & CODE SECURITY",
+    title: "AppSec/ASM & Runtime SCA",
+    description:
+      "In-app threat detection (DD_APPSEC_ENABLED) and live dependency vulnerability tracking (DD_APPSEC_SCA_ENABLED) paired with Code Security v1.7 SAST, SCA, IaC & Secrets.",
+  },
+  {
+    eyebrow: "SERVICE GOVERNANCE",
+    title: "Software Catalog",
+    description:
+      "Repo-native service.datadog.yaml registers service:portfolio ownership, docs, RUM appId, APM, Synthetics, CI Visibility, and security metadata.",
+  },
+  {
+    eyebrow: "RELEASE VERIFICATION",
+    title: "Deployment Events & Synthetics",
+    description:
+      "deploy.yml emits a tagged Datadog Deployment Event immediately after docker compose up -d --build, followed by CI source maps and service:portfolio Synthetic checks.",
+  },
+  {
+    eyebrow: "EDGE TELEMETRY",
+    title: "Cloudflare Edge Integration",
+    description:
+      "Scoped Cloudflare API integration streams zone analytics, cache hit ratio, edge 4xx/5xx, and WAF/bot threat telemetry alongside optional Logpush pipelines.",
   },
 ];
 
@@ -209,7 +249,8 @@ export default function ArchitecturePage() {
             </h1>
             <p className="text-base sm:text-lg text-tan-900/80 dark:text-tan-100/80 max-w-2xl leading-relaxed">
               A look under the hood at how ryanjrichards.io combines CoreStory v3 living codebase
-              intelligence, Datadog observability and code security, and strict edge hardening.
+              intelligence, full-stack Datadog APM, RUM, AppSec &amp; Software Catalog telemetry,
+              and Cloudflare edge hardening.
             </p>
           </div>
 
@@ -276,6 +317,45 @@ export default function ArchitecturePage() {
               </FadeIn>
             ))}
           </div>
+
+          {/* Full-Stack Datadog Surface */}
+          <section aria-labelledby="datadog-stack-heading" className="mb-14">
+            <div className="mb-6">
+              <div className="flex items-center gap-3 mb-2">
+                <span className="h-px w-8 bg-tan-400 dark:bg-tan-400/70" aria-hidden="true" />
+                <p className="text-xs font-semibold tracking-[0.22em] uppercase text-tan-600 dark:text-tan-300">
+                  OBSERVABILITY &amp; SECURITY SURFACE
+                </p>
+              </div>
+              <h2
+                id="datadog-stack-heading"
+                className="font-display text-2xl sm:text-3xl font-semibold text-racing-900 dark:text-white"
+              >
+                Full-Stack Datadog &amp; Cloudflare Telemetry
+              </h2>
+            </div>
+
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {datadogStack.map((item, idx) => (
+                <FadeIn key={item.title} stagger={(idx % 3) as 0 | 1 | 2} className="flex">
+                  <div
+                    data-spotlight
+                    className="surface-card surface-card-interactive overflow-clip rounded-xl border border-tan-200/90 dark:border-tan-400/20 bg-tan-50/55 dark:bg-racing-900/65 p-5 w-full hover:border-tan-400/80"
+                  >
+                    <p className="text-[11px] font-semibold tracking-[0.18em] uppercase text-tan-600 dark:text-tan-300 mb-2">
+                      {item.eyebrow}
+                    </p>
+                    <h3 className="font-display text-lg font-semibold text-racing-900 dark:text-white mb-2">
+                      {item.title}
+                    </h3>
+                    <p className="text-sm text-tan-900/80 dark:text-tan-100/80 leading-relaxed">
+                      {item.description}
+                    </p>
+                  </div>
+                </FadeIn>
+              ))}
+            </div>
+          </section>
 
           {/* Footer CTA */}
           <div
