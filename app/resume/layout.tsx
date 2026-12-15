@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DEFAULT_OG_IMAGE_URL } from "../lib/og-url";
 
 export const metadata: Metadata = {
   title: "Resume",
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/opengraph-image",
+        url: DEFAULT_OG_IMAGE_URL,
         width: 1200,
         height: 630,
         alt: "Resume | Ryan J. Richards",
@@ -29,7 +30,7 @@ export const metadata: Metadata = {
     title: "Resume | Ryan J. Richards",
     description:
       "Resume of Ryan J. Richards, Enterprise Account Executive at CoreStory based in Greater Cleveland, Ohio. Experience in enterprise software sales, technical demonstrations, and driving business outcomes.",
-    images: ["/opengraph-image"],
+    images: [DEFAULT_OG_IMAGE_URL],
   },
 };
 

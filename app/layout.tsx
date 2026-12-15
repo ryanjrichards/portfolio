@@ -75,14 +75,12 @@ export const metadata: Metadata = {
     siteName: "Ryan J. Richards",
     url: "/",
     locale: "en_US",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Ryan J. Richards | Enterprise Account Executive at CoreStory" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Ryan J. Richards | Enterprise Account Executive at CoreStory",
     description:
       "Ryan J. Richards is an Enterprise Account Executive at CoreStory based in Greater Cleveland, Ohio, helping engineering leaders turn codebase complexity into continuous developer context.",
-    images: ["/opengraph-image"],
   },
 };
 

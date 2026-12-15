@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import FadeIn from "../components/FadeIn";
 import ThemeToggle from "../components/ThemeToggle";
+import { DEFAULT_OG_IMAGE_URL } from "../lib/og-url";
 import { formatPostDate, getAllPosts } from "../lib/writing";
 
 export const metadata: Metadata = {
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/opengraph-image",
+        url: DEFAULT_OG_IMAGE_URL,
         width: 1200,
         height: 630,
         alt: "Writing | Ryan J. Richards",
@@ -36,7 +37,7 @@ export const metadata: Metadata = {
     title: "Writing | Ryan J. Richards",
     description:
       "Essays and field notes on enterprise code intelligence, MCP, technical discovery, and production web instrumentation.",
-    images: ["/opengraph-image"],
+    images: [DEFAULT_OG_IMAGE_URL],
   },
 };
 
