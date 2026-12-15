@@ -249,8 +249,8 @@
     <rect x="36" y="574" width="1208" height="264" rx="10" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.3"/>
   </g>
   <text x="56" y="598" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.4" fill="#334155">04 / AI-NATIVE SDLC &amp; CONTINUOUS LIVING INTELLIGENCE LOOP</text>
-  <rect x="968" y="584" width="256" height="22" rx="5" fill="#3730A3"/>
-  <text x="1096" y="599" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.9" fill="#FFFFFF">DEV-TIME LAYER · REFRESHED ON MAIN PUSH</text>
+  <rect x="914" y="584" width="310" height="22" rx="5" fill="#3730A3"/>
+  <text x="1069" y="599" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.55" fill="#FFFFFF">DEV-TIME LAYER · REFRESHED ON MAIN PUSH</text>
 
   <!-- SDLC Stage 1: Discover & Plan -->
   <g filter="url(#cardShadow)">
@@ -320,7 +320,7 @@
 
   <!-- DOWN Arrow 4: Deploy & Verify -> CoreStory Refresh Loop -->
   <line x1="1091" y1="702" x2="1091" y2="739" stroke="#4338CA" stroke-width="1.7" marker-end="url(#arrowIndigo)"/>
-  <rect x="1014" y="715" width="154" height="17" rx="4" fill="#EEF2FF" stroke="#818CF8" stroke-width="0.9"/>
+  <rect x="1008" y="715" width="166" height="17" rx="4" fill="#EEF2FF" stroke="#818CF8" stroke-width="0.9"/>
   <text x="1091" y="727" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#312E81">Refresh on Push to main</text>
 
   <!-- Bottom Spanning Substrate: CoreStory v3 Living Intelligence Layer -->
@@ -338,21 +338,21 @@
   <text x="74" y="795" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#3730A3">Persistent Knowledge Graph delivering grounded specs &amp; architectural truth across the SDLC</text>
   <text x="74" y="812" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="600" fill="#4F46E5">Local dev-time workflow only — excluded from shipped production container</text>
 
-  <!-- CoreStory Live Metrics Sub-cards -->
+  <!-- CoreStory Outcome & Value Sub-cards -->
   <g filter="url(#cardShadow)">
     <rect x="710" y="757" width="156" height="52" rx="7" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1"/>
-    <text x="788" y="779" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">76 Files</text>
-    <text x="788" y="797" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" fill="#4338CA">11 Capabilities</text>
+    <text x="788" y="779" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Authoritative Specs</text>
+    <text x="788" y="797" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" fill="#4338CA">Zero Rediscovery</text>
   </g>
   <g filter="url(#cardShadow)">
     <rect x="880" y="757" width="156" height="52" rx="7" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1"/>
-    <text x="958" y="779" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">295 Rules</text>
-    <text x="958" y="797" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" fill="#4338CA">Extracted Specs</text>
+    <text x="958" y="779" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Grounded Agents</text>
+    <text x="958" y="797" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" fill="#4338CA">Less AI Rework</text>
   </g>
   <g filter="url(#cardShadow)">
     <rect x="1050" y="757" width="156" height="52" rx="7" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1"/>
-    <text x="1128" y="779" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">708 Symbols</text>
-    <text x="1128" y="797" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" fill="#4338CA">464 Call Paths</text>
+    <text x="1128" y="779" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Safe Releases</text>
+    <text x="1128" y="797" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" fill="#4338CA">Verified Logic</text>
   </g>
 
   <!-- ===================================================================== -->
