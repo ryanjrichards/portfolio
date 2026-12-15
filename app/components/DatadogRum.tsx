@@ -53,6 +53,10 @@ function applyUtmContext(target: {
 
 export default function DatadogRum() {
   useEffect(() => {
+    if (ENV !== "production" && process.env.NEXT_PUBLIC_DD_ENABLE_DEV !== "true") {
+      return;
+    }
+
     let active = true;
 
     const initObservability = () => {
