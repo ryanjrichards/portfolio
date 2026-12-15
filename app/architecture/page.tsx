@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import FadeIn from "../components/FadeIn";
 import ThemeToggle from "../components/ThemeToggle";
+import { DEFAULT_OG_IMAGE_URL } from "../lib/og-url";
 
 export const metadata: Metadata = {
   title: "Architecture",
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/opengraph-image",
+        url: DEFAULT_OG_IMAGE_URL,
         width: 1200,
         height: 630,
         alt: "Architecture | Ryan J. Richards",
@@ -32,7 +33,7 @@ export const metadata: Metadata = {
     title: "Architecture | Ryan J. Richards",
     description:
       "CoreStory v3 living intelligence, Datadog Browser RUM & Code Security, strict edge security, and 100×4 Lighthouse + 3/3 Agentic Browsing.",
-    images: ["/opengraph-image"],
+    images: [DEFAULT_OG_IMAGE_URL],
   },
 };
 
@@ -72,7 +73,7 @@ const architectureJsonLd = {
 const proofMetrics = [
   { value: "100×4", label: "PageSpeed Insights (Desktop & Mobile)" },
   { value: "3 / 3", label: "Lighthouse Agentic Browsing" },
-  { value: "MCP", label: "Living Spec-Driven Code Intelligence" },
+  { value: "MCP", label: "CoreStory Living Spec-Driven Code Intelligence" },
   { value: "100%", label: "Datadog RUM & Logs Coverage" },
 ];
 
