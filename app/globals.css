@@ -663,6 +663,22 @@ form[data-tool-active="true"] {
   border-radius: 0.5rem;
 }
 
+/* Native modal lightbox for zoomable diagrams */
+dialog.diagram-lightbox:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.diagram-lightbox[open] {
+  display: flex;
+}
+
+dialog.diagram-lightbox::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(6, 24, 18, 0.82);
+  backdrop-filter: blur(4px);
+}
+
 @media (forced-colors: active) {
   .bg-luxury-grain {
     background-image: none;
@@ -683,6 +699,7 @@ form[data-tool-active="true"] {
   }
 
   .site-menu[popover],
+  dialog.diagram-lightbox,
   aside,
   article,
   .contact-field {
