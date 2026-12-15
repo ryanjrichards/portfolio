@@ -10,3 +10,24 @@ services:
     restart: unless-stopped
     ports:
       - "3005:3000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      - NODE_OPTIONS=--import dd-trace/initialize.mjs
+      - DD_SERVICE=portfolio
+      - DD_ENV=production
+      - DD_VERSION=${NEXT_PUBLIC_APP_VERSION:-1.0.0}
+      - DD_SITE=datadoghq.com
+      - DD_AGENT_HOST=${DD_AGENT_HOST:-host.docker.internal}
+      - DD_TRACE_AGENT_PORT=${DD_TRACE_AGENT_PORT:-8126}
+      - DD_TRACE_OTEL_ENABLED=true
+      - DD_RUNTIME_METRICS_ENABLED=true
+      - DD_LOGS_INJECTION=true
+      - DD_TRACE_SAMPLE_RATE=1
+      - DD_APPSEC_ENABLED=true
+      - DD_APPSEC_SCA_ENABLED=true
+    labels:
+      com.datadoghq.tags.service: "portfolio"
+      com.datadoghq.tags.env: "production"
+      com.datadoghq.tags.version: "${NEXT_PUBLIC_APP_VERSION:-1.0.0}"
+      com.datadoghq.ad.logs: '[{"source":"nodejs","service":"portfolio"}]'
