@@ -48,13 +48,14 @@ export default function Hero() {
               Ryan J. Richards
             </h1>
 
-            <p className="text-sm sm:text-base font-semibold tracking-[0.14em] text-tan-300 uppercase mb-5">
-              Enterprise Account Executive{" "}
-              <span className="text-tan-400/50 mx-1.5" aria-hidden="true">
-                ·
-              </span>{" "}
-              <span className="text-tan-50">CoreStory</span>
-            </p>
+            <div className="mb-5 space-y-1">
+              <p className="text-sm sm:text-base font-semibold tracking-[0.14em] text-tan-300 uppercase">
+                Enterprise Account Executive
+              </p>
+              <p className="text-sm sm:text-base font-semibold tracking-[0.14em] text-tan-50 uppercase">
+                CoreStory
+              </p>
+            </div>
 
             <p className="font-display text-2xl sm:text-[1.7rem] leading-[1.24] text-tan-100/95 mb-4">
               Technical depth for CTOs.{" "}
