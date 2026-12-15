@@ -72,7 +72,7 @@ const architectureJsonLd = {
 const proofMetrics = [
   { value: "100×4", label: "PageSpeed Insights (Desktop & Mobile)" },
   { value: "3 / 3", label: "Lighthouse Agentic Browsing" },
-  { value: "76 / 295", label: "CoreStory Files & Extracted Rules" },
+  { value: "295", label: "CoreStory Rules Across 76 Files" },
   { value: "100%", label: "Datadog RUM & Logs Coverage" },
 ];
 
@@ -232,7 +232,7 @@ export default function ArchitecturePage() {
 
           {/* System Architecture Diagram */}
           <figure className="mb-14">
-            <div className="surface-card-dark rounded-2xl overflow-clip border border-tan-300/60 dark:border-tan-400/30 bg-racing-950">
+            <div className="surface-card rounded-2xl overflow-clip border border-slate-200 dark:border-slate-700/70 bg-white">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/architecture.svg"
