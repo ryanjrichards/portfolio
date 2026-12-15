@@ -238,7 +238,7 @@ export default function ArchitecturePage() {
                 src="/architecture.svg"
                 alt="ryanjrichards.io System Architecture and CoreStory v3 Living Intelligence"
                 width={1280}
-                height={860}
+                height={900}
                 className="w-full h-auto block"
               />
             </div>
