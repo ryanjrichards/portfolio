@@ -91,7 +91,7 @@ Enterprise Account Executive at CoreStory with 8+ years driving revenue across c
 - **Hugging Face:** [MCP: Automation in Production](https://huggingface.co/datasets/mcp-course/certificates/resolve/main/certificates/ryanjrichards/2025-06-26.png) (Jun 2025, Credential ID: `ryanjrichards`)
 - **Hugging Face:** [Fundamentals of MCP](https://huggingface.co/datasets/mcp-course/certificates/resolve/main/certificates/ryanjrichards/2025-06-10.png) (Jun 2025, Credential ID: `ryanjrichards`)
 - **Amazon Web Services:** [AWS Certified AI Practitioner (Early Adopter)](https://www.credly.com/badges/609d743f-f2e9-4c64-8a3a-66bb940c46ef) (Jan 2025, Credential ID: `609d743f-f2e9-4c64-8a3a-66bb940c46ef`)
-- **Microsoft:** [Microsoft Certified: Azure Fundamentals](https://learn.microsoft.com/api/credentials/share/en-us/RyanJRichards/C1A3FB6AB6DB3F2C?sharingId) (Dec 2024, Credential ID: `C1A3FB6AB6DB3F2C`)
+- **Microsoft:** Microsoft Certified: Azure Fundamentals (Dec 2024, Credential ID: `C1A3FB6AB6DB3F2C`)
 - **Datadog:** [3 Pillar Demo Certified Sales Engineer](https://datadog.docebosaas.com/share/v1/gamification/assigned_badge/70e10315-2573-44f8-9758-4bedbb6a924d/shared?lang=en&t=1758286870959) (Nov 2024, Credential ID: `70e10315-2573-44f8-9758-4bedbb6a924d`)
 - **Amazon Web Services:** [AWS Certified Cloud Practitioner](https://www.credly.com/badges/7ba87c0d-c2c5-4ba2-b494-c6e7fd7aa286) (Nov 2024, Credential ID: `7ba87c0d-c2c5-4ba2-b494-c6e7fd7aa286`)
 - **Datadog:** [Datadog Certified: APM & Distributed Tracing Fundamentals](https://www.credly.com/badges/c8dd84d7-dd02-429a-a98d-0e1f1ccabb03) (Nov 2024, Credential ID: `c8dd84d7-dd02-429a-a98d-0e1f1ccabb03`)

@@ -48,7 +48,8 @@ type UseCasePattern = {
   numeral: string;
   segment: string;
   title: string;
-  summary: string;
+  trap: string;
+  shift: string;
   outcome: string;
   icon: ReactNode;
 };
@@ -56,11 +57,13 @@ type UseCasePattern = {
 const enterpriseUseCases: UseCasePattern[] = [
   {
     numeral: "01",
-    segment: "Financial Services · Insurance",
-    title: "Legacy Modernization & Monolith Risk",
-    summary:
-      "Surface hidden business rules, regulatory checks, and cross-module dependencies before touching mission-critical systems.",
-    outcome: "Surface cross-file rules before refactoring",
+    segment: "COBOL · Java/J2EE · Legacy Monoliths",
+    title: "Rewriting Systems Nobody Fully Understands",
+    trap:
+      "Ten years of compliance patches, edge-case overrides, and retired authors live only in the code. Teams spend months interviewing SMEs—and still break billing or underwriting rules on cutover.",
+    shift:
+      "Extract authoritative specs, regulatory checks, and cross-file dependencies directly from the repo before anyone opens a migration branch.",
+    outcome: "Spec-driven migrations without blind cutovers",
     icon: (
       <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
         <path
@@ -75,11 +78,13 @@ const enterpriseUseCases: UseCasePattern[] = [
   },
   {
     numeral: "02",
-    segment: "Telecom · Healthcare · Enterprise",
-    title: "Scaling AI Coding Agents Safely",
-    summary:
-      "Replace repeated session-by-session rediscovery with persistent MCP codebase context so AI agents ship reliable changes.",
-    outcome: "Cut PR review drag & hidden regressions",
+    segment: "Claude Code · Cursor · Copilot at Scale",
+    title: "AI Agents Shipping Fast—and Failing Review",
+    trap:
+      "Coding agents write clean-looking PRs in minutes, then silently violate invariants three services away. Senior engineers burn their week reviewing AI rework instead of shipping.",
+    shift:
+      "Ground every agent session over MCP against one persistent knowledge graph so changes respect architecture, not just the open file.",
+    outcome: "Fewer silent regressions & lower PR review drag",
     icon: (
       <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
         <circle cx="6" cy="6" r="2.25" strokeWidth={1.75} />
@@ -96,11 +101,13 @@ const enterpriseUseCases: UseCasePattern[] = [
   },
   {
     numeral: "03",
-    segment: "Retail · Logistics · High-Growth",
-    title: "M&A Integration & Engineer Onboarding",
-    summary:
-      "Compress time-to-first-commit across unfamiliar repositories by giving new and acquired teams shared architectural truth.",
-    outcome: "Faster time to first safe commit",
+    segment: "Post-M&A · Team Handovers · Re-Orgs",
+    title: "Inheriting Repos After the Architects Leave",
+    trap:
+      "An acquisition closes or a founding principal leaves, and a 250k+ LOC codebase becomes a black box. New hires spend quarters afraid to touch core paths.",
+    shift:
+      "Turn undocumented systems into an interactive, queryable architecture model so inherited teams trace workflows to exact lines of code on day one.",
+    outcome: "Day-one traceability across unfamiliar repos",
     icon: (
       <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
         <path
@@ -474,11 +481,6 @@ export default function About() {
                         <span key={tick}>{tick}</span>
                       ))}
                     </div>
-
-                    <figcaption className="mt-4 rounded-lg bg-[#0E0E0E]/90 border border-[#FFD83A]/20 px-3.5 py-2.5 text-sm text-[#E0E0E0] leading-relaxed">
-                      <strong className="font-semibold text-[#FFD83A]">No overlap:</strong> even the
-                      40% floor with MCP clears the 36% ceiling of agents working alone.
-                    </figcaption>
                   </figure>
 
                   {/* Target Industries Strip */}
@@ -533,12 +535,12 @@ export default function About() {
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
               <div>
                 <p className="text-xs font-semibold tracking-[0.22em] uppercase text-tan-600 dark:text-tan-300 mb-2">
-                  WHERE I HELP ENGINEERING LEADERS
+                  WHERE ENGINEERING TEAMS CALL ME IN
                 </p>
                 <h3 className="font-display text-2xl sm:text-[1.75rem] font-semibold tracking-tight text-racing-900 dark:text-white">
-                  Three enterprise patterns where{" "}
+                  Three moments when{" "}
                   <span className="text-racing-700 dark:text-tan-300">
-                    persistent context pays off.
+                    tribal knowledge breaks down.
                   </span>
                 </h3>
               </div>
@@ -573,12 +575,27 @@ export default function About() {
                   <p className="text-xs font-semibold tracking-[0.14em] uppercase text-tan-700 dark:text-tan-300 mb-2">
                     {useCase.segment}
                   </p>
-                  <h4 className="font-display text-xl font-semibold text-racing-900 dark:text-white mb-2.5 leading-snug">
+                  <h4 className="font-display text-xl font-semibold text-racing-900 dark:text-white mb-4 leading-snug">
                     {useCase.title}
                   </h4>
-                  <p className="text-[15px] text-tan-900/80 dark:text-tan-100/80 leading-relaxed flex-1">
-                    {useCase.summary}
-                  </p>
+                  <div className="space-y-3.5 flex-1">
+                    <div>
+                      <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-tan-600 dark:text-tan-300/80 mb-1">
+                        The Trap
+                      </p>
+                      <p className="text-sm text-tan-900/80 dark:text-tan-100/80 leading-relaxed">
+                        {useCase.trap}
+                      </p>
+                    </div>
+                    <div className="pl-3 border-l-2 border-racing-600/60 dark:border-tan-400/50">
+                      <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-racing-700 dark:text-tan-300 mb-1">
+                        With Persistent Context
+                      </p>
+                      <p className="text-sm text-racing-900 dark:text-tan-50/95 leading-relaxed">
+                        {useCase.shift}
+                      </p>
+                    </div>
+                  </div>
 
                   <div className="mt-5 pt-4 border-t border-tan-200/70 dark:border-tan-400/15 flex items-center gap-2 text-xs font-semibold text-racing-700 dark:text-tan-300">
                     <span

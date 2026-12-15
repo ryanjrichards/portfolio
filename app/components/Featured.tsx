@@ -1,4 +1,5 @@
 import Link from "next/link";
+import BrandLogo from "./BrandLogo";
 import FadeIn from "./FadeIn";
 import FeaturedVideoCard from "./FeaturedVideoCard";
 import { formatPostDate, getAllPosts } from "../lib/writing";
@@ -81,16 +82,7 @@ export default function Featured() {
                 >
                   <div className="flex items-center justify-between gap-3 mb-4">
                     <div className="flex items-center gap-2.5">
-                      <span className="w-7 h-7 rounded-md bg-racing-950/80 border border-tan-400/25 flex items-center justify-center text-tan-300">
-                        <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={1.75}
-                            d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-                          />
-                        </svg>
-                      </span>
+                      <BrandLogo name="CoreStory" size="md" surface="dark" />
                       <span className="text-xs font-semibold tracking-[0.16em] uppercase text-tan-300">
                         {item.type}
                       </span>
