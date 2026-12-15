@@ -1,325 +1,363 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 860" width="1280" height="860" role="img" aria-label="ryanjrichards.io System Architecture: Consumers, Edge Security, Application Runtime, Managed Telemetry, CI/CD Pipeline, and Dev-Time CoreStory Intelligence">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 860" width="1280" height="860" role="img" aria-label="ryanjrichards.io Enterprise Reference Architecture: Consumers, Edge Security Trust Boundary, Next.js Application Runtime, Observability, CI/CD Pipeline, and Dev-Time CoreStory Intelligence">
   <defs>
-    <!-- Subtle architectural dot matrix -->
-    <pattern id="dotGrid" width="28" height="28" patternUnits="userSpaceOnUse">
-      <circle cx="14" cy="14" r="0.9" fill="#49876e" fill-opacity="0.22"/>
+    <!-- Clean architectural engineering dot grid -->
+    <pattern id="engGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="0.85" fill="#CBD5E1" fill-opacity="0.7"/>
     </pattern>
 
-    <!-- Ambient top-right & bottom-left glows -->
-    <radialGradient id="topGlow" cx="84%" cy="10%" r="52%">
-      <stop offset="0%" stop-color="#1a523c" stop-opacity="0.38"/>
-      <stop offset="60%" stop-color="#0a241b" stop-opacity="0.1"/>
-      <stop offset="100%" stop-color="#061812" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="bottomGlow" cx="14%" cy="88%" r="48%">
-      <stop offset="0%" stop-color="#8f6130" stop-opacity="0.14"/>
-      <stop offset="100%" stop-color="#061812" stop-opacity="0"/>
-    </radialGradient>
-
-    <!-- Card surfaces -->
-    <linearGradient id="cardDark" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#10382a"/>
-      <stop offset="100%" stop-color="#092118"/>
-    </linearGradient>
-    <linearGradient id="cardGold" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#134130"/>
-      <stop offset="100%" stop-color="#0a241b"/>
-    </linearGradient>
-    <linearGradient id="cardDeep" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#0a241b"/>
-      <stop offset="100%" stop-color="#061812"/>
-    </linearGradient>
-
-    <!-- Subtle elevation shadow -->
-    <filter id="cardShadow" x="-8%" y="-8%" width="116%" height="122%">
-      <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#020a07" flood-opacity="0.45"/>
+    <!-- Soft neutral elevation shadows -->
+    <filter id="cardShadow" x="-6%" y="-6%" width="112%" height="118%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+    <filter id="zoneShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.035"/>
     </filter>
 
-    <!-- Arrowhead markers -->
-    <marker id="arrowTan" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#d4b488"/>
+    <!-- Enterprise semantic directional markers -->
+    <marker id="arrowSlate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#334155"/>
     </marker>
-    <marker id="arrowEmerald" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#78aa95"/>
+    <marker id="arrowCobalt" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#1D4ED8"/>
+    </marker>
+    <marker id="arrowViolet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#6D28D9"/>
+    </marker>
+    <marker id="arrowIndigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#4338CA"/>
     </marker>
   </defs>
 
-  <!-- Canvas Base -->
-  <rect x="0" y="0" width="1280" height="860" rx="16" fill="#061812"/>
-  <rect x="0" y="0" width="1280" height="860" rx="16" fill="url(#dotGrid)"/>
-  <rect x="0" y="0" width="1280" height="860" rx="16" fill="url(#topGlow)"/>
-  <rect x="0" y="0" width="1280" height="860" rx="16" fill="url(#bottomGlow)"/>
-  <rect x="1" y="1" width="1278" height="858" rx="15" fill="none" stroke="#c2955e" stroke-opacity="0.34" stroke-width="1.5"/>
+  <!-- Crisp Enterprise White & Cool-Slate Canvas -->
+  <rect x="0" y="0" width="1280" height="860" rx="12" fill="#F8FAFC"/>
+  <rect x="0" y="0" width="1280" height="860" rx="12" fill="url(#engGrid)"/>
+  <rect x="1" y="1" width="1278" height="858" rx="11" fill="none" stroke="#CBD5E1" stroke-width="1.5"/>
 
-  <!-- Header -->
-  <text x="36" y="46" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="2.2" fill="#d4b488">SYSTEM ARCHITECTURE · C4 CONTAINER OVERVIEW</text>
-  <text x="36" y="82" font-family="Georgia, 'Times New Roman', serif" font-size="31" font-weight="600" fill="#faf6ef">
-    ryanjrichards.io<tspan font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="400" font-size="18" fill="#78aa95" dx="12">·</tspan><tspan font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="400" font-size="18" fill="#abcbbc" dx="10">Production Runtime, Observability &amp; Living Intelligence</tspan>
+  <!-- Top Enterprise Header Band -->
+  <rect x="1" y="1" width="1278" height="96" rx="11" fill="#FFFFFF"/>
+  <rect x="1" y="82" width="1278" height="15" fill="#FFFFFF"/>
+  <line x1="1" y1="97" x2="1279" y2="97" stroke="#E2E8F0" stroke-width="1.2"/>
+
+  <text x="36" y="36" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.8" fill="#475569">ENTERPRISE REFERENCE ARCHITECTURE · C4 CONTAINER &amp; TRUST BOUNDARY VIEW</text>
+  <text x="36" y="72" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="27" font-weight="700" letter-spacing="-0.4" fill="#0F172A">
+    ryanjrichards.io<tspan font-weight="400" font-size="17" fill="#94A3B8" dx="12">|</tspan><tspan font-weight="500" font-size="15.5" fill="#475569" dx="12">Production Runtime, Security Controls &amp; Dev-Time Intelligence</tspan>
   </text>
 
-  <!-- Header Summary Pill -->
-  <rect x="840" y="42" width="404" height="36" rx="18" fill="#0e3225" stroke="#c2955e" stroke-opacity="0.5" stroke-width="1"/>
-  <text x="1042" y="64" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="0.4" fill="#e5d2b5">Edge TLS · Hardened Headers · 100×4 CWV · MCP-Indexed</text>
-
-  <line x1="36" y1="104" x2="1244" y2="104" stroke="#c2955e" stroke-opacity="0.22" stroke-width="1"/>
+  <!-- Right Header Specification Pill -->
+  <rect x="836" y="34" width="408" height="36" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="1040" y="56" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#1E293B">Edge TLS · Strict CSP · 100×4 CWV · MCP-Indexed</text>
 
   <!-- ===================================================================== -->
-  <!-- ROW 1: CONSUMERS & EDGE SECURITY PERIMETER                            -->
+  <!-- ROW 1: CONSUMERS & EDGE SECURITY TRUST BOUNDARY                       -->
   <!-- ===================================================================== -->
-  <text x="36" y="136" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.6" fill="#d4b488">01 / CONSUMERS &amp; EDGE PERIMETER</text>
+  <text x="36" y="130" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.4" fill="#475569">01 / CONSUMERS &amp; INGRESS</text>
 
-  <!-- Node 1: Visitors & AI Agents -->
+  <!-- Node 1: Visitors & Agents (Graphite Slate) -->
   <g filter="url(#cardShadow)">
-    <rect x="36" y="150" width="208" height="96" rx="10" fill="url(#cardDark)" stroke="#27694f" stroke-width="1.2"/>
-    <line x1="46" y1="151" x2="234" y2="151" stroke="#78aa95" stroke-opacity="0.25" stroke-width="1"/>
-    <!-- Globe Icon -->
-    <circle cx="60" cy="174" r="9" fill="none" stroke="#d4b488" stroke-width="1.4"/>
-    <ellipse cx="60" cy="174" rx="4" ry="9" fill="none" stroke="#d4b488" stroke-width="1.1"/>
-    <line x1="51" y1="174" x2="69" y2="174" stroke="#d4b488" stroke-width="1.1"/>
-    <text x="77" y="179" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#faf6ef">Visitors &amp; Agents</text>
-    <text x="52" y="206" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#e5d2b5">Web Browsers · Mobile</text>
-    <text x="52" y="227" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#abcbbc">Search &amp; AI Crawlers</text>
+    <rect x="36" y="144" width="210" height="108" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <rect x="36" y="144" width="210" height="4" rx="2" fill="#334155"/>
+    <rect x="52" y="159" width="26" height="26" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/>
+    <circle cx="65" cy="172" r="7.5" fill="none" stroke="#334155" stroke-width="1.3"/>
+    <ellipse cx="65" cy="172" rx="3.4" ry="7.5" fill="none" stroke="#334155" stroke-width="1"/>
+    <line x1="57.5" y1="172" x2="72.5" y2="172" stroke="#334155" stroke-width="1"/>
+    <text x="86" y="177" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">Visitors &amp; Agents</text>
+    <text x="52" y="203" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#334155">Web Browsers · Mobile</text>
+    <text x="52" y="221" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#64748B">Search &amp; AI Crawlers</text>
+    <text x="52" y="241" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#64748B">[External Actor]</text>
   </g>
 
-  <!-- Arrow 1 -> 2 -->
-  <line x1="244" y1="198" x2="349" y2="198" stroke="#d4b488" stroke-width="1.6" marker-end="url(#arrowTan)"/>
-  <rect x="251" y="175" width="80" height="16" rx="4" fill="#061812"/>
-  <text x="291" y="186" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#e5d2b5">HTTPS / TLS 1.3</text>
+  <!-- Trust Boundary: Edge & Ingress Perimeter (Security Rust/Amber) -->
+  <rect x="342" y="114" width="538" height="148" rx="10" fill="#FFF7ED" fill-opacity="0.82" stroke="#C2410C" stroke-opacity="0.65" stroke-width="1.3" stroke-dasharray="6 4"/>
+  <rect x="650" y="122" width="218" height="19" rx="4" fill="#FFEDD5" stroke="#FDBA74" stroke-width="0.9"/>
+  <text x="759" y="135" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.2" fill="#9A3412">EDGE &amp; INGRESS TRUST BOUNDARY</text>
 
-  <!-- Trust Boundary: Edge & Ingress Perimeter -->
-  <rect x="338" y="120" width="548" height="140" rx="12" fill="#082017" fill-opacity="0.5" stroke="#49876e" stroke-opacity="0.65" stroke-width="1.2" stroke-dasharray="5 4"/>
-  <text x="872" y="137" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.6" fill="#78aa95">EDGE &amp; INGRESS TRUST BOUNDARY</text>
+  <!-- Arrow 1 -> 2 + Step Badge 1 -->
+  <line x1="246" y1="196" x2="352" y2="196" stroke="#334155" stroke-width="1.75" marker-end="url(#arrowSlate)"/>
+  <circle cx="295" cy="172" r="9" fill="#0F172A"/>
+  <text x="295" y="176" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF">1</text>
+  <rect x="260" y="204" width="70" height="18" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/>
+  <text x="295" y="216" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="600" fill="#334155">TLS 1.3</text>
 
-  <!-- Node 2: Cloudflare Edge -->
+  <!-- Node 2: Cloudflare Edge (Security Rust/Amber) -->
   <g filter="url(#cardShadow)">
-    <rect x="354" y="150" width="236" height="96" rx="10" fill="url(#cardDark)" stroke="#27694f" stroke-width="1.2"/>
-    <line x1="364" y1="151" x2="580" y2="151" stroke="#78aa95" stroke-opacity="0.25" stroke-width="1"/>
-    <!-- Shield Icon -->
-    <path d="M 378 164 L 386 167 L 386 173 C 386 178 382.5 181.5 378 183 C 373.5 181.5 370 178 370 173 L 370 167 Z" fill="none" stroke="#d4b488" stroke-width="1.4" stroke-linejoin="round"/>
-    <path d="M 375 174 L 377.2 176.2 L 381.5 171.5" fill="none" stroke="#d4b488" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="396" y="179" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#faf6ef">Cloudflare Edge</text>
-    <text x="370" y="206" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#e5d2b5">Full (Strict) TLS · DDoS / WAF</text>
-    <text x="370" y="227" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#abcbbc">Apex Canonicalization (301)</text>
+    <rect x="358" y="146" width="220" height="106" rx="8" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1.2"/>
+    <rect x="358" y="146" width="220" height="4" rx="2" fill="#C2410C"/>
+    <rect x="374" y="160" width="26" height="26" rx="6" fill="#FFEDD5" stroke="#FDBA74" stroke-width="0.9"/>
+    <path d="M 387 165 L 394 167.5 L 394 172.8 C 394 176.6 390.8 179.4 387 180.6 C 383.2 179.4 380 176.6 380 172.8 L 380 167.5 Z" fill="none" stroke="#9A3412" stroke-width="1.35" stroke-linejoin="round"/>
+    <path d="M 384.2 173.2 L 386.2 175.2 L 390 171" fill="none" stroke="#9A3412" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="408" y="178" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">Cloudflare Edge</text>
+    <text x="374" y="203" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#334155">Full (Strict) TLS · DDoS / WAF</text>
+    <text x="374" y="221" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#64748B">Apex Canonicalization (301)</text>
+    <text x="374" y="241" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#9A3412">[Edge CDN / WAF]</text>
   </g>
 
-  <!-- Arrow 2 -> 3 -->
-  <line x1="590" y1="198" x2="647" y2="198" stroke="#d4b488" stroke-width="1.6" marker-end="url(#arrowTan)"/>
-  <text x="619" y="187" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#e5d2b5">Strict TLS</text>
+  <!-- Arrow 2 -> 3 + Step Badge 2 -->
+  <line x1="578" y1="196" x2="648" y2="196" stroke="#334155" stroke-width="1.75" marker-end="url(#arrowSlate)"/>
+  <circle cx="615" cy="172" r="9" fill="#0F172A"/>
+  <text x="615" y="176" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF">2</text>
+  <rect x="585" y="204" width="60" height="18" rx="4" fill="#FFFFFF" stroke="#FDBA74" stroke-width="0.9"/>
+  <text x="615" y="216" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600" fill="#9A3412">Strict TLS</text>
 
-  <!-- Node 3: Reverse Proxy -->
+  <!-- Node 3: Reverse Proxy (Security Rust/Amber) -->
   <g filter="url(#cardShadow)">
-    <rect x="652" y="150" width="218" height="96" rx="10" fill="url(#cardDark)" stroke="#27694f" stroke-width="1.2"/>
-    <line x1="662" y1="151" x2="860" y2="151" stroke="#78aa95" stroke-opacity="0.25" stroke-width="1"/>
-    <!-- Lock / Routing Icon -->
-    <rect x="668" y="172" width="13" height="10" rx="2" fill="none" stroke="#d4b488" stroke-width="1.4"/>
-    <path d="M 671 172 L 671 168.5 C 671 166.3 672.6 165 674.5 165 C 676.4 165 678 166.3 678 168.5 L 678 172" fill="none" stroke="#d4b488" stroke-width="1.3"/>
-    <text x="690" y="179" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#faf6ef">Reverse Proxy</text>
-    <text x="668" y="206" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#e5d2b5">TLS Termination &amp; Routing</text>
-    <text x="668" y="227" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#abcbbc">Origin Isolation Boundary</text>
+    <rect x="654" y="146" width="210" height="106" rx="8" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1.2"/>
+    <rect x="654" y="146" width="210" height="4" rx="2" fill="#C2410C"/>
+    <rect x="670" y="160" width="26" height="26" rx="6" fill="#FFEDD5" stroke="#FDBA74" stroke-width="0.9"/>
+    <rect x="677" y="171" width="12" height="9" rx="2" fill="none" stroke="#9A3412" stroke-width="1.35"/>
+    <path d="M 679.5 171 L 679.5 168 C 679.5 166 681 164.8 683 164.8 C 685 164.8 686.5 166 686.5 168 L 686.5 171" fill="none" stroke="#9A3412" stroke-width="1.3"/>
+    <text x="704" y="178" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">Reverse Proxy</text>
+    <text x="670" y="203" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#334155">TLS Termination &amp; Routing</text>
+    <text x="670" y="221" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#64748B">Origin Isolation Boundary</text>
+    <text x="670" y="241" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#9A3412">[Ingress Proxy]</text>
   </g>
 
-  <!-- Arrow 3 -> 4 -->
-  <line x1="870" y1="198" x2="953" y2="198" stroke="#d4b488" stroke-width="1.6" marker-end="url(#arrowTan)"/>
-  <text x="912" y="187" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#e5d2b5">Internal Proxy</text>
+  <!-- Arrow 3 -> 4 + Step Badge 3 -->
+  <line x1="864" y1="196" x2="968" y2="196" stroke="#1D4ED8" stroke-width="1.75" marker-end="url(#arrowCobalt)"/>
+  <circle cx="916" cy="172" r="9" fill="#1D4ED8"/>
+  <text x="916" y="176" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF">3</text>
+  <rect x="875" y="204" width="82" height="18" rx="4" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="0.9"/>
+  <text x="916" y="216" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600" fill="#1E40AF">Internal Proxy</text>
 
-  <!-- Node 4: Containerized Runtime -->
+  <!-- Node 4: Containerized Runtime (Enterprise Cobalt) -->
   <g filter="url(#cardShadow)">
-    <rect x="958" y="150" width="286" height="96" rx="10" fill="url(#cardGold)" stroke="#c2955e" stroke-opacity="0.78" stroke-width="1.3"/>
-    <line x1="968" y1="151" x2="1234" y2="151" stroke="#d4b488" stroke-opacity="0.32" stroke-width="1"/>
-    <!-- Container Cube Icon -->
-    <polygon points="984,165 993,170 993,180 984,185 975,180 975,170" fill="none" stroke="#d4b488" stroke-width="1.35" stroke-linejoin="round"/>
-    <polyline points="975,170 984,175 993,170" fill="none" stroke="#d4b488" stroke-width="1.2"/>
-    <line x1="984" y1="175" x2="984" y2="185" stroke="#d4b488" stroke-width="1.2"/>
-    <text x="1003" y="179" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#faf6ef">Containerized Runtime</text>
-    <text x="976" y="206" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#e5d2b5">Isolated Next.js Production Server</text>
-    <text x="976" y="227" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#abcbbc">Stateless · Stripped Source Maps</text>
+    <rect x="974" y="144" width="270" height="108" rx="8" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.3"/>
+    <rect x="974" y="144" width="270" height="4" rx="2" fill="#1D4ED8"/>
+    <rect x="990" y="159" width="26" height="26" rx="6" fill="#DBEAFE" stroke="#93C5FD" stroke-width="0.9"/>
+    <polygon points="1003,164 1010.5,168 1010.5,176 1003,180 995.5,176 995.5,168" fill="none" stroke="#1E40AF" stroke-width="1.3" stroke-linejoin="round"/>
+    <polyline points="995.5,168 1003,172 1010.5,168" fill="none" stroke="#1E40AF" stroke-width="1.15"/>
+    <line x1="1003" y1="172" x2="1003" y2="180" stroke="#1E40AF" stroke-width="1.15"/>
+    <text x="1024" y="177" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">Containerized Runtime</text>
+    <text x="990" y="203" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#334155">Isolated Next.js Production Server</text>
+    <text x="990" y="221" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#64748B">Stateless · Stripped Source Maps</text>
+    <text x="990" y="241" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#1E40AF">[Container: Node.js]</text>
   </g>
 
-  <!-- Connector Row 1 -> Row 2 -->
-  <path d="M 1101 246 L 1101 275 L 418 275 L 418 294" fill="none" stroke="#d4b488" stroke-width="1.6" marker-end="url(#arrowTan)"/>
-  <rect x="668" y="264" width="184" height="20" rx="10" fill="#061812" stroke="#c2955e" stroke-opacity="0.35" stroke-width="0.9"/>
-  <text x="760" y="278" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#e5d2b5">App Router Request Lifecycle</text>
+  <!-- Connector Row 1 -> Row 2 + Step Badge 4 -->
+  <path d="M 1109 252 L 1109 276 L 418 276 L 418 294" fill="none" stroke="#1D4ED8" stroke-width="1.75" marker-end="url(#arrowCobalt)"/>
+  <circle cx="651" cy="276" r="9" fill="#1D4ED8"/>
+  <text x="651" y="280" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF">4</text>
+  <rect x="666" y="265" width="194" height="22" rx="5" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="763" y="280" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="600" fill="#1E40AF">App Router Request Lifecycle</text>
 
   <!-- ===================================================================== -->
   <!-- ROW 2: APPLICATION ARCHITECTURE & EXTERNAL MANAGED SERVICES           -->
   <!-- ===================================================================== -->
-  <g filter="url(#cardShadow)">
-    <rect x="36" y="298" width="764" height="226" rx="12" fill="#0a241b" stroke="#27694f" stroke-width="1.3"/>
+  <!-- Zone 02: Compute / Application Runtime (Enterprise Cobalt Zone) -->
+  <g filter="url(#zoneShadow)">
+    <rect x="36" y="298" width="764" height="226" rx="10" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.3"/>
   </g>
-  <text x="56" y="324" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.7" fill="#d4b488">02 / APPLICATION ARCHITECTURE · NEXT.JS 16 &amp; REACT 19</text>
-  <rect x="598" y="309" width="182" height="22" rx="11" fill="#061812" stroke="#49876e" stroke-opacity="0.6" stroke-width="1"/>
-  <text x="689" y="324" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="1.1" fill="#78aa95">STATIC + SSG · ZERO DB</text>
+  <text x="56" y="324" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.4" fill="#1E3A8A">02 / APPLICATION ARCHITECTURE · NEXT.JS 16 &amp; REACT 19</text>
+  <rect x="606" y="309" width="174" height="22" rx="5" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="693" y="324" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700" fill="#1E40AF">STATIC + SSG · ZERO DB</text>
 
-  <!-- 02 Card 1: Presentation & UX -->
-  <rect x="56" y="342" width="228" height="162" rx="9" fill="url(#cardDeep)" stroke="#27694f" stroke-opacity="0.85" stroke-width="1.1"/>
-  <rect x="72" y="357" width="16" height="13" rx="2" fill="none" stroke="#d4b488" stroke-width="1.3"/>
-  <line x1="72" y1="362" x2="88" y2="362" stroke="#d4b488" stroke-width="1.1"/>
-  <text x="96" y="368" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#faf6ef">Presentation &amp; UX</text>
-  <text x="72" y="395" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#e5d2b5">Static &amp; SSG App Routes</text>
-  <text x="72" y="418" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#abcbbc">Responsive Semantic HTML</text>
-  <text x="72" y="441" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#abcbbc">Light / Dark Theme Sync</text>
-  <text x="72" y="464" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#abcbbc">Compositor Scroll Motion</text>
-  <text x="72" y="487" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#78aa95">100×4 Core Web Vitals</text>
+  <!-- 02 Card 1: Presentation & UX (Cobalt) -->
+  <g filter="url(#cardShadow)">
+    <rect x="56" y="342" width="228" height="162" rx="8" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.1"/>
+    <rect x="56" y="342" width="228" height="4" rx="2" fill="#1D4ED8"/>
+    <rect x="72" y="356" width="22" height="22" rx="5" fill="#DBEAFE"/>
+    <rect x="77" y="362" width="12" height="10" rx="1.5" fill="none" stroke="#1E40AF" stroke-width="1.2"/>
+    <line x1="77" y1="365.5" x2="89" y2="365.5" stroke="#1E40AF" stroke-width="1"/>
+    <text x="102" y="372" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">Presentation &amp; UX</text>
+    <text x="72" y="398" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#334155">Static &amp; SSG App Routes</text>
+    <text x="72" y="420" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Responsive Semantic HTML</text>
+    <text x="72" y="442" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Light / Dark Theme Sync</text>
+    <text x="72" y="464" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Compositor Scroll Motion</text>
+    <text x="72" y="488" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#1E40AF">100×4 Core Web Vitals</text>
+  </g>
 
-  <!-- 02 Card 2: Security Controls -->
-  <rect x="304" y="342" width="228" height="162" rx="9" fill="url(#cardDeep)" stroke="#c2955e" stroke-opacity="0.55" stroke-width="1.1"/>
-  <path d="M 328 356 L 335 358.5 L 335 364 C 335 368.2 331.8 371.2 328 372.5 C 324.2 371.2 321 368.2 321 364 L 321 358.5 Z" fill="none" stroke="#d4b488" stroke-width="1.3" stroke-linejoin="round"/>
-  <text x="344" y="368" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#faf6ef">Security Controls</text>
-  <text x="320" y="395" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#e5d2b5">Strict CSP &amp; 1-Yr HSTS</text>
-  <text x="320" y="418" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#abcbbc">Frame &amp; Origin Isolation</text>
-  <text x="320" y="441" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#abcbbc">Least-Privilege Permissions</text>
-  <text x="320" y="464" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#abcbbc">Zero Public Source Maps</text>
-  <text x="320" y="487" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#d4b488">Strict HTTP Response Policy</text>
+  <!-- 02 Card 2: Security Controls (Unified Security Rust/Amber Accent) -->
+  <g filter="url(#cardShadow)">
+    <rect x="304" y="342" width="228" height="162" rx="8" fill="#FFFFFF" stroke="#FED7AA" stroke-width="1.2"/>
+    <rect x="304" y="342" width="228" height="4" rx="2" fill="#C2410C"/>
+    <rect x="320" y="356" width="22" height="22" rx="5" fill="#FFEDD5"/>
+    <path d="M 331 360.5 L 336.5 362.5 L 336.5 366.8 C 336.5 370 334 372.3 331 373.3 C 328 372.3 325.5 370 325.5 366.8 L 325.5 362.5 Z" fill="none" stroke="#9A3412" stroke-width="1.25" stroke-linejoin="round"/>
+    <text x="350" y="372" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">Security Controls</text>
+    <text x="320" y="398" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#334155">Strict CSP &amp; 1-Yr HSTS</text>
+    <text x="320" y="420" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Frame &amp; Origin Isolation</text>
+    <text x="320" y="442" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Least-Privilege Permissions</text>
+    <text x="320" y="464" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Zero Public Source Maps</text>
+    <text x="320" y="488" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#9A3412">Strict HTTP Response Policy</text>
+  </g>
 
-  <!-- 02 Card 3: SEO & Agent Surface -->
-  <rect x="552" y="342" width="228" height="162" rx="9" fill="url(#cardDeep)" stroke="#27694f" stroke-opacity="0.85" stroke-width="1.1"/>
-  <circle cx="572" cy="360" r="2.6" fill="#d4b488"/>
-  <circle cx="584" cy="360" r="2.6" fill="#d4b488"/>
-  <circle cx="578" cy="370" r="2.6" fill="#78aa95"/>
-  <line x1="572" y1="360" x2="584" y2="360" stroke="#d4b488" stroke-width="1.1"/>
-  <line x1="572" y1="360" x2="578" y2="370" stroke="#d4b488" stroke-width="1.1"/>
-  <line x1="584" y1="360" x2="578" y2="370" stroke="#d4b488" stroke-width="1.1"/>
-  <text x="594" y="368" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#faf6ef">SEO &amp; Agent Surface</text>
-  <text x="568" y="395" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#e5d2b5">Scoped Schema.org JSON-LD</text>
-  <text x="568" y="418" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#abcbbc">llms.txt &amp; Markdown Endpoints</text>
-  <text x="568" y="441" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#abcbbc">RSS Feed &amp; XML Sitemap</text>
-  <text x="568" y="464" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#abcbbc">Schema-Validated WebMCP Tools</text>
-  <text x="568" y="487" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#78aa95">Verified Credential Graph</text>
+  <!-- 02 Card 3: SEO & Agent Surface (Cobalt) -->
+  <g filter="url(#cardShadow)">
+    <rect x="552" y="342" width="228" height="162" rx="8" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.1"/>
+    <rect x="552" y="342" width="228" height="4" rx="2" fill="#1D4ED8"/>
+    <rect x="568" y="356" width="22" height="22" rx="5" fill="#DBEAFE"/>
+    <circle cx="575" cy="364" r="2" fill="#1E40AF"/>
+    <circle cx="583" cy="364" r="2" fill="#1E40AF"/>
+    <circle cx="579" cy="371" r="2" fill="#1D4ED8"/>
+    <line x1="575" y1="364" x2="583" y2="364" stroke="#1E40AF" stroke-width="1"/>
+    <line x1="575" y1="364" x2="579" y2="371" stroke="#1E40AF" stroke-width="1"/>
+    <line x1="583" y1="364" x2="579" y2="371" stroke="#1E40AF" stroke-width="1"/>
+    <text x="598" y="372" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">SEO &amp; Agent Surface</text>
+    <text x="568" y="398" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#334155">Scoped Schema.org JSON-LD</text>
+    <text x="568" y="420" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#475569">llms.txt &amp; Markdown Endpoints</text>
+    <text x="568" y="442" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#475569">RSS Feed &amp; XML Sitemap</text>
+    <text x="568" y="464" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Schema-Validated WebMCP Tools</text>
+    <text x="568" y="488" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#1E40AF">Verified Credential Graph</text>
+  </g>
 
   <!-- Async Connectors Row 2 Left -> Right -->
-  <line x1="800" y1="356" x2="887" y2="356" stroke="#78aa95" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrowEmerald)"/>
-  <text x="844" y="344" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#abcbbc">Async HTTPS</text>
+  <line x1="800" y1="356" x2="886" y2="356" stroke="#6D28D9" stroke-width="1.65" stroke-dasharray="5 4" marker-end="url(#arrowViolet)"/>
+  <rect x="807" y="335" width="76" height="16" rx="4" fill="#F5F3FF" stroke="#DDD6FE" stroke-width="0.9"/>
+  <text x="845" y="346" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600" fill="#5B21B6">Async HTTPS</text>
 
-  <line x1="800" y1="474" x2="887" y2="474" stroke="#78aa95" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrowEmerald)"/>
-  <text x="844" y="462" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#abcbbc">Form POST</text>
+  <line x1="800" y1="474" x2="886" y2="474" stroke="#334155" stroke-width="1.65" stroke-dasharray="5 4" marker-end="url(#arrowSlate)"/>
+  <rect x="812" y="453" width="66" height="16" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/>
+  <text x="845" y="464" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600" fill="#334155">Form POST</text>
 
-  <!-- Zone 03A: Datadog Platform -->
+  <!-- Zone 03A: Datadog Platform (Datadog Observability Violet) -->
   <g filter="url(#cardShadow)">
-    <rect x="892" y="298" width="352" height="114" rx="10" fill="url(#cardGold)" stroke="#c2955e" stroke-opacity="0.72" stroke-width="1.3"/>
-    <text x="912" y="320" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="1.6" fill="#d4b488">03A / OBSERVABILITY &amp; APPSEC</text>
-    <!-- Pulse Icon -->
-    <polyline points="912,340 916,340 919,333 923,347 926,340 930,340" fill="none" stroke="#d4b488" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="938" y="344" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#faf6ef">Datadog Platform</text>
-    <text x="912" y="366" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#e5d2b5">Deferred RUM &amp; Privacy-Masked Replay</text>
-    <text x="912" y="384" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#abcbbc">Browser Logs · Error Tracking · Synthetics</text>
-    <text x="912" y="402" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#abcbbc">Unified Code Security (SAST · SCA · IaC)</text>
+    <rect x="892" y="298" width="352" height="114" rx="9" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.3"/>
+    <rect x="892" y="298" width="352" height="4" rx="2" fill="#6D28D9"/>
+    <text x="912" y="320" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="1.4" fill="#5B21B6">03A / OBSERVABILITY &amp; APPSEC</text>
+    <text x="1226" y="320" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600" fill="#6D28D9">[SaaS Platform]</text>
+    <rect x="912" y="329" width="22" height="22" rx="5" fill="#EDE9FE" stroke="#C4B5FD" stroke-width="0.9"/>
+    <polyline points="915,340 918.5,340 921,334.5 924.5,345.5 927,340 930.5,340" fill="none" stroke="#5B21B6" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="942" y="345" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">Datadog Platform</text>
+    <text x="912" y="367" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#334155">Deferred RUM &amp; Privacy-Masked Replay</text>
+    <text x="912" y="385" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">Browser Logs · Error Tracking · Synthetics</text>
+    <text x="912" y="403" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">Unified Code Security (SAST · SCA · IaC)</text>
   </g>
 
-  <!-- Zone 03B: Outbound Integrations -->
+  <!-- Zone 03B: Outbound Integrations (Neutral Slate Enterprise Card) -->
   <g filter="url(#cardShadow)">
-    <rect x="892" y="424" width="352" height="100" rx="10" fill="url(#cardDark)" stroke="#27694f" stroke-width="1.2"/>
-    <text x="912" y="446" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="1.6" fill="#d4b488">03B / OUTBOUND INTEGRATIONS</text>
-    <!-- Mail Icon -->
-    <rect x="912" y="458" width="16" height="12" rx="2" fill="none" stroke="#d4b488" stroke-width="1.3"/>
-    <polyline points="912,460 920,466 928,460" fill="none" stroke="#d4b488" stroke-width="1.2"/>
-    <text x="936" y="469" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#faf6ef">Contact &amp; Scheduling</text>
-    <text x="912" y="491" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#e5d2b5">Managed Form Delivery (Formspree)</text>
-    <text x="912" y="510" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#abcbbc">Calendar Booking · Client Abuse Filtering</text>
+    <rect x="892" y="424" width="352" height="100" rx="9" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+    <rect x="892" y="424" width="352" height="4" rx="2" fill="#475569"/>
+    <text x="912" y="446" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="1.4" fill="#475569">03B / OUTBOUND INTEGRATIONS</text>
+    <text x="1226" y="446" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600" fill="#64748B">[SaaS APIs]</text>
+    <rect x="912" y="454" width="22" height="22" rx="5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/>
+    <rect x="916.5" y="460" width="13" height="10" rx="1.5" fill="none" stroke="#334155" stroke-width="1.25"/>
+    <polyline points="916.5,461.5 923,466.5 929.5,461.5" fill="none" stroke="#334155" stroke-width="1.15"/>
+    <text x="942" y="470" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">Contact &amp; Scheduling</text>
+    <text x="912" y="492" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#334155">Managed Form Delivery (Formspree)</text>
+    <text x="912" y="511" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">Calendar Booking · Client Abuse Filtering</text>
   </g>
 
   <!-- ===================================================================== -->
   <!-- PLANE BOUNDARY SEPARATOR                                              -->
   <!-- ===================================================================== -->
-  <line x1="36" y1="549" x2="1244" y2="549" stroke="#c2955e" stroke-opacity="0.32" stroke-width="1" stroke-dasharray="4 4"/>
-  <rect x="378" y="537" width="524" height="24" rx="12" fill="#061812" stroke="#c2955e" stroke-opacity="0.45" stroke-width="1"/>
-  <text x="640" y="553" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="1.4" fill="#d4b488">PRODUCTION RUNTIME ABOVE  ·  DELIVERY &amp; DEV INTELLIGENCE BELOW</text>
+  <line x1="36" y1="549" x2="1244" y2="549" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <rect x="378" y="537" width="524" height="24" rx="12" fill="#0F172A"/>
+  <text x="640" y="553" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="1.4" fill="#F8FAFC">PRODUCTION RUNTIME ABOVE  ·  DELIVERY &amp; DEV INTELLIGENCE BELOW</text>
 
   <!-- ===================================================================== -->
   <!-- ROW 3: CI/CD PIPELINE & DEV-TIME INTELLIGENCE                         -->
   <!-- ===================================================================== -->
-  <!-- Zone 04: Automated CI/CD Pipeline -->
-  <g filter="url(#cardShadow)">
-    <rect x="36" y="576" width="684" height="220" rx="12" fill="#0a241b" stroke="#27694f" stroke-width="1.3"/>
+  <!-- Zone 04: Automated CI/CD & Verification Pipeline (Slate + Cobalt) -->
+  <g filter="url(#zoneShadow)">
+    <rect x="36" y="576" width="684" height="220" rx="10" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.3"/>
   </g>
-  <text x="56" y="602" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.7" fill="#d4b488">04 / AUTOMATED CI/CD &amp; VERIFICATION PIPELINE</text>
+  <text x="56" y="602" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.4" fill="#334155">04 / AUTOMATED CI/CD &amp; VERIFICATION PIPELINE</text>
 
   <!-- 04 Step 1: Quality Gates -->
-  <rect x="56" y="620" width="192" height="156" rx="9" fill="url(#cardDeep)" stroke="#27694f" stroke-opacity="0.85" stroke-width="1.1"/>
-  <circle cx="78" cy="642" r="7" fill="none" stroke="#78aa95" stroke-width="1.3"/>
-  <path d="M 74.8 642 L 77.2 644.4 L 81.5 639.8" fill="none" stroke="#78aa95" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="93" y="646" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#faf6ef">1. Quality Gates</text>
-  <text x="72" y="674" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#e5d2b5">Static Linting &amp; Types</text>
-  <text x="72" y="697" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#abcbbc">Production Static Build</text>
-  <text x="72" y="720" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#abcbbc">SAST · SCA · Secret Scan</text>
-  <text x="72" y="743" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#abcbbc">CI Pipeline Tagging</text>
+  <g filter="url(#cardShadow)">
+    <rect x="56" y="620" width="192" height="156" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1"/>
+    <rect x="56" y="620" width="192" height="4" rx="2" fill="#1D4ED8"/>
+    <circle cx="77" cy="642" r="7" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.3"/>
+    <path d="M 73.8 642 L 76.2 644.4 L 80.5 639.8" fill="none" stroke="#1E40AF" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="92" y="646" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">1. Quality Gates</text>
+    <text x="72" y="674" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#334155">Static Linting &amp; Types</text>
+    <text x="72" y="697" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Production Static Build</text>
+    <text x="72" y="720" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#475569">SAST · SCA · Secret Scan</text>
+    <text x="72" y="743" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#475569">CI Pipeline Tagging</text>
+  </g>
 
-  <line x1="248" y1="698" x2="277" y2="698" stroke="#d4b488" stroke-width="1.6" marker-end="url(#arrowTan)"/>
+  <line x1="248" y1="698" x2="277" y2="698" stroke="#1D4ED8" stroke-width="1.7" marker-end="url(#arrowCobalt)"/>
 
   <!-- 04 Step 2: Secure Packaging -->
-  <rect x="282" y="620" width="192" height="156" rx="9" fill="url(#cardDeep)" stroke="#27694f" stroke-opacity="0.85" stroke-width="1.1"/>
-  <polygon points="304,635 312,639 304,643 296,639" fill="none" stroke="#d4b488" stroke-width="1.3" stroke-linejoin="round"/>
-  <polyline points="296,643 304,647 312,643" fill="none" stroke="#d4b488" stroke-width="1.2"/>
-  <text x="319" y="646" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#faf6ef">2. Secure Packaging</text>
-  <text x="298" y="674" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#e5d2b5">Multi-Stage Image Build</text>
-  <text x="298" y="697" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#abcbbc">Source Maps → Datadog</text>
-  <text x="298" y="720" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#abcbbc">Strip Maps from Image</text>
-  <text x="298" y="743" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#abcbbc">Release SHA Versioning</text>
+  <g filter="url(#cardShadow)">
+    <rect x="282" y="620" width="192" height="156" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1"/>
+    <rect x="282" y="620" width="192" height="4" rx="2" fill="#1D4ED8"/>
+    <polygon points="304,635 312,639 304,643 296,639" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.25" stroke-linejoin="round"/>
+    <polyline points="296,643 304,647 312,643" fill="none" stroke="#1D4ED8" stroke-width="1.2"/>
+    <text x="319" y="646" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">2. Secure Packaging</text>
+    <text x="298" y="674" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#334155">Multi-Stage Image Build</text>
+    <text x="298" y="697" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Source Maps → Datadog</text>
+    <text x="298" y="720" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Strip Maps from Image</text>
+    <text x="298" y="743" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Release SHA Versioning</text>
+  </g>
 
-  <line x1="474" y1="698" x2="503" y2="698" stroke="#d4b488" stroke-width="1.6" marker-end="url(#arrowTan)"/>
+  <line x1="474" y1="698" x2="503" y2="698" stroke="#1D4ED8" stroke-width="1.7" marker-end="url(#arrowCobalt)"/>
 
   <!-- 04 Step 3: Deploy & Verify -->
-  <rect x="508" y="620" width="192" height="156" rx="9" fill="url(#cardDeep)" stroke="#27694f" stroke-opacity="0.85" stroke-width="1.1"/>
-  <path d="M 523 646 L 528 636 L 533 646 L 528 644 Z" fill="none" stroke="#d4b488" stroke-width="1.3" stroke-linejoin="round"/>
-  <text x="541" y="646" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#faf6ef">3. Deploy &amp; Verify</text>
-  <text x="524" y="674" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#e5d2b5">CI-Gated Rollout</text>
-  <text x="524" y="697" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#abcbbc">Release SHA Tagging</text>
-  <text x="524" y="720" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#abcbbc">Post-Deploy Synthetics</text>
-  <text x="524" y="743" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#abcbbc">Edge Header Verification</text>
-
-  <!-- Zone 05: CoreStory v3 Living Intelligence (Dev-Time Only Boundary) -->
   <g filter="url(#cardShadow)">
-    <rect x="744" y="576" width="500" height="220" rx="12" fill="url(#cardGold)" stroke="#c2955e" stroke-opacity="0.72" stroke-width="1.3" stroke-dasharray="6 4"/>
+    <rect x="508" y="620" width="192" height="156" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1"/>
+    <rect x="508" y="620" width="192" height="4" rx="2" fill="#1D4ED8"/>
+    <path d="M 523 646 L 528 636 L 533 646 L 528 644 Z" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.25" stroke-linejoin="round"/>
+    <text x="541" y="646" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">3. Deploy &amp; Verify</text>
+    <text x="524" y="674" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#334155">CI-Gated Rollout</text>
+    <text x="524" y="697" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Release SHA Tagging</text>
+    <text x="524" y="720" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Post-Deploy Synthetics</text>
+    <text x="524" y="743" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Edge Header Verification</text>
   </g>
-  <text x="764" y="602" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.6" fill="#d4b488">05 / CORESTORY v3 LIVING INTELLIGENCE</text>
-  <rect x="1038" y="587" width="188" height="22" rx="11" fill="#061812" stroke="#c2955e" stroke-opacity="0.65" stroke-width="1"/>
-  <text x="1132" y="602" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1" fill="#e5d2b5">DEV-TIME ONLY · NOT SHIPPED</text>
+
+  <!-- Zone 05: CoreStory v3 Living Intelligence (Indigo Dev-Only Boundary) -->
+  <g filter="url(#zoneShadow)">
+    <rect x="744" y="576" width="500" height="220" rx="10" fill="#EEF2FF" stroke="#4338CA" stroke-opacity="0.72" stroke-width="1.4" stroke-dasharray="6 4"/>
+  </g>
+  <text x="764" y="602" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.4" fill="#312E81">05 / CORESTORY v3 LIVING INTELLIGENCE</text>
+  <rect x="1038" y="587" width="188" height="22" rx="5" fill="#3730A3"/>
+  <text x="1132" y="602" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.9" fill="#FFFFFF">DEV-TIME ONLY · NOT SHIPPED</text>
 
   <!-- 05 Top Left: Knowledge Graph -->
-  <rect x="764" y="620" width="202" height="76" rx="8" fill="#061812" stroke="#c2955e" stroke-opacity="0.48" stroke-width="1"/>
-  <text x="780" y="644" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#faf6ef">Knowledge Graph</text>
-  <text x="780" y="665" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#e5d2b5">76 files · 11 capabilities</text>
-  <text x="780" y="684" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#abcbbc">295 rules · 708 symbols</text>
+  <g filter="url(#cardShadow)">
+    <rect x="764" y="620" width="202" height="76" rx="8" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.1"/>
+    <text x="780" y="644" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Knowledge Graph</text>
+    <text x="780" y="665" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#334155">76 files · 11 capabilities</text>
+    <text x="780" y="684" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#4338CA" font-weight="600">295 rules · 708 symbols</text>
+  </g>
 
   <!-- Arrow: Knowledge Graph -> Local MCP Server -->
-  <line x1="966" y1="658" x2="1017" y2="658" stroke="#d4b488" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrowTan)"/>
-  <text x="992" y="647" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#d4b488">stdio</text>
+  <line x1="966" y1="658" x2="1017" y2="658" stroke="#4338CA" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrowIndigo)"/>
+  <text x="992" y="647" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600" fill="#3730A3">stdio</text>
 
   <!-- 05 Top Right: Local MCP Server -->
-  <rect x="1022" y="620" width="204" height="76" rx="8" fill="#061812" stroke="#c2955e" stroke-opacity="0.48" stroke-width="1"/>
-  <text x="1038" y="644" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#faf6ef">Local MCP Server</text>
-  <text x="1038" y="665" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#e5d2b5">Structured Graph Queries</text>
-  <text x="1038" y="684" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#abcbbc">Evidence-Backed Context</text>
+  <g filter="url(#cardShadow)">
+    <rect x="1022" y="620" width="204" height="76" rx="8" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.1"/>
+    <text x="1038" y="644" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Local MCP Server</text>
+    <text x="1038" y="665" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#334155">Structured Graph Queries</text>
+    <text x="1038" y="684" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#64748B">Evidence-Backed Context</text>
+  </g>
 
   <!-- Down Arrow -->
-  <line x1="1124" y1="696" x2="1124" y2="710" stroke="#d4b488" stroke-width="1.5" marker-end="url(#arrowTan)"/>
+  <line x1="1124" y1="696" x2="1124" y2="710" stroke="#4338CA" stroke-width="1.6" marker-end="url(#arrowIndigo)"/>
 
   <!-- 05 Bottom: Engineering & AI Coding Agents -->
-  <rect x="764" y="714" width="462" height="64" rx="8" fill="#061812" stroke="#27694f" stroke-opacity="0.88" stroke-width="1"/>
-  <text x="780" y="736" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#faf6ef">Engineering &amp; AI Coding Agents</text>
-  <text x="780" y="756" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#e5d2b5">Shared architectural truth across refactors, audits, and reviews</text>
-  <text x="780" y="771" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#78aa95">Local engineering workflow only — excluded from production image</text>
+  <g filter="url(#cardShadow)">
+    <rect x="764" y="714" width="462" height="64" rx="8" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.1"/>
+    <text x="780" y="736" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Engineering &amp; AI Coding Agents</text>
+    <text x="780" y="756" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#334155">Shared architectural truth across refactors, audits, and reviews</text>
+    <text x="780" y="771" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#3730A3">Local engineering workflow only — excluded from production image</text>
+  </g>
 
   <!-- ===================================================================== -->
   <!-- LEGEND & FOOTER                                                       -->
   <!-- ===================================================================== -->
-  <line x1="36" y1="814" x2="1244" y2="814" stroke="#c2955e" stroke-opacity="0.22" stroke-width="1"/>
+  <line x1="36" y1="814" x2="1244" y2="814" stroke="#E2E8F0" stroke-width="1.2"/>
 
   <!-- Legend Swatch 1 -->
-  <line x1="36" y1="836" x2="64" y2="836" stroke="#d4b488" stroke-width="1.6" marker-end="url(#arrowTan)"/>
-  <text x="74" y="840" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#abcbbc">Sync Request / Delivery</text>
+  <line x1="36" y1="836" x2="60" y2="836" stroke="#334155" stroke-width="1.7" marker-end="url(#arrowSlate)"/>
+  <text x="68" y="840" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#475569">Sync Request / Delivery</text>
 
   <!-- Legend Swatch 2 -->
-  <line x1="216" y1="836" x2="244" y2="836" stroke="#78aa95" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrowEmerald)"/>
-  <text x="254" y="840" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#abcbbc">Async Telemetry / API</text>
+  <line x1="202" y1="836" x2="226" y2="836" stroke="#6D28D9" stroke-width="1.7" stroke-dasharray="4 3" marker-end="url(#arrowViolet)"/>
+  <text x="234" y="840" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#475569">Async Telemetry / API</text>
 
   <!-- Legend Swatch 3 -->
-  <rect x="394" y="829" width="18" height="14" rx="3" fill="none" stroke="#49876e" stroke-width="1.2" stroke-dasharray="3 2"/>
-  <text x="420" y="840" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#abcbbc">Trust / Isolation Boundary</text>
+  <rect x="362" y="829" width="16" height="14" rx="3" fill="#FFF7ED" stroke="#C2410C" stroke-width="1.2" stroke-dasharray="3 2"/>
+  <text x="385" y="840" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#475569">Trust / Isolation Boundary</text>
 
-  <!-- Legend Swatch 4 -->
-  <path d="M 580 829 L 586 831 L 586 835.5 C 586 839 583.4 841.5 580 842.6 C 576.6 841.5 574 839 574 835.5 L 574 831 Z" fill="none" stroke="#d4b488" stroke-width="1.25" stroke-linejoin="round"/>
-  <text x="594" y="840" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#abcbbc">Security Control</text>
+  <!-- Legend Swatch 4 (Unified Security Rust/Amber Shield) -->
+  <path d="M 526 829 L 532 831 L 532 835.5 C 532 839 529.4 841.5 526 842.6 C 522.6 841.5 520 839 520 835.5 L 520 831 Z" fill="#FFEDD5" stroke="#C2410C" stroke-width="1.25" stroke-linejoin="round"/>
+  <text x="539" y="840" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#475569">Security Control</text>
+
+  <!-- Legend Swatch 5: Step Number -->
+  <circle cx="642" cy="836" r="7.5" fill="#0F172A"/>
+  <text x="642" y="839.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#FFFFFF">1</text>
+  <text x="655" y="840" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#475569">Request Flow Step</text>
 
   <!-- Right Tech Stack Footer -->
-  <text x="1244" y="840" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#d4b488">Next.js 16 · React 19 · Tailwind v4 · Datadog · CoreStory MCP</text>
+  <text x="1244" y="840" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#334155">Next.js 16 · React 19 · Tailwind v4 · Datadog · CoreStory MCP</text>
 </svg>
