@@ -37,29 +37,36 @@ export default function Hero() {
         <div className="grid md:grid-cols-12 gap-12 lg:gap-16 items-center">
           {/* Editorial Copy */}
           <div className="md:col-span-7">
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-6">
-              <p className="text-xs font-semibold tracking-[0.22em] text-tan-300 uppercase">
-                Enterprise Account Executive · Greater Cleveland, Ohio
-              </p>
-              <span className="inline-flex items-center gap-2.5 px-3.5 py-1 bg-racing-900/80 border border-tan-400/35 text-tan-200 text-sm font-medium tracking-wide rounded-full">
+            <div className="flex flex-wrap items-center gap-x-3.5 gap-y-2 mb-5">
+              <span className="inline-flex items-center gap-2 px-3 py-1 bg-racing-900/80 border border-tan-400/35 text-tan-200 text-xs font-medium tracking-wide rounded-full">
                 <span className="w-2 h-2 rounded-full bg-tan-400 ring-4 ring-tan-400/20" aria-hidden="true" />
                 Currently @ CoreStory
               </span>
+              <span className="text-tan-400/50 hidden sm:inline" aria-hidden="true">
+                ·
+              </span>
+              <p className="text-xs font-semibold tracking-[0.18em] text-tan-300/90 uppercase">
+                Greater Cleveland, Ohio
+              </p>
             </div>
 
-            <h1 className="font-display text-5xl sm:text-6xl lg:text-[4.5rem] font-semibold tracking-tight text-tan-50 leading-[1.03] mb-4">
+            <h1 className="font-display text-5xl sm:text-6xl lg:text-[4.5rem] font-semibold tracking-tight text-tan-50 leading-[1.03] mb-2.5">
               Ryan J. Richards
             </h1>
 
-            <p className="font-display text-2xl sm:text-[1.75rem] leading-[1.25] text-tan-100/95 mb-6">
+            <p className="text-sm sm:text-base font-semibold tracking-[0.16em] text-tan-300 uppercase mb-5">
+              Enterprise Account Executive
+            </p>
+
+            <p className="font-display text-2xl sm:text-[1.7rem] leading-[1.24] text-tan-100/95 mb-4">
               Technical depth for CTOs.{" "}
               <span className="text-tan-300">
                 Commercial rigor for complex enterprise deals.
               </span>
             </p>
 
-            <p className="text-lg sm:text-xl text-tan-100/80 max-w-xl mb-10 leading-relaxed">
-              Partnering with CTOs and VPs of Engineering across growing and Fortune 2000 enterprises to turn
+            <p className="text-base sm:text-[17px] text-tan-100/80 max-w-xl mb-8 leading-relaxed">
+              Helping engineering leaders across growing and Fortune 2000 enterprises turn
               complex codebases into continuous developer and AI agent context.
             </p>
 
@@ -81,7 +88,7 @@ export default function Hero() {
             </div>
 
             {/* Social links & Resume */}
-            <div className="flex flex-wrap items-center gap-6 mt-11">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2.5 mt-8">
               <a
                 href="https://github.com/ryanjrichards"
                 target="_blank"
@@ -120,21 +127,21 @@ export default function Hero() {
               <Link
                 href="/resume"
                 data-rum-action="hero_resume"
-                className="inline-flex items-center py-2.5 -my-2.5 px-1 text-sm font-semibold tracking-[0.14em] uppercase text-tan-300 hover:text-white transition-colors"
+                className="inline-flex items-center py-2.5 -my-2.5 px-1 text-xs font-semibold tracking-[0.13em] uppercase text-tan-300 hover:text-white transition-colors"
               >
                 Resume ↗
               </Link>
               <Link
                 href="/writing"
                 data-rum-action="hero_writing"
-                className="inline-flex items-center py-2.5 -my-2.5 px-1 text-sm font-semibold tracking-[0.14em] uppercase text-tan-200/85 hover:text-white transition-colors"
+                className="inline-flex items-center py-2.5 -my-2.5 px-1 text-xs font-semibold tracking-[0.13em] uppercase text-tan-200/85 hover:text-white transition-colors"
               >
                 Writing ↗
               </Link>
               <Link
                 href="/architecture"
                 data-rum-action="hero_architecture"
-                className="inline-flex items-center py-2.5 -my-2.5 px-1 text-sm font-semibold tracking-[0.14em] uppercase text-tan-200/85 hover:text-white transition-colors"
+                className="inline-flex items-center py-2.5 -my-2.5 px-1 text-xs font-semibold tracking-[0.13em] uppercase text-tan-200/85 hover:text-white transition-colors"
               >
                 Architecture ↗
               </Link>
@@ -144,7 +151,7 @@ export default function Hero() {
                   target="_blank"
                   rel="noopener noreferrer"
                   data-rum-action="hero_booking_click"
-                  className="inline-flex items-center py-2.5 -my-2.5 px-1 text-sm font-semibold tracking-[0.14em] uppercase text-tan-300 hover:text-white transition-colors"
+                  className="inline-flex items-center py-2.5 -my-2.5 px-1 text-xs font-semibold tracking-[0.13em] uppercase text-tan-300 hover:text-white transition-colors"
                 >
                   Book a Call ↗
                 </a>
