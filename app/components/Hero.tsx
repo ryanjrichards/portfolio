@@ -37,15 +37,9 @@ export default function Hero() {
         <div className="grid md:grid-cols-12 gap-12 lg:gap-16 items-center">
           {/* Editorial Copy */}
           <div className="md:col-span-7">
-            <div className="flex flex-wrap items-center gap-x-3.5 gap-y-2 mb-5">
-              <span className="inline-flex items-center gap-2 px-3 py-1 bg-racing-900/80 border border-tan-400/35 text-tan-200 text-xs font-medium tracking-wide rounded-full">
-                <span className="w-2 h-2 rounded-full bg-tan-400 ring-4 ring-tan-400/20" aria-hidden="true" />
-                Currently @ CoreStory
-              </span>
-              <span className="text-tan-400/50 hidden sm:inline" aria-hidden="true">
-                ·
-              </span>
-              <p className="text-xs font-semibold tracking-[0.18em] text-tan-300/90 uppercase">
+            <div className="flex items-center gap-3 mb-5">
+              <span className="h-px w-8 bg-tan-400/75" aria-hidden="true" />
+              <p className="text-xs font-semibold tracking-[0.22em] text-tan-300/90 uppercase">
                 Greater Cleveland, Ohio
               </p>
             </div>
@@ -54,8 +48,12 @@ export default function Hero() {
               Ryan J. Richards
             </h1>
 
-            <p className="text-sm sm:text-base font-semibold tracking-[0.16em] text-tan-300 uppercase mb-5">
-              Enterprise Account Executive
+            <p className="text-sm sm:text-base font-semibold tracking-[0.14em] text-tan-300 uppercase mb-5">
+              Enterprise Account Executive{" "}
+              <span className="text-tan-400/50 mx-1.5" aria-hidden="true">
+                ·
+              </span>{" "}
+              <span className="text-tan-50">CoreStory</span>
             </p>
 
             <p className="font-display text-2xl sm:text-[1.7rem] leading-[1.24] text-tan-100/95 mb-4">
