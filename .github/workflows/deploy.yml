@@ -12,6 +12,8 @@ jobs:
   deploy:
     if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: [self-hosted, synology]
+    env:
+      DATADOG_API_KEY: ${{ secrets.DATADOG_API_KEY }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -31,6 +33,96 @@ jobs:
         run: |
           docker compose up -d --build
           docker image prune -f
+
+      - name: Emit Datadog Deployment Event
+        if: ${{ env.DATADOG_API_KEY != '' }}
+        continue-on-error: true
+        env:
+          DATADOG_API_KEY: ${{ secrets.DATADOG_API_KEY }}
+          DEPLOYED_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+          DEPLOY_BRANCH: ${{ github.event.workflow_run.head_branch || github.ref_name }}
+          DEPLOY_ACTOR: ${{ github.event.workflow_run.actor.login || github.actor }}
+          COMMIT_URL: ${{ github.server_url }}/${{ github.repository }}/commit/${{ github.event.workflow_run.head_sha || github.sha }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          SHORT_SHA="${DEPLOYED_SHA:0:7}"
+          EVENT_TITLE="Portfolio deployed to production (${SHORT_SHA})"
+          EVENT_TEXT=$(printf '%s\nDeployed **portfolio** (`production`) on Synology NAS.\n\n- **Commit:** [`%s`](%s) (`%s`)\n- **Branch:** `%s`\n- **Actor:** `%s`\n- **Workflow Run:** [GitHub Actions Run](%s)\n%s' \
+            '%%%' "${SHORT_SHA}" "${COMMIT_URL}" "${DEPLOYED_SHA}" "${DEPLOY_BRANCH}" "${DEPLOY_ACTOR}" "${RUN_URL}" '%%%')
+
+          if command -v jq >/dev/null 2>&1; then
+            PAYLOAD=$(jq -n \
+              --arg title "${EVENT_TITLE}" \
+              --arg text "${EVENT_TEXT}" \
+              --arg version "version:${DEPLOYED_SHA}" \
+              '{
+                title: $title,
+                text: $text,
+                priority: "normal",
+                alert_type: "success",
+                source_type_name: "github",
+                aggregation_key: "portfolio-production-deploy",
+                tags: [
+                  "service:portfolio",
+                  "env:production",
+                  $version,
+                  "source:github_actions",
+                  "event_type:deployment"
+                ]
+              }')
+          elif command -v python3 >/dev/null 2>&1; then
+            PAYLOAD=$(EVENT_TITLE="${EVENT_TITLE}" EVENT_TEXT="${EVENT_TEXT}" python3 -c '
+          import json, os
+          print(json.dumps({
+              "title": os.environ["EVENT_TITLE"],
+              "text": os.environ["EVENT_TEXT"],
+              "priority": "normal",
+              "alert_type": "success",
+              "source_type_name": "github",
+              "aggregation_key": "portfolio-production-deploy",
+              "tags": [
+                  "service:portfolio",
+                  "env:production",
+                  "version:" + os.environ["DEPLOYED_SHA"],
+                  "source:github_actions",
+                  "event_type:deployment",
+              ],
+          }))
+          ')
+          elif command -v node >/dev/null 2>&1; then
+            PAYLOAD=$(EVENT_TITLE="${EVENT_TITLE}" EVENT_TEXT="${EVENT_TEXT}" node -e '
+          console.log(JSON.stringify({
+            title: process.env.EVENT_TITLE,
+            text: process.env.EVENT_TEXT,
+            priority: "normal",
+            alert_type: "success",
+            source_type_name: "github",
+            aggregation_key: "portfolio-production-deploy",
+            tags: [
+              "service:portfolio",
+              "env:production",
+              `version:${process.env.DEPLOYED_SHA}`,
+              "source:github_actions",
+              "event_type:deployment",
+            ],
+          }));
+          ')
+          else
+            json_escape() {
+              printf '%s' "$1" | sed -e 's/\\/\\\\/g' -e 's/"/\\"/g' | awk '{printf "%s%s", (NR>1 ? "\\n" : ""), $0}'
+            }
+            PAYLOAD=$(printf '{"title":"%s","text":"%s","priority":"normal","alert_type":"success","source_type_name":"github","aggregation_key":"portfolio-production-deploy","tags":["service:portfolio","env:production","version:%s","source:github_actions","event_type:deployment"]}' \
+              "$(json_escape "${EVENT_TITLE}")" \
+              "$(json_escape "${EVENT_TEXT}")" \
+              "$(json_escape "${DEPLOYED_SHA}")")
+          fi
+
+          curl -sS --fail \
+            -X POST "https://api.datadoghq.com/api/v1/events" \
+            -H "Content-Type: application/json" \
+            -H "DD-API-KEY: ${DATADOG_API_KEY}" \
+            --data-binary "${PAYLOAD}"
 
   synthetics:
     name: Post-Deploy Synthetics & CI Tags
