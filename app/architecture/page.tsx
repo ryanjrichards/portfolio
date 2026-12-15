@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import ArchitectureDiagram from "../components/ArchitectureDiagram";
 import FadeIn from "../components/FadeIn";
 import ThemeToggle from "../components/ThemeToggle";
 import { DEFAULT_OG_IMAGE_URL } from "../lib/og-url";
@@ -232,21 +233,7 @@ export default function ArchitecturePage() {
           </dl>
 
           {/* System Architecture Diagram */}
-          <figure className="mb-14">
-            <div className="surface-card rounded-2xl overflow-clip border border-slate-200 dark:border-slate-700/70 bg-white">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/architecture.svg"
-                alt="ryanjrichards.io System Architecture and CoreStory v3 Living Intelligence"
-                width={1280}
-                height={900}
-                className="w-full h-auto block"
-              />
-            </div>
-            <figcaption className="mt-3 text-sm text-tan-700/80 dark:text-tan-300/75 text-center">
-              High-level system architecture mapped with CoreStory v3 living intelligence and verified against source.
-            </figcaption>
-          </figure>
+          <ArchitectureDiagram />
 
           {/* 4-Pillar Breakdown */}
           <div className="grid md:grid-cols-2 gap-6 mb-14">
