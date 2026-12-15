@@ -169,7 +169,7 @@ export default function Contact() {
     <section
       id="contact"
       tabIndex={-1}
-      className="section-parallax-scope surface-dark relative overflow-clip py-24 bg-gradient-to-br from-racing-950 via-racing-900 to-racing-900 border-t border-tan-400/25"
+      className="cv-auto section-parallax-scope surface-dark relative overflow-clip py-24 bg-gradient-to-br from-racing-950 via-racing-900 to-racing-900 border-t border-tan-400/25"
     >
       {/* Ambient radial glow + subtle luxury grain */}
       <div

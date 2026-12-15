@@ -117,12 +117,12 @@ const enterpriseUseCases: UseCasePattern[] = [
 function TrackGuides() {
   return (
     <>
-      <span aria-hidden="true" className="absolute inset-y-0 left-1/4 w-px bg-tan-400/15" />
-      <span aria-hidden="true" className="absolute inset-y-0 left-1/2 w-px bg-tan-400/15" />
-      <span aria-hidden="true" className="absolute inset-y-0 left-3/4 w-px bg-tan-400/15" />
+      <span aria-hidden="true" className="absolute inset-y-0 left-1/4 w-px bg-white/10" />
+      <span aria-hidden="true" className="absolute inset-y-0 left-1/2 w-px bg-white/10" />
+      <span aria-hidden="true" className="absolute inset-y-0 left-3/4 w-px bg-white/10" />
       <span
         aria-hidden="true"
-        className="absolute inset-y-0 left-[36%] border-l border-dashed border-tan-200/35"
+        className="absolute inset-y-0 left-[36%] border-l border-dashed border-[#A7A6A6]/35"
       />
     </>
   );
@@ -359,50 +359,50 @@ export default function About() {
               <aside
                 data-spotlight
                 aria-label="CoreStory Context Benchmark"
-                className="surface-dark surface-card-dark relative overflow-clip rounded-2xl border border-racing-800 dark:border-tan-400/30 bg-racing-950 text-tan-50 p-6 sm:p-7 bg-luxury-grain"
+                className="surface-dark surface-card-corestory relative overflow-clip rounded-2xl border border-[#FFD83A]/25 text-white p-6 sm:p-7 bg-luxury-grain"
               >
                 <div
-                  className="pointer-events-none absolute -top-20 -right-20 h-56 w-56 rounded-full bg-tan-400/12 blur-3xl"
+                  className="pointer-events-none absolute -top-20 -right-20 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(255,216,58,0.14)_0%,transparent_70%)]"
                   aria-hidden="true"
                 />
 
                 <div className="relative">
                   <div className="flex items-center justify-between gap-3 mb-3">
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <BrandLogo name="CoreStory" size="md" />
-                      <p className="text-xs font-semibold tracking-[0.18em] uppercase text-tan-300 truncate">
+                      <BrandLogo name="CoreStory" size="md" surface="dark" />
+                      <p className="text-xs font-semibold tracking-[0.18em] uppercase text-[#FFD83A] truncate">
                         CoreStory · Context Benchmark
                       </p>
                     </div>
-                    <span className="px-2.5 py-0.5 rounded-full bg-tan-400/15 border border-tan-400/35 text-xs font-semibold text-tan-300 tabular-nums whitespace-nowrap shrink-0">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#FFD83A]/12 border border-[#FFD83A]/35 text-xs font-semibold text-[#FFD83A] tabular-nums whitespace-nowrap shrink-0">
                       2×–3×+ Lift
                     </span>
                   </div>
 
-                  <p className="text-sm text-tan-100/80 leading-relaxed mb-4">
+                  <p className="text-sm text-[#E0E0E0]/85 leading-relaxed mb-4">
                     Hidden cross-file business rules caught or fixed across legacy repos (up to
                     250k+ LOC)
                   </p>
 
                   {/* Recessed Data Frame */}
-                  <figure className="rounded-xl bg-racing-900/65 border border-tan-400/20 p-4 sm:p-5 mb-5">
+                  <figure className="rounded-xl bg-[#1A1D1B]/95 border border-white/10 p-4 sm:p-5 mb-5">
                     {/* Scannable KPI Comparison Header */}
-                    <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 pb-4 mb-4 border-b border-tan-400/15">
+                    <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 pb-4 mb-4 border-b border-white/10">
                       <div>
-                        <p className="text-xs font-medium text-tan-200/75">Agents Alone</p>
-                        <p className="font-display text-2xl font-normal tracking-tight text-tan-100/70 tabular-nums mt-0.5">
+                        <p className="text-xs font-medium text-[#A7A6A6]">Agents Alone</p>
+                        <p className="font-display text-2xl font-normal tracking-tight text-[#E0E0E0]/75 tabular-nums mt-0.5">
                           4–36%
                         </p>
                       </div>
                       <span
                         aria-hidden="true"
-                        className="w-7 h-7 rounded-full bg-tan-400/15 border border-tan-400/35 flex items-center justify-center text-sm font-semibold text-tan-300"
+                        className="w-7 h-7 rounded-full bg-[#FFD83A]/15 border border-[#FFD83A]/35 flex items-center justify-center text-sm font-semibold text-[#FFD83A]"
                       >
                         →
                       </span>
                       <div className="text-right">
                         <p className="text-xs font-semibold text-white">+ CoreStory MCP</p>
-                        <p className="font-display text-3xl font-semibold tracking-tight text-tan-300 leading-none tabular-nums mt-0.5">
+                        <p className="font-display text-3xl font-semibold tracking-tight text-[#FFD83A] leading-none tabular-nums mt-0.5">
                           40–74%
                         </p>
                       </div>
@@ -412,23 +412,23 @@ export default function About() {
                       {/* Track 1 (Before): Agents Alone */}
                       <div>
                         <div className="flex items-baseline justify-between gap-2 mb-1.5">
-                          <span className="text-sm font-medium text-tan-100/85">
+                          <span className="text-sm font-medium text-[#E0E0E0]">
                             Agents Alone
                           </span>
-                          <span className="text-xs text-tan-200/65">No persistent context</span>
+                          <span className="text-xs text-[#A7A6A6]">No persistent context</span>
                         </div>
                         <div
-                          className="h-4 rounded-full bg-racing-950/90 border border-tan-400/15 relative overflow-hidden"
+                          className="h-4 rounded-full bg-[#0E0E0E] border border-white/10 relative overflow-hidden"
                           role="img"
                           aria-label="Agents alone: 4 to 36 percent of hidden business rules caught or fixed"
                         >
                           <TrackGuides />
                           <span
                             aria-hidden="true"
-                            className="benchmark-bar-baseline absolute inset-y-0.5 left-[4%] w-[32%] rounded-full bg-tan-100/25 border border-tan-200/45 flex items-center justify-between px-1"
+                            className="benchmark-bar-baseline absolute inset-y-0.5 left-[4%] w-[32%] rounded-full bg-[#A7A6A6]/30 border border-[#A7A6A6]/50 flex items-center justify-between px-1"
                           >
-                            <span className="w-1.5 h-1.5 rounded-full bg-tan-100/80" />
-                            <span className="w-1.5 h-1.5 rounded-full bg-tan-100/80" />
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#E0E0E0]/85" />
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#E0E0E0]/85" />
                           </span>
                         </div>
                       </div>
@@ -439,28 +439,28 @@ export default function About() {
                           <div className="flex items-center gap-2">
                             <span
                               aria-hidden="true"
-                              className="w-2 h-2 rounded-full bg-tan-300 shrink-0"
+                              className="w-2 h-2 rounded-full bg-[#FFD83A] shrink-0"
                             />
                             <span className="text-sm font-semibold text-white">
                               + CoreStory MCP
                             </span>
                           </div>
-                          <span className="text-xs text-tan-300/85">
+                          <span className="text-xs text-[#FFD83A]/85">
                             Persistent knowledge graph
                           </span>
                         </div>
                         <div
-                          className="h-4 rounded-full bg-racing-950/90 border border-tan-400/25 relative overflow-hidden"
+                          className="h-4 rounded-full bg-[#0E0E0E] border border-[#FFD83A]/30 relative overflow-hidden"
                           role="img"
                           aria-label="With CoreStory MCP: 40 to 74 percent of hidden business rules caught or fixed"
                         >
                           <TrackGuides />
                           <span
                             aria-hidden="true"
-                            className="benchmark-bar-mcp absolute inset-y-0.5 left-[40%] w-[34%] rounded-full bg-gradient-to-r from-tan-400 to-tan-300 shadow-[0_0_16px_rgba(212,180,136,0.45)] flex items-center justify-between px-1"
+                            className="benchmark-bar-mcp absolute inset-y-0.5 left-[40%] w-[34%] rounded-full bg-gradient-to-r from-[#FFAC00] to-[#FFD83A] shadow-[0_0_16px_rgba(255,216,58,0.45)] flex items-center justify-between px-1"
                           >
-                            <span className="w-1.5 h-1.5 rounded-full bg-racing-950/75" />
-                            <span className="w-1.5 h-1.5 rounded-full bg-racing-950/75" />
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#0E0E0E]/85" />
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#0E0E0E]/85" />
                           </span>
                         </div>
                       </div>
@@ -468,29 +468,29 @@ export default function About() {
 
                     <div
                       aria-hidden="true"
-                      className="mt-3 flex justify-between text-xs font-medium tracking-wider text-tan-200/75 tabular-nums"
+                      className="mt-3 flex justify-between text-xs font-medium tracking-wider text-[#A7A6A6] tabular-nums"
                     >
                       {scaleTicks.map((tick) => (
                         <span key={tick}>{tick}</span>
                       ))}
                     </div>
 
-                    <figcaption className="mt-4 rounded-lg bg-racing-950/75 border border-tan-400/20 px-3.5 py-2.5 text-sm text-tan-100/90 leading-relaxed">
-                      <strong className="font-semibold text-tan-300">No overlap:</strong> even the
+                    <figcaption className="mt-4 rounded-lg bg-[#0E0E0E]/90 border border-[#FFD83A]/20 px-3.5 py-2.5 text-sm text-[#E0E0E0] leading-relaxed">
+                      <strong className="font-semibold text-[#FFD83A]">No overlap:</strong> even the
                       40% floor with MCP clears the 36% ceiling of agents working alone.
                     </figcaption>
                   </figure>
 
                   {/* Target Industries Strip */}
                   <div className="mb-5">
-                    <p className="text-xs font-semibold tracking-[0.18em] uppercase text-tan-300/85 mb-2.5">
+                    <p className="text-xs font-semibold tracking-[0.18em] uppercase text-[#FFD83A]/90 mb-2.5">
                       Enterprise Verticals
                     </p>
                     <div className="flex flex-wrap gap-1.5">
                       {verticals.map((vertical) => (
                         <span
                           key={vertical}
-                          className="px-2.5 py-1 text-xs rounded bg-racing-900/80 border border-tan-400/20 text-tan-100/90"
+                          className="px-2.5 py-1 text-xs rounded bg-[#1A1D1B] border border-white/12 text-[#E0E0E0]"
                         >
                           {vertical}
                         </span>
@@ -498,13 +498,13 @@ export default function About() {
                     </div>
                   </div>
 
-                  <div className="pt-4 border-t border-tan-400/20 flex flex-wrap items-center justify-between gap-4 text-[15px] font-medium">
+                  <div className="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-4 text-[15px] font-medium">
                     <a
                       href="https://corestory.ai?utm_source=ryanjrichards.io&utm_medium=referral"
                       target="_blank"
                       rel="noopener noreferrer"
                       data-rum-action="corestory_explore"
-                      className="group inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-tan-400/15 border border-tan-400/40 text-tan-200 hover:bg-tan-400 hover:text-racing-950 hover:border-tan-400 transition-colors"
+                      className="group inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#FFD83A] border border-[#FFD83A] text-[#0E0E0E] font-semibold hover:bg-[#FFAC00] hover:border-[#FFAC00] transition-colors"
                     >
                       <span>Explore CoreStory</span>
                       <span
@@ -516,7 +516,7 @@ export default function About() {
                     </a>
                     <a
                       href="#insights"
-                      className="text-tan-100/80 hover:text-tan-200 transition-colors"
+                      className="text-[#E0E0E0]/85 hover:text-[#FFD83A] transition-colors"
                     >
                       Featured Insights ↓
                     </a>

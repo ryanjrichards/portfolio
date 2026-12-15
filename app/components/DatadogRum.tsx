@@ -110,17 +110,26 @@ export default function DatadogRum() {
     let idleHandle: number | undefined;
     let timeoutHandle: ReturnType<typeof setTimeout> | undefined;
 
-    if (typeof window.requestIdleCallback === "function") {
-      idleHandle = window.requestIdleCallback(initObservability, { timeout: 2000 });
-    } else {
-      const schedulerApi = (
-        window as Window & { scheduler?: { yield?: () => Promise<void> } }
-      ).scheduler;
-      if (schedulerApi && typeof schedulerApi.yield === "function") {
-        schedulerApi.yield().then(initObservability).catch(() => {});
+    const scheduleInit = () => {
+      if (!active) return;
+      if (typeof window.requestIdleCallback === "function") {
+        idleHandle = window.requestIdleCallback(initObservability, { timeout: 2500 });
       } else {
-        timeoutHandle = setTimeout(initObservability, 0);
+        const schedulerApi = (
+          window as Window & { scheduler?: { yield?: () => Promise<void> } }
+        ).scheduler;
+        if (schedulerApi && typeof schedulerApi.yield === "function") {
+          schedulerApi.yield().then(initObservability).catch(() => {});
+        } else {
+          timeoutHandle = setTimeout(initObservability, 0);
+        }
       }
+    };
+
+    if (document.readyState === "complete") {
+      scheduleInit();
+    } else {
+      window.addEventListener("load", scheduleInit, { once: true });
     }
 
     const handleClick = (event: MouseEvent) => {
@@ -223,6 +232,7 @@ export default function DatadogRum() {
 
     return () => {
       active = false;
+      window.removeEventListener("load", scheduleInit);
       if (idleHandle !== undefined && typeof window.cancelIdleCallback === "function") {
         window.cancelIdleCallback(idleHandle);
       }
