@@ -72,7 +72,7 @@ const architectureJsonLd = {
 const proofMetrics = [
   { value: "100×4", label: "PageSpeed Insights (Desktop & Mobile)" },
   { value: "3 / 3", label: "Lighthouse Agentic Browsing" },
-  { value: "48 / 304", label: "CoreStory Files & Extracted Rules" },
+  { value: "76 / 295", label: "CoreStory Files & Extracted Rules" },
   { value: "100%", label: "Datadog RUM & Logs Coverage" },
 ];
 
@@ -81,11 +81,11 @@ const pillars = [
     index: "01",
     title: "CoreStory v3 Living Intelligence",
     summary:
-      "The repository is indexed into a local CoreStory v3 knowledge graph exposed to coding agents over stdio MCP (.mcp.json) so changes respect real architectural rules rather than guesswork.",
+      "The repository is indexed into a local CoreStory v3 knowledge graph exposed to engineering coding agents over stdio MCP so changes respect real architectural rules rather than guesswork.",
     details: [
-      "48 files mapped across 6 capabilities and 23 feature findings",
-      "304 extracted business/architecture rules with line-level source evidence",
-      "647 symbols, 299 call resolutions, and 5,555 total graph entities",
+      "76 files mapped across 11 capabilities and 28 feature findings",
+      "295 extracted business/architecture rules with line-level source evidence",
+      "708 symbols, 464 call resolutions, and 6,684 total graph entities",
     ],
   },
   {
@@ -96,16 +96,16 @@ const pillars = [
     details: [
       "Lazy-loaded @datadog/browser-rum v7 & Logs v7 via requestIdleCallback",
       "100% session replay with mask-user-input privacy & UTM attribution",
-      "CI source map upload tagged to git SHA (Dockerfile strips *.map files)",
+      "CI source map upload tagged to release SHA (source maps stripped before production deploy)",
     ],
   },
   {
     index: "03",
     title: "Edge Security & Modern Web Platform",
     summary:
-      "Self-hosted Node 22 Alpine container behind Synology reverse proxy and Cloudflare SSL/TLS Full (Strict), shipping modern baseline HTML/CSS.",
+      "Containerized Next.js application behind a TLS-terminating reverse proxy and Cloudflare SSL/TLS Full (Strict) edge, shipping modern baseline HTML/CSS.",
     details: [
-      "Single 1-year HSTS preload, X-Frame-Options: DENY, CORP same-origin",
+      "Single 1-year HSTS preload, X-Frame-Options: DENY, scoped CORP headers",
       "Strict CSP allowing Formspree, Datadog intake, and youtube-nocookie embeds",
       "Next.js 16 App Router, React 19, Tailwind v4, native Popover & <details>",
     ],
@@ -237,14 +237,13 @@ export default function ArchitecturePage() {
               <img
                 src="/architecture.svg"
                 alt="ryanjrichards.io System Architecture and CoreStory v3 Living Intelligence"
-                width={1200}
-                height={780}
+                width={1280}
+                height={860}
                 className="w-full h-auto block"
               />
             </div>
             <figcaption className="mt-3 text-sm text-tan-700/80 dark:text-tan-300/75 text-center">
-              System architecture mapped from CoreStory v3 snapshot{" "}
-              <code className="font-mono text-xs">01a27536</code> and verified against source.
+              High-level system architecture mapped with CoreStory v3 living intelligence and verified against source.
             </figcaption>
           </figure>
 
