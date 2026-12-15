@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import type { PropagatorType, TracingOption } from "@datadog/browser-rum";
 
 type RumUser = {
   id?: string;
@@ -17,6 +18,8 @@ const SITE = "datadoghq.com";
 const SERVICE = "portfolio";
 const ENV = process.env.NODE_ENV ?? "production";
 const VERSION = process.env.NEXT_PUBLIC_APP_VERSION || "1.0.0";
+const PRODUCTION_ORIGIN = "https://ryanjrichards.io";
+const TRACE_PROPAGATOR_TYPES: PropagatorType[] = ["tracecontext", "datadog"];
 
 const UTM_PARAMS = ["utm_source", "utm_medium", "utm_campaign"] as const;
 
@@ -37,6 +40,31 @@ function getLogs() {
     logsModulePromise = import("@datadog/browser-logs");
   }
   return logsModulePromise;
+}
+
+function getAllowedTracingUrls(): TracingOption[] {
+  const urls: TracingOption[] = [
+    {
+      match: PRODUCTION_ORIGIN,
+      propagatorTypes: TRACE_PROPAGATOR_TYPES,
+    },
+  ];
+
+  if (ENV !== "production" && process.env.NEXT_PUBLIC_DD_ENABLE_DEV === "true") {
+    const currentOrigin = window.location.origin;
+    if (
+      currentOrigin &&
+      currentOrigin !== "null" &&
+      currentOrigin !== PRODUCTION_ORIGIN
+    ) {
+      urls.push({
+        match: currentOrigin,
+        propagatorTypes: TRACE_PROPAGATOR_TYPES,
+      });
+    }
+  }
+
+  return urls;
 }
 
 function applyUtmContext(target: {
@@ -80,6 +108,7 @@ export default function DatadogRum() {
             trackResources: true,
             trackLongTasks: true,
             defaultPrivacyLevel: "mask-user-input",
+            allowedTracingUrls: getAllowedTracingUrls(),
           });
 
           applyUtmContext(datadogRum);
