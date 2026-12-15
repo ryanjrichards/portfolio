@@ -16,11 +16,11 @@ export default function Hero() {
       {/* Subtle radial emerald & saddle-tan ambient glows */}
       <div
         aria-hidden="true"
-        className="hero-parallax-orb-a pointer-events-none absolute -top-32 -left-32 h-[34rem] w-[34rem] rounded-full bg-racing-500/20 blur-3xl"
+        className="hero-parallax-orb-a pointer-events-none absolute -top-32 -left-32 h-[34rem] w-[34rem] rounded-full bg-[radial-gradient(circle,rgba(39,105,79,0.28)_0%,transparent_70%)]"
       />
       <div
         aria-hidden="true"
-        className="hero-parallax-orb-b pointer-events-none absolute top-1/3 -right-24 h-[28rem] w-[28rem] rounded-full bg-tan-400/12 blur-3xl"
+        className="hero-parallax-orb-b pointer-events-none absolute top-1/3 -right-24 h-[28rem] w-[28rem] rounded-full bg-[radial-gradient(circle,rgba(194,149,94,0.16)_0%,transparent_70%)]"
       />
       {/* Architectural hairline grid & faint luxury grain overlay */}
       <div
@@ -51,19 +51,19 @@ export default function Hero() {
               Ryan J. Richards
             </h1>
 
-            <p className="font-display text-2xl sm:text-[1.75rem] leading-[1.25] text-tan-100/95 mb-6 animate-hero-rise delay-100">
+            <p className="font-display text-2xl sm:text-[1.75rem] leading-[1.25] text-tan-100/95 mb-6">
               Technical depth for CTOs.{" "}
               <span className="text-tan-300">
                 Commercial rigor for complex enterprise deals.
               </span>
             </p>
 
-            <p className="text-lg sm:text-xl text-tan-100/80 max-w-xl mb-10 leading-relaxed animate-hero-rise delay-200">
+            <p className="text-lg sm:text-xl text-tan-100/80 max-w-xl mb-10 leading-relaxed">
               Partnering with CTOs and VPs of Engineering across growing and Fortune 2000 enterprises to turn
               complex codebases into continuous developer and AI agent context.
             </p>
 
-            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-4 animate-hero-rise delay-200">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-4">
               <a
                 href="#experience"
                 data-rum-action="hero_cta_experience"
@@ -81,7 +81,7 @@ export default function Hero() {
             </div>
 
             {/* Social links & Resume */}
-            <div className="flex flex-wrap items-center gap-6 mt-11 animate-hero-rise delay-300">
+            <div className="flex flex-wrap items-center gap-6 mt-11">
               <a
                 href="https://github.com/ryanjrichards"
                 target="_blank"

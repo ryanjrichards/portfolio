@@ -21,22 +21,28 @@ const SIZE_CONFIG: Record<LogoSize, { box: string; px: number }> = {
   lg: { box: "w-10 h-10 p-1.5 rounded-lg", px: 28 },
 };
 
-/** Renders a self-hosted official company or credential issuer mark in a light-backed frame. */
+/** Renders a self-hosted official company or credential issuer mark in a framed container. */
 export default function BrandLogo({
   name,
   size = "md",
+  surface = "light",
 }: {
   name: string;
   size?: LogoSize;
+  surface?: "light" | "dark";
 }) {
   const src = LOGO_PATHS[name];
   if (!src) return null;
 
   const { box, px } = SIZE_CONFIG[size];
+  const frameTone =
+    surface === "dark"
+      ? "bg-[#0E0E0E] border-[#FFD83A]/35"
+      : "bg-white border-tan-200/90 dark:border-tan-400/30";
 
   return (
     <span
-      className={`bg-white border border-tan-200/90 dark:border-tan-400/30 inline-flex items-center justify-center shrink-0 shadow-2xs print:shadow-none ${box}`}
+      className={`${frameTone} border inline-flex items-center justify-center shrink-0 shadow-2xs print:shadow-none ${box}`}
     >
       <Image
         src={src}

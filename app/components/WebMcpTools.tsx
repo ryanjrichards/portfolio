@@ -2,8 +2,7 @@
 
 import { useWebMCP } from "use-webmcp-tool";
 import { getBookingUrl } from "../lib/booking";
-import { certifications, type Domain } from "../lib/certifications";
-import { getAllPosts } from "../lib/writing";
+import type { Domain } from "../lib/certifications";
 
 const CERTIFICATION_DOMAINS: readonly Domain[] = ["All", "Cloud", "AI & MCP", "Observability"];
 
@@ -174,12 +173,13 @@ export default function WebMcpTools() {
     inputSchema: WRITING_INPUT_SCHEMA,
     outputSchema: WRITING_OUTPUT_SCHEMA,
     annotations: WRITING_ANNOTATIONS,
-    execute({ query } = {}) {
+    async execute({ query } = {}) {
       if (query !== undefined && typeof query !== "string") {
         return { error: "Query must be a string." };
       }
 
       const term = (query ?? "").trim().toLowerCase();
+      const { getAllPosts } = await import("../lib/writing");
       const allPosts = getAllPosts();
       const matched = term
         ? allPosts.filter((post) => {
@@ -226,7 +226,7 @@ export default function WebMcpTools() {
     inputSchema: CERTIFICATIONS_INPUT_SCHEMA,
     outputSchema: CERTIFICATIONS_OUTPUT_SCHEMA,
     annotations: CERTIFICATIONS_ANNOTATIONS,
-    execute({ domain = "All" } = {}) {
+    async execute({ domain = "All" } = {}) {
       if (typeof domain !== "string" || !CERTIFICATION_DOMAINS.includes(domain as Domain)) {
         return {
           error: "Unsupported certification domain.",
@@ -234,6 +234,7 @@ export default function WebMcpTools() {
         };
       }
 
+      const { certifications } = await import("../lib/certifications");
       const filtered =
         domain === "All"
           ? certifications

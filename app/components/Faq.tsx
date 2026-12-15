@@ -54,7 +54,7 @@ export default function Faq() {
     <section
       id="faq"
       tabIndex={-1}
-      className="py-24 md:py-28 bg-white dark:bg-racing-900 border-t border-tan-200/70 dark:border-tan-400/15"
+      className="cv-auto py-24 md:py-28 bg-white dark:bg-racing-900 border-t border-tan-200/70 dark:border-tan-400/15"
     >
       <script
         type="application/ld+json"

@@ -46,7 +46,7 @@ export default function Certifications() {
     <section
       id="certifications"
       tabIndex={-1}
-      className="py-24 md:py-28 bg-tan-50 dark:bg-racing-950 border-t border-tan-200/70 dark:border-tan-400/15"
+      className="cv-auto py-24 md:py-28 bg-tan-50 dark:bg-racing-950 border-t border-tan-200/70 dark:border-tan-400/15"
     >
       <div className="max-w-6xl mx-auto px-6">
         <FadeIn>
