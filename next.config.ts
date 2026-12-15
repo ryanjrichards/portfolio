@@ -23,6 +23,7 @@ const cspDirectives = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   productionBrowserSourceMaps: true,
+  serverExternalPackages: ["dd-trace"],
   images: {
     formats: ["image/avif", "image/webp"],
   },
