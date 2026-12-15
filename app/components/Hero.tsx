@@ -38,7 +38,7 @@ export default function Hero() {
           {/* Editorial Copy */}
           <div className="md:col-span-7">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-6">
-              <p className="text-sm sm:text-[15px] font-semibold tracking-[0.18em] text-tan-300 uppercase">
+              <p className="text-xs font-semibold tracking-[0.22em] text-tan-300 uppercase">
                 Enterprise Account Executive · Greater Cleveland, Ohio
               </p>
               <span className="inline-flex items-center gap-2.5 px-3.5 py-1 bg-racing-900/80 border border-tan-400/35 text-tan-200 text-sm font-medium tracking-wide rounded-full">
