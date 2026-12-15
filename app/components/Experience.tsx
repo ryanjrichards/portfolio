@@ -64,7 +64,7 @@ const experiences: ExperienceItem[] = [
   },
   {
     company: "Datadog",
-    role: "Senior Enterprise Sales Engineer → Enterprise Sales Engineer",
+    role: "Enterprise Sales Engineer → Senior Enterprise Sales Engineer",
     period: "Jul 2024 – Nov 2026",
     location: "Cleveland, Ohio",
     accent: "bg-tan-500 dark:bg-tan-400",
@@ -189,7 +189,7 @@ const experiences: ExperienceItem[] = [
   },
   {
     company: "Lakeside Software",
-    role: "Sales Engineer → Technical Account Manager → Applied Engineer",
+    role: "Applied Engineer → Technical Account Manager → Sales Engineer",
     period: "Jun 2018 – May 2021",
     location: "Cleveland, OH · Ann Arbor, MI",
     accent: "bg-racing-400",
