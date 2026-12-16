@@ -171,9 +171,9 @@ export default function Certifications() {
                   </span>
                 </div>
 
-                <h3 className="text-[15px] sm:text-base font-semibold text-racing-900 dark:text-white leading-snug">
+                <h2 className="text-[15px] sm:text-base font-semibold text-racing-900 dark:text-white leading-snug">
                   {cert.name}
-                </h3>
+                </h2>
 
                 <div className="pt-3 border-t border-tan-200/70 dark:border-tan-400/15 flex items-center justify-between text-xs text-tan-700/85 dark:text-tan-300/80">
                   <span className="uppercase tracking-[0.14em] font-medium">{cert.domain}</span>
@@ -182,11 +182,12 @@ export default function Certifications() {
                       href={cert.credentialUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={`Verify ${cert.name} credential`}
                       data-rum-action="cert_verify_click"
                       className="group inline-flex items-center gap-1 py-2 -my-2 px-1 -mr-1 font-medium text-racing-700 dark:text-tan-300 hover:text-racing-900 dark:hover:text-white transition-colors"
                     >
-                      <span>Verify Credential</span>
+                      <span>
+                        Verify Credential<span className="sr-only">: {cert.name}</span>
+                      </span>
                       <span
                         className="inline-block transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                         aria-hidden="true"
