@@ -26,6 +26,22 @@ export default function Footer() {
           </Link>
           <span className="h-3.5 w-px bg-tan-400/25" aria-hidden="true" />
           <Link
+            href="/use-cases"
+            data-rum-action="footer_use_cases"
+            className="hover:text-tan-200 transition-colors"
+          >
+            Use Cases
+          </Link>
+          <span className="h-3.5 w-px bg-tan-400/25" aria-hidden="true" />
+          <Link
+            href="/certifications"
+            data-rum-action="footer_certifications"
+            className="hover:text-tan-200 transition-colors"
+          >
+            Certifications
+          </Link>
+          <span className="h-3.5 w-px bg-tan-400/25" aria-hidden="true" />
+          <Link
             href="/architecture"
             data-rum-action="footer_architecture"
             className="hover:text-tan-200 transition-colors"

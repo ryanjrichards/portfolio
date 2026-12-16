@@ -75,6 +75,10 @@ const nextConfig: NextConfig = {
         headers: [{ key: "Cross-Origin-Resource-Policy", value: "same-origin" }],
       },
       {
+        source: "/:page(use-cases|certifications|privacy)",
+        headers: [{ key: "Cross-Origin-Resource-Policy", value: "same-origin" }],
+      },
+      {
         source: "/writing((?!/[^/]+/opengraph-image).*)",
         headers: [{ key: "Cross-Origin-Resource-Policy", value: "same-origin" }],
       },

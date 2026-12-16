@@ -63,8 +63,8 @@ export default function Certifications() {
   return (
     <section
       id="certifications"
-      tabIndex={-1}
-      className="py-24 md:py-28 bg-white dark:bg-racing-900 border-t border-tan-200/70 dark:border-tan-400/15"
+      aria-labelledby="certifications-title"
+      className="pt-28 pb-20 min-h-dvh bg-white dark:bg-racing-900"
     >
       <div className="max-w-6xl mx-auto px-6">
         <FadeIn>
@@ -73,15 +73,18 @@ export default function Certifications() {
               <div className="flex items-center gap-3 mb-4">
                 <span className="h-px w-8 bg-tan-400 dark:bg-tan-400/70" aria-hidden="true" />
                 <p className="text-xs font-semibold tracking-[0.22em] uppercase text-tan-600 dark:text-tan-300">
-                  03 / EXPERTISE &amp; CREDENTIALS
+                  VERIFIED CERTIFICATIONS
                 </p>
               </div>
-              <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-racing-900 dark:text-white">
+              <h1
+                id="certifications-title"
+                className="font-display text-4xl sm:text-5xl font-semibold tracking-tight text-racing-900 dark:text-white"
+              >
                 Expertise{" "}
                 <span className="text-racing-700 dark:text-tan-300">
                   &amp; Credentials
                 </span>
-              </h2>
+              </h1>
             </div>
 
             <div

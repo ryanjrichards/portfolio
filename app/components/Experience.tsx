@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
 import BrandLogo from "./BrandLogo";
 import FadeIn from "./FadeIn";
@@ -332,6 +333,25 @@ export default function Experience() {
               </div>
             </FadeIn>
           ))}
+        </div>
+
+        <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm font-medium">
+          <Link
+            href="/resume"
+            data-rum-action="experience_resume"
+            className="group inline-flex items-center gap-1.5 text-racing-700 dark:text-tan-300 hover:text-racing-900 dark:hover:text-white transition-colors"
+          >
+            <span>Full resume</span>
+            <span aria-hidden="true" className="inline-block transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transform-none">→</span>
+          </Link>
+          <Link
+            href="/certifications"
+            data-rum-action="experience_certifications"
+            className="group inline-flex items-center gap-1.5 text-racing-700 dark:text-tan-300 hover:text-racing-900 dark:hover:text-white transition-colors"
+          >
+            <span>Expertise &amp; verified certifications</span>
+            <span aria-hidden="true" className="inline-block transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transform-none">→</span>
+          </Link>
         </div>
       </div>
     </section>
