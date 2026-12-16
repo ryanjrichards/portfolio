@@ -98,12 +98,9 @@ export default function FeaturedVideoCard() {
       </div>
 
       <div className="p-6 sm:p-8 flex flex-col flex-1">
-        <div className="flex items-center justify-between gap-3 mb-4">
+        <div className="mb-4">
           <span className="text-xs font-semibold tracking-[0.16em] uppercase text-tan-300">
             Video · YouTube
-          </span>
-          <span className="font-display italic text-sm text-tan-300/75 tabular-nums">
-            01
           </span>
         </div>
 

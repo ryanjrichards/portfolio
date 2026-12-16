@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     template: "%s | Ryan J. Richards",
   },
   description:
-    "Ryan J. Richards is an Enterprise Account Executive at CoreStory based in Greater Cleveland, Ohio, helping engineering leaders turn codebase complexity into continuous developer context.",
+    "Ryan J. Richards is an Enterprise Account Executive at CoreStory based in Greater Cleveland, Ohio, helping engineering teams modernize legacy systems and make AI coding reliable in production.",
   keywords: [
     "Ryan J. Richards",
     "Ryan Richards",
@@ -67,7 +67,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Ryan J. Richards | Enterprise Account Executive at CoreStory",
     description:
-      "Ryan J. Richards is an Enterprise Account Executive at CoreStory based in Greater Cleveland, Ohio, helping engineering leaders turn codebase complexity into continuous developer context.",
+      "Ryan J. Richards is an Enterprise Account Executive at CoreStory based in Greater Cleveland, Ohio, helping engineering teams modernize legacy systems and make AI coding reliable in production.",
     type: "profile",
     firstName: "Ryan",
     lastName: "Richards",
@@ -80,7 +80,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Ryan J. Richards | Enterprise Account Executive at CoreStory",
     description:
-      "Ryan J. Richards is an Enterprise Account Executive at CoreStory based in Greater Cleveland, Ohio, helping engineering leaders turn codebase complexity into continuous developer context.",
+      "Ryan J. Richards is an Enterprise Account Executive at CoreStory based in Greater Cleveland, Ohio, helping engineering teams modernize legacy systems and make AI coding reliable in production.",
   },
 };
 
@@ -105,7 +105,7 @@ const jsonLd = {
       familyName: "Richards",
       jobTitle: "Enterprise Account Executive",
       description:
-        "Enterprise Account Executive at CoreStory partnering with CTOs and VPs of Engineering to turn enterprise codebase complexity into continuous developer and AI agent context. Former Senior Enterprise Sales Engineer at Datadog (2025 SE Overachiever of the Year).",
+        "Enterprise Account Executive at CoreStory helping engineering teams modernize legacy systems and make AI coding reliable in production. Former Senior Enterprise Sales Engineer at Datadog (2025 SE Overachiever of the Year).",
       worksFor: {
         "@type": "Organization",
         name: "CoreStory",
@@ -232,7 +232,7 @@ export default function RootLayout({
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var s=localStorage.getItem('color-scheme')||localStorage.getItem('theme');if(s==='light'||s==='dark'){var ms=document.querySelectorAll('meta[name="color-scheme"]');ms.forEach(function(m){m.content=s;});}}catch(e){}})();`,
+            __html: `(function(){try{var s=localStorage.getItem('color-scheme')||localStorage.getItem('theme');if(s==='light'||s==='dark'){document.documentElement.dataset.theme=s;var ms=document.querySelectorAll('meta[name="color-scheme"]');ms.forEach(function(m){m.content=s;});}}catch(e){}})();`,
           }}
         />
       </head>

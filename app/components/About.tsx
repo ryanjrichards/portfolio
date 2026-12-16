@@ -1,4 +1,3 @@
-import type { ReactNode } from "react";
 import BrandLogo from "./BrandLogo";
 import FadeIn from "./FadeIn";
 
@@ -44,80 +43,41 @@ const careerMilestones = [
   },
 ];
 
-type UseCasePattern = {
-  numeral: string;
-  segment: string;
+type EngagementScenario = {
+  context: string;
   title: string;
-  trap: string;
-  shift: string;
-  outcome: string;
-  icon: ReactNode;
+  summary: string;
+  valueHeadline: string;
+  valueDetail: string;
 };
 
-const enterpriseUseCases: UseCasePattern[] = [
+const engagementScenarios: EngagementScenario[] = [
   {
-    numeral: "01",
-    segment: "COBOL · Java/J2EE · Legacy Monoliths",
-    title: "Rewriting Systems Nobody Fully Understands",
-    trap:
-      "Ten years of compliance patches, edge-case overrides, and retired authors live only in the code. Teams spend months interviewing SMEs—and still break billing or underwriting rules on cutover.",
-    shift:
-      "Extract authoritative specs, regulatory checks, and cross-file dependencies directly from the repo before anyone opens a migration branch.",
-    outcome: "Spec-driven migrations without blind cutovers",
-    icon: (
-      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth={1.75}
-          d="M12 3l8 4v5c0 5-3.4 8.7-8 10-4.6-1.3-8-5-8-10V7l8-4z"
-        />
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M9 12l2 2 4-4" />
-      </svg>
-    ),
+    context: "Legacy Modernization",
+    title: "Migrating COBOL, Java, or .NET without breaking production",
+    summary:
+      "Years of compliance patches and billing overrides often live only in production code, long after the original authors moved on. Pulling exact business rules and cross-file dependencies straight from the repo lets teams migrate from verified specs rather than months of SME interviews.",
+    valueHeadline: "De-risked cutovers",
+    valueDetail:
+      "Verified billing and compliance specs extracted before a migration branch opens.",
   },
   {
-    numeral: "02",
-    segment: "Claude Code · Cursor · Copilot at Scale",
-    title: "AI Agents Shipping Fast—and Failing Review",
-    trap:
-      "Coding agents write clean-looking PRs in minutes, then silently violate invariants three services away. Senior engineers burn their week reviewing AI rework instead of shipping.",
-    shift:
-      "Ground every agent session over MCP against one persistent knowledge graph so changes respect architecture, not just the open file.",
-    outcome: "Fewer silent regressions & lower PR review drag",
-    icon: (
-      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-        <circle cx="6" cy="6" r="2.25" strokeWidth={1.75} />
-        <circle cx="18" cy="6" r="2.25" strokeWidth={1.75} />
-        <circle cx="12" cy="18" r="2.25" strokeWidth={1.75} />
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth={1.75}
-          d="M8.1 7.2L10.7 16M15.9 7.2L13.3 16M8.25 6h7.5"
-        />
-      </svg>
-    ),
+    context: "AI Coding at Scale",
+    title: "Stopping AI pull requests from choking senior review",
+    summary:
+      "Copilot, Cursor, and Claude Code generate diffs quickly, yet miss constraints enforced in other services. Grounding agents against a persistent repo graph over MCP catches cross-module regressions before a PR opens, keeping staff engineers on roadmap work.",
+    valueHeadline: "Faster PR merges",
+    valueDetail:
+      "40–74% cross-file rule accuracy (vs. 4–36% alone) and less review rework.",
   },
   {
-    numeral: "03",
-    segment: "Post-M&A · Team Handovers · Re-Orgs",
-    title: "Inheriting Repos After the Architects Leave",
-    trap:
-      "An acquisition closes or a founding principal leaves, and a 250k+ LOC codebase becomes a black box. New hires spend quarters afraid to touch core paths.",
-    shift:
-      "Turn undocumented systems into an interactive, queryable architecture model so inherited teams trace workflows to exact lines of code on day one.",
-    outcome: "Day-one traceability across unfamiliar repos",
-    icon: (
-      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth={1.75}
-          d="M13 10V3L4 14h7v7l9-11h-7z"
-        />
-      </svg>
-    ),
+    context: "M&A & Handovers",
+    title: "Taking over an unfamiliar 250k+ line codebase",
+    summary:
+      "After an acquisition or when a principal engineer leaves, core revenue paths can freeze because nobody trusts what a change might affect. Mapping workflows to exact files and line numbers lets incoming teams trace impact and ship safely within weeks.",
+    valueHeadline: "Weeks to safe shipping",
+    valueDetail:
+      "Line-level workflow traceability across inherited repos from day one.",
   },
 ];
 
@@ -164,7 +124,7 @@ export default function About() {
             </div>
 
             <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.65rem] font-semibold tracking-tight text-racing-900 dark:text-white leading-[1.15] mb-7">
-              Built on the technical side. Proven in{" "}
+              An engineering background, applied to{" "}
               <span className="text-racing-700 dark:text-tan-300">
                 enterprise sales.
               </span>
@@ -172,29 +132,26 @@ export default function About() {
 
             <div className="space-y-5 text-base sm:text-[17px] text-tan-900/85 dark:text-tan-100/85 leading-[1.75]">
               <p>
-                I partner with engineering and executive leaders across financial services,
-                insurance, healthcare, telecom, retail, and logistics as an{" "}
+                As an{" "}
                 <strong className="font-semibold text-racing-900 dark:text-white">
                   Enterprise Account Executive at CoreStory
                 </strong>
-                .
+                , I work with CTOs, VPs of Engineering, and platform architecture leaders who need
+                their engineers and AI coding tools operating from an accurate model of their
+                systems.
               </p>
               <p>
-                I came to enterprise sales from hands-on engineering — starting in 2018 writing SQL
-                and PowerShell as an Applied Engineer at{" "}
+                I started on the implementation side in 2018 writing SQL and PowerShell at{" "}
                 <strong className="font-semibold text-racing-900 dark:text-white">
                   Lakeside Software
                 </strong>
-                , progressing through Technical Account Manager and Sales Engineer roles at Lakeside
-                and Thentia, leading AI data pipeline architecture as a{" "}
-                <strong className="font-semibold text-racing-900 dark:text-white">
-                  top-performing Solutions Architect at Appen
-                </strong>{" "}
-                ($4M annual pipeline, +35% win-rate lift), and serving as a{" "}
-                <strong className="font-semibold text-racing-900 dark:text-white">
-                  Senior Enterprise Sales Engineer at Datadog
-                </strong>{" "}
-                (2025 SE Overachiever of the Year).
+                , then moved through Technical Account Management, Sales Engineering at Thentia,
+                Applied AI Solutions Architecture at{" "}
+                <strong className="font-semibold text-racing-900 dark:text-white">Appen</strong>,
+                and Senior Enterprise Sales Engineering at{" "}
+                <strong className="font-semibold text-racing-900 dark:text-white">Datadog</strong>.
+                Having built integrations and debugged production pipelines myself shapes how I run
+                technical discovery and scope proofs of value around real engineering work.
               </p>
             </div>
 
@@ -387,8 +344,10 @@ export default function About() {
                   </div>
 
                   <p className="text-sm text-[#E0E0E0]/85 leading-relaxed mb-4">
-                    Hidden cross-file business rules caught or fixed across legacy repos (up to
-                    250k+ LOC)
+                    CoreStory parses complex repositories into a persistent map of features,
+                    business rules, and call paths served to developers and coding agents over MCP.
+                    Across legacy repos up to 250k+ lines, that context lifts cross-file rule
+                    coverage from 4–36% to 40–74%.
                   </p>
 
                   {/* Recessed Data Frame */}
@@ -532,77 +491,62 @@ export default function About() {
         {/* Anonymized Enterprise Use Cases */}
         <div className="mt-16 pt-12 border-t border-tan-200 dark:border-tan-400/20">
           <FadeIn>
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
               <div>
-                <p className="text-xs font-semibold tracking-[0.22em] uppercase text-tan-600 dark:text-tan-300 mb-2">
-                  WHERE ENGINEERING TEAMS CALL ME IN
-                </p>
-                <h3 className="font-display text-2xl sm:text-[1.75rem] font-semibold tracking-tight text-racing-900 dark:text-white">
-                  Three moments when{" "}
+                <div className="flex items-center gap-3 mb-3">
+                  <span className="h-px w-8 bg-tan-400 dark:bg-tan-400/70" aria-hidden="true" />
+                  <p className="text-xs font-semibold tracking-[0.22em] uppercase text-tan-600 dark:text-tan-300">
+                    WHERE ENGINEERING TEAMS CALL ME IN
+                  </p>
+                </div>
+                <h3 className="font-display text-2xl sm:text-[1.85rem] font-semibold tracking-tight text-racing-900 dark:text-white leading-snug">
+                  When codebases outgrow{" "}
                   <span className="text-racing-700 dark:text-tan-300">
-                    tribal knowledge breaks down.
+                    tribal knowledge.
                   </span>
                 </h3>
               </div>
+              <a
+                href="#contact"
+                className="group inline-flex items-center gap-1.5 text-sm font-medium text-racing-700 dark:text-tan-300 hover:text-racing-900 dark:hover:text-white transition-colors shrink-0"
+              >
+                <span>Facing one of these? Let&apos;s talk</span>
+                <span
+                  aria-hidden="true"
+                  className="inline-block transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transform-none"
+                >
+                  →
+                </span>
+              </a>
             </div>
           </FadeIn>
 
-          <div className="grid md:grid-cols-3 gap-6">
-            {enterpriseUseCases.map((useCase, idx) => (
-              <FadeIn
-                key={useCase.title}
-                stagger={idx as 0 | 1 | 2}
-                className="flex"
-              >
-                <article
-                  data-spotlight
-                  className="group surface-card surface-card-interactive relative overflow-clip rounded-2xl border border-tan-200/90 dark:border-tan-400/20 bg-white dark:bg-racing-950/75 p-6 sm:p-7 hover:border-tan-400/80 flex flex-col w-full"
-                >
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-racing-700/70 via-tan-400/80 to-tan-300/60"
-                  />
-
-                  <div className="flex items-center justify-between gap-3 mb-4 pt-1">
-                    <div className="w-10 h-10 rounded-lg bg-tan-50 dark:bg-racing-900 border border-tan-200/90 dark:border-tan-400/25 flex items-center justify-center text-racing-700 dark:text-tan-300 shrink-0 transition-[transform,border-color] duration-200 group-hover:scale-105 group-hover:border-tan-400/70 motion-reduce:transform-none">
-                      {useCase.icon}
-                    </div>
-                    <span className="font-display text-xl font-semibold text-tan-500/80 dark:text-tan-300/75 tabular-nums">
-                      {useCase.numeral}
-                    </span>
+          <div className="divide-y divide-tan-200/85 dark:divide-tan-400/20 border-y border-tan-200/85 dark:border-tan-400/20">
+            {engagementScenarios.map((scenario, idx) => (
+              <FadeIn key={scenario.title} stagger={idx as 0 | 1 | 2}>
+                <article className="grid lg:grid-cols-12 gap-5 lg:gap-8 items-start py-7 sm:py-8 px-3 sm:px-5 -mx-3 sm:-mx-5 rounded-xl transition-colors duration-200 hover:bg-tan-50/75 dark:hover:bg-racing-950/55">
+                  <div className="lg:col-span-4">
+                    <p className="text-xs font-semibold tracking-[0.16em] uppercase text-tan-600 dark:text-tan-300 mb-2">
+                      {scenario.context}
+                    </p>
+                    <h4 className="font-display text-xl sm:text-[1.4rem] font-semibold text-racing-900 dark:text-white leading-[1.22] tracking-tight">
+                      {scenario.title}
+                    </h4>
                   </div>
 
-                  <p className="text-xs font-semibold tracking-[0.14em] uppercase text-tan-700 dark:text-tan-300 mb-2">
-                    {useCase.segment}
+                  <p className="lg:col-span-5 text-[15px] text-tan-900/85 dark:text-tan-100/80 leading-[1.7]">
+                    {scenario.summary}
                   </p>
-                  <h4 className="font-display text-xl font-semibold text-racing-900 dark:text-white mb-4 leading-snug">
-                    {useCase.title}
-                  </h4>
-                  <div className="space-y-3.5 flex-1">
-                    <div>
-                      <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-tan-600 dark:text-tan-300/80 mb-1">
-                        The Trap
-                      </p>
-                      <p className="text-sm text-tan-900/80 dark:text-tan-100/80 leading-relaxed">
-                        {useCase.trap}
-                      </p>
-                    </div>
-                    <div className="pl-3 border-l-2 border-racing-600/60 dark:border-tan-400/50">
-                      <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-racing-700 dark:text-tan-300 mb-1">
-                        With Persistent Context
-                      </p>
-                      <p className="text-sm text-racing-900 dark:text-tan-50/95 leading-relaxed">
-                        {useCase.shift}
-                      </p>
-                    </div>
-                  </div>
 
-                  <div className="mt-5 pt-4 border-t border-tan-200/70 dark:border-tan-400/15 flex items-center gap-2 text-xs font-semibold text-racing-700 dark:text-tan-300">
-                    <span
-                      aria-hidden="true"
-                      className="w-1.5 h-1.5 rounded-full bg-tan-400 shrink-0"
-                    />
-                    <span>{useCase.outcome}</span>
+                  <div className="lg:col-span-3 lg:pt-0.5">
+                    <div className="rounded-lg bg-tan-50/90 dark:bg-racing-950/80 border border-tan-200/80 dark:border-tan-400/20 border-l-[3px] border-l-racing-700 dark:border-l-tan-400 px-4 py-3.5">
+                      <p className="font-display text-base font-semibold text-racing-900 dark:text-tan-200 leading-snug mb-1">
+                        {scenario.valueHeadline}
+                      </p>
+                      <p className="text-[13px] text-tan-800/85 dark:text-tan-100/75 leading-relaxed">
+                        {scenario.valueDetail}
+                      </p>
+                    </div>
                   </div>
                 </article>
               </FadeIn>

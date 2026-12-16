@@ -6,20 +6,18 @@ import { formatPostDate, getAllPosts } from "../lib/writing";
 
 const readingResources = [
   {
-    index: "02",
     type: "Guide · CoreStory",
     title: "CoreStory for Dummies: Plain Language Guide",
     summary:
-      "A plain-language look at persistent code intelligence—and how it differs from vector search and RAG on complex enterprise systems.",
+      "A plain-language look at persistent code intelligence and how it differs from vector search and RAG on large enterprise systems.",
     url: "https://corestory.ai/post/corestory-for-dummies-plain-language-guide?utm_source=ryanjrichards.io&utm_medium=referral",
     cta: "Read Guide",
   },
   {
-    index: "03",
     type: "Article · CoreStory",
     title: "The Context about Context",
     summary:
-      "Why enterprise AI initiatives overspend on re-discovery every session, and how persistent system context changes the economics.",
+      "Why enterprise AI teams lose time and tokens re-discovering the same codebase every session, and how persistent context solves it.",
     url: "https://corestory.ai/post/the-context-about-context-enterprise-ai-rediscovery?utm_source=ryanjrichards.io&utm_medium=referral",
     cta: "Read Article",
   },
@@ -30,7 +28,7 @@ export default function Featured() {
     <section
       id="insights"
       tabIndex={-1}
-      className="cv-auto section-parallax-scope surface-dark relative overflow-clip py-24 md:py-28 bg-gradient-to-br from-racing-950 via-racing-900 to-racing-950 text-tan-50 border-t border-tan-400/25"
+      className="section-parallax-scope surface-dark relative overflow-clip py-24 md:py-28 bg-gradient-to-br from-racing-950 via-racing-900 to-racing-950 text-tan-50 border-t border-tan-400/25"
     >
       {/* Subtle ambient glow + architectural grid + luxury grain */}
       <div
@@ -52,7 +50,7 @@ export default function Featured() {
             <div className="flex items-center gap-3 mb-4">
               <span className="h-px w-8 bg-tan-400/70" aria-hidden="true" />
               <p className="text-xs font-semibold tracking-[0.22em] uppercase text-tan-300">
-                05 / INSIGHTS
+                04 / INSIGHTS
               </p>
             </div>
             <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-white">
@@ -80,15 +78,10 @@ export default function Featured() {
                   data-spotlight
                   className="group surface-card-dark surface-card-interactive overflow-clip flex-1 bg-racing-900/65 backdrop-blur-xs border border-tan-400/25 rounded-2xl p-6 sm:p-7 flex flex-col hover:border-tan-300/75"
                 >
-                  <div className="flex items-center justify-between gap-3 mb-4">
-                    <div className="flex items-center gap-2.5">
-                      <BrandLogo name="CoreStory" size="md" surface="dark" />
-                      <span className="text-xs font-semibold tracking-[0.16em] uppercase text-tan-300">
-                        {item.type}
-                      </span>
-                    </div>
-                    <span className="font-display italic text-sm text-tan-300/75 tabular-nums">
-                      {item.index}
+                  <div className="flex items-center gap-2.5 mb-4">
+                    <BrandLogo name="CoreStory" size="md" surface="dark" />
+                    <span className="text-xs font-semibold tracking-[0.16em] uppercase text-tan-300">
+                      {item.type}
                     </span>
                   </div>
 

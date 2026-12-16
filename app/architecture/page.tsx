@@ -2,20 +2,20 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import ArchitectureDiagram from "../components/ArchitectureDiagram";
 import FadeIn from "../components/FadeIn";
-import ThemeToggle from "../components/ThemeToggle";
+import Navbar from "../components/Navbar";
 import { DEFAULT_OG_IMAGE_URL } from "../lib/og-url";
 
 export const metadata: Metadata = {
   title: "Architecture",
   description:
-    "How ryanjrichards.io is built and instrumented like a production system: CoreStory v3 living intelligence, Datadog APM, RUM-to-APM tracing, AppSec/ASM & Runtime SCA, Software Catalog, Deployment Events, Cloudflare edge telemetry, and 100×4 Lighthouse performance.",
+    "How ryanjrichards.io is built and instrumented like a production service: CoreStory v3 code intelligence, Datadog APM, RUM-to-APM tracing, AppSec/ASM & Runtime SCA, Software Catalog, Deployment Events, Cloudflare edge telemetry, and 100×4 Lighthouse performance.",
   alternates: {
     canonical: "/architecture",
   },
   openGraph: {
     title: "Architecture | Ryan J. Richards",
     description:
-      "CoreStory v3 living intelligence, full-stack Datadog APM, RUM, AppSec/SCA & Software Catalog, Cloudflare edge integration, and 100×4 Lighthouse + 3/3 Agentic Browsing.",
+      "CoreStory v3 code intelligence, full-stack Datadog APM, RUM, AppSec/SCA & Software Catalog, Cloudflare edge integration, and 100×4 Lighthouse + 3/3 Agentic Browsing.",
     siteName: "Ryan J. Richards",
     url: "/architecture",
     locale: "en_US",
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Architecture | Ryan J. Richards",
     description:
-      "CoreStory v3 living intelligence, full-stack Datadog APM, RUM, AppSec/SCA & Software Catalog, Cloudflare edge integration, and 100×4 Lighthouse + 3/3 Agentic Browsing.",
+      "CoreStory v3 code intelligence, full-stack Datadog APM, RUM, AppSec/SCA & Software Catalog, Cloudflare edge integration, and 100×4 Lighthouse + 3/3 Agentic Browsing.",
     images: [DEFAULT_OG_IMAGE_URL],
   },
 };
@@ -74,41 +74,37 @@ const architectureJsonLd = {
 const proofMetrics = [
   { value: "100×4", label: "PageSpeed Insights (Desktop & Mobile)" },
   { value: "3 / 3", label: "Lighthouse Agentic Browsing" },
-  { value: "MCP", label: "CoreStory Living Spec-Driven Code Intelligence" },
+  { value: "MCP", label: "CoreStory Spec-Driven Code Intelligence" },
   { value: "100%", label: "Datadog RUM, APM & AppSec Coverage" },
 ];
 
 const pillars = [
   {
     index: "01",
-    title: "CoreStory v3 Living Intelligence",
+    title: "CoreStory v3 Code Intelligence",
     summary:
-      "The repository is indexed into a local CoreStory v3 knowledge graph exposed to engineering coding agents over stdio MCP so changes respect real architectural rules rather than guesswork.",
+      "The repository is indexed in a local CoreStory v3 knowledge graph exposed to coding agents over stdio MCP so edits respect existing system rules.",
     details: [
-      "Extracts authoritative specs and business rules before changes begin",
-      "Supplies grounded MCP context to AI coding agents to cut hallucinations and rework",
-      "Refreshes continuously with main to keep architectural truth aligned over time",
+      "Extracts grounded specs and business rules before changes begin",
+      "Refreshes continuously with main so agent context stays aligned",
     ],
   },
   {
     index: "02",
-    title: "Datadog Full-Stack Observability & AppSec",
+    title: "Datadog Observability & AppSec",
     summary:
-      "End-to-end telemetry and runtime security modeled after production enterprise workloads — spanning browser RUM, Node.js APM, AppSec/SCA, Software Catalog, and deploy markers with zero render-blocking impact on Core Web Vitals.",
+      "End-to-end telemetry and runtime security spanning browser RUM, Node.js APM, AppSec/SCA, Software Catalog, and deploy markers with zero render-blocking impact on Core Web Vitals.",
     details: [
-      "dd-trace APM on Node 22 (node:22-slim) with Next.js OTel spans, runtime metrics & log injection",
-      "Lazy @datadog/browser-rum v7 & Logs v7 with W3C tracecontext + Datadog RUM ↔ APM tracing",
-      "Runtime AppSec/ASM & SCA (DD_APPSEC_ENABLED, DD_APPSEC_SCA_ENABLED) + static Code Security v1.7",
-      "Software Catalog (service.datadog.yaml), post-deploy Deployment Events, source maps & Synthetics",
+      "Lazy-loaded browser telemetry paired with server-side dd-trace on Node 22",
+      "Unified service tagging across CI Visibility, Synthetics, Code Security, and runtime",
     ],
   },
   {
     index: "03",
     title: "Cloudflare Edge & Modern Web Platform",
     summary:
-      "Containerized Next.js application behind a TLS-terminating reverse proxy and Cloudflare SSL/TLS Full (Strict) edge integrated with Datadog for edge-to-origin visibility, shipping modern baseline HTML/CSS.",
+      "Containerized Next.js application behind a TLS-terminating reverse proxy and Cloudflare SSL/TLS Full (Strict) edge, shipping modern baseline HTML and CSS.",
     details: [
-      "Cloudflare Datadog integration for zone analytics, cache hit ratio, edge 4xx/5xx & WAF threats",
       "Single 1-year HSTS preload, X-Frame-Options: DENY, scoped CORP headers & strict CSP",
       "Next.js 16 App Router (serverExternalPackages: dd-trace), React 19, Tailwind v4, Popover & <details>",
     ],
@@ -117,10 +113,9 @@ const pillars = [
     index: "04",
     title: "SEO & Agentic Discoverability",
     summary:
-      "Designed so both human engineering leaders and AI coding/research agents retrieve accurate, verifiable facts in a single pass.",
+      "Structured so search engines, human engineering leaders, and AI research agents retrieve verified facts in a single pass.",
     details: [
-      "Route-scoped Schema.org JSON-LD (ProfilePage, Person, Article, FAQPage)",
-      "Bidirectional sameAs links & verified credential IDs across 9 badges",
+      "Route-scoped Schema.org JSON-LD (ProfilePage, Person, Article, FAQPage) & verified credential IDs",
       "/llms.txt, /llms-full.txt, per-post Markdown routes, and /feed.xml RSS",
     ],
   },
@@ -175,49 +170,7 @@ export default function ArchitecturePage() {
         }}
       />
 
-      {/* Sticky Header */}
-      <div className="fixed top-0 left-0 right-0 z-50 bg-tan-50/95 dark:bg-racing-950/95 backdrop-blur-md border-b border-tan-200 dark:border-tan-400/20">
-        <div
-          aria-hidden="true"
-          className="scroll-progress-bar absolute top-0 left-0 w-full h-[2px] bg-tan-400"
-        />
-        <div className="max-w-5xl mx-auto px-6 py-3 flex items-center justify-between gap-4">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 text-sm font-medium text-tan-800 dark:text-tan-200 hover:text-racing-900 dark:hover:text-white transition-colors"
-          >
-            <svg
-              className="w-4 h-4"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M10 19l-7-7m0 0l7-7m-7 7h18"
-              />
-            </svg>
-            Back to Portfolio
-          </Link>
-
-          <div className="flex items-center gap-2">
-            <ThemeToggle className="p-2 min-w-10 min-h-10 inline-flex items-center justify-center rounded text-tan-700 dark:text-tan-300 hover:text-racing-900 dark:hover:text-white transition-colors cursor-pointer" />
-            <a
-              href="https://github.com/ryanjrichards/portfolio"
-              target="_blank"
-              rel="noopener noreferrer"
-              data-rum-action="architecture_github_source"
-              className="inline-flex items-center gap-1.5 px-4 py-2 bg-racing-700 text-white text-sm font-medium rounded hover:bg-racing-800 dark:bg-tan-400 dark:text-racing-950 dark:hover:bg-tan-300 transition-colors"
-            >
-              <span>View Source</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-        </div>
-      </div>
+      <Navbar />
 
       <main
         id="main-content"
@@ -234,24 +187,35 @@ export default function ArchitecturePage() {
         />
         <div className="relative z-10 max-w-5xl mx-auto px-6">
           {/* Editorial Header */}
-          <div className="mb-12">
-            <div className="flex items-center gap-3 mb-4">
-              <span className="h-px w-8 bg-tan-400 dark:bg-tan-400/70" aria-hidden="true" />
-              <p className="text-xs font-semibold tracking-[0.22em] uppercase text-tan-600 dark:text-tan-300">
-                SYSTEM ARCHITECTURE
+          <div className="mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+            <div>
+              <div className="flex items-center gap-3 mb-4">
+                <span className="h-px w-8 bg-tan-400 dark:bg-tan-400/70" aria-hidden="true" />
+                <p className="text-xs font-semibold tracking-[0.22em] uppercase text-tan-600 dark:text-tan-300">
+                  SYSTEM ARCHITECTURE
+                </p>
+              </div>
+              <h1 className="font-display text-4xl sm:text-5xl font-semibold tracking-tight text-racing-900 dark:text-white leading-[1.1] mb-4">
+                Built and measured{" "}
+                <span className="text-racing-700 dark:text-tan-300">
+                  like a production service.
+                </span>
+              </h1>
+              <p className="text-base sm:text-lg text-tan-900/80 dark:text-tan-100/80 max-w-2xl leading-relaxed">
+                How ryanjrichards.io pairs CoreStory v3 code intelligence with Datadog APM, RUM,
+                AppSec, Software Catalog, and Cloudflare edge telemetry.
               </p>
             </div>
-            <h1 className="font-display text-4xl sm:text-5xl font-semibold tracking-tight text-racing-900 dark:text-white leading-[1.1] mb-4">
-              Built like production.{" "}
-              <span className="text-racing-700 dark:text-tan-300">
-                Measured like production.
-              </span>
-            </h1>
-            <p className="text-base sm:text-lg text-tan-900/80 dark:text-tan-100/80 max-w-2xl leading-relaxed">
-              A look under the hood at how ryanjrichards.io combines CoreStory v3 living codebase
-              intelligence, full-stack Datadog APM, RUM, AppSec &amp; Software Catalog telemetry,
-              and Cloudflare edge hardening.
-            </p>
+            <a
+              href="https://github.com/ryanjrichards/portfolio"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-rum-action="architecture_github_source"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-racing-700 text-white text-sm font-medium rounded hover:bg-racing-800 dark:bg-tan-400 dark:text-racing-950 dark:hover:bg-tan-300 transition-colors shrink-0 self-start sm:self-end"
+            >
+              <span>View Source</span>
+              <span aria-hidden="true">↗</span>
+            </a>
           </div>
 
           {/* Proof Ribbon */}

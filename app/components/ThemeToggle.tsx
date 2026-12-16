@@ -29,7 +29,17 @@ function applyColorSchemeMeta(content: string): void {
   });
 }
 
-/** Accessible Light/Dark theme switcher synced via <meta name="color-scheme"> and localStorage. */
+function applyTheme(scheme: "light" | "dark" | null): void {
+  if (scheme === "light" || scheme === "dark") {
+    document.documentElement.dataset.theme = scheme;
+    applyColorSchemeMeta(scheme);
+  } else {
+    delete document.documentElement.dataset.theme;
+    applyColorSchemeMeta("light dark");
+  }
+}
+
+/** Accessible Light/Dark theme switcher synced via data-theme, <meta name="color-scheme">, and localStorage. */
 export default function ThemeToggle({ className = "" }: { className?: string }) {
   useEffect(() => {
     try {
@@ -44,15 +54,15 @@ export default function ThemeToggle({ className = "" }: { className?: string }) 
       // Ignore storage access restrictions
     }
 
-    const syncMetaFromStorage = () => {
-      applyColorSchemeMeta(readStoredScheme() ?? "light dark");
+    const syncThemeFromStorage = () => {
+      applyTheme(readStoredScheme());
     };
 
-    syncMetaFromStorage();
+    syncThemeFromStorage();
 
     const onStorage = (event: StorageEvent) => {
       if (event.key === STORAGE_KEY || event.key === LEGACY_STORAGE_KEY || event.key === null) {
-        syncMetaFromStorage();
+        syncThemeFromStorage();
       }
     };
 
@@ -64,22 +74,26 @@ export default function ThemeToggle({ className = "" }: { className?: string }) 
     const systemPref = window.matchMedia("(prefers-color-scheme: dark)").matches
       ? "dark"
       : "light";
-    const stored = readStoredScheme();
-    const currentRendered = stored ?? systemPref;
+    const domAttr = document.documentElement.dataset.theme;
+    const currentRendered =
+      domAttr === "dark" || domAttr === "light"
+        ? domAttr
+        : (readStoredScheme() ?? systemPref);
     const target = currentRendered === "dark" ? "light" : "dark";
-    const nextMetaContent = target === systemPref ? "light dark" : target;
+    const nextStored = target === systemPref ? null : target;
 
-    applyColorSchemeMeta(nextMetaContent);
+    applyTheme(nextStored);
 
     try {
-      if (target === systemPref) {
+      if (nextStored === null) {
         localStorage.removeItem(STORAGE_KEY);
         localStorage.removeItem(LEGACY_STORAGE_KEY);
       } else {
-        localStorage.setItem(STORAGE_KEY, target);
+        localStorage.setItem(STORAGE_KEY, nextStored);
+        localStorage.removeItem(LEGACY_STORAGE_KEY);
       }
     } catch {
-      // Theme still applies via <meta name="color-scheme"> even when storage is blocked
+      // Theme still applies via data-theme even when storage is blocked
     }
   };
 

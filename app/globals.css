@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
 @custom-variant dark {
-  &:where(:root:has(> head > meta[name="color-scheme"][content="dark"]) *) {
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
     @slot;
   }
 
   @media (prefers-color-scheme: dark) {
-    &:where(:root:has(> head > meta[name="color-scheme"][content="light dark"]) *) {
+    &:where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *) {
       @slot;
     }
   }
@@ -68,11 +68,11 @@ html {
   accent-color: light-dark(#134130, #c2955e);
 }
 
-:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+:root[data-theme="dark"] {
   color-scheme: dark;
 }
 
-:root:has(> head > meta[name="color-scheme"][content="light"]) {
+:root[data-theme="light"] {
   color-scheme: light;
 }
 
@@ -209,11 +209,6 @@ blockquote {
     background-repeat: repeat;
     background-size: 200px 200px;
   }
-}
-
-.cv-auto {
-  content-visibility: auto;
-  contain-intrinsic-block-size: auto 700px;
 }
 
 .bg-architectural-grid {
@@ -500,7 +495,8 @@ blockquote {
   anchor-name: --menu-button;
 }
 
-.site-menu a[aria-current="true"] {
+.site-menu a[aria-current="true"],
+.site-menu a[aria-current="page"] {
   text-decoration: underline;
   text-underline-offset: 0.45rem;
   text-decoration-thickness: 2px;
@@ -706,7 +702,8 @@ dialog.diagram-lightbox::backdrop {
     border: 1px solid CanvasText;
   }
 
-  .site-menu a[aria-current="true"] {
+  .site-menu a[aria-current="true"],
+  .site-menu a[aria-current="page"] {
     outline: 2px solid Highlight;
     outline-offset: 2px;
   }

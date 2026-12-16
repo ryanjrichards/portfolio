@@ -2,20 +2,20 @@ import FadeIn from "./FadeIn";
 
 const quotes = [
   {
-    name: "Romain Chapman",
-    initials: "RC",
-    focus: "Technical Storytelling & Demos",
-    role: "AI Commercialisation & Value Creation · Former Colleague at Appen",
+    name: "Mark Lessard",
+    initials: "ML",
+    linkedinUrl: "https://www.linkedin.com/in/mark-lessard/",
+    role: "Sr. Software Engineer, Ag & Trading at Cargill · Former Client",
     quote:
-      "Ryan's ability to effectively communicate complex technical concepts in an accessible manner was instrumental in showcasing the value of our solutions. His demos were always well-prepared and tailored to meet the specific needs of each client, which greatly contributed to our success in securing new business.",
+      "Ryan has that deeper fundamental understanding of computer systems and logic that is not commonly found with everyone in the industry. Combine that with his calm demeanor in higher stress customer engagements and I see Ryan being an outstanding addition to any team where logic and calm calculated thought are required.",
   },
   {
-    name: "Cory Holland",
-    initials: "CH",
-    focus: "Workflow Architecture Under Pressure",
-    role: "Sr. Training & Quality Manager @ Innodata · Former Colleague at Appen",
+    name: "Alexi Schwartzkopff",
+    initials: "AS",
+    linkedinUrl: "https://www.linkedin.com/in/alexi-schwartzkopff/",
+    role: "Human Data for Frontier AI · Former Colleague at Appen",
     quote:
-      "I always appreciated Ryan's ability to clarify what a project needed to accomplish, streamline the workflow, and design a technical solution to make it doable and user friendly—quickly understanding user-side issues and solving them under tight time pressures.",
+      "Ryan Richards was fundamental to success for new Gen-AI wins while we collaborated on a number of innovative programs. He is a solution engineer with sales-first focus that ensured the client experienced white-glove support on live API SFT/Eval training workflows for global LLM builders.",
   },
 ];
 
@@ -24,7 +24,7 @@ export default function Recommendations() {
     <section
       id="recommendations"
       tabIndex={-1}
-      className="cv-auto py-24 md:py-28 bg-tan-50 dark:bg-racing-950 border-t border-tan-200/70 dark:border-tan-400/15"
+      className="py-24 md:py-28 bg-tan-50 dark:bg-racing-950 border-t border-tan-200/70 dark:border-tan-400/15"
     >
       <div className="max-w-6xl mx-auto px-6">
         <FadeIn>
@@ -32,12 +32,12 @@ export default function Recommendations() {
             <div className="flex items-center gap-3 mb-4">
               <span className="h-px w-8 bg-tan-400 dark:bg-tan-400/70" aria-hidden="true" />
               <p className="text-xs font-semibold tracking-[0.22em] uppercase text-tan-600 dark:text-tan-300">
-                06 / ENDORSEMENTS
+                05 / ENDORSEMENTS
               </p>
             </div>
             <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-racing-900 dark:text-white">
-              What Colleagues{" "}
-              <span className="text-racing-700 dark:text-tan-300">Say</span>
+              What Clients &amp;{" "}
+              <span className="text-racing-700 dark:text-tan-300">Colleagues Say</span>
             </h2>
           </div>
         </FadeIn>
@@ -49,17 +49,10 @@ export default function Recommendations() {
                 data-spotlight
                 className="surface-card surface-card-interactive relative overflow-clip bg-white/90 dark:bg-racing-900/75 border border-tan-200 dark:border-tan-400/20 rounded-2xl p-7 sm:p-9 flex flex-col w-full h-full hover:border-tan-400/80"
               >
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-racing-700/70 via-tan-400/80 to-tan-300/60"
-                />
-                <div className="flex items-start justify-between gap-4 mb-4 pt-1">
-                  <span className="inline-flex items-center px-2.5 py-1 rounded-sm text-xs font-semibold tracking-[0.12em] uppercase bg-tan-50 dark:bg-racing-950/80 text-tan-700 dark:text-tan-300 border border-tan-200 dark:border-tan-400/25">
-                    {q.focus}
-                  </span>
+                <div className="mb-3">
                   <span
                     aria-hidden="true"
-                    className="font-display text-6xl leading-none text-tan-400/45 dark:text-tan-400/25 select-none pointer-events-none -mt-2"
+                    className="font-display text-5xl leading-none text-tan-400/45 dark:text-tan-400/25 select-none pointer-events-none block"
                   >
                     &ldquo;
                   </span>
@@ -83,7 +76,15 @@ export default function Recommendations() {
                   </span>
                   <div>
                     <p className="text-[15px] font-bold text-racing-900 dark:text-white tracking-tight">
-                      {q.name}
+                      <a
+                        href={q.linkedinUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-rum-action="recommendation_linkedin_click"
+                        className="hover:text-racing-700 dark:hover:text-tan-300 underline decoration-tan-400/50 underline-offset-2 transition-colors"
+                      >
+                        {q.name}
+                      </a>
                     </p>
                     <p className="text-sm text-tan-700/85 dark:text-tan-300/80 mt-0.5">{q.role}</p>
                   </div>

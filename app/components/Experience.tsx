@@ -10,7 +10,6 @@ type ExperienceItem = {
   accent: string;
   highlight?: string;
   isCurrent?: boolean;
-  stat: { value: string; label: string };
   bullets: { key: string; content: ReactNode }[];
 };
 
@@ -25,15 +24,14 @@ const experiences: ExperienceItem[] = [
     accent: "bg-racing-700 dark:bg-tan-300",
     highlight: "Current Role",
     isCurrent: true,
-    stat: { value: "Full-Cycle", label: "Enterprise Account Executive" },
     bullets: [
       {
         key: "corestory-ctos",
         content: (
           <>
-            Partner with <strong className={strongClass}>CTOs and VPs of Engineering</strong> across
-            financial services, insurance, healthcare, telecom, retail, and logistics to drive
-            enterprise adoption of CoreStory&apos;s code intelligence platform.
+            Partner with <strong className={strongClass}>CTOs and VPs of Engineering</strong> at
+            regulated and Fortune 2000 enterprises adopting CoreStory for legacy modernization and
+            AI coding workflows.
           </>
         ),
       },
@@ -41,9 +39,9 @@ const experiences: ExperienceItem[] = [
         key: "corestory-gtm",
         content: (
           <>
-            Lead full-cycle enterprise sales motions helping engineering organizations build a{" "}
-            <strong className={strongClass}>persistent, AI-analyzed understanding</strong> of
-            complex codebases so human teams and AI agents work from the same picture of the system.
+            Run full-cycle enterprise deals from technical discovery and{" "}
+            <strong className={strongClass}>repo-grounded POVs</strong> through security review and
+            executive business cases.
           </>
         ),
       },
@@ -51,12 +49,8 @@ const experiences: ExperienceItem[] = [
         key: "corestory-exp",
         content: (
           <>
-            Leverage{" "}
-            <strong className={strongClass}>
-              8+ years of engineering and pre-sales experience
-            </strong>{" "}
-            to earn early technical credibility with architecture leaders and translate codebase
-            modernization into executive business cases.
+            Use eight years of hands-on engineering and pre-sales work to evaluate architecture
+            trade-offs directly with staff engineers and translate codebase risk for budget owners.
           </>
         ),
       },
@@ -69,16 +63,14 @@ const experiences: ExperienceItem[] = [
     location: "Cleveland, Ohio",
     accent: "bg-tan-500 dark:bg-tan-400",
     highlight: "2025 SE Overachiever of the Year",
-    stat: { value: "310%", label: "Peak Quarterly Attainment" },
     bullets: [
       {
         key: "datadog-accounts",
         content: (
           <>
-            Drove deal strategy and technical qualification across{" "}
-            <strong className={strongClass}>30+ enterprise and Fortune 1000 accounts</strong>,
-            advancing six- and seven-figure opportunities from discovery through close; promoted to{" "}
-            <strong className={strongClass}>Senior Enterprise Sales Engineer</strong>.
+            Led technical discovery, architecture design, and deal strategy across{" "}
+            <strong className={strongClass}>30+ enterprise and Fortune 1000 accounts</strong>;
+            promoted to <strong className={strongClass}>Senior Enterprise Sales Engineer</strong>.
           </>
         ),
       },
@@ -86,20 +78,18 @@ const experiences: ExperienceItem[] = [
         key: "datadog-awards",
         content: (
           <>
-            Recognized as{" "}
-            <strong className={strongClass}>2025 SE Overachiever of the Year</strong> and{" "}
-            <strong className={strongClass}>2x SE of the Quarter</strong> (2026 Q1 at 124%, 2026 Q3
-            at 310%; 2025 Q2–Q4 at 309%, 153%, and 128%).
+            Named <strong className={strongClass}>2025 SE Overachiever of the Year</strong> and{" "}
+            <strong className={strongClass}>2x SE of the Quarter</strong> while sourcing $3M+ in
+            new whitespace pipeline across APM, logs, and RUM rollouts.
           </>
         ),
       },
       {
-        key: "datadog-pipeline",
+        key: "datadog-pov",
         content: (
           <>
-            Architected complex proof-of-value engagements and sourced net-new whitespace pipeline by
-            defining success criteria, managing multi-threaded stakeholders, and validating outcomes
-            that generated <strong className={strongClass}>$3M+ in pipeline</strong>.
+            Scoped multi-threaded proof-of-value engagements with upfront technical exit criteria so
+            platform teams moved cleanly from sandbox validation to production.
           </>
         ),
       },
@@ -111,17 +101,16 @@ const experiences: ExperienceItem[] = [
     period: "Feb 2022 – Jul 2024",
     location: "Cleveland, Ohio",
     accent: "bg-racing-600 dark:bg-racing-400",
-    highlight: "Top-Performing SA · $4M Pipeline",
-    stat: { value: "+35%", label: "Enterprise Win-Rate Lift" },
+    highlight: "Top-Performing SA",
     bullets: [
       {
         key: "appen-rank",
         content: (
           <>
-            Drove closed-won revenue across six-figure+ AI training and evaluation programs, owning
-            the full sales cycle from prospecting through close;{" "}
+            Owned technical architecture and pre-sales execution for six-figure+ AI training and
+            evaluation programs,{" "}
             <strong className={strongClass}>
-              led the Solutions Architect team in closed-won revenue and customer engagement
+              leading the Solutions Architect team in closed-won revenue
             </strong>
             .
           </>
@@ -131,9 +120,8 @@ const experiences: ExperienceItem[] = [
         key: "appen-winrate",
         content: (
           <>
-            Crafted tailored demos and solution narratives that differentiated Appen against
-            competitors, increasing <strong className={strongClass}>win rates by 35%</strong> on
-            complex enterprise opportunities.
+            Built custom evaluation demos tied to customer model quality targets, lifting{" "}
+            <strong className={strongClass}>enterprise win rates by 35%</strong>.
           </>
         ),
       },
@@ -141,9 +129,8 @@ const experiences: ExperienceItem[] = [
         key: "appen-expansion",
         content: (
           <>
-            Expanded annual account revenue by <strong className={strongClass}>$700K+</strong>{" "}
-            through strategic upsell and renewal motions tied to delivery outcomes and customer
-            success criteria.
+            Grew existing accounts by <strong className={strongClass}>$700K+</strong> annually by
+            tying pipeline delivery directly to production ML milestones.
           </>
         ),
       },
@@ -155,15 +142,14 @@ const experiences: ExperienceItem[] = [
     period: "May 2021 – Feb 2022",
     location: "Cleveland, Ohio",
     accent: "bg-tan-400",
-    stat: { value: "$1M+", label: "ARR Enterprise Deals" },
     bullets: [
       {
         key: "thentia-arr",
         content: (
           <>
-            Operated as sole Sales Engineer owning the technical sales cycle for{" "}
-            <strong className={strongClass}>multiple $1M+ ARR enterprise opportunities</strong>,
-            from discovery and demo through contract signature.
+            Served as sole Sales Engineer on{" "}
+            <strong className={strongClass}>multiple $1M+ ARR enterprise deals</strong> for
+            regulatory and public-sector agencies, from discovery through contract signature.
           </>
         ),
       },
@@ -171,8 +157,8 @@ const experiences: ExperienceItem[] = [
         key: "thentia-demos",
         content: (
           <>
-            Led executive-facing product demonstrations for regulatory and public sector buyers,
-            addressing security, workflow, and integration requirements to close complex deals.
+            Delivered executive demonstrations covering security, workflow automation, and system
+            integration requirements.
           </>
         ),
       },
@@ -180,8 +166,8 @@ const experiences: ExperienceItem[] = [
         key: "thentia-crm",
         content: (
           <>
-            Automated CRM workflows and sales processes, improving pipeline rigor and forecasting
-            accuracy while reducing manual effort.
+            Automated CRM and internal sales workflows to give leadership cleaner pipeline visibility
+            and cut manual reporting overhead.
           </>
         ),
       },
@@ -193,16 +179,14 @@ const experiences: ExperienceItem[] = [
     period: "Jun 2018 – May 2021",
     location: "Cleveland, OH · Ann Arbor, MI",
     accent: "bg-racing-400",
-    highlight: "426% Quota Attainment",
-    stat: { value: "426%", label: "Quota Attainment" },
     bullets: [
       {
         key: "lakeside-quota",
         content: (
           <>
-            Captured a multi-million-dollar enterprise deal through SI partner channels, contributing
-            to <strong className={strongClass}>426% quota attainment</strong> by leading technical
-            validation and co-selling motions with IBM/Kyndryl and Lenovo.
+            Led technical validation and partner co-selling with IBM/Kyndryl and Lenovo to close a
+            multi-million-dollar enterprise win, reaching{" "}
+            <strong className={strongClass}>426% quota attainment</strong>.
           </>
         ),
       },
@@ -211,8 +195,8 @@ const experiences: ExperienceItem[] = [
         content: (
           <>
             Managed a <strong className={strongClass}>$2M+ book of business</strong> across 20
-            enterprise accounts as Technical Account Manager, owning renewals, expansion, and churn
-            mitigation at a <strong className={strongClass}>95% retention rate</strong>.
+            enterprise accounts as Technical Account Manager with a{" "}
+            <strong className={strongClass}>95% retention rate</strong>.
           </>
         ),
       },
@@ -220,9 +204,8 @@ const experiences: ExperienceItem[] = [
         key: "lakeside-ae",
         content: (
           <>
-            Built product integrations including Power BI, Intel EMA, and custom data-forwarding
-            services as Applied Engineer, expanding solution footprint and supporting cross-sell
-            opportunities.
+            Started as an Applied Engineer writing SQL, PowerShell, Power BI, and Intel EMA
+            integrations for enterprise telemetry deployments.
           </>
         ),
       },
@@ -327,16 +310,6 @@ export default function Experience() {
                       <h4 className="mt-2 text-base sm:text-lg font-semibold text-racing-900/90 dark:text-tan-100 leading-snug">
                         {exp.role}
                       </h4>
-                    </div>
-
-                    {/* Prominent Impact Stat Callout Box */}
-                    <div className="bg-tan-50/85 dark:bg-racing-950/80 border border-tan-200/90 dark:border-tan-400/25 rounded-lg px-4 py-3 text-left sm:text-right shrink-0 shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] dark:shadow-[inset_0_1px_0_rgba(212,180,136,0.12)]">
-                      <p className="font-display text-2xl sm:text-[1.75rem] font-semibold tracking-tight text-racing-800 dark:text-tan-300 leading-none tabular-nums">
-                        {exp.stat.value}
-                      </p>
-                      <p className="mt-1.5 text-xs font-semibold tracking-[0.14em] uppercase text-tan-700 dark:text-tan-200/80">
-                        {exp.stat.label}
-                      </p>
                     </div>
                   </div>
 

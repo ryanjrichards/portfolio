@@ -1,6 +1,6 @@
 # Ryan J. Richards — Full Profile & Resume
 
-> Enterprise Account Executive at CoreStory based in Greater Cleveland, Ohio. Technical depth for CTOs; commercial rigor for complex enterprise deals. Turning enterprise codebase complexity into continuous developer and AI agent context via Model Context Protocol (MCP).
+> Enterprise Account Executive at CoreStory based in Greater Cleveland, Ohio. Helping engineering teams modernize legacy systems and make AI coding reliable in production via Model Context Protocol (MCP).
 
 ## Identity & Executive Summary
 
@@ -18,22 +18,22 @@
 - **Hugging Face:** https://huggingface.co/ryanjrich
 - **Languages:** English (Native), Mandarin Chinese (Minor / Limited Working Proficiency)
 
-Enterprise Account Executive at CoreStory with 8+ years driving revenue across code intelligence, observability, AI, and enterprise SaaS, backed by $8M+ in closed-won business. Technical roots spanning Applied Engineer to Senior Enterprise Sales Engineer compress deal cycles, earn CTO/VP Engineering credibility, and deliver 35% win-rate improvement. Recognized as Datadog's 2025 SE Overachiever of the Year and 2x SE of the Quarter; top-performing Solutions Architect at Appen ($4M annual pipeline). Proven track record sourcing and closing complex enterprise deals with consultative selling and MEDDIC / MEDDPICC fluency.
+Enterprise Account Executive at CoreStory with 8+ years driving revenue across code intelligence, observability, AI, and enterprise SaaS, backed by $8M+ in closed-won business. Technical roots spanning Applied Engineer to Senior Enterprise Sales Engineer compress deal cycles, earn CTO and VP of Engineering credibility, and deliver 35% win-rate improvement. Recognized as Datadog's 2025 SE Overachiever of the Year and 2x SE of the Quarter; top-performing Solutions Architect at Appen ($4M annual pipeline). Full-cycle enterprise seller experienced in consultative discovery, proof-of-value execution, and MEDDIC qualification.
 
 ## CoreStory · The Context Benchmark
 
 - **Target Verticals:** Financial Services, Insurance, Healthcare, Telecom, Retail, Logistics
 - **With persistent MCP context:** 40–74% fixed or flagged across complex enterprise repositories
 - **Without persistent codebase context:** 4–36% fixed or flagged
-- **Architectural Impact:** Up to 2x+ architectural coverage across complex enterprise repos. AI coding agents write code fast, but fail without the business rules buried in enterprise codebases. Persistent code intelligence via MCP turns complex repositories into shared architectural truth.
+- **Architectural Impact:** Up to 2x+ coverage across complex enterprise repos. AI coding agents write code fast, yet miss business rules buried across modules. Persistent code intelligence via MCP grounds teams and agents in the actual architecture of the codebase.
 
 ## Work Experience
 
 ### CoreStory — Enterprise Account Executive
 **Nov 2026 – Present · Cleveland / Greater Cleveland, Ohio**
-- Partner with CTOs and VPs of Engineering at large enterprises across financial services, insurance, healthcare, telecom, retail, and logistics to drive adoption of CoreStory's AI code intelligence platform.
-- Own full-cycle enterprise sales from outbound prospecting and discovery through executive business case development, commercial negotiation, and close.
-- Translate complex codebase modernization and AI coding agent context challenges into clear ROI narratives for engineering and executive leadership, leveraging 8+ years of engineering and pre-sales experience.
+- Partner with CTOs and VPs of Engineering at regulated and Fortune 2000 enterprises adopting CoreStory for legacy modernization and AI coding workflows.
+- Own full-cycle enterprise deals from technical discovery and repo-grounded POVs through executive business case development, commercial negotiation, and close.
+- Translate codebase modernization and AI coding reliability challenges into clear ROI narratives for engineering and executive leadership, backed by 8+ years of engineering and pre-sales work.
 
 ### Datadog — Senior Enterprise Sales Engineer (Oct 2026 – Nov 2026) · Enterprise Sales Engineer (Jul 2024 – Oct 2026)
 **Jul 2024 – Nov 2026 · Cleveland, Ohio**
@@ -104,13 +104,13 @@ Enterprise Account Executive at CoreStory with 8+ years driving revenue across c
 - **Cloud & Observability:** AWS, Microsoft Azure, Google Cloud, Datadog, APM & Distributed Tracing, Cloud Modernization
 - **Enterprise GTM & Value:** Full-Cycle Enterprise Sales, Pipeline Management, Quota Attainment, Net-New Revenue, Consultative Selling, Technical Discovery, Proof of Concept (POC) Design, MEDDIC / MEDDPICC, Outbound Prospecting, Territory Management, Salesforce CRM, ARR Growth, Executive Alignment, Value Selling, Solution Architecture, ROI & Business Cases, Technical Storytelling
 
-## Colleague Endorsements
+## Client & Colleague Endorsements
 
-> "Ryan's ability to effectively communicate complex technical concepts in an accessible manner was instrumental in showcasing the value of our solutions. His demos were always well-prepared and tailored to meet the specific needs of each client, which greatly contributed to our success in securing new business."
-> — **Romain Chapman**, AI Commercialisation & Value Creation · Former Colleague at Appen (*Focus: Technical Storytelling & Demos*)
+> "Ryan has that deeper fundamental understanding of computer systems and logic that is not commonly found with everyone in the industry. Combine that with his calm demeanor in higher stress customer engagements and I see Ryan being an outstanding addition to any team where logic and calm calculated thought are required."
+> — **Mark Lessard**, Sr. Software Engineer, Ag & Trading at Cargill · Former Client ([LinkedIn](https://www.linkedin.com/in/mark-lessard/))
 
-> "I always appreciated Ryan's ability to clarify what a project needed to accomplish, streamline the workflow, and design a technical solution to make it doable and user friendly—quickly understanding user-side issues and solving them under tight time pressures."
-> — **Cory Holland**, Sr. Training & Quality Manager @ Innodata · Former Colleague at Appen (*Focus: Workflow Architecture Under Pressure*)
+> "Ryan Richards was fundamental to success for new Gen-AI wins while we collaborated on a number of innovative programs. He is a solution engineer with sales-first focus that ensured the client experienced white-glove support on live API SFT/Eval training workflows for global LLM builders."
+> — **Alexi Schwartzkopff**, Human Data for Frontier AI · Former Colleague at Appen ([LinkedIn](https://www.linkedin.com/in/alexi-schwartzkopff/))
 
 - Read all 20 recommendations on LinkedIn: https://www.linkedin.com/in/ryanjrichards/details/recommendations/
 
@@ -118,11 +118,11 @@ Enterprise Account Executive at CoreStory with 8+ years driving revenue across c
 
 - [CoreStory Platform Overview & Demo (YouTube)](https://www.youtube.com/watch?v=xaYDAcL4Q0E): Video walkthrough of how CoreStory maps enterprise codebases into a persistent knowledge graph for engineering teams and AI agents.
 - [CoreStory for Dummies: Plain Language Guide](https://corestory.ai/post/corestory-for-dummies-plain-language-guide): Plain-language explanation of persistent code intelligence and how it differs from vector search and RAG on complex enterprise systems.
-- [The Context about Context](https://corestory.ai/post/the-context-about-context-enterprise-ai-rediscovery): Why enterprise AI initiatives overspend on re-discovery every session, and how persistent system context changes the economics.
+- [The Context about Context](https://corestory.ai/post/the-context-about-context-enterprise-ai-rediscovery): Why enterprise AI teams lose time and tokens re-discovering the same codebase every session, and how persistent context solves it.
 
 ## Original Writing & Architecture
 
-- [System Architecture Showcase](https://ryanjrichards.io/architecture): CoreStory v3 living intelligence, Datadog RUM/Logs/Source Maps/Code Security, and edge hardening.
+- [System Architecture Showcase](https://ryanjrichards.io/architecture): CoreStory v3 code intelligence, Datadog Browser RUM/Logs, dd-trace APM, AppSec/SCA, Software Catalog, Deployment Events, Code Security, and Cloudflare edge telemetry.
 - [Writing Index](https://ryanjrichards.io/writing) · [RSS Feed](https://ryanjrichards.io/feed.xml)
   - [Why Enterprise AI Coding Agents Hit a Context Wall (and How MCP Changes the Economics)](https://ryanjrichards.io/writing/enterprise-ai-coding-agents-context-wall) · [Markdown](https://ryanjrichards.io/writing/enterprise-ai-coding-agents-context-wall/md)
   - [From Senior Enterprise SE to Enterprise AE: What Engineering Leaders Actually Want in Discovery](https://ryanjrichards.io/writing/senior-se-to-enterprise-ae-discovery) · [Markdown](https://ryanjrichards.io/writing/senior-se-to-enterprise-ae-discovery/md)
