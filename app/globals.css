@@ -734,3 +734,32 @@ dialog.diagram-lightbox::backdrop {
     size: letter;
   }
 }
+
+/*
+ * Homepage rendering budget: below-the-fold sections skip style, layout and paint until they
+ * approach the viewport. Content stays in the accessibility tree and in find-in-page. Each
+ * section's placeholder height approximates its real height (measured December 2026) so the
+ * scrollbar and in-page anchors start close; "auto" then remembers the real size once rendered.
+ */
+#main-content > section:not(.hero-section) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto var(--section-estimate, 1500px);
+}
+
+#about { --section-estimate: 4000px; }
+#experience { --section-estimate: 3200px; }
+#certifications { --section-estimate: 2350px; }
+#insights { --section-estimate: 2700px; }
+#recommendations { --section-estimate: 1450px; }
+#faq { --section-estimate: 950px; }
+#contact { --section-estimate: 1250px; }
+
+@media (min-width: 1024px) {
+  #about { --section-estimate: 1950px; }
+  #experience { --section-estimate: 2250px; }
+  #certifications { --section-estimate: 1050px; }
+  #insights { --section-estimate: 1450px; }
+  #recommendations { --section-estimate: 850px; }
+  #faq { --section-estimate: 750px; }
+  #contact { --section-estimate: 800px; }
+}
