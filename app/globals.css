@@ -490,7 +490,7 @@ blockquote {
   }
 }
 
-/* Responsive popover navigation + scrollspy */
+/* Responsive popover navigation: the menu collapses below 1024px, where six links stop fitting on one row */
 .nav-menu-trigger {
   anchor-name: --menu-button;
 }
@@ -502,7 +502,7 @@ blockquote {
   text-decoration-thickness: 2px;
 }
 
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .site-menu[popover] {
     position: fixed;
     inset-block-start: 4.5rem;
@@ -595,7 +595,7 @@ blockquote {
   }
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .site-menu {
     position: static;
     display: flex;

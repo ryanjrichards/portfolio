@@ -78,6 +78,14 @@ export default function Footer() {
           </a>
           <span className="h-3.5 w-px bg-tan-400/25" aria-hidden="true" />
           <Link
+            href="/contact"
+            data-rum-action="footer_contact"
+            className="hover:text-tan-200 transition-colors"
+          >
+            Contact
+          </Link>
+          <span className="h-3.5 w-px bg-tan-400/25" aria-hidden="true" />
+          <Link
             href="/privacy"
             data-rum-action="footer_privacy"
             className="hover:text-tan-200 transition-colors"

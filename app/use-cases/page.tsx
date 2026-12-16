@@ -87,7 +87,7 @@ export default function UseCasesPage() {
               </h1>
             </div>
             <Link
-              href="/#contact"
+              href="/contact"
               data-rum-action="use_cases_contact"
               className="group inline-flex items-center gap-1.5 text-sm font-medium text-racing-700 dark:text-tan-300 hover:text-racing-900 dark:hover:text-white transition-colors shrink-0"
             >

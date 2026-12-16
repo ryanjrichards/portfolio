@@ -25,7 +25,13 @@ function dispatchLog(
   );
 }
 
-export default function Contact() {
+type ContactProps = {
+  /** Render as the main content of /contact (page heading, room for the fixed navbar). */
+  asPage?: boolean;
+};
+
+export default function Contact({ asPage = false }: ContactProps) {
+  const Heading = asPage ? "h1" : "h2";
   const bookingUrl = BOOKING_URL;
   const [form, setForm] = useState({
     name: "",
@@ -169,7 +175,9 @@ export default function Contact() {
     <section
       id="contact"
       tabIndex={-1}
-      className="section-parallax-scope surface-dark relative overflow-clip py-24 bg-gradient-to-br from-racing-950 via-racing-900 to-racing-900 border-t border-tan-400/25"
+      className={`section-parallax-scope surface-dark relative overflow-clip bg-gradient-to-br from-racing-950 via-racing-900 to-racing-900 ${
+        asPage ? "min-h-dvh pt-32 pb-24" : "py-24 border-t border-tan-400/25"
+      }`}
     >
       {/* Ambient radial glow + subtle luxury grain */}
       <div
@@ -188,13 +196,17 @@ export default function Contact() {
             <div className="flex items-center gap-3 mb-4">
               <span className="h-px w-8 bg-tan-400/70" aria-hidden="true" />
               <p className="text-xs font-semibold tracking-[0.22em] text-tan-300 uppercase">
-                06 / CONTACT
+                {asPage ? "CONTACT" : "06 / CONTACT"}
               </p>
             </div>
-            <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-white mb-6">
+            <Heading
+              className={`font-display font-semibold tracking-tight text-white mb-6 ${
+                asPage ? "text-4xl sm:text-5xl" : "text-3xl sm:text-4xl"
+              }`}
+            >
               Let&apos;s{" "}
               <span className="text-tan-300">connect</span>
-            </h2>
+            </Heading>
             <p className="text-base sm:text-[17px] text-tan-100/80 leading-relaxed mb-8">
               If you lead an engineering organization working through legacy modernization or AI
               coding adoption, or just want to compare notes on enterprise sales and developer
