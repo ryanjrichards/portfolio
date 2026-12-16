@@ -1,7 +1,7 @@
 "use client";
 
 import { useWebMCP } from "use-webmcp-tool";
-import { getBookingUrl } from "../lib/booking";
+import { BOOKING_URL } from "../lib/booking";
 import type { Domain } from "../lib/certifications";
 
 const CERTIFICATION_DOMAINS: readonly Domain[] = ["All", "Cloud", "AI & MCP", "Observability"];
@@ -149,7 +149,7 @@ export default function WebMcpTools() {
         company: "CoreStory",
         location: "Greater Cleveland, Ohio",
         email: "ryan@ryanjrichards.io",
-        bookingUrl: getBookingUrl(),
+        bookingUrl: BOOKING_URL,
         links: {
           portfolio: "https://ryanjrichards.io/",
           resume: "https://ryanjrichards.io/resume",

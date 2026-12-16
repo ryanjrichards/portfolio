@@ -5,8 +5,6 @@ RUN npm ci
 COPY . .
 ARG NEXT_PUBLIC_APP_VERSION=1.0.0
 ENV NEXT_PUBLIC_APP_VERSION=$NEXT_PUBLIC_APP_VERSION
-ARG NEXT_PUBLIC_BOOKING_URL=
-ENV NEXT_PUBLIC_BOOKING_URL=$NEXT_PUBLIC_BOOKING_URL
 # Keep a copy of the browser bundles with their source maps for the "sourcemaps" stage, then
 # strip the maps from what ships so they are never served publicly.
 RUN npm run build \

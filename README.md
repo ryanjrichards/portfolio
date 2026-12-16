@@ -8,7 +8,7 @@ Personal portfolio site for **Ryan J. Richards** — Enterprise Account Executiv
 - **Styling & Typography:** Tailwind CSS v4 (`Newsreader` display serif + `Geist` sans) with a British Racing Green & Saddle Tan palette and `localStorage`-persisted light/dark mode
 - **Living Intelligence Layer:** CoreStory v3 local knowledge graph exposed to coding agents via MCP (`.mcp.json`)
 - **Observability & Code Security:** Datadog APM, Next.js OpenTelemetry spans, AppSec/ASM & Runtime SCA (`dd-trace`), Browser RUM, Session Replay & Browser Logs (`@datadog/browser-rum` v7, `@datadog/browser-logs` v7) with RUM ↔ APM distributed tracing, Software Catalog (`service.datadog.yaml`), Error Tracking source maps, CI Visibility, post-deploy Deployment Events & Synthetics (`datadog-ci.json`), and Datadog Code Security v1.7 — SAST, SCA, IaC, and Secret Scanning (`code-security.datadog.yaml`)
-- **Contact & Booking:** Formspree (with honeypot spam protection) plus optional env-driven calendar CTA (`NEXT_PUBLIC_BOOKING_URL`)
+- **Contact & Booking:** Formspree (with honeypot spam protection) plus a calendar booking link set in [`booking.ts`](app/lib/booking.ts)
 - **Hosting & Edge:** Self-hosted Docker container (`node:24-slim`) behind a reverse proxy and Cloudflare (SSL/TLS Full Strict, `www` → apex `301` redirect) integrated with Datadog for edge analytics, cache/error/threat telemetry, and optional Logpush
 
 ## Architecture
@@ -49,7 +49,7 @@ Personal portfolio site for **Ryan J. Richards** — Enterprise Account Executiv
 
 ## What's on the site
 
-- **Landing page (`/`):** Hero, About + CoreStory context benchmark, Experience timeline, Featured Insights + Original Writing preview, Peer Recommendations, native exclusive FAQ accordion (`<details name="faq">`), and Contact form (honeypot spam protection, optional `NEXT_PUBLIC_BOOKING_URL` booking CTA, and Datadog RUM attribution). Kept to what a first-time visitor needs; detail pages below hold the rest so the homepage stays at 90+ Lighthouse mobile performance.
+- **Landing page (`/`):** Hero, About + CoreStory context benchmark, Experience timeline, Featured Insights + Original Writing preview, Peer Recommendations, native exclusive FAQ accordion (`<details name="faq">`), and Contact form (honeypot spam protection, calendar booking link, and Datadog RUM attribution). Kept to what a first-time visitor needs; detail pages below hold the rest so the homepage stays at 90+ Lighthouse mobile performance.
 - **Enterprise Use Cases (`/use-cases`):** Three anonymized engagement patterns (legacy modernization, AI coding at scale, M&A handovers) with outcomes and CoreStory source articles
 - **Expertise & Certifications (`/certifications`):** Core expertise summary and 9 verified certifications with a domain filter and credential links
 - **Navigation & Theme (`app/components/Navbar.tsx`, `app/components/ThemeToggle.tsx`):** Reading scroll-progress bar, `40px` scroll elevation threshold, `IntersectionObserver` active-section highlighting, and `localStorage` / `prefers-color-scheme` dark mode synced via `<meta name="color-scheme">`
@@ -118,7 +118,7 @@ app/
     geo/route.ts         # Visitor country from CF-IPCountry (uncached) for the consent check
     health/route.ts      # Liveness endpoint for the Docker HEALTHCHECK
   lib/
-    booking.ts           # Optional HTTPS NEXT_PUBLIC_BOOKING_URL helper
+    booking.ts           # Calendar booking link (the only place it is set)
     certifications.ts    # Shared verified certification metadata
     use-cases.ts         # Enterprise engagement scenarios for /use-cases
     consent.ts           # Consent region, stored choice & consent events

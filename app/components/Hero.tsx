@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { getBookingUrl } from "../lib/booking";
+import { BOOKING_URL } from "../lib/booking";
 
 const heroHighlights = [
   { label: "Path", value: "Applied Eng → Datadog SE → CoreStory AE" },
@@ -8,7 +8,7 @@ const heroHighlights = [
 ];
 
 export default function Hero() {
-  const bookingUrl = getBookingUrl();
+  const bookingUrl = BOOKING_URL;
   return (
     <section className="hero-section surface-dark relative min-h-dvh flex flex-col justify-between overflow-clip bg-gradient-to-br from-racing-950 via-racing-900 to-racing-800 text-tan-50 pt-24">
       {/* Subtle radial emerald & saddle-tan ambient glows */}
