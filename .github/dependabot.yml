@@ -10,9 +10,12 @@ updates:
       minor-and-patch:
         update-types: [minor, patch]
     ignore:
-      # eslint-config-next's bundled plugins support ESLint 9 at most. Remove this once a
-      # release of eslint-config-next supports ESLint 10.
+      # eslint-config-next bundles eslint-plugin-react, whose latest release (7.37.5) supports
+      # ESLint 9 at most. Remove this once it supports ESLint 10.
       - dependency-name: eslint
+        update-types: [version-update:semver-major]
+      # Node.js type definitions follow the Node major the site runs on (.nvmrc, Dockerfile, CI).
+      - dependency-name: "@types/node"
         update-types: [version-update:semver-major]
 
   - package-ecosystem: github-actions
@@ -28,6 +31,7 @@ updates:
     schedule:
       interval: weekly
     ignore:
-      # Move Node.js between LTS majors deliberately, together with CI's node-version.
+      # Move Node.js between LTS majors deliberately, together with CI's node-version, .nvmrc
+      # and @types/node.
       - dependency-name: node
         update-types: [version-update:semver-major]

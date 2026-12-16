@@ -6,58 +6,155 @@ on:
     types: [completed]
     branches:
       - main
+  # Manual deploys and rollbacks: run from main and give the full SHA of any commit whose CI
+  # published an image (leave it empty to redeploy main's head).
   workflow_dispatch:
+    inputs:
+      sha:
+        description: Full commit SHA to deploy (empty = current main)
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+# One deploy at a time; a second one waits instead of interrupting a deploy midway.
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
 
 jobs:
   deploy:
     # Only deploy CI runs triggered by a push to this repository. A fork's pull request can use a
     # branch named "main", which passes the workflow_run branch filter above, so without these
-    # checks its code would be built and run on the self-hosted Synology runner.
+    # checks its code could reach the self-hosted Synology runner.
     if: >-
       ${{
-        github.event_name == 'workflow_dispatch' ||
+        github.repository == 'ryanjrichards/portfolio' &&
         (
-          github.event.workflow_run.conclusion == 'success' &&
-          github.event.workflow_run.event == 'push' &&
-          github.event.workflow_run.head_repository.full_name == github.repository
+          github.event_name == 'workflow_dispatch' ||
+          (
+            github.event.workflow_run.conclusion == 'success' &&
+            github.event.workflow_run.event == 'push' &&
+            github.event.workflow_run.head_repository.full_name == github.repository
+          )
         )
       }}
     runs-on: [self-hosted, synology]
+    # The production environment only accepts deploys from main (Settings > Environments).
+    environment: production
+    permissions:
+      contents: read
+      packages: read
     env:
       DATADOG_API_KEY: ${{ secrets.DATADOG_API_KEY }}
+      DEPLOY_SHA: ${{ inputs.sha || github.event.workflow_run.head_sha || github.sha }}
+      IMAGE: ghcr.io/${{ github.repository }}
+      APP_DIR: /volume1/docker/portfolio
+      CONTAINER: ryanjrichards-portfolio-web
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
-
-      - name: Sync project files to /volume1/docker/portfolio
+      - name: Check the commit SHA
         run: |
-          mkdir -p /volume1/docker/portfolio
-          find /volume1/docker/portfolio -mindepth 1 -maxdepth 1 ! -name '.env*' -exec rm -rf {} +
-          tar --exclude='.git' --exclude='.env*' -cf - . | (cd /volume1/docker/portfolio && tar -xf -)
+          if ! [[ "${DEPLOY_SHA}" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::'${DEPLOY_SHA}' is not a full 40-character commit SHA."
+            exit 1
+          fi
 
-      - name: Rebuild and restart containers on Synology
-        working-directory: /volume1/docker/portfolio
+      # Only docker-compose.yml is needed on the NAS now; the image carries the application.
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          sparse-checkout: docker-compose.yml
+          sparse-checkout-cone-mode: false
+
+      - name: Sync compose file to the NAS
+        run: |
+          mkdir -p "${APP_DIR}/.deploy"
+          find "${APP_DIR}" -mindepth 1 -maxdepth 1 ! -name '.env*' ! -name '.deploy' -exec rm -rf {} +
+          cp docker-compose.yml "${APP_DIR}/docker-compose.yml"
+
+      - name: Pull the image CI built and tested
+        working-directory: ${{ env.APP_DIR }}
         env:
-          NEXT_PUBLIC_APP_VERSION: ${{ github.event.workflow_run.head_sha || github.sha }}
-          # Datadog Source Code Integration: .git is not synced to the NAS, so dd-trace
-          # gets the commit and repository from these instead of reading them itself.
-          DD_GIT_COMMIT_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "${GHCR_TOKEN}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          docker pull "${IMAGE}:${DEPLOY_SHA}"
+          docker logout ghcr.io
+
+      # The image is already on the NAS, so the old container is replaced in seconds. If the new
+      # one does not report healthy within 90 seconds, the previous image is started again.
+      - name: Start the new container and wait for its health check
+        working-directory: ${{ env.APP_DIR }}
+        env:
           DD_GIT_REPOSITORY_URL: ${{ github.server_url }}/${{ github.repository }}
         run: |
-          docker compose up -d --build
-          docker image prune -f
+          set -euo pipefail
+          start() {
+            IMAGE_TAG="$1" NEXT_PUBLIC_APP_VERSION="$1" DD_GIT_COMMIT_SHA="$1" \
+              docker compose up -d --no-build --pull never web
+          }
+          wait_healthy() {
+            local status=starting
+            for _ in $(seq 1 45); do
+              status=$(docker inspect -f '{{.State.Health.Status}}' "${CONTAINER}" 2>/dev/null || echo missing)
+              [ "${status}" = healthy ] && return 0
+              [ "${status}" = unhealthy ] && break
+              sleep 2
+            done
+            echo "Container health: ${status}"
+            return 1
+          }
+
+          previous=$(cat .deploy/current 2>/dev/null || true)
+          start "${DEPLOY_SHA}"
+          if wait_healthy; then
+            echo "${DEPLOY_SHA}" > .deploy/current
+            echo "Deployed ${DEPLOY_SHA}"
+          else
+            echo "::error::The new container did not become healthy."
+            docker logs --tail 100 "${CONTAINER}" || true
+            if [ -n "${previous}" ] && [ "${previous}" != "${DEPLOY_SHA}" ]; then
+              echo "Rolling back to ${previous}"
+              start "${previous}"
+              wait_healthy || echo "::error::The previous image is not healthy either."
+            fi
+            exit 1
+          fi
+
+      # Keep a week of images on the NAS for quick rollbacks; older ones can be pulled again.
+      - name: Remove old images
+        run: |
+          docker image prune -af \
+            --filter "label=org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}" \
+            --filter "until=168h"
+
+      # Cloudflare keeps pages at the edge until purged (see docs/cloudflare-setup.md). Purging as
+      # soon as the new container is healthy keeps visitors from getting the previous release.
+      - name: Purge Cloudflare cache
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ZONE_ID: ${{ secrets.CLOUDFLARE_ZONE_ID }}
+        run: |
+          if [ -z "${CLOUDFLARE_API_TOKEN}" ] || [ -z "${CLOUDFLARE_ZONE_ID}" ]; then
+            echo "::warning::CLOUDFLARE_API_TOKEN or CLOUDFLARE_ZONE_ID is not set, so the Cloudflare cache was not purged."
+            exit 0
+          fi
+          curl -sS --fail-with-body \
+            -X POST "https://api.cloudflare.com/client/v4/zones/${CLOUDFLARE_ZONE_ID}/purge_cache" \
+            -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" \
+            -H "Content-Type: application/json" \
+            --data '{"purge_everything":true}'
 
       - name: Emit Datadog Deployment Event
         if: ${{ env.DATADOG_API_KEY != '' }}
         continue-on-error: true
         env:
           DATADOG_API_KEY: ${{ secrets.DATADOG_API_KEY }}
-          DEPLOYED_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+          DEPLOYED_SHA: ${{ env.DEPLOY_SHA }}
           DEPLOY_BRANCH: ${{ github.event.workflow_run.head_branch || github.ref_name }}
           DEPLOY_ACTOR: ${{ github.event.workflow_run.actor.login || github.actor }}
-          COMMIT_URL: ${{ github.server_url }}/${{ github.repository }}/commit/${{ github.event.workflow_run.head_sha || github.sha }}
+          COMMIT_URL: ${{ github.server_url }}/${{ github.repository }}/commit/${{ env.DEPLOY_SHA }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           set -euo pipefail
@@ -149,9 +246,9 @@ jobs:
       DATADOG_APP_KEY: ${{ secrets.DATADOG_APP_KEY }}
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
-          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          ref: ${{ inputs.sha || github.event.workflow_run.head_sha || github.sha }}
 
       - name: Install Datadog CI CLI
         if: ${{ env.DATADOG_API_KEY != '' }}
@@ -164,7 +261,7 @@ jobs:
           DATADOG_API_KEY: ${{ secrets.DATADOG_API_KEY }}
           DATADOG_SITE: datadoghq.com
         run: |
-          datadog-ci tag --level pipeline --tags "service:portfolio" --tags "env:production" --tags "release.version:${{ github.event.workflow_run.head_sha || github.sha }}"
+          datadog-ci tag --level pipeline --tags "service:portfolio" --tags "env:production" --tags "release.version:${{ inputs.sha || github.event.workflow_run.head_sha || github.sha }}"
 
       - name: Run Datadog Synthetic tests
         if: ${{ env.DATADOG_API_KEY != '' && env.DATADOG_APP_KEY != '' }}
