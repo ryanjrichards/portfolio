@@ -55,7 +55,7 @@ export default function PrivacyPage() {
             pages perform and how they are used. That covers pages viewed, links and buttons
             clicked, load and response times, browser errors, browser and device type, approximate
             location derived from your IP address, and campaign tags in the link you followed (such
-            as <code>utm_source</code>). Session Replay records the page as you use it, with
+            as <code>utm_source</code>). Session Replay records about one in five visits as you use the page, with
             everything you type in form fields masked. Datadog stores a first-party cookie named{" "}
             <code>_dd_s</code> to group page views into one visit; it lapses after 15 minutes
             without activity.

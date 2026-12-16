@@ -139,7 +139,9 @@ function startObservability() {
         version: VERSION,
         trackingConsent: "granted",
         sessionSampleRate: 100,
-        sessionReplaySampleRate: 100,
+        // Replay copies the whole page after load, the largest main-thread cost on the homepage, so
+        // only a sample of sessions is recorded. RUM itself still covers every session.
+        sessionReplaySampleRate: 20,
         trackUserInteractions: true,
         trackResources: true,
         trackLongTasks: true,
