@@ -95,7 +95,7 @@ const pillars = [
     summary:
       "End-to-end telemetry and runtime security spanning browser RUM, Node.js APM, AppSec/SCA, Software Catalog, and deploy markers with zero render-blocking impact on Core Web Vitals.",
     details: [
-      "Lazy-loaded browser telemetry paired with server-side dd-trace on Node 22",
+      "Lazy-loaded browser telemetry paired with server-side dd-trace on Node 24",
       "Unified service tagging across CI Visibility, Synthetics, Code Security, and runtime",
     ],
   },
@@ -126,7 +126,7 @@ const datadogStack = [
     eyebrow: "SERVER APM & OTEL",
     title: "dd-trace + Next.js OTel Spans",
     description:
-      "Preloaded via NODE_OPTIONS on node:22-slim with DD_TRACE_OTEL_ENABLED, Node.js runtime metrics, log-trace injection, and Docker Autodiscovery labels.",
+      "Preloaded via NODE_OPTIONS on node:24-slim with DD_TRACE_OTEL_ENABLED, Node.js runtime metrics, log-trace injection, and Docker Autodiscovery labels.",
   },
   {
     eyebrow: "DISTRIBUTED TRACING",

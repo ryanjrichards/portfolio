@@ -3,7 +3,7 @@
 import { useEffect, useState, FormEvent } from "react";
 import Link from "next/link";
 import FadeIn from "./FadeIn";
-import { getBookingUrl } from "../lib/booking";
+import { BOOKING_URL } from "../lib/booking";
 
 type FieldName = "name" | "email" | "message";
 
@@ -26,7 +26,7 @@ function dispatchLog(
 }
 
 export default function Contact() {
-  const bookingUrl = getBookingUrl();
+  const bookingUrl = BOOKING_URL;
   const [form, setForm] = useState({
     name: "",
     email: "",
