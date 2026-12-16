@@ -23,7 +23,7 @@ Install and configure the **Datadog GitHub App** (**Datadog → Integrations →
 
 - [ ] **CI Visibility:** Enable GitHub Actions visibility so workflow runs, jobs (`DD_GITHUB_JOB_NAME`), and custom `datadog-ci tag` metadata appear in **CI Visibility → Pipelines**.
 - [ ] **Code Security (Hosted Scanning):** Enable Datadog-hosted scanning for **SAST**, **SCA**, **IaC**, and **Secret Scanning** using [`code-security.datadog.yaml`](../code-security.datadog.yaml) (`schema-version: v1.7`).
-- [ ] **Source Code Integration:** Grant repository read access so Datadog Error Tracking (paired with `fetch-depth: 0` git metadata in `datadog-ci sourcemaps upload`), APM stack traces, and Code Security findings link directly to exact source files and line numbers.
+- [ ] **Source Code Integration:** Grant repository read access so Datadog Error Tracking, APM stack traces, and Code Security findings link directly to exact source files and line numbers. Browser errors get git metadata from `datadog-ci sourcemaps upload` (run in a full `fetch-depth: 0` checkout). The server gets `DD_GIT_COMMIT_SHA` and `DD_GIT_REPOSITORY_URL` from the deploy workflow through [`docker-compose.yml`](../docker-compose.yml), because `.git` is not copied to the NAS; dd-trace adds them to every span as `git.commit.sha` and `git.repository_url`. Confirm both at [Source Code setup](https://app.datadoghq.com/source-code/setup/apm).
 - [ ] **Software Catalog Auto-Discovery:** Repository read access allows Datadog to ingest [`service.datadog.yaml`](../service.datadog.yaml) automatically on pushes to `main`.
 
 ---
