@@ -57,6 +57,8 @@ jobs:
           path: |
             playwright-report/
             .lighthouseci/
+          # .lighthouseci/ is a hidden directory, which upload-artifact v4 skips by default.
+          include-hidden-files: true
           retention-days: 14
 
       - name: Install Datadog CI CLI
