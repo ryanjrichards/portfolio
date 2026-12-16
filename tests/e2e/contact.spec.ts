@@ -1,49 +1,154 @@
-import { expect, rumConfig, test } from "./fixtures";
+import type { Page } from "@playwright/test";
+import { expect, rumConfig, test, waitForObservabilityWindow } from "./fixtures";
+
+// printf 'jane@example.com' | shasum -a 256
+const JANE_ID = "8c87b489ce35cf2e2f39f80e282cb2e804932a56a213983eeeb428407d43b52d";
+const JANE = {
+  id: JANE_ID,
+  name: "Jane Smith",
+  email: "jane@example.com",
+  identified_at: expect.stringMatching(/^\d{4}-\d{2}-\d{2}T/),
+};
+
+/** The user Datadog RUM attaches to events, or null when the SDK is not loaded. */
+function rumUser(page: Page) {
+  return page.evaluate(
+    () => (window as Window & { DD_RUM?: { getUser?: () => object } }).DD_RUM?.getUser?.() ?? null
+  );
+}
+
+/** Whether the `_dd_s` cookie, which holds the anonymous visitor ID, is set. */
+function hasSessionCookie(page: Page) {
+  return page.evaluate(() => document.cookie.split("; ").some((c) => c.startsWith("_dd_s=")));
+}
+
+/** Local storage keys where Datadog keeps user and campaign context across pages. */
+function storedDatadogContextKeys(page: Page) {
+  return page.evaluate(() => Object.keys(localStorage).filter((key) => key.startsWith("_dd_c_")));
+}
+
+async function sendMessage(page: Page) {
+  await page.getByRole("textbox", { name: "Name" }).fill("Jane Smith");
+  await page.getByRole("textbox", { name: "Email" }).fill("Jane@Example.com");
+  await page.getByRole("textbox", { name: "Message" }).fill("Hello from the end-to-end test.");
+  await page.getByRole("button", { name: "Send Message" }).click();
+  await expect(page.getByRole("status").filter({ hasText: "Your message was sent" })).toBeVisible();
+}
+
+test.beforeEach(async ({ page }) => {
+  // Registered after the fixture's blocking route, so it takes precedence for the form post.
+  await page.route("https://formspree.io/f/**", (route) => route.fulfill({ json: { ok: true } }));
+});
 
 test.describe("contact form", () => {
-  test.beforeEach(async ({ page }) => {
-    // Registered after the fixture's blocking route, so it takes precedence for the form post.
-    await page.route("https://formspree.io/f/**", (route) =>
-      route.fulfill({ json: { ok: true } })
-    );
-    await page.goto("/#contact");
-  });
-
   test("flags empty required fields", async ({ page }) => {
+    await page.goto("/#contact");
     await page.getByRole("button", { name: "Send Message" }).click();
     await expect(page.getByRole("textbox", { name: "Name" })).toHaveAttribute("aria-invalid", "true");
   });
 
-  test("announces success, keeps the sender out of telemetry, and allows another message", async ({
-    page,
-  }) => {
-    await expect.poll(() => rumConfig(page), { timeout: 10_000 }).not.toBeNull();
-
+  test("sends the message, announces success, and allows another message", async ({ page }) => {
+    await page.goto("/#contact");
     const requestPromise = page.waitForRequest("https://formspree.io/f/**");
-    await page.getByRole("textbox", { name: "Name" }).fill("Jane Smith");
-    await page.getByRole("textbox", { name: "Email" }).fill("jane@example.com");
-    await page.getByRole("textbox", { name: "Message" }).fill("Hello from the end-to-end test.");
-    await page.getByRole("button", { name: "Send Message" }).click();
+    await sendMessage(page);
 
-    const request = await requestPromise;
-    expect(request.postDataJSON()).toEqual({
+    expect((await requestPromise).postDataJSON()).toEqual({
       name: "Jane Smith",
       email: "jane@example.com",
       message: "Hello from the end-to-end test.",
     });
 
-    const status = page.getByRole("status").filter({ hasText: "Your message was sent" });
-    await expect(status).toBeVisible();
-
-    // The visitor's name and email must never be attached to the Datadog session.
-    const user = await page.evaluate(
-      () => (window as Window & { DD_RUM?: { getUser?: () => object } }).DD_RUM?.getUser?.() ?? {}
-    );
-    expect(user).toEqual({});
-
-    const button = page.getByRole("button", { name: "Send Message" });
-    await expect(button).toBeEnabled();
+    await expect(page.getByRole("button", { name: "Send Message" })).toBeEnabled();
     await page.getByRole("textbox", { name: "Name" }).fill("Jane");
-    await expect(status).toHaveCount(0);
+    await expect(page.getByRole("status").filter({ hasText: "Your message was sent" })).toHaveCount(0);
+  });
+});
+
+test.describe("visitor identity in Datadog, outside the consent region", () => {
+  test.use({ country: "US" });
+
+  test("links the sender to the session, keeps it across pages, and forgets it on opt-out", async ({
+    page,
+  }) => {
+    await page.goto("/contact");
+    await expect.poll(() => rumConfig(page), { timeout: 10_000 }).not.toBeNull();
+    expect(await rumUser(page)).toEqual({});
+
+    await sendMessage(page);
+    // The message itself is never part of the identity.
+    await expect.poll(() => rumUser(page)).toEqual(JANE);
+
+    await page.goto("/writing");
+    await expect.poll(() => rumConfig(page), { timeout: 10_000 }).not.toBeNull();
+    await expect.poll(() => rumUser(page)).toEqual(JANE);
+
+    await page.goto("/privacy");
+    await page.getByRole("button", { name: "Change analytics choice" }).click();
+    await page.getByTestId("consent-banner").getByRole("button", { name: "Decline" }).click();
+    await expect.poll(() => storedDatadogContextKeys(page)).toEqual([]);
+    expect(await rumUser(page)).toEqual({});
+    expect(await hasSessionCookie(page)).toBe(false);
+  });
+
+  test("keeps an identity sent before Datadog finished starting", async ({ page }) => {
+    // Hold back the idle callback that starts Datadog, so the form is sent first.
+    await page.addInitScript(() => {
+      const held: Array<() => void> = [];
+      (window as Window & { startDatadog?: () => void }).startDatadog = () => held.forEach((cb) => cb());
+      window.requestIdleCallback = ((cb: () => void) => {
+        held.push(cb);
+        return held.length;
+      }) as typeof window.requestIdleCallback;
+    });
+    await page.goto("/contact");
+    await waitForObservabilityWindow(page);
+    expect(await rumConfig(page)).toBeNull();
+
+    await sendMessage(page);
+    await page.evaluate(() => (window as Window & { startDatadog?: () => void }).startDatadog?.());
+    await expect.poll(() => rumConfig(page), { timeout: 10_000 }).not.toBeNull();
+    await expect.poll(() => rumUser(page)).toEqual(JANE);
+  });
+
+  test("tags a visit only with the campaign in its own landing URL", async ({ page }) => {
+    const utm = () =>
+      page.evaluate(
+        () =>
+          (window as Window & { DD_RUM?: { getGlobalContext?: () => Record<string, unknown> } }).DD_RUM
+            ?.getGlobalContext?.() ?? null
+      );
+    await page.goto("/?utm_source=linkedin&utm_campaign=acme");
+    await expect.poll(utm, { timeout: 10_000 }).toMatchObject({
+      utm_source: "linkedin",
+      utm_campaign: "acme",
+    });
+
+    await page.goto("/writing");
+    await expect.poll(() => rumConfig(page), { timeout: 10_000 }).not.toBeNull();
+    await expect.poll(utm).toEqual({});
+  });
+});
+
+test.describe("visitor identity in Datadog, in the EU", () => {
+  test.use({ country: "DE" });
+
+  test("is never recorded before they allow analytics", async ({ page }) => {
+    await page.goto("/contact");
+    await expect(page.getByTestId("consent-banner")).toBeVisible();
+    await waitForObservabilityWindow(page);
+
+    await sendMessage(page);
+    expect(await rumConfig(page)).toBeNull();
+    expect(await rumUser(page)).toBeNull();
+    expect(await storedDatadogContextKeys(page)).toEqual([]);
+  });
+
+  test("is linked once they allow analytics", async ({ page }) => {
+    await page.goto("/contact");
+    await page.getByTestId("consent-banner").getByRole("button", { name: "Allow analytics" }).click();
+    await expect.poll(() => rumConfig(page), { timeout: 10_000 }).not.toBeNull();
+
+    await sendMessage(page);
+    await expect.poll(() => rumUser(page)).toEqual(JANE);
   });
 });

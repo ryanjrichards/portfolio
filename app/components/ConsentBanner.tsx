@@ -35,8 +35,9 @@ export default function ConsentBanner() {
       </h2>
       <p className="text-sm leading-relaxed text-tan-100/85 mb-4">
         With your permission, this site uses Datadog to measure page performance, errors and how
-        visitors use it, including recordings of some visits with form fields masked. Nothing loads until
-        you choose. Read the{" "}
+        visitors use it, including recordings of some visits with form fields masked. If you then
+        send a message through the contact form, your name and email are linked to your visits.
+        Nothing loads until you choose. Read the{" "}
         <Link href="/privacy" className="underline underline-offset-2 text-tan-300 hover:text-white">
           privacy notice
         </Link>
