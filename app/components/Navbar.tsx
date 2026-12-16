@@ -5,20 +5,14 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import ThemeToggle from "./ThemeToggle";
 
+// Every primary destination is its own page, so links behave the same from anywhere on the site.
+// Homepage sections (About, Experience, FAQ) are reached by scrolling the homepage.
 const navLinks = [
-  { label: "About", href: "#about" },
-  { label: "Experience", href: "#experience" },
+  { label: "Use Cases", href: "/use-cases" },
   { label: "Writing", href: "/writing" },
+  { label: "Certifications", href: "/certifications" },
   { label: "Architecture", href: "/architecture" },
   { label: "Resume", href: "/resume" },
-];
-
-const SCROLLSPY_IDS = [
-  "about",
-  "experience",
-  "insights",
-  "faq",
-  "contact",
 ];
 
 let cachedDisplayTransitionSupport: boolean | undefined;
@@ -63,7 +57,6 @@ export default function Navbar() {
   const isHome = pathname === "/";
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("");
   const solidBar = !isHome || scrolled;
 
   const rawId = useId();
@@ -125,11 +118,7 @@ export default function Navbar() {
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        const isAtTop = entry.isIntersecting;
-        setScrolled(!isAtTop);
-        if (isAtTop) {
-          setActiveSection("");
-        }
+        setScrolled(!entry.isIntersecting);
       },
       { threshold: 0 }
     );
@@ -164,38 +153,13 @@ export default function Navbar() {
     };
   }, []);
 
-  // Scrollspy via single shared IntersectionObserver on homepage (includes #contact to clear active section)
-  useEffect(() => {
-    if (!isHome) return;
-
-    const sections = SCROLLSPY_IDS.map((id) => document.getElementById(id)).filter(
-      (el): el is HTMLElement => el !== null
-    );
-
-    if (sections.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
-          }
-        }
-      },
-      { rootMargin: "-15% 0px -70% 0px" }
-    );
-
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
-  }, [isHome]);
-
   // Native popover state sync, desktop resize dismissal, and legacy popover fallback
   useEffect(() => {
     const menu = menuRef.current;
     if (!menu) return;
 
     const nativePopover = supportsNativePopover();
-    const mq = window.matchMedia("(min-width: 768px)");
+    const mq = window.matchMedia("(min-width: 1024px)");
 
     const syncPopoverMode = (isDesktop: boolean) => {
       if (isDesktop) {
@@ -314,7 +278,7 @@ export default function Navbar() {
             </Link>
           )}
 
-          <div className="flex items-center gap-3 md:gap-6">
+          <div className="flex items-center gap-3 lg:gap-6">
             <ThemeToggle
               className={`p-2 min-w-10 min-h-10 inline-flex items-center justify-center rounded transition-colors cursor-pointer ${
                 solidBar
@@ -333,7 +297,7 @@ export default function Navbar() {
                 aria-expanded={menuOpen}
                 aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
                 onClick={handleTriggerClick}
-                className={`nav-menu-trigger md:hidden p-2 min-w-10 min-h-10 inline-flex items-center justify-center rounded transition-colors cursor-pointer ${
+                className={`nav-menu-trigger lg:hidden p-2 min-w-10 min-h-10 inline-flex items-center justify-center rounded transition-colors cursor-pointer ${
                   solidBar ? "text-racing-800 dark:text-tan-200" : "text-tan-100"
                 }`}
               >
@@ -366,13 +330,13 @@ export default function Navbar() {
                 id={menuId}
                 ref={menuRef}
                 popover="auto"
-                className={`site-menu flex-col gap-3 md:flex-row md:items-center md:gap-7 max-md:rounded-xl max-md:border max-md:p-5 max-md:backdrop-blur-md max-md:shadow-2xl max-md:shadow-black/25 ${
+                className={`site-menu flex-col gap-3 lg:flex-row lg:items-center lg:gap-7 max-lg:rounded-xl max-lg:border max-lg:p-5 max-lg:backdrop-blur-md max-lg:shadow-2xl max-lg:shadow-black/25 ${
                   solidBar
-                    ? "max-md:bg-tan-50/95 max-md:dark:bg-racing-950/95 max-md:border-tan-200 max-md:dark:border-tan-400/20"
-                    : "max-md:bg-racing-950/95 max-md:border-tan-400/20"
+                    ? "max-lg:bg-tan-50/95 max-lg:dark:bg-racing-950/95 max-lg:border-tan-200 max-lg:dark:border-tan-400/20"
+                    : "max-lg:bg-racing-950/95 max-lg:border-tan-400/20"
                 }`}
               >
-                <li className="md:hidden flex items-center justify-between pb-2 mb-1 border-b border-tan-400/20">
+                <li className="lg:hidden flex items-center justify-between pb-2 mb-1 border-b border-tan-400/20">
                   <span className="text-xs font-semibold tracking-[0.18em] uppercase text-tan-500 dark:text-tan-300">
                     Navigation
                   </span>
@@ -403,67 +367,36 @@ export default function Navbar() {
                   </button>
                 </li>
                 {navLinks.map((link) => {
-                  const isHash = link.href.startsWith("#");
-                  const isRouteActive =
-                    !isHash &&
-                    (link.href === "/writing"
-                      ? pathname === "/writing" || pathname.startsWith("/writing/")
-                      : pathname === link.href);
-                  const isActive = isHash
-                    ? isHome && activeSection === link.href.slice(1)
-                    : isRouteActive;
-                  const targetHref = isHash && !isHome ? `/${link.href}` : link.href;
-                  const linkClass = `block py-1 text-[15px] font-medium transition-colors ${
-                    solidBar
-                      ? isActive
-                        ? "text-tan-700 dark:text-tan-300"
-                        : "text-racing-800/80 dark:text-tan-100/80 hover:text-racing-950 dark:hover:text-white"
-                      : isActive
-                        ? "text-tan-300"
-                        : "text-tan-100/85 hover:text-white"
-                  }`;
+                  const isActive =
+                    pathname === link.href || pathname.startsWith(`${link.href}/`);
                   return (
                     <li key={link.href}>
-                      {isHash && isHome ? (
-                        <a
-                          href={targetHref}
-                          onClick={handleLinkClick}
-                          aria-current={isActive ? "true" : undefined}
-                          className={linkClass}
-                        >
-                          {link.label}
-                        </a>
-                      ) : (
-                        <Link
-                          href={targetHref}
-                          onClick={handleLinkClick}
-                          aria-current={isRouteActive ? "page" : undefined}
-                          className={linkClass}
-                        >
-                          {link.label}
-                        </Link>
-                      )}
+                      <Link
+                        href={link.href}
+                        onClick={handleLinkClick}
+                        aria-current={isActive ? "page" : undefined}
+                        className={`block py-1 text-[15px] font-medium transition-colors ${
+                          solidBar
+                            ? isActive
+                              ? "text-tan-700 dark:text-tan-300"
+                              : "text-racing-800/80 dark:text-tan-100/80 hover:text-racing-950 dark:hover:text-white"
+                            : "text-tan-100/85 hover:text-white"
+                        }`}
+                      >
+                        {link.label}
+                      </Link>
                     </li>
                   );
                 })}
-                <li className="pt-1 md:pt-0">
-                  {isHome ? (
-                    <a
-                      href="#contact"
-                      onClick={handleLinkClick}
-                      className="inline-block w-full md:w-auto text-center text-[15px] font-semibold px-4 py-2 rounded bg-tan-400 text-racing-950 hover:bg-tan-300 transition-colors"
-                    >
-                      Contact
-                    </a>
-                  ) : (
-                    <Link
-                      href="/#contact"
-                      onClick={handleLinkClick}
-                      className="inline-block w-full md:w-auto text-center text-[15px] font-semibold px-4 py-2 rounded bg-tan-400 text-racing-950 hover:bg-tan-300 transition-colors"
-                    >
-                      Contact
-                    </Link>
-                  )}
+                <li className="pt-1 lg:pt-0">
+                  <Link
+                    href="/contact"
+                    onClick={handleLinkClick}
+                    aria-current={pathname === "/contact" ? "page" : undefined}
+                    className="inline-block w-full lg:w-auto text-center text-[15px] font-semibold px-4 py-2 rounded bg-tan-400 text-racing-950 hover:bg-tan-300 transition-colors"
+                  >
+                    Contact
+                  </Link>
                 </li>
               </ul>
             </nav>

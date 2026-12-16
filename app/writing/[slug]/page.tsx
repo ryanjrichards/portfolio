@@ -296,7 +296,7 @@ export default async function WritingPostPage({
                 </a>
               )}
               <Link
-                href="/#contact"
+                href="/contact"
                 className="px-5 py-2.5 rounded bg-tan-400 text-racing-950 text-sm font-semibold hover:bg-tan-300 transition-colors"
               >
                 Get In Touch

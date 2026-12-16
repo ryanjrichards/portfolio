@@ -52,7 +52,8 @@ Personal portfolio site for **Ryan J. Richards** — Enterprise Account Executiv
 - **Landing page (`/`):** Hero, About + CoreStory context benchmark, Experience timeline, Featured Insights + Original Writing preview, Peer Recommendations, native exclusive FAQ accordion (`<details name="faq">`), and Contact form (honeypot spam protection, calendar booking link, and Datadog RUM attribution). Kept to what a first-time visitor needs; detail pages below hold the rest so the homepage stays at 90+ Lighthouse mobile performance.
 - **Enterprise Use Cases (`/use-cases`):** Three anonymized engagement patterns (legacy modernization, AI coding at scale, M&A handovers) with outcomes and CoreStory source articles
 - **Expertise & Certifications (`/certifications`):** Core expertise summary and 9 verified certifications with a domain filter and credential links
-- **Navigation & Theme (`app/components/Navbar.tsx`, `app/components/ThemeToggle.tsx`):** Reading scroll-progress bar, `40px` scroll elevation threshold, `IntersectionObserver` active-section highlighting, and `localStorage` / `prefers-color-scheme` dark mode synced via `<meta name="color-scheme">`
+- **Contact (`/contact`):** The contact form, email, and calendar booking link on their own page (`ContactPage` JSON-LD), so the navbar's Contact button works the same from every page. The homepage keeps the same section at the end.
+- **Navigation & Theme (`app/components/Navbar.tsx`, `app/components/ThemeToggle.tsx`):** Primary links go to pages, never homepage anchors, so they behave the same everywhere: Use Cases, Writing, Certifications, Architecture, Resume, and a Contact button. The current page is marked with `aria-current="page"`. Includes a reading scroll-progress bar, a `40px` scroll elevation threshold, a native-popover mobile menu, and `localStorage` / `prefers-color-scheme` dark mode synced via `<meta name="color-scheme">`
 - **System Architecture (`/architecture`):** Public showcase featuring the interactive zoomable CoreStory-mapped architecture diagram, 100×4 Lighthouse + 3/3 Agentic Browsing metrics, and full-stack Datadog + Cloudflare telemetry breakdown
 - **Writing & Field Notes (`/writing`, `/writing/[slug]`, `/writing/[slug]/md`, `/feed.xml`):** Long-form essays with `Article` JSON-LD, standalone Markdown endpoints for AI agents, and an RSS 2.0 feed
 - **Printable Resume (`/resume`):** Full career summary, experience, education, verified certifications, theme toggle, and print-ready PDF export
@@ -94,20 +95,22 @@ app/
     page.tsx             # /architecture system showcase
   certifications/
     page.tsx             # /certifications expertise & credentials
+  contact/
+    page.tsx             # /contact form, email & booking link
   components/
     About.tsx            # Career arc, CoreStory benchmark & link to /use-cases
     Certifications.tsx   # /certifications content: expertise + 9 certifications with domain filter & credential links
     ConsentBanner.tsx    # Analytics consent banner for EU/EEA/UK/CH visitors
     ConsentSettingsButton.tsx  # Change-your-choice control on /privacy
-    Contact.tsx          # Contact details, Formspree form, optional booking CTA & anonymous RUM/log events
+    Contact.tsx          # Contact details, Formspree form & booking link (homepage section and /contact page)
     DatadogRum.tsx       # Consent-gated Datadog Browser RUM & Logs init, RUM ↔ APM tracing, UTM & custom events
     Experience.tsx       # Career timeline (CoreStory, Datadog, Appen, Thentia, Lakeside)
     FadeIn.tsx           # Scroll-reveal animation wrapper
     Faq.tsx              # Exclusive <details name="faq"> accordion + FAQPage JSON-LD
     Featured.tsx         # CoreStory video & article insights + Original Writing preview
-    Footer.tsx           # Footer links including /resume, /writing, /use-cases, /certifications, /architecture & /privacy
+    Footer.tsx           # Footer links to every page, social profiles & /privacy
     Hero.tsx             # Above-the-fold intro & portrait
-    Navbar.tsx           # Sticky nav, scroll progress, active section tracking & mobile popover
+    Navbar.tsx           # Sticky nav of page links, scroll progress, current-page state & mobile popover
     Recommendations.tsx  # LinkedIn colleague endorsements
     ScrollToTop.tsx      # Floating scroll-to-top button
     ThemeToggle.tsx      # Shared Light/Dark <meta name="color-scheme"> switcher
@@ -147,7 +150,7 @@ app/
   use-cases/
     page.tsx             # /use-cases enterprise engagement patterns
   robots.ts              # Search & AI crawler rules
-  sitemap.ts             # XML sitemap (/, /resume, /use-cases, /certifications, /architecture, /writing, /writing/*, /privacy)
+  sitemap.ts             # XML sitemap of every page and article
 public/
   .well-known/
     security.txt         # RFC 9116 security contact file
