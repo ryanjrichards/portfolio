@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Navbar from "../../components/Navbar";
-import { getBookingUrl } from "../../lib/booking";
+import { BOOKING_URL } from "../../lib/booking";
 import {
   formatPostDate,
   getAllPosts,
@@ -65,7 +65,7 @@ export default async function WritingPostPage({
     notFound();
   }
 
-  const bookingUrl = getBookingUrl();
+  const bookingUrl = BOOKING_URL;
   const otherPosts = getAllPosts().filter((p) => p.slug !== post.slug);
 
   const articleJsonLd = {
