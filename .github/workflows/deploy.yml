@@ -41,6 +41,10 @@ jobs:
         working-directory: /volume1/docker/portfolio
         env:
           NEXT_PUBLIC_APP_VERSION: ${{ github.event.workflow_run.head_sha || github.sha }}
+          # Datadog Source Code Integration: .git is not synced to the NAS, so dd-trace
+          # gets the commit and repository from these instead of reading them itself.
+          DD_GIT_COMMIT_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+          DD_GIT_REPOSITORY_URL: ${{ github.server_url }}/${{ github.repository }}
         run: |
           docker compose up -d --build
           docker image prune -f

@@ -18,6 +18,10 @@ services:
       - DD_ENV=production
       - DD_VERSION=${NEXT_PUBLIC_APP_VERSION:-1.0.0}
       - DD_SITE=datadoghq.com
+      # Source Code Integration: dd-trace tags every span with git.commit.sha and
+      # git.repository_url so APM stack traces link to the exact source lines.
+      - DD_GIT_COMMIT_SHA=${DD_GIT_COMMIT_SHA:-}
+      - DD_GIT_REPOSITORY_URL=${DD_GIT_REPOSITORY_URL:-}
       - DD_AGENT_HOST=${DD_AGENT_HOST:-host.docker.internal}
       - DD_TRACE_AGENT_PORT=${DD_TRACE_AGENT_PORT:-8126}
       - DD_TRACE_OTEL_ENABLED=true
@@ -30,4 +34,6 @@ services:
       com.datadoghq.tags.service: "portfolio"
       com.datadoghq.tags.env: "production"
       com.datadoghq.tags.version: "${NEXT_PUBLIC_APP_VERSION:-1.0.0}"
+      org.opencontainers.image.revision: "${DD_GIT_COMMIT_SHA:-}"
+      org.opencontainers.image.source: "${DD_GIT_REPOSITORY_URL:-}"
       com.datadoghq.ad.logs: '[{"source":"nodejs","service":"portfolio"}]'
