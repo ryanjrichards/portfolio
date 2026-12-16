@@ -245,12 +245,12 @@ export default function ArchitectureDiagram() {
       >
         {/* Lightbox Header & Zoom Toolbar */}
         <div className="flex items-center justify-between gap-3 px-4 py-3 border-b border-slate-200 dark:border-tan-400/20 bg-white/95 dark:bg-racing-950/95 shrink-0">
-          <h1
+          <h2
             id={titleId}
             className="text-sm sm:text-base font-semibold tracking-tight text-racing-900 dark:text-white truncate"
           >
             System Architecture Diagram
-          </h1>
+          </h2>
 
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <div

@@ -113,7 +113,7 @@ export default function Certifications() {
                     <span
                       className={`tabular-nums text-xs ${
                         isSelected
-                          ? "text-tan-300 dark:text-racing-900/80"
+                          ? "text-tan-300 dark:text-racing-950"
                           : "text-tan-600 dark:text-tan-300/70"
                       }`}
                     >

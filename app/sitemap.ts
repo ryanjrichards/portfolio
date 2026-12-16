@@ -1,41 +1,51 @@
 import type { MetadataRoute } from "next";
 import { getAllPosts } from "./lib/writing";
 
-const LAST_MODIFIED = "2026-12-15";
-
+/**
+ * lastModified is only set where the date is known to be accurate (articles and the writing
+ * index), since search engines ignore lastmod values that turn out to be unreliable.
+ */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const articleEntries: MetadataRoute.Sitemap = getAllPosts().map((post) => ({
+  const posts = getAllPosts();
+
+  const articleEntries: MetadataRoute.Sitemap = posts.map((post) => ({
     url: `https://ryanjrichards.io/writing/${post.slug}`,
     lastModified: post.updatedAt,
     changeFrequency: "monthly",
     priority: 0.7,
   }));
 
+  const latestArticleUpdate = posts
+    .map((post) => post.updatedAt)
+    .sort((a, b) => new Date(b).getTime() - new Date(a).getTime())[0];
+
   return [
     {
       url: "https://ryanjrichards.io",
-      lastModified: LAST_MODIFIED,
       changeFrequency: "monthly",
       priority: 1,
     },
     {
       url: "https://ryanjrichards.io/resume",
-      lastModified: LAST_MODIFIED,
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: "https://ryanjrichards.io/architecture",
-      lastModified: LAST_MODIFIED,
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: "https://ryanjrichards.io/writing",
-      lastModified: LAST_MODIFIED,
+      ...(latestArticleUpdate ? { lastModified: latestArticleUpdate } : {}),
       changeFrequency: "weekly",
       priority: 0.8,
     },
     ...articleEntries,
+    {
+      url: "https://ryanjrichards.io/privacy",
+      changeFrequency: "yearly",
+      priority: 0.3,
+    },
   ];
 }

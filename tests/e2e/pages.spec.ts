@@ -1,0 +1,49 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, PAGES, test } from "./fixtures";
+
+const WCAG_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
+
+for (const path of PAGES) {
+  test.describe(path, () => {
+    test("loads without errors and with security headers", async ({ page, pageErrors }) => {
+      const response = await page.goto(path);
+      expect(response?.status()).toBe(200);
+
+      const headers = response!.headers();
+      expect(headers["content-security-policy"]).toContain("report-to csp-endpoint");
+      expect(headers["reporting-endpoints"]).toContain("browser-intake-datadoghq.com");
+      expect(headers["x-content-type-options"]).toBe("nosniff");
+
+      await expect(page.locator("h1")).toHaveCount(1);
+      await page.waitForLoadState("load");
+      expect(pageErrors).toEqual([]);
+    });
+
+    for (const scheme of ["light", "dark"] as const) {
+      test(`has no WCAG A/AA violations in ${scheme} mode`, async ({ page }) => {
+        await page.emulateMedia({ colorScheme: scheme });
+        await page.goto(path);
+        await page.waitForLoadState("load");
+
+        const results = await new AxeBuilder({ page }).withTags(WCAG_TAGS).analyze();
+        const summary = results.violations.map((violation) => ({
+          rule: violation.id,
+          impact: violation.impact,
+          targets: violation.nodes.slice(0, 5).map((node) => node.target.join(" ")),
+        }));
+        expect(summary).toEqual([]);
+      });
+    }
+  });
+}
+
+test("unknown pages return a real 404", async ({ page }) => {
+  const response = await page.goto("/this-page-does-not-exist");
+  expect(response?.status()).toBe(404);
+});
+
+test("the sitemap lists the privacy notice", async ({ request }) => {
+  const response = await request.get("/sitemap.xml");
+  expect(response.ok()).toBe(true);
+  expect(await response.text()).toContain("https://ryanjrichards.io/privacy");
+});

@@ -8,3 +8,7 @@ node_modules
 .cursor
 .agents
 *.tsbuildinfo
+tests
+playwright-report
+test-results
+.lighthouseci

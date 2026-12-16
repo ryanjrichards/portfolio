@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, FormEvent } from "react";
+import Link from "next/link";
 import FadeIn from "./FadeIn";
 import { getBookingUrl } from "../lib/booking";
 
@@ -67,6 +68,11 @@ export default function Contact() {
     };
   }, []);
 
+  const updateField = (field: FieldName, value: string) => {
+    setForm((prev) => ({ ...prev, [field]: value }));
+    if (status === "sent" || status === "error") setStatus("idle");
+  };
+
   const syncFieldAria = (
     field: FieldName,
     el: HTMLInputElement | HTMLTextAreaElement,
@@ -124,16 +130,10 @@ export default function Contact() {
           setStatus("sent");
           setForm({ name: "", email: "", message: "", _gotcha: "" });
           setInvalidFields({ name: false, email: false, message: false });
+          // Record that a message was sent, never who sent it.
           window.dispatchEvent(
             new CustomEvent("dd:rum-action", {
-              detail: {
-                name: "contact_form_submitted",
-                user: {
-                  id: submittedEmail,
-                  name: submittedName,
-                  email: submittedEmail,
-                },
-              },
+              detail: { name: "contact_form_submitted" },
             })
           );
           dispatchLog("info", "Contact form submitted", {
@@ -307,7 +307,7 @@ export default function Contact() {
                   aria-describedby={invalidFields.name ? FIELD_ERROR_IDS.name : undefined}
                   data-error={FIELD_ERROR_IDS.name}
                   onChange={(e) => {
-                    setForm({ ...form, name: e.target.value });
+                    updateField("name", e.target.value);
                     if (invalidFields.name) syncFieldAria("name", e.currentTarget, true);
                   }}
                   onBlur={(e) => syncFieldAria("name", e.currentTarget)}
@@ -343,7 +343,7 @@ export default function Contact() {
                   aria-describedby={invalidFields.email ? FIELD_ERROR_IDS.email : undefined}
                   data-error={FIELD_ERROR_IDS.email}
                   onChange={(e) => {
-                    setForm({ ...form, email: e.target.value });
+                    updateField("email", e.target.value);
                     if (invalidFields.email) syncFieldAria("email", e.currentTarget, true);
                   }}
                   onBlur={(e) => syncFieldAria("email", e.currentTarget)}
@@ -373,7 +373,7 @@ export default function Contact() {
                   aria-describedby={invalidFields.message ? FIELD_ERROR_IDS.message : undefined}
                   data-error={FIELD_ERROR_IDS.message}
                   onChange={(e) => {
-                    setForm({ ...form, message: e.target.value });
+                    updateField("message", e.target.value);
                     if (invalidFields.message) syncFieldAria("message", e.currentTarget, true);
                   }}
                   onBlur={(e) => syncFieldAria("message", e.currentTarget)}
@@ -395,30 +395,25 @@ export default function Contact() {
               </div>
               <button
                 type="submit"
-                disabled={status === "sending" || status === "sent"}
+                disabled={status === "sending"}
                 className="w-full px-6 py-3 bg-tan-400 text-racing-950 font-semibold rounded hover:bg-tan-300 hover:-translate-y-0.5 disabled:hover:translate-y-0 disabled:opacity-60 disabled:cursor-not-allowed transition-[transform,background-color,opacity,box-shadow] shadow-lg shadow-black/20 text-base cursor-pointer"
               >
-                {status === "sending"
-                  ? "Sending..."
-                  : status === "sent"
-                  ? "Message Sent!"
-                  : "Send Message"}
+                {status === "sending" ? "Sending..." : "Send Message"}
               </button>
               <div className="min-h-[1.25rem]">
-                {status === "sent" && (
-                  <p role="status" aria-live="polite" className="text-sm text-tan-300 text-center">
-                    Thanks! I&apos;ll be in touch soon.
-                  </p>
-                )}
-                {status === "error" && (
-                  <p role="alert" className="text-sm text-red-300 text-center">
-                    Something went wrong. Please try again.
-                  </p>
-                )}
+                <p role="status" className="text-sm text-tan-300 text-center">
+                  {status === "sent" ? "Thanks! Your message was sent. I'll be in touch soon." : ""}
+                </p>
+                <p role="alert" className="text-sm text-red-300 text-center">
+                  {status === "error" ? "Something went wrong. Please try again." : ""}
+                </p>
               </div>
               <p className="text-xs text-tan-200/65 text-center leading-relaxed">
-                Messages are delivered via Formspree. Site interactions and form submission
-                telemetry are measured with Datadog.
+                Messages are delivered via Formspree. See the{" "}
+                <Link href="/privacy" className="underline underline-offset-2 hover:text-tan-100">
+                  privacy notice
+                </Link>{" "}
+                for how site analytics work.
               </p>
               </form>
             </div>

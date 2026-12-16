@@ -7,28 +7,33 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
-    "@datadog/browser-logs": "^7.21.0",
-    "@datadog/browser-rum": "^7.21.0",
+    "@datadog/browser-logs": "^7.22.0",
+    "@datadog/browser-rum": "^7.22.0",
     "@fontsource/geist": "^5.3.1",
     "@fontsource/newsreader": "^5.3.1",
-    "dd-trace": "^6.29.0",
-    "next": "16.5.1",
-    "react": "19.1.0",
-    "react-dom": "19.1.0",
-    "use-webmcp-tool": "^0.4.0"
+    "dd-trace": "^6.30.0",
+    "next": "16.5.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "use-webmcp-tool": "^0.5.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.13.0",
+    "@playwright/test": "^1.66.0",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
-    "@types/react": "^19",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19",
-    "eslint": "^9",
-    "eslint-config-next": "16.5.1",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "16.5.2",
     "tailwindcss": "^4",
     "typescript": "^5",
+    "vitest": "^4.1.12",
     "webmcp-types": "^0.2.1"
   }
 }
