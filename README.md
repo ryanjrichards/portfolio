@@ -29,7 +29,7 @@ Personal portfolio site for **Ryan J. Richards** — Enterprise Account Executiv
     ```
   - **CoreStory Graph Insights (verified against source):**
     - **6 Mapped Capabilities across 23 Feature Findings:** *Monitoring & Analytics* (`CI Pipeline Integration`, `Datadog RUM Integration`, `Log Retrieval`, `UTM Context Application`, `Synthetic Monitoring`), *UI & Display Management* (`Navbar Display`, `Popover Support`, `Top Layer Exit Support`, `Display Transition`, `Color Scheme Management`, `Fade In Animation`, `Scroll To Top`, `Home Page Display`, `Resume Display`), *Job & Deployment Management*, *Content & Export* (`OG Image Generation`, `PDF Export`), *User Experience & Recommendations*, and *Certification & Skills Management*.
-    - **Hardened Header & CSP Contracts ([`next.config.ts`](next.config.ts)):** Enforces `frame-ancestors 'none'`, `base-uri 'none'`, `object-src 'none'`, `Cross-Origin-Opener-Policy: same-origin-allow-popups`, `Cross-Origin-Resource-Policy: same-origin` on `/` and `/resume`, and explicit CSP allowlists for Formspree (`form-action`/`connect-src`), Datadog RUM (`browser-intake-datadoghq.com` + `*.browser-intake-datadoghq.com`), YouTube thumbnails (`i.ytimg.com`), and privacy-enhanced YouTube embeds (`www.youtube-nocookie.com`), plus a permanent `/projects/computer-vision` → `/` redirect.
+    - **Hardened Header & CSP Contracts ([`next.config.ts`](next.config.ts)):** Enforces `frame-ancestors 'none'`, `base-uri 'none'`, `object-src 'none'`, `Cross-Origin-Opener-Policy: same-origin-allow-popups`, `Cross-Origin-Resource-Policy: same-origin` on HTML pages, and explicit CSP allowlists for Formspree (`form-action`/`connect-src`), Datadog RUM (`browser-intake-datadoghq.com` + `*.browser-intake-datadoghq.com`), YouTube thumbnails (`i.ytimg.com`), and privacy-enhanced YouTube embeds (`www.youtube-nocookie.com`), plus a permanent `/projects/computer-vision` → `/` redirect.
     - **Cross-Stage Source Map Lifecycle ([`next.config.ts`](next.config.ts) → [`ci.yml`](.github/workflows/ci.yml) → [`Dockerfile`](Dockerfile)):** `next.config.ts` emits browser source maps (`productionBrowserSourceMaps: true`), `ci.yml` uploads `.next/static` maps to Datadog on pushes to `main` when `DATADOG_API_KEY` is non-empty (tagged to `github.sha`), and `Dockerfile` strips `*.map` files before copying `.next` into the production runner image.
     - **Privacy-First Telemetry & Silent Honeypot ([`DatadogRum.tsx`](app/components/DatadogRum.tsx), [`Contact.tsx`](app/components/Contact.tsx)):** Defers RUM/Logs initialization via `requestIdleCallback` with `defaultPrivacyLevel: "mask-user-input"`, asks visitors from the EU, EEA, UK and Switzerland for consent before loading anything (see *Analytics Consent* below), never attaches visitor identity to sessions, while `Contact.tsx` silently resets `_gotcha` honeypot triggers and emits a structured `dd:log` warning without forwarding spam to Formspree.
     - **Progressive-Enhancement UI Invariants ([`Navbar.tsx`](app/components/Navbar.tsx), [`globals.css`](app/globals.css), [`ScrollToTop.tsx`](app/components/ScrollToTop.tsx)):** Probes `transition-behavior: allow-discrete` and `overlay: auto` for native Popover API exits (bounded by a `400ms` settle timeout), pairs `scroll-target-group: auto` scrollspy with a `-40% 0px -50% 0px` `IntersectionObserver` fallback, migrates legacy `theme` storage into `color-scheme` (`light dark` default), sizes the contact textarea with `field-sizing: content` (`5lh`–`16lh`), and respects `prefers-reduced-motion`.
@@ -49,7 +49,9 @@ Personal portfolio site for **Ryan J. Richards** — Enterprise Account Executiv
 
 ## What's on the site
 
-- **Landing page (`/`):** Hero, About + CoreStory context benchmark + 3 enterprise use-case patterns, Experience timeline, 3-pillar Skills, 9 technical Certifications, Featured Insights + Original Writing preview, Peer Recommendations, native exclusive FAQ accordion (`<details name="faq">`), and Contact form (honeypot spam protection, optional `NEXT_PUBLIC_BOOKING_URL` booking CTA, and Datadog RUM attribution)
+- **Landing page (`/`):** Hero, About + CoreStory context benchmark, Experience timeline, Featured Insights + Original Writing preview, Peer Recommendations, native exclusive FAQ accordion (`<details name="faq">`), and Contact form (honeypot spam protection, optional `NEXT_PUBLIC_BOOKING_URL` booking CTA, and Datadog RUM attribution). Kept to what a first-time visitor needs; detail pages below hold the rest so the homepage stays at 90+ Lighthouse mobile performance.
+- **Enterprise Use Cases (`/use-cases`):** Three anonymized engagement patterns (legacy modernization, AI coding at scale, M&A handovers) with outcomes and CoreStory source articles
+- **Expertise & Certifications (`/certifications`):** Core expertise summary and 9 verified certifications with a domain filter and credential links
 - **Navigation & Theme (`app/components/Navbar.tsx`, `app/components/ThemeToggle.tsx`):** Reading scroll-progress bar, `40px` scroll elevation threshold, `IntersectionObserver` active-section highlighting, and `localStorage` / `prefers-color-scheme` dark mode synced via `<meta name="color-scheme">`
 - **System Architecture (`/architecture`):** Public showcase featuring the interactive zoomable CoreStory-mapped architecture diagram, 100×4 Lighthouse + 3/3 Agentic Browsing metrics, and full-stack Datadog + Cloudflare telemetry breakdown
 - **Writing & Field Notes (`/writing`, `/writing/[slug]`, `/writing/[slug]/md`, `/feed.xml`):** Long-form essays with `Article` JSON-LD, standalone Markdown endpoints for AI agents, and an RSS 2.0 feed
@@ -90,9 +92,11 @@ npm run dev
 app/
   architecture/
     page.tsx             # /architecture system showcase
+  certifications/
+    page.tsx             # /certifications expertise & credentials
   components/
-    About.tsx            # Career arc, CoreStory benchmark & enterprise use cases
-    Certifications.tsx   # 9 technical certifications with domain filter & verified credential links
+    About.tsx            # Career arc, CoreStory benchmark & link to /use-cases
+    Certifications.tsx   # /certifications content: expertise + 9 certifications with domain filter & credential links
     ConsentBanner.tsx    # Analytics consent banner for EU/EEA/UK/CH visitors
     ConsentSettingsButton.tsx  # Change-your-choice control on /privacy
     Contact.tsx          # Contact details, Formspree form, optional booking CTA & anonymous RUM/log events
@@ -101,12 +105,11 @@ app/
     FadeIn.tsx           # Scroll-reveal animation wrapper
     Faq.tsx              # Exclusive <details name="faq"> accordion + FAQPage JSON-LD
     Featured.tsx         # CoreStory video & article insights + Original Writing preview
-    Footer.tsx           # Footer links including /resume, /writing, /architecture & /privacy
+    Footer.tsx           # Footer links including /resume, /writing, /use-cases, /certifications, /architecture & /privacy
     Hero.tsx             # Above-the-fold intro & portrait
     Navbar.tsx           # Sticky nav, scroll progress, active section tracking & mobile popover
     Recommendations.tsx  # LinkedIn colleague endorsements
     ScrollToTop.tsx      # Floating scroll-to-top button
-    Skills.tsx           # 3-pillar capabilities grid
     ThemeToggle.tsx      # Shared Light/Dark <meta name="color-scheme"> switcher
     WebMcpTools.tsx      # Read-only browser WebMCP tools via use-webmcp-tool
   feed.xml/
@@ -117,6 +120,7 @@ app/
   lib/
     booking.ts           # Optional HTTPS NEXT_PUBLIC_BOOKING_URL helper
     certifications.ts    # Shared verified certification metadata
+    use-cases.ts         # Enterprise engagement scenarios for /use-cases
     consent.ts           # Consent region, stored choice & consent events
     datadog.ts           # Public Datadog browser settings & CSP report endpoint
     writing.ts           # Original articles data & Markdown serializer
@@ -140,8 +144,10 @@ app/
   page.tsx               # Landing page composition
   privacy/
     page.tsx             # Privacy notice & analytics choice
+  use-cases/
+    page.tsx             # /use-cases enterprise engagement patterns
   robots.ts              # Search & AI crawler rules
-  sitemap.ts             # XML sitemap (/, /resume, /architecture, /writing, /writing/*, /privacy)
+  sitemap.ts             # XML sitemap (/, /resume, /use-cases, /certifications, /architecture, /writing, /writing/*, /privacy)
 public/
   .well-known/
     security.txt         # RFC 9116 security contact file

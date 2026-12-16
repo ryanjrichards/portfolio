@@ -7,6 +7,8 @@
         "http://127.0.0.1:3200/",
         "http://127.0.0.1:3200/resume",
         "http://127.0.0.1:3200/writing",
+        "http://127.0.0.1:3200/use-cases",
+        "http://127.0.0.1:3200/certifications",
         "http://127.0.0.1:3200/architecture",
         "http://127.0.0.1:3200/privacy"
       ],

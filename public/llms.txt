@@ -46,7 +46,9 @@
 
 ## Pages & Authoritative Links
 
-- [Portfolio](https://ryanjrichards.io/): Executive overview, career timeline, engagement scenarios, expertise and verified certifications, featured insights, client and colleague endorsements, FAQ, and contact form.
+- [Portfolio](https://ryanjrichards.io/): Executive overview, CoreStory context benchmark, career timeline, featured insights, client and colleague endorsements, FAQ, and contact form.
+- [Enterprise Use Cases](https://ryanjrichards.io/use-cases): Where engineering teams bring in CoreStory: legacy modernization, AI coding agents at scale, and M&A codebase handovers, each with the measured outcome and a source article.
+- [Expertise & Certifications](https://ryanjrichards.io/certifications): Core expertise areas and verified Google Cloud, AWS, Microsoft, Datadog and Hugging Face MCP certifications with credential links.
 - [Resume](https://ryanjrichards.io/resume): Full printable resume with detailed bullet points and PDF export.
 - [Architecture](https://ryanjrichards.io/architecture): System architecture diagram and breakdown of CoreStory v3 code intelligence, Datadog Browser RUM/Logs, dd-trace APM, AppSec/SCA, Software Catalog, Deployment Events, Code Security, and Cloudflare edge telemetry.
 - [Writing](https://ryanjrichards.io/writing): Essays and field notes on enterprise code intelligence, MCP, enterprise discovery, and production web engineering.

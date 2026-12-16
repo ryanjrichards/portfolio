@@ -50,7 +50,7 @@ export default function Featured() {
             <div className="flex items-center gap-3 mb-4">
               <span className="h-px w-8 bg-tan-400/70" aria-hidden="true" />
               <p className="text-xs font-semibold tracking-[0.22em] uppercase text-tan-300">
-                04 / INSIGHTS
+                03 / INSIGHTS
               </p>
             </div>
             <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-white">

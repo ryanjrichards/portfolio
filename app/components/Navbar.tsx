@@ -16,7 +16,6 @@ const navLinks = [
 const SCROLLSPY_IDS = [
   "about",
   "experience",
-  "certifications",
   "insights",
   "faq",
   "contact",

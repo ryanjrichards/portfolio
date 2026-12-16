@@ -1,3 +1,4 @@
+import { readdirSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { getBookingUrl } from "../../app/lib/booking";
 import { cspReportEndpoint, DD_CLIENT_TOKEN } from "../../app/lib/datadog";
@@ -88,6 +89,16 @@ describe("sitemap", () => {
       expect(urls).toContain(`https://ryanjrichards.io/writing/${post.slug}`);
     }
     expect(urls).toContain("https://ryanjrichards.io/privacy");
+  });
+
+  it("lists every static page in the app directory", () => {
+    const pages = readdirSync("app", { recursive: true, encoding: "utf8" })
+      .filter((file) => /(^|\/)page\.tsx$/.test(file) && !file.includes("["))
+      .map((file) => file.replace(/(^|\/)page\.tsx$/, ""));
+    expect(pages.length).toBeGreaterThan(5);
+    for (const route of pages) {
+      expect(urls).toContain(`https://ryanjrichards.io${route ? `/${route}` : ""}`);
+    }
   });
 
   it("dates only the entries whose date is known", () => {

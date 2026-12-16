@@ -2,7 +2,6 @@ import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import About from "./components/About";
 import Experience from "./components/Experience";
-import Certifications from "./components/Certifications";
 import Featured from "./components/Featured";
 import Recommendations from "./components/Recommendations";
 import Faq from "./components/Faq";
@@ -30,11 +29,10 @@ export default function Home() {
         }}
       />
       <Navbar />
-      <main id="main-content" tabIndex={-1}>
+      <main id="main-content" tabIndex={-1} className="home-main">
         <Hero />
         <About />
         <Experience />
-        <Certifications />
         <Featured />
         <Recommendations />
         <Faq />

@@ -1,5 +1,7 @@
 import BrandLogo from "./BrandLogo";
+import Link from "next/link";
 import FadeIn from "./FadeIn";
+import { engagementContexts } from "../lib/use-cases";
 
 const verticals = [
   "Financial Services",
@@ -40,55 +42,6 @@ const careerMilestones = [
     company: "CoreStory",
     logoName: "CoreStory",
     current: true,
-  },
-];
-
-type EngagementScenario = {
-  context: string;
-  title: string;
-  summary: string;
-  articleLabel: string;
-  articleUrl: string;
-  valueHeadline: string;
-  valueDetail: string;
-};
-
-const engagementScenarios: EngagementScenario[] = [
-  {
-    context: "Legacy Modernization",
-    title: "Migrating COBOL, Java, or .NET without breaking production",
-    summary:
-      "Years of compliance patches and billing overrides often live only in production code, long after the original authors moved on. Pulling exact business rules and cross-file dependencies straight from the repo lets teams migrate from verified specs rather than months of SME interviews.",
-    articleLabel: "Why AI modernization stalls on legacy code",
-    articleUrl:
-      "https://corestory.ai/post/the-understanding-gap-why-ai-modernization-still-stalls-on-legacy-code?utm_source=ryanjrichards.io&utm_medium=referral",
-    valueHeadline: "De-risked cutovers",
-    valueDetail:
-      "Verified billing and compliance specs extracted before a migration branch opens.",
-  },
-  {
-    context: "AI Coding at Scale",
-    title: "Stopping AI pull requests from choking senior review",
-    summary:
-      "Copilot, Cursor, and Claude Code generate diffs quickly, yet miss constraints enforced in other services. Grounding agents against a persistent repo graph over MCP catches cross-module regressions before a PR opens, keeping staff engineers on roadmap work.",
-    articleLabel: "How CoreStory improves coding agent benchmarks",
-    articleUrl:
-      "https://corestory.ai/post/how-corestory-improves-benchmark-performance-for-leading-coding-agents?utm_source=ryanjrichards.io&utm_medium=referral",
-    valueHeadline: "Faster PR merges",
-    valueDetail:
-      "40–74% cross-file rule accuracy (vs. 4–36% alone) and less review rework.",
-  },
-  {
-    context: "M&A & Handovers",
-    title: "Taking over an unfamiliar 250k+ line codebase",
-    summary:
-      "After an acquisition or when a principal engineer leaves, core revenue paths can freeze because nobody trusts what a change might affect. Mapping workflows to exact files and line numbers lets incoming teams trace impact and ship safely within weeks.",
-    articleLabel: "Transforming tech due diligence",
-    articleUrl:
-      "https://corestory.ai/post/transforming-tech-due-diligence?utm_source=ryanjrichards.io&utm_medium=referral",
-    valueHeadline: "Weeks to safe shipping",
-    valueDetail:
-      "Line-level workflow traceability across inherited repos from day one.",
   },
 ];
 
@@ -499,82 +452,29 @@ export default function About() {
           </div>
         </div>
 
-        {/* Anonymized Enterprise Use Cases */}
-        <div className="mt-16 pt-12 border-t border-tan-200 dark:border-tan-400/20">
-          <FadeIn>
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-              <div>
-                <div className="flex items-center gap-3 mb-3">
-                  <span className="h-px w-8 bg-tan-400 dark:bg-tan-400/70" aria-hidden="true" />
-                  <p className="text-xs font-semibold tracking-[0.22em] uppercase text-tan-600 dark:text-tan-300">
-                    WHERE ENGINEERING TEAMS CALL ME IN
-                  </p>
-                </div>
-                <h3 className="font-display text-2xl sm:text-[1.85rem] font-semibold tracking-tight text-racing-900 dark:text-white leading-snug">
-                  When codebases outgrow{" "}
-                  <span className="text-racing-700 dark:text-tan-300">
-                    tribal knowledge.
-                  </span>
-                </h3>
-              </div>
-              <a
-                href="#contact"
-                className="group inline-flex items-center gap-1.5 text-sm font-medium text-racing-700 dark:text-tan-300 hover:text-racing-900 dark:hover:text-white transition-colors shrink-0"
-              >
-                <span>Facing one of these? Let&apos;s talk</span>
-                <span
-                  aria-hidden="true"
-                  className="inline-block transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transform-none"
-                >
-                  →
-                </span>
-              </a>
-            </div>
-          </FadeIn>
-
-          <div className="divide-y divide-tan-200/85 dark:divide-tan-400/20 border-y border-tan-200/85 dark:border-tan-400/20">
-            {engagementScenarios.map((scenario, idx) => (
-              <FadeIn key={scenario.title} stagger={idx as 0 | 1 | 2}>
-                <article className="grid lg:grid-cols-12 gap-5 lg:gap-8 items-start py-7 sm:py-8 px-3 sm:px-5 -mx-3 sm:-mx-5 rounded-xl transition-colors duration-200 hover:bg-tan-50/75 dark:hover:bg-racing-950/55">
-                  <div className="lg:col-span-4">
-                    <p className="text-xs font-semibold tracking-[0.16em] uppercase text-tan-600 dark:text-tan-300 mb-2">
-                      {scenario.context}
-                    </p>
-                    <h4 className="font-display text-xl sm:text-[1.4rem] font-semibold text-racing-900 dark:text-white leading-[1.22] tracking-tight">
-                      {scenario.title}
-                    </h4>
-                  </div>
-
-                  <div className="lg:col-span-5">
-                    <p className="text-[15px] text-tan-900/85 dark:text-tan-100/80 leading-[1.7]">
-                      {scenario.summary}
-                    </p>
-                    <a
-                      href={scenario.articleUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      data-rum-action="scenario_corestory_article"
-                      className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-racing-700 dark:text-tan-300 hover:text-racing-900 dark:hover:text-white underline decoration-tan-400/50 underline-offset-2 transition-colors"
-                    >
-                      <span>{scenario.articleLabel}</span>
-                      <span aria-hidden="true">↗</span>
-                    </a>
-                  </div>
-
-                  <div className="lg:col-span-3 lg:pt-0.5">
-                    <div className="rounded-lg bg-tan-50/90 dark:bg-racing-950/80 border border-tan-200/80 dark:border-tan-400/20 border-l-[3px] border-l-racing-700 dark:border-l-tan-400 px-4 py-3.5">
-                      <p className="font-display text-base font-semibold text-racing-900 dark:text-tan-200 leading-snug mb-1">
-                        {scenario.valueHeadline}
-                      </p>
-                      <p className="text-[13px] text-tan-800/85 dark:text-tan-100/75 leading-relaxed">
-                        {scenario.valueDetail}
-                      </p>
-                    </div>
-                  </div>
-                </article>
-              </FadeIn>
-            ))}
+        {/* Pointer to the dedicated use-case page */}
+        <div className="mt-16 pt-10 border-t border-tan-200 dark:border-tan-400/20 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <p className="text-xs font-semibold tracking-[0.22em] uppercase text-tan-600 dark:text-tan-300 mb-2">
+              WHERE ENGINEERING TEAMS CALL ME IN
+            </p>
+            <p className="text-[15px] text-tan-900/85 dark:text-tan-100/80 leading-relaxed">
+              {engagementContexts.join(" · ")}
+            </p>
           </div>
+          <Link
+            href="/use-cases"
+            data-rum-action="about_use_cases"
+            className="group inline-flex items-center gap-1.5 text-sm font-medium text-racing-700 dark:text-tan-300 hover:text-racing-900 dark:hover:text-white transition-colors shrink-0"
+          >
+            <span>See the enterprise use cases</span>
+            <span
+              aria-hidden="true"
+              className="inline-block transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transform-none"
+            >
+              →
+            </span>
+          </Link>
         </div>
       </div>
     </section>
