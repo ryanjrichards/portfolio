@@ -9,7 +9,16 @@ import {
   readStoredConsent,
   requiresConsent,
 } from "../lib/consent";
-import { DD_CLIENT_TOKEN, DD_RUM_APPLICATION_ID, DD_SERVICE, DD_SITE } from "../lib/datadog";
+import {
+  clearStoredDatadogContext,
+  DD_CLIENT_TOKEN,
+  DD_RUM_APPLICATION_ID,
+  DD_SERVICE,
+  DD_SITE,
+  IDENTIFY_EVENT,
+  isIdentityExpired,
+  parseVisitorIdentity,
+} from "../lib/datadog";
 
 type LogLevel = "debug" | "info" | "warn" | "error";
 
@@ -69,15 +78,30 @@ function getAllowedTracingUrls(): TracingOption[] {
   return urls;
 }
 
+/**
+ * Tags events with the campaign in the landing URL. Global context is kept in local storage, so
+ * tags from an earlier visit are removed first: a campaign describes only the visit it brought.
+ */
 function applyUtmContext(target: {
   setGlobalContextProperty: (key: string, value: string) => void;
+  removeGlobalContextProperty: (key: string) => void;
 }) {
   const params = new URLSearchParams(window.location.search);
   for (const key of UTM_PARAMS) {
     const value = params.get(key);
     if (value) {
       target.setGlobalContextProperty(key, value);
+    } else {
+      target.removeGlobalContextProperty(key);
     }
+  }
+}
+
+/** Drops a stored identity that has outlived IDENTITY_TTL_MS. */
+function expireStoredIdentity(target: { getUser: () => object; clearUser: () => void }) {
+  const user = target.getUser() as { id?: unknown; identified_at?: unknown };
+  if (user.id !== undefined && isIdentityExpired(user.identified_at, Date.now())) {
+    target.clearUser();
   }
 }
 
@@ -146,10 +170,14 @@ function startObservability() {
         trackResources: true,
         trackLongTasks: true,
         defaultPrivacyLevel: "mask-user-input",
+        // Keeps the visitor's identity (once they use the contact form) and campaign tags across
+        // pages and later visits, in local storage. Cleared when consent is withdrawn.
+        storeContextsAcrossPages: true,
         allowedTracingUrls: getAllowedTracingUrls(),
       });
 
       applyUtmContext(datadogRum);
+      expireStoredIdentity(datadogRum);
     })
     .catch(() => {});
 
@@ -171,25 +199,50 @@ function startObservability() {
         sessionSampleRate: 100,
         forwardErrorsToLogs: true,
         forwardConsoleLogs: ["error", "warn"],
+        storeContextsAcrossPages: true,
       });
 
       applyUtmContext(datadogLogs);
+      expireStoredIdentity(datadogLogs);
     })
     .catch(() => {});
 }
 
-/** Stops collection on this page after the visitor withdraws consent. */
+/**
+ * Forgets the visitor in this browser: the identity and campaign tags Datadog kept in local
+ * storage, and the `_dd_s` cookie that holds the anonymous visitor ID linking their visits. The
+ * SDK drops that ID itself when consent is withdrawn, but only on a page where it is running.
+ */
+function forgetStoredContext() {
+  try {
+    clearStoredDatadogContext(window.localStorage);
+  } catch {
+    // Local storage unavailable: nothing was stored.
+  }
+  document.cookie = "_dd_s=; Max-Age=0; Path=/; SameSite=Strict";
+}
+
+/** Stops collection on this page after the visitor withdraws consent, and forgets who they are. */
 function stopObservability() {
   if (rumInitialized) {
     getRum()
-      .then(({ datadogRum }) => datadogRum.setTrackingConsent("not-granted"))
+      .then(({ datadogRum }) => {
+        datadogRum.setTrackingConsent("not-granted");
+        datadogRum.clearUser();
+        forgetStoredContext();
+      })
       .catch(() => {});
   }
   if (logsInitialized) {
     getLogs()
-      .then(({ datadogLogs }) => datadogLogs.setTrackingConsent("not-granted"))
+      .then(({ datadogLogs }) => {
+        datadogLogs.setTrackingConsent("not-granted");
+        datadogLogs.clearUser();
+        forgetStoredContext();
+      })
       .catch(() => {});
   }
+  forgetStoredContext();
 }
 
 export default function DatadogRum() {
@@ -232,6 +285,7 @@ export default function DatadogRum() {
     if (stored) {
       consentGranted = stored === "granted";
       if (consentGranted) scheduleInit();
+      else forgetStoredContext();
     } else {
       isConsentRegion()
         .then((needsConsent) => {
@@ -292,6 +346,22 @@ export default function DatadogRum() {
         .catch(() => {});
     };
 
+    // The contact form names the visitor after their message is delivered. Only with consent:
+    // visitors who declined, or were never asked in a consent region, are never identified.
+    const handleIdentify = (event: Event) => {
+      if (!consentGranted) return;
+      const identity = parseVisitorIdentity((event as CustomEvent<unknown>).detail);
+      if (!identity) return;
+      // Calls made before init are buffered by the SDK and applied once it starts.
+      const user = { ...identity, identified_at: new Date().toISOString() };
+      getRum()
+        .then(({ datadogRum }) => datadogRum.setUser(user))
+        .catch(() => {});
+      getLogs()
+        .then(({ datadogLogs }) => datadogLogs.setUser(user))
+        .catch(() => {});
+    };
+
     const handleCustomLog = (event: Event) => {
       if (!consentGranted) return;
       const customEvent = event as CustomEvent<{
@@ -319,6 +389,7 @@ export default function DatadogRum() {
     window.addEventListener(CONSENT_CHANGE_EVENT, handleConsentChange);
     document.addEventListener("click", handleClick);
     window.addEventListener("dd:rum-action", handleCustomAction);
+    window.addEventListener(IDENTIFY_EVENT, handleIdentify);
     window.addEventListener("dd:log", handleCustomLog);
 
     return () => {
@@ -333,6 +404,7 @@ export default function DatadogRum() {
       window.removeEventListener(CONSENT_CHANGE_EVENT, handleConsentChange);
       document.removeEventListener("click", handleClick);
       window.removeEventListener("dd:rum-action", handleCustomAction);
+      window.removeEventListener(IDENTIFY_EVENT, handleIdentify);
       window.removeEventListener("dd:log", handleCustomLog);
     };
   }, []);
