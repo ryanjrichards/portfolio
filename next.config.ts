@@ -38,7 +38,9 @@ const cspDirectives = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   productionBrowserSourceMaps: true,
-  serverExternalPackages: ["dd-trace"],
+  // dd-trace instruments these by hooking require(); bundling them would hide them from it.
+  // pino must stay external so DD_LOGS_INJECTION adds trace ids to server logs.
+  serverExternalPackages: ["dd-trace", "pino"],
   images: {
     formats: ["image/avif", "image/webp"],
   },
