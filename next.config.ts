@@ -75,7 +75,7 @@ const nextConfig: NextConfig = {
         headers: [{ key: "Cross-Origin-Resource-Policy", value: "same-origin" }],
       },
       {
-        source: "/:page(use-cases|certifications|privacy)",
+        source: "/:page(use-cases|certifications|contact|privacy)",
         headers: [{ key: "Cross-Origin-Resource-Policy", value: "same-origin" }],
       },
       {

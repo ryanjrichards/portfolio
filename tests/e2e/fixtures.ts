@@ -7,6 +7,7 @@ export const PAGES = [
   "/writing/enterprise-ai-coding-agents-context-wall",
   "/use-cases",
   "/certifications",
+  "/contact",
   "/architecture",
   "/privacy",
 ] as const;
