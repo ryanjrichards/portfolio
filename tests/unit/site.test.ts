@@ -1,6 +1,6 @@
 import { readdirSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { getBookingUrl } from "../../app/lib/booking";
+import { BOOKING_URL } from "../../app/lib/booking";
 import { cspReportEndpoint, DD_CLIENT_TOKEN } from "../../app/lib/datadog";
 import { getAllPosts, getPostBySlug, postToMarkdown } from "../../app/lib/writing";
 import sitemap from "../../app/sitemap";
@@ -9,22 +9,9 @@ afterEach(() => {
   vi.unstubAllEnvs();
 });
 
-describe("getBookingUrl", () => {
-  it("uses the default HTTPS calendar link when nothing is configured", () => {
-    vi.stubEnv("NEXT_PUBLIC_BOOKING_URL", "");
-    expect(getBookingUrl()).toMatch(/^https:\/\//);
-  });
-
-  it("uses a configured HTTPS link", () => {
-    vi.stubEnv("NEXT_PUBLIC_BOOKING_URL", "https://cal.example.com/ryan");
-    expect(getBookingUrl()).toBe("https://cal.example.com/ryan");
-  });
-
-  it("rejects links that are not HTTPS", () => {
-    vi.stubEnv("NEXT_PUBLIC_BOOKING_URL", "http://cal.example.com/ryan");
-    expect(getBookingUrl()).toBeNull();
-    vi.stubEnv("NEXT_PUBLIC_BOOKING_URL", "javascript:alert(1)");
-    expect(getBookingUrl()).toBeNull();
+describe("BOOKING_URL", () => {
+  it("is an HTTPS link", () => {
+    expect(new URL(BOOKING_URL).protocol).toBe("https:");
   });
 });
 

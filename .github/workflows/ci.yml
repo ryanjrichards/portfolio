@@ -119,7 +119,6 @@ jobs:
           tags: ${{ env.IMAGE }}:${{ github.sha }}
           build-args: |
             NEXT_PUBLIC_APP_VERSION=${{ github.sha }}
-            NEXT_PUBLIC_BOOKING_URL=${{ vars.NEXT_PUBLIC_BOOKING_URL }}
           labels: |
             org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
             org.opencontainers.image.revision=${{ github.sha }}
@@ -138,7 +137,6 @@ jobs:
           outputs: type=local,dest=sourcemaps
           build-args: |
             NEXT_PUBLIC_APP_VERSION=${{ github.sha }}
-            NEXT_PUBLIC_BOOKING_URL=${{ vars.NEXT_PUBLIC_BOOKING_URL }}
           cache-from: type=gha
 
       - name: Install Datadog CI CLI
