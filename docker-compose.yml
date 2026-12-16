@@ -1,5 +1,8 @@
 services:
   web:
+    # Deploys run the image CI built for the commit (IMAGE_TAG is set by the deploy workflow).
+    # "docker compose build" still builds it locally from the Dockerfile.
+    image: ghcr.io/ryanjrichards/portfolio:${IMAGE_TAG:-local}
     build:
       context: .
       dockerfile: Dockerfile
@@ -8,6 +11,12 @@ services:
         NEXT_PUBLIC_BOOKING_URL: ${NEXT_PUBLIC_BOOKING_URL:-}
     container_name: ryanjrichards-portfolio-web
     restart: unless-stopped
+    # Rotate container logs so they cannot fill the NAS disk.
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
     ports:
       - "3005:3000"
     extra_hosts:

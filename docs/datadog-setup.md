@@ -34,7 +34,7 @@ Install and configure the **Datadog GitHub App** (**Datadog → Integrations →
 
 The production container is pre-configured across [`Dockerfile`](../Dockerfile), [`next.config.ts`](../next.config.ts), and [`docker-compose.yml`](../docker-compose.yml):
 
-- **Base image & entrypoint (`Dockerfile`):** Uses `node:22-slim` (glibc) so `@datadog/native-metrics`, `@datadog/native-appsec`, and runtime SCA native bindings install and load cleanly, and launches `./node_modules/.bin/next start` directly so `NODE_OPTIONS` instruments Next.js (not an `npm` wrapper) and `SIGTERM` propagates cleanly.
+- **Base image & entrypoint (`Dockerfile`):** Uses `node:24-slim` (glibc) so `@datadog/native-metrics`, `@datadog/native-appsec`, and runtime SCA native bindings install and load cleanly, and launches `./node_modules/.bin/next start` directly so `NODE_OPTIONS` instruments Next.js (not an `npm` wrapper) and `SIGTERM` propagates cleanly.
 - **Next.js bundler config (`next.config.ts`):** Sets `serverExternalPackages: ["dd-trace"]` so Next.js 16 / Turbopack leaves `dd-trace` and its native modules external.
 - **Tracer preload & Unified Service Tagging (`docker-compose.yml`):**
   - `NODE_OPTIONS=--import dd-trace/initialize.mjs`

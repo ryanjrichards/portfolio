@@ -31,7 +31,7 @@ const faqs: FaqItem[] = [
   {
     question: "How is ryanjrichards.io built and instrumented?",
     answerText:
-      "The site runs on Next.js 16 App Router, React 19, and Tailwind CSS v4 inside a self-hosted Node 22 Docker container behind Cloudflare, indexed by a CoreStory v3 knowledge graph and instrumented with Datadog Browser RUM, Logs, dd-trace APM, AppSec/SCA, Software Catalog, Deployment Events, and Code Security.",
+      "The site runs on Next.js 16 App Router, React 19, and Tailwind CSS v4 inside a self-hosted Node 24 Docker container behind Cloudflare, indexed by a CoreStory v3 knowledge graph and instrumented with Datadog Browser RUM, Logs, dd-trace APM, AppSec/SCA, Software Catalog, Deployment Events, and Code Security.",
     hasArchitectureLink: true,
   },
 ];
