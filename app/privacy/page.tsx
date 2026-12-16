@@ -57,8 +57,16 @@ export default function PrivacyPage() {
             location derived from your IP address, and campaign tags in the link you followed (such
             as <code>utm_source</code>). Session Replay records about one in five visits as you use the page, with
             everything you type in form fields masked. Datadog stores a first-party cookie named{" "}
-            <code>_dd_s</code> to group page views into one visit; it lapses after 15 minutes
-            without activity.
+            <code>_dd_s</code> that groups page views into one visit and holds a random visitor ID,
+            so it can tell when the same browser comes back. The cookie lasts up to a year.
+          </p>
+          <p className={p}>
+            If you send a message through the contact form while analytics is on, your name and
+            email address are attached to your Datadog visit, along with an ID derived from your
+            email. That links the visit, and earlier and later visits from the same browser, to you,
+            so I can see which pages you read. Your message is never sent to Datadog. Your identity is
+            kept in your browser&apos;s local storage for up to 90 days so later visits stay linked.
+            Turning analytics off removes it from your browser, along with the visitor ID cookie.
           </p>
           <p className={p}>
             If you visit from the EU, the EEA, the United Kingdom or Switzerland, none of this loads
@@ -72,9 +80,9 @@ export default function PrivacyPage() {
             <a href="https://formspree.io/legal/privacy-policy" className={a} target="_blank" rel="noopener noreferrer">
               Formspree
             </a>
-            , which delivers them to my email. They are used only to reply to you. Datadog records
-            that a message was sent and whether delivery succeeded, but not who sent it or what it
-            said.
+            , which delivers them to my email, so I can reply to you. If analytics is on, your name
+            and email are also linked to your visit in Datadog, as described above; what you wrote
+            is not.
           </p>
 
           <h2 className={h2}>Hosting and security</h2>
@@ -104,7 +112,8 @@ export default function PrivacyPage() {
           <p className={p}>
             Your light or dark theme and your analytics choice are kept in your browser&apos;s local
             storage, and whether your region needs an analytics choice is kept for the current
-            visit. None of these are sent anywhere.
+            visit. None of these are sent anywhere. With analytics on, Datadog also keeps the items
+            described above in local storage.
           </p>
 
           <h2 className={h2}>Retention and your rights</h2>
