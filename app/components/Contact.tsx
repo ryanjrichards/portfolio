@@ -4,6 +4,7 @@ import { useEffect, useState, FormEvent } from "react";
 import Link from "next/link";
 import FadeIn from "./FadeIn";
 import { BOOKING_URL } from "../lib/booking";
+import { IDENTIFY_EVENT, userIdFromEmail } from "../lib/datadog";
 
 type FieldName = "name" | "email" | "message";
 
@@ -136,7 +137,16 @@ export default function Contact({ asPage = false }: ContactProps) {
           setStatus("sent");
           setForm({ name: "", email: "", message: "", _gotcha: "" });
           setInvalidFields({ name: false, email: false, message: false });
-          // Record that a message was sent, never who sent it.
+          // Name the visitor in Datadog (ignored without analytics consent), then record the send.
+          // Identify is sent first so the action below already carries the user.
+          const userId = await userIdFromEmail(submittedEmail).catch(() => null);
+          if (userId) {
+            window.dispatchEvent(
+              new CustomEvent(IDENTIFY_EVENT, {
+                detail: { id: userId, name: submittedName, email: submittedEmail },
+              })
+            );
+          }
           window.dispatchEvent(
             new CustomEvent("dd:rum-action", {
               detail: { name: "contact_form_submitted" },
@@ -425,7 +435,8 @@ export default function Contact({ asPage = false }: ContactProps) {
                 <Link href="/privacy" className="underline underline-offset-2 hover:text-tan-100">
                   privacy notice
                 </Link>{" "}
-                for how site analytics work.
+                for how site analytics work, including how your name and email are linked to your
+                visit.
               </p>
               </form>
             </div>
