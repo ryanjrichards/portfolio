@@ -10,7 +10,18 @@ on:
 
 jobs:
   deploy:
-    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    # Only deploy CI runs triggered by a push to this repository. A fork's pull request can use a
+    # branch named "main", which passes the workflow_run branch filter above, so without these
+    # checks its code would be built and run on the self-hosted Synology runner.
+    if: >-
+      ${{
+        github.event_name == 'workflow_dispatch' ||
+        (
+          github.event.workflow_run.conclusion == 'success' &&
+          github.event.workflow_run.event == 'push' &&
+          github.event.workflow_run.head_repository.full_name == github.repository
+        )
+      }}
     runs-on: [self-hosted, synology]
     env:
       DATADOG_API_KEY: ${{ secrets.DATADOG_API_KEY }}

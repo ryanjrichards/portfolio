@@ -1,6 +1,14 @@
 import type { NextConfig } from "next";
+import { cspReportEndpoint } from "./app/lib/datadog";
 
 const isDev = process.env.NODE_ENV !== "production";
+
+// Production CSP violations are reported to Datadog Log Management (source:csp-report).
+const CSP_REPORT_GROUP = "csp-endpoint";
+const cspReportUrl = cspReportEndpoint(
+  "production",
+  process.env.NEXT_PUBLIC_APP_VERSION || "1.0.0"
+);
 
 const cspDirectives = [
   "default-src 'self'",
@@ -17,7 +25,14 @@ const cspDirectives = [
   "base-uri 'none'",
   "frame-ancestors 'none'",
   "form-action 'self' https://formspree.io",
-  ...(isDev ? [] : ["upgrade-insecure-requests"]),
+  ...(isDev
+    ? []
+    : [
+        "upgrade-insecure-requests",
+        // report-to for browsers with the Reporting API, report-uri for the rest (Firefox).
+        `report-to ${CSP_REPORT_GROUP}`,
+        `report-uri ${cspReportUrl}`,
+      ]),
 ].join("; ");
 
 const nextConfig: NextConfig = {
@@ -42,6 +57,9 @@ const nextConfig: NextConfig = {
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
           { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" },
           { key: "Content-Security-Policy", value: cspDirectives },
+          ...(isDev
+            ? []
+            : [{ key: "Reporting-Endpoints", value: `${CSP_REPORT_GROUP}="${cspReportUrl}"` }]),
         ],
       },
       {

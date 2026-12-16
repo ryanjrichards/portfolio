@@ -219,10 +219,10 @@ export default function ArchitecturePage() {
           </div>
 
           {/* Proof Ribbon */}
-          <dl className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
             {proofMetrics.map((item, idx) => (
               <FadeIn key={item.label} stagger={idx as 0 | 1 | 2 | 3} className="flex">
-                <div
+                <dl
                   data-spotlight
                   className="surface-card surface-card-interactive overflow-clip flex flex-col-reverse justify-end rounded-xl border border-tan-200 dark:border-tan-400/20 bg-tan-50/70 dark:bg-racing-900/75 p-5 w-full hover:border-tan-400/80"
                 >
@@ -232,10 +232,10 @@ export default function ArchitecturePage() {
                   <dd className="font-display text-2xl sm:text-3xl font-semibold text-racing-800 dark:text-tan-300 tracking-tight tabular-nums">
                     {item.value}
                   </dd>
-                </div>
+                </dl>
               </FadeIn>
             ))}
-          </dl>
+          </div>
 
           {/* System Architecture Diagram */}
           <ArchitectureDiagram />

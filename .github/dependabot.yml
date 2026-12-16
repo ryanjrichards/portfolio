@@ -1,0 +1,33 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      # One PR a week for routine updates; major versions still arrive one at a time.
+      minor-and-patch:
+        update-types: [minor, patch]
+    ignore:
+      # eslint-config-next's bundled plugins support ESLint 9 at most. Remove this once a
+      # release of eslint-config-next supports ESLint 10.
+      - dependency-name: eslint
+        update-types: [version-update:semver-major]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
+
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+    ignore:
+      # Move Node.js between LTS majors deliberately, together with CI's node-version.
+      - dependency-name: node
+        update-types: [version-update:semver-major]

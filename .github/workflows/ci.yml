@@ -32,10 +32,32 @@ jobs:
       - name: Typecheck
         run: npm run typecheck
 
+      - name: Unit tests
+        run: npm test
+
       - name: Build
         env:
           NEXT_PUBLIC_APP_VERSION: ${{ github.sha }}
         run: npm run build
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: End-to-end and accessibility tests
+        run: npm run test:e2e
+
+      - name: Lighthouse CI
+        run: npx --yes @lhci/cli@0.17.0 autorun
+
+      - name: Upload test reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports
+          path: |
+            playwright-report/
+            .lighthouseci/
+          retention-days: 14
 
       - name: Install Datadog CI CLI
         if: ${{ env.DATADOG_API_KEY != '' }}

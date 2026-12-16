@@ -1,0 +1,126 @@
+import type { Metadata } from "next";
+import ConsentSettingsButton from "../components/ConsentSettingsButton";
+import Footer from "../components/Footer";
+import Navbar from "../components/Navbar";
+
+const LAST_UPDATED = "December 16, 2026";
+
+export const metadata: Metadata = {
+  title: "Privacy",
+  description:
+    "What ryanjrichards.io collects, why, who processes it, and how to change your analytics choice.",
+  alternates: { canonical: "/privacy" },
+};
+
+const h2 = "font-display text-2xl font-semibold text-racing-900 dark:text-white mt-10 mb-3";
+const p = "text-base text-tan-900/85 dark:text-tan-100/85 leading-relaxed mb-4";
+const li = "text-base text-tan-900/85 dark:text-tan-100/85 leading-relaxed";
+const a = "underline underline-offset-2 text-racing-700 dark:text-tan-300 hover:text-racing-900 dark:hover:text-white";
+
+export default function PrivacyPage() {
+  return (
+    <>
+      <Navbar />
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="relative pt-24 pb-20 bg-white dark:bg-racing-950 min-h-dvh"
+      >
+        <article className="max-w-3xl mx-auto px-6">
+          <div className="flex items-center gap-3 mb-4">
+            <span className="h-px w-8 bg-tan-400 dark:bg-tan-400/70" aria-hidden="true" />
+            <p className="text-xs font-semibold tracking-[0.22em] uppercase text-tan-600 dark:text-tan-300">
+              PRIVACY
+            </p>
+          </div>
+          <h1 className="font-display text-4xl sm:text-5xl font-semibold tracking-tight text-racing-900 dark:text-white leading-[1.1] mb-4">
+            Privacy notice
+          </h1>
+          <p className="text-sm text-tan-700/85 dark:text-tan-300/80 mb-8">
+            Last updated {LAST_UPDATED}
+          </p>
+
+          <p className={p}>
+            This is the personal site of Ryan J. Richards, who is responsible for the data described
+            here. Questions or requests go to{" "}
+            <a href="mailto:ryan@ryanjrichards.io" className={a}>
+              ryan@ryanjrichards.io
+            </a>
+            .
+          </p>
+
+          <h2 className={h2}>Analytics (Datadog)</h2>
+          <p className={p}>
+            The site uses Datadog Real User Monitoring, Session Replay and Browser Logs to see how
+            pages perform and how they are used. That covers pages viewed, links and buttons
+            clicked, load and response times, browser errors, browser and device type, approximate
+            location derived from your IP address, and campaign tags in the link you followed (such
+            as <code>utm_source</code>). Session Replay records the page as you use it, with
+            everything you type in form fields masked. Datadog stores a first-party cookie named{" "}
+            <code>_dd_s</code> to group page views into one visit; it lapses after 15 minutes
+            without activity.
+          </p>
+          <p className={p}>
+            If you visit from the EU, the EEA, the United Kingdom or Switzerland, none of this loads
+            until you allow it. Elsewhere it is on by default. Anyone can change their choice here:
+          </p>
+          <ConsentSettingsButton />
+
+          <h2 className={h2}>Contact form</h2>
+          <p className={p}>
+            The name, email address and message you send through the contact form go to{" "}
+            <a href="https://formspree.io/legal/privacy-policy" className={a} target="_blank" rel="noopener noreferrer">
+              Formspree
+            </a>
+            , which delivers them to my email. They are used only to reply to you. Datadog records
+            that a message was sent and whether delivery succeeded, but not who sent it or what it
+            said.
+          </p>
+
+          <h2 className={h2}>Hosting and security</h2>
+          <p className={p}>
+            Requests pass through Cloudflare, which processes your IP address and request details
+            to deliver the site and block attacks. The server records requests in Datadog
+            application monitoring and security tools, which can include your IP address and
+            browser details, to keep the site working and secure. If your browser blocks something
+            under the site&apos;s security policy, it reports the page and the blocked address to
+            Datadog. This processing does not depend on the analytics choice above.
+          </p>
+
+          <h2 className={h2}>Embedded and linked services</h2>
+          <ul className="list-disc pl-6 space-y-2 mb-4">
+            <li className={li}>
+              The demo video loads from YouTube&apos;s privacy-enhanced domain
+              (youtube-nocookie.com) only after you press play; Google&apos;s privacy policy then
+              applies.
+            </li>
+            <li className={li}>
+              The booking link opens Google Calendar, and profile links open LinkedIn, GitHub,
+              Credly or Hugging Face, each under its own privacy policy.
+            </li>
+          </ul>
+
+          <h2 className={h2}>Stored in your browser</h2>
+          <p className={p}>
+            Your light or dark theme and your analytics choice are kept in your browser&apos;s local
+            storage, and whether your region needs an analytics choice is kept for the current
+            visit. None of these are sent anywhere.
+          </p>
+
+          <h2 className={h2}>Retention and your rights</h2>
+          <p className={p}>
+            Analytics data is kept for the retention periods set in the site&apos;s Datadog account,
+            and contact messages are kept in my email for as long as the conversation is useful.
+            You can ask to see, correct or delete data about you by emailing{" "}
+            <a href="mailto:ryan@ryanjrichards.io" className={a}>
+              ryan@ryanjrichards.io
+            </a>
+            . If you are in the EU, EEA, UK or Switzerland you can also complain to your data
+            protection authority.
+          </p>
+        </article>
+      </main>
+      <Footer />
+    </>
+  );
+}

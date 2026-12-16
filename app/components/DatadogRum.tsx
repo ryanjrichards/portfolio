@@ -2,29 +2,31 @@
 
 import { useEffect } from "react";
 import type { PropagatorType, TracingOption } from "@datadog/browser-rum";
-
-type RumUser = {
-  id?: string;
-  name?: string;
-  email?: string;
-};
+import {
+  CONSENT_CHANGE_EVENT,
+  CONSENT_PROMPT_EVENT,
+  parseConsentChoice,
+  readStoredConsent,
+  requiresConsent,
+} from "../lib/consent";
+import { DD_CLIENT_TOKEN, DD_RUM_APPLICATION_ID, DD_SERVICE, DD_SITE } from "../lib/datadog";
 
 type LogLevel = "debug" | "info" | "warn" | "error";
 
 const ALLOWED_LOG_LEVELS = new Set<LogLevel>(["debug", "info", "warn", "error"]);
 
-const CLIENT_TOKEN = "pubb64caf2b317cae7c8c8f97049374fcf6";
-const SITE = "datadoghq.com";
-const SERVICE = "portfolio";
 const ENV = process.env.NODE_ENV ?? "production";
 const VERSION = process.env.NEXT_PUBLIC_APP_VERSION || "1.0.0";
 const PRODUCTION_ORIGIN = "https://ryanjrichards.io";
 const TRACE_PROPAGATOR_TYPES: PropagatorType[] = ["tracecontext", "datadog"];
+const REGION_CACHE_KEY = "analytics-consent-region";
 
 const UTM_PARAMS = ["utm_source", "utm_medium", "utm_campaign"] as const;
 
 let rumInitialized = false;
 let logsInitialized = false;
+/** True only while the visitor allows analytics; actions and logs are dropped otherwise. */
+let consentGranted = false;
 let rumModulePromise: Promise<typeof import("@datadog/browser-rum")> | null = null;
 let logsModulePromise: Promise<typeof import("@datadog/browser-logs")> | null = null;
 
@@ -79,6 +81,115 @@ function applyUtmContext(target: {
   }
 }
 
+function browserTimeZone(): string | undefined {
+  try {
+    return Intl.DateTimeFormat().resolvedOptions().timeZone;
+  } catch {
+    return undefined;
+  }
+}
+
+/**
+ * Whether this visitor is in a region where analytics need consent first. The answer is cached
+ * for the browser session so /api/geo is called once per visit, not once per page.
+ */
+async function isConsentRegion(): Promise<boolean> {
+  try {
+    const cached = window.sessionStorage.getItem(REGION_CACHE_KEY);
+    if (cached === "1" || cached === "0") return cached === "1";
+  } catch {
+    // Session storage unavailable: look the region up again.
+  }
+
+  let country: string | null = null;
+  try {
+    const res = await fetch("/api/geo", { cache: "no-store" });
+    if (res.ok) {
+      const body = (await res.json()) as { country?: unknown };
+      country = typeof body.country === "string" ? body.country : null;
+    }
+  } catch {
+    // Network error: fall back to the time zone below.
+  }
+
+  const needsConsent = requiresConsent(country, browserTimeZone());
+  try {
+    window.sessionStorage.setItem(REGION_CACHE_KEY, needsConsent ? "1" : "0");
+  } catch {
+    // Ignore: the lookup simply repeats on the next page.
+  }
+  return needsConsent;
+}
+
+function startObservability() {
+  getRum()
+    .then(({ datadogRum }) => {
+      if (rumInitialized) {
+        datadogRum.setTrackingConsent("granted");
+        return;
+      }
+      rumInitialized = true;
+
+      datadogRum.init({
+        applicationId: DD_RUM_APPLICATION_ID,
+        clientToken: DD_CLIENT_TOKEN,
+        site: DD_SITE,
+        service: DD_SERVICE,
+        env: ENV,
+        version: VERSION,
+        trackingConsent: "granted",
+        sessionSampleRate: 100,
+        sessionReplaySampleRate: 100,
+        trackUserInteractions: true,
+        trackResources: true,
+        trackLongTasks: true,
+        defaultPrivacyLevel: "mask-user-input",
+        allowedTracingUrls: getAllowedTracingUrls(),
+      });
+
+      applyUtmContext(datadogRum);
+    })
+    .catch(() => {});
+
+  getLogs()
+    .then(({ datadogLogs }) => {
+      if (logsInitialized) {
+        datadogLogs.setTrackingConsent("granted");
+        return;
+      }
+      logsInitialized = true;
+
+      datadogLogs.init({
+        clientToken: DD_CLIENT_TOKEN,
+        site: DD_SITE,
+        service: DD_SERVICE,
+        env: ENV,
+        version: VERSION,
+        trackingConsent: "granted",
+        sessionSampleRate: 100,
+        forwardErrorsToLogs: true,
+        forwardConsoleLogs: ["error", "warn"],
+      });
+
+      applyUtmContext(datadogLogs);
+    })
+    .catch(() => {});
+}
+
+/** Stops collection on this page after the visitor withdraws consent. */
+function stopObservability() {
+  if (rumInitialized) {
+    getRum()
+      .then(({ datadogRum }) => datadogRum.setTrackingConsent("not-granted"))
+      .catch(() => {});
+  }
+  if (logsInitialized) {
+    getLogs()
+      .then(({ datadogLogs }) => datadogLogs.setTrackingConsent("not-granted"))
+      .catch(() => {});
+  }
+}
+
 export default function DatadogRum() {
   useEffect(() => {
     if (ENV !== "production" && process.env.NEXT_PUBLIC_DD_ENABLE_DEV !== "true") {
@@ -86,82 +197,66 @@ export default function DatadogRum() {
     }
 
     let active = true;
-
-    const initObservability = () => {
-      if (!active) return;
-
-      getRum()
-        .then(({ datadogRum }) => {
-          if (!active || rumInitialized) return;
-          rumInitialized = true;
-
-          datadogRum.init({
-            applicationId: "f64eea10-d872-4f64-a263-a07392cf97b9",
-            clientToken: CLIENT_TOKEN,
-            site: SITE,
-            service: SERVICE,
-            env: ENV,
-            version: VERSION,
-            sessionSampleRate: 100,
-            sessionReplaySampleRate: 100,
-            trackUserInteractions: true,
-            trackResources: true,
-            trackLongTasks: true,
-            defaultPrivacyLevel: "mask-user-input",
-            allowedTracingUrls: getAllowedTracingUrls(),
-          });
-
-          applyUtmContext(datadogRum);
-        })
-        .catch(() => {});
-
-      getLogs()
-        .then(({ datadogLogs }) => {
-          if (!active || logsInitialized) return;
-          logsInitialized = true;
-
-          datadogLogs.init({
-            clientToken: CLIENT_TOKEN,
-            site: SITE,
-            service: SERVICE,
-            env: ENV,
-            version: VERSION,
-            sessionSampleRate: 100,
-            forwardErrorsToLogs: true,
-            forwardConsoleLogs: ["error", "warn"],
-          });
-
-          applyUtmContext(datadogLogs);
-        })
-        .catch(() => {});
-    };
-
     let idleHandle: number | undefined;
     let timeoutHandle: ReturnType<typeof setTimeout> | undefined;
 
-    const scheduleInit = () => {
-      if (!active) return;
+    const initWhenIdle = () => {
+      if (!active || !consentGranted) return;
       if (typeof window.requestIdleCallback === "function") {
-        idleHandle = window.requestIdleCallback(initObservability, { timeout: 2500 });
+        idleHandle = window.requestIdleCallback(
+          () => {
+            if (active && consentGranted) startObservability();
+          },
+          { timeout: 2500 }
+        );
       } else {
-        const schedulerApi = (
-          window as Window & { scheduler?: { yield?: () => Promise<void> } }
-        ).scheduler;
-        if (schedulerApi && typeof schedulerApi.yield === "function") {
-          schedulerApi.yield().then(initObservability).catch(() => {});
-        } else {
-          timeoutHandle = setTimeout(initObservability, 0);
-        }
+        timeoutHandle = setTimeout(() => {
+          if (active && consentGranted) startObservability();
+        }, 0);
       }
     };
 
-    if (document.readyState === "complete") {
-      scheduleInit();
+    const scheduleInit = () => {
+      if (document.readyState === "complete") {
+        initWhenIdle();
+      } else {
+        window.addEventListener("load", initWhenIdle, { once: true });
+      }
+    };
+
+    // Data is collected only with consent: a stored choice wins; otherwise visitors outside the
+    // consent region are measured by default and visitors inside it are asked first.
+    const stored = readStoredConsent();
+    if (stored) {
+      consentGranted = stored === "granted";
+      if (consentGranted) scheduleInit();
     } else {
-      window.addEventListener("load", scheduleInit, { once: true });
+      isConsentRegion()
+        .then((needsConsent) => {
+          if (!active) return;
+          if (needsConsent) {
+            window.dispatchEvent(new Event(CONSENT_PROMPT_EVENT));
+          } else {
+            consentGranted = true;
+            scheduleInit();
+          }
+        })
+        .catch(() => {});
     }
 
+    const handleConsentChange = (event: Event) => {
+      const choice = parseConsentChoice((event as CustomEvent<unknown>).detail);
+      if (!choice) return;
+      consentGranted = choice === "granted";
+      if (consentGranted) {
+        startObservability();
+      } else {
+        stopObservability();
+      }
+    };
+
     const handleClick = (event: MouseEvent) => {
+      if (!consentGranted) return;
       const target = event.target;
       if (!(target instanceof Element)) return;
       const actionEl = target.closest<HTMLElement>("[data-rum-action]");
@@ -179,59 +274,24 @@ export default function DatadogRum() {
     };
 
     const handleCustomAction = (event: Event) => {
+      if (!consentGranted) return;
       const customEvent = event as CustomEvent<{
         name?: string;
         context?: Record<string, unknown>;
-        user?: RumUser;
       }>;
       const actionName = customEvent.detail?.name;
       if (!actionName) return;
 
-      const user = customEvent.detail?.user;
       const context = customEvent.detail?.context ?? {};
-      const hasUser = Boolean(user && (user.id || user.name || user.email));
-
       getRum()
         .then(({ datadogRum }) => {
-          if (hasUser && user) {
-            datadogRum.setUser(user);
-          }
           datadogRum.addAction(actionName, context);
-        })
-        .catch(() => {});
-
-      if (hasUser && user) {
-        getLogs()
-          .then(({ datadogLogs }) => {
-            datadogLogs.setUser(user);
-          })
-          .catch(() => {});
-      }
-    };
-
-    const handleCustomUser = (event: Event) => {
-      const customEvent = event as CustomEvent<RumUser | { user?: RumUser }>;
-      const detail = customEvent.detail;
-      const user =
-        detail && "user" in detail && detail.user
-          ? detail.user
-          : (detail as RumUser | undefined);
-      if (!user || (!user.id && !user.name && !user.email)) return;
-
-      getRum()
-        .then(({ datadogRum }) => {
-          datadogRum.setUser(user);
-        })
-        .catch(() => {});
-
-      getLogs()
-        .then(({ datadogLogs }) => {
-          datadogLogs.setUser(user);
         })
         .catch(() => {});
     };
 
     const handleCustomLog = (event: Event) => {
+      if (!consentGranted) return;
       const customEvent = event as CustomEvent<{
         level?: LogLevel;
         message?: string;
@@ -254,23 +314,23 @@ export default function DatadogRum() {
         .catch(() => {});
     };
 
+    window.addEventListener(CONSENT_CHANGE_EVENT, handleConsentChange);
     document.addEventListener("click", handleClick);
     window.addEventListener("dd:rum-action", handleCustomAction);
-    window.addEventListener("dd:rum-user", handleCustomUser);
     window.addEventListener("dd:log", handleCustomLog);
 
     return () => {
       active = false;
-      window.removeEventListener("load", scheduleInit);
+      window.removeEventListener("load", initWhenIdle);
       if (idleHandle !== undefined && typeof window.cancelIdleCallback === "function") {
         window.cancelIdleCallback(idleHandle);
       }
       if (timeoutHandle !== undefined) {
         clearTimeout(timeoutHandle);
       }
+      window.removeEventListener(CONSENT_CHANGE_EVENT, handleConsentChange);
       document.removeEventListener("click", handleClick);
       window.removeEventListener("dd:rum-action", handleCustomAction);
-      window.removeEventListener("dd:rum-user", handleCustomUser);
       window.removeEventListener("dd:log", handleCustomLog);
     };
   }, []);

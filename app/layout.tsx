@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Newsreader } from "next/font/google";
 import "./globals.css";
+import ConsentBanner from "./components/ConsentBanner";
 import DatadogRum from "./components/DatadogRum";
 import DepthEffects from "./components/DepthEffects";
 import WebMcpTools from "./components/WebMcpTools";
@@ -29,21 +30,6 @@ export const metadata: Metadata = {
   },
   description:
     "Ryan J. Richards is an Enterprise Account Executive at CoreStory based in Greater Cleveland, Ohio, helping engineering teams modernize legacy systems and make AI coding reliable in production.",
-  keywords: [
-    "Ryan J. Richards",
-    "Ryan Richards",
-    "Enterprise Account Executive",
-    "CoreStory",
-    "Code Intelligence",
-    "AI Coding Agents",
-    "Model Context Protocol",
-    "MCP",
-    "Enterprise Sales",
-    "Datadog",
-    "Cleveland Ohio",
-    "Sales Engineering",
-    "MEDDIC",
-  ],
   authors: [{ name: "Ryan J. Richards", url: "https://ryanjrichards.io" }],
   creator: "Ryan J. Richards",
   publisher: "Ryan J. Richards",
@@ -251,6 +237,7 @@ export default function RootLayout({
         <WebMcpTools />
         <DepthEffects />
         {children}
+        <ConsentBanner />
       </body>
     </html>
   );
