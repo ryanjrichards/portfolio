@@ -21,6 +21,24 @@ const domains: { label: Domain; count: number }[] = [
   },
 ];
 
+const coreExpertise = [
+  {
+    area: "Code Intelligence & MCP",
+    summary:
+      "Grounding AI coding agents and legacy modernization in repository-wide business rules and dependencies.",
+  },
+  {
+    area: "Cloud & Observability",
+    summary:
+      "Hands-on background across AWS, GCP, Azure, Datadog APM, distributed tracing, and log pipelines.",
+  },
+  {
+    area: "Enterprise Technical Sales",
+    summary:
+      "Full-cycle qualification (MEDDPICC), scoped proof-of-value evaluations, and executive business cases.",
+  },
+];
+
 const issuerColors: Record<string, string> = {
   "Google Cloud":
     "bg-racing-100 text-racing-800 border border-racing-200/80 dark:bg-racing-800 dark:text-racing-200 dark:border-racing-700",
@@ -46,20 +64,20 @@ export default function Certifications() {
     <section
       id="certifications"
       tabIndex={-1}
-      className="cv-auto py-24 md:py-28 bg-tan-50 dark:bg-racing-950 border-t border-tan-200/70 dark:border-tan-400/15"
+      className="py-24 md:py-28 bg-white dark:bg-racing-900 border-t border-tan-200/70 dark:border-tan-400/15"
     >
       <div className="max-w-6xl mx-auto px-6">
         <FadeIn>
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div>
               <div className="flex items-center gap-3 mb-4">
                 <span className="h-px w-8 bg-tan-400 dark:bg-tan-400/70" aria-hidden="true" />
                 <p className="text-xs font-semibold tracking-[0.22em] uppercase text-tan-600 dark:text-tan-300">
-                  04 / CREDENTIALS
+                  03 / EXPERTISE &amp; CREDENTIALS
                 </p>
               </div>
               <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-racing-900 dark:text-white">
-                Licenses{" "}
+                Expertise{" "}
                 <span className="text-racing-700 dark:text-tan-300">
                   &amp; Credentials
                 </span>
@@ -82,7 +100,7 @@ export default function Certifications() {
                     className={`inline-flex items-center gap-2 px-3.5 py-2.5 min-h-10 rounded-lg text-sm font-semibold tracking-wide border active:scale-[0.98] transition-[transform,background-color,border-color,box-shadow] cursor-pointer motion-reduce:transform-none ${
                       isSelected
                         ? "bg-racing-900 text-tan-50 border-racing-900 border-b-2 border-b-tan-400 dark:bg-tan-400 dark:text-racing-950 dark:border-tan-400 dark:border-b-racing-950 shadow-xs"
-                        : "bg-white/80 text-racing-900/80 border-tan-200 hover:border-tan-400 dark:bg-racing-900/60 dark:text-tan-200/80 dark:border-tan-400/20 dark:hover:border-tan-300/60"
+                        : "bg-tan-50/80 text-racing-900/80 border-tan-200 hover:border-tan-400 dark:bg-racing-950/60 dark:text-tan-200/80 dark:border-tan-400/20 dark:hover:border-tan-300/60"
                     }`}
                   >
                     {isSelected && (
@@ -108,6 +126,21 @@ export default function Certifications() {
           </div>
         </FadeIn>
 
+        <FadeIn delay={60}>
+          <dl className="grid md:grid-cols-3 gap-6 py-6 mb-10 border-y border-tan-200/85 dark:border-tan-400/20">
+            {coreExpertise.map((item) => (
+              <div key={item.area}>
+                <dt className="font-display text-lg font-semibold text-racing-900 dark:text-white mb-1.5">
+                  {item.area}
+                </dt>
+                <dd className="text-sm text-tan-800/85 dark:text-tan-200/80 leading-relaxed">
+                  {item.summary}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </FadeIn>
+
         <FadeIn delay={100}>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {filtered.map((cert, idx) => (
@@ -115,7 +148,7 @@ export default function Certifications() {
                 key={`${activeDomain}-${cert.name}`}
                 data-spotlight
                 style={{ animationDelay: `${Math.min(idx * 35, 245)}ms` }}
-                className="cert-card-enter surface-card surface-card-interactive overflow-clip bg-white dark:bg-racing-900/75 border border-tan-200/90 dark:border-tan-400/20 rounded-xl p-5 flex flex-col justify-between gap-4 hover:border-tan-400/80"
+                className="cert-card-enter surface-card surface-card-interactive overflow-clip bg-tan-50/70 dark:bg-racing-950/70 border border-tan-200/90 dark:border-tan-400/20 rounded-xl p-5 flex flex-col justify-between gap-4 hover:border-tan-400/80"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-2.5">

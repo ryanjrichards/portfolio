@@ -1,20 +1,21 @@
 "use client";
 
 import { useState, useEffect, useId, useRef, useCallback } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import ThemeToggle from "./ThemeToggle";
 
 const navLinks = [
   { label: "About", href: "#about" },
   { label: "Experience", href: "#experience" },
-  { label: "Skills", href: "#skills" },
-  { label: "Certifications", href: "#certifications" },
-  { label: "Insights", href: "#insights" },
+  { label: "Writing", href: "/writing" },
+  { label: "Architecture", href: "/architecture" },
+  { label: "Resume", href: "/resume" },
 ];
 
 const SCROLLSPY_IDS = [
   "about",
   "experience",
-  "skills",
   "certifications",
   "insights",
   "faq",
@@ -59,9 +60,12 @@ function supportsNativePopover(): boolean {
 }
 
 export default function Navbar() {
+  const pathname = usePathname() ?? "/";
+  const isHome = pathname === "/";
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
+  const solidBar = !isHome || scrolled;
 
   const rawId = useId();
   const menuId = `site-menu-${rawId.replace(/[^a-zA-Z0-9_-]/g, "")}`;
@@ -161,8 +165,10 @@ export default function Navbar() {
     };
   }, []);
 
-  // Scrollspy via single shared IntersectionObserver (includes #contact to clear #insights)
+  // Scrollspy via single shared IntersectionObserver on homepage (includes #contact to clear active section)
   useEffect(() => {
+    if (!isHome) return;
+
     const sections = SCROLLSPY_IDS.map((id) => document.getElementById(id)).filter(
       (el): el is HTMLElement => el !== null
     );
@@ -182,7 +188,7 @@ export default function Navbar() {
 
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
-  }, []);
+  }, [isHome]);
 
   // Native popover state sync, desktop resize dismissal, and legacy popover fallback
   useEffect(() => {
@@ -275,8 +281,8 @@ export default function Navbar() {
         className="pointer-events-none absolute top-0 left-0 h-10 w-px"
       />
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-[background-color,border-color,box-shadow] duration-300 ${
-          scrolled
+        className={`no-print fixed top-0 left-0 right-0 z-50 transition-[background-color,border-color,box-shadow] duration-300 ${
+          solidBar
             ? "bg-tan-50/90 dark:bg-racing-950/90 backdrop-blur-md border-b border-tan-200/80 dark:border-tan-400/20 shadow-md shadow-racing-950/5 dark:shadow-black/30"
             : "bg-transparent border-b border-transparent"
         }`}
@@ -289,21 +295,30 @@ export default function Navbar() {
         />
 
         <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between gap-4">
-          <a
-            href="#"
-            className={`font-display text-xl font-semibold tracking-tight transition-colors ${
-              scrolled
-                ? "text-racing-900 dark:text-tan-50"
-                : "text-tan-50 hover:text-tan-200"
-            }`}
-          >
-            Ryan J. Richards
-          </a>
+          {isHome ? (
+            <a
+              href="#"
+              className={`font-display text-xl font-semibold tracking-tight transition-colors ${
+                solidBar
+                  ? "text-racing-900 dark:text-tan-50"
+                  : "text-tan-50 hover:text-tan-200"
+              }`}
+            >
+              Ryan J. Richards
+            </a>
+          ) : (
+            <Link
+              href="/"
+              className="font-display text-xl font-semibold tracking-tight transition-colors text-racing-900 dark:text-tan-50 hover:text-racing-700 dark:hover:text-tan-200"
+            >
+              Ryan J. Richards
+            </Link>
+          )}
 
           <div className="flex items-center gap-3 md:gap-6">
             <ThemeToggle
               className={`p-2 min-w-10 min-h-10 inline-flex items-center justify-center rounded transition-colors cursor-pointer ${
-                scrolled
+                solidBar
                   ? "text-tan-700 dark:text-tan-300 hover:text-racing-900 dark:hover:text-white"
                   : "text-tan-200 hover:text-white"
               }`}
@@ -320,7 +335,7 @@ export default function Navbar() {
                 aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
                 onClick={handleTriggerClick}
                 className={`nav-menu-trigger md:hidden p-2 min-w-10 min-h-10 inline-flex items-center justify-center rounded transition-colors cursor-pointer ${
-                  scrolled ? "text-racing-800 dark:text-tan-200" : "text-tan-100"
+                  solidBar ? "text-racing-800 dark:text-tan-200" : "text-tan-100"
                 }`}
               >
                 <svg
@@ -353,7 +368,7 @@ export default function Navbar() {
                 ref={menuRef}
                 popover="auto"
                 className={`site-menu flex-col gap-3 md:flex-row md:items-center md:gap-7 max-md:rounded-xl max-md:border max-md:p-5 max-md:backdrop-blur-md max-md:shadow-2xl max-md:shadow-black/25 ${
-                  scrolled
+                  solidBar
                     ? "max-md:bg-tan-50/95 max-md:dark:bg-racing-950/95 max-md:border-tan-200 max-md:dark:border-tan-400/20"
                     : "max-md:bg-racing-950/95 max-md:border-tan-400/20"
                 }`}
@@ -367,7 +382,7 @@ export default function Navbar() {
                     aria-label="Close navigation menu"
                     onClick={() => void closeMenu({ returnFocus: true })}
                     className={`p-1.5 rounded transition-colors cursor-pointer ${
-                      scrolled
+                      solidBar
                         ? "text-racing-800/80 hover:text-racing-950 dark:text-tan-200/80 dark:hover:text-white"
                         : "text-tan-200/80 hover:text-white"
                     }`}
@@ -389,36 +404,67 @@ export default function Navbar() {
                   </button>
                 </li>
                 {navLinks.map((link) => {
-                  const isActive = activeSection === link.href.slice(1);
+                  const isHash = link.href.startsWith("#");
+                  const isRouteActive =
+                    !isHash &&
+                    (link.href === "/writing"
+                      ? pathname === "/writing" || pathname.startsWith("/writing/")
+                      : pathname === link.href);
+                  const isActive = isHash
+                    ? isHome && activeSection === link.href.slice(1)
+                    : isRouteActive;
+                  const targetHref = isHash && !isHome ? `/${link.href}` : link.href;
+                  const linkClass = `block py-1 text-[15px] font-medium transition-colors ${
+                    solidBar
+                      ? isActive
+                        ? "text-tan-700 dark:text-tan-300"
+                        : "text-racing-800/80 dark:text-tan-100/80 hover:text-racing-950 dark:hover:text-white"
+                      : isActive
+                        ? "text-tan-300"
+                        : "text-tan-100/85 hover:text-white"
+                  }`;
                   return (
                     <li key={link.href}>
-                      <a
-                        href={link.href}
-                        onClick={handleLinkClick}
-                        aria-current={isActive ? "true" : undefined}
-                        className={`block py-1 text-[15px] font-medium transition-colors ${
-                          scrolled
-                            ? isActive
-                              ? "text-tan-700 dark:text-tan-300"
-                              : "text-racing-800/80 dark:text-tan-100/80 hover:text-racing-950 dark:hover:text-white"
-                            : isActive
-                              ? "text-tan-300"
-                              : "text-tan-100/85 hover:text-white"
-                        }`}
-                      >
-                        {link.label}
-                      </a>
+                      {isHash && isHome ? (
+                        <a
+                          href={targetHref}
+                          onClick={handleLinkClick}
+                          aria-current={isActive ? "true" : undefined}
+                          className={linkClass}
+                        >
+                          {link.label}
+                        </a>
+                      ) : (
+                        <Link
+                          href={targetHref}
+                          onClick={handleLinkClick}
+                          aria-current={isRouteActive ? "page" : undefined}
+                          className={linkClass}
+                        >
+                          {link.label}
+                        </Link>
+                      )}
                     </li>
                   );
                 })}
                 <li className="pt-1 md:pt-0">
-                  <a
-                    href="#contact"
-                    onClick={handleLinkClick}
-                    className="inline-block w-full md:w-auto text-center text-[15px] font-semibold px-4 py-2 rounded bg-tan-400 text-racing-950 hover:bg-tan-300 transition-colors"
-                  >
-                    Contact
-                  </a>
+                  {isHome ? (
+                    <a
+                      href="#contact"
+                      onClick={handleLinkClick}
+                      className="inline-block w-full md:w-auto text-center text-[15px] font-semibold px-4 py-2 rounded bg-tan-400 text-racing-950 hover:bg-tan-300 transition-colors"
+                    >
+                      Contact
+                    </a>
+                  ) : (
+                    <Link
+                      href="/#contact"
+                      onClick={handleLinkClick}
+                      className="inline-block w-full md:w-auto text-center text-[15px] font-semibold px-4 py-2 rounded bg-tan-400 text-racing-950 hover:bg-tan-300 transition-colors"
+                    >
+                      Contact
+                    </Link>
+                  )}
                 </li>
               </ul>
             </nav>

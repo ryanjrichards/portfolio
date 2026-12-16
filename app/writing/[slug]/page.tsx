@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import ThemeToggle from "../../components/ThemeToggle";
+import Navbar from "../../components/Navbar";
 import { getBookingUrl } from "../../lib/booking";
 import {
   formatPostDate,
@@ -121,46 +121,7 @@ export default async function WritingPostPage({
         }}
       />
 
-      {/* Sticky Header */}
-      <div className="fixed top-0 left-0 right-0 z-50 bg-tan-50/95 dark:bg-racing-950/95 backdrop-blur-md border-b border-tan-200 dark:border-tan-400/20">
-        <div
-          aria-hidden="true"
-          className="scroll-progress-bar absolute top-0 left-0 w-full h-[2px] bg-tan-400"
-        />
-        <div className="max-w-3xl mx-auto px-6 py-3 flex items-center justify-between gap-4">
-          <Link
-            href="/writing"
-            className="inline-flex items-center gap-2 text-sm font-medium text-tan-800 dark:text-tan-200 hover:text-racing-900 dark:hover:text-white transition-colors"
-          >
-            <svg
-              className="w-4 h-4"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M10 19l-7-7m0 0l7-7m-7 7h18"
-              />
-            </svg>
-            All Writing
-          </Link>
-
-          <div className="flex items-center gap-2">
-            <ThemeToggle className="p-2 min-w-10 min-h-10 inline-flex items-center justify-center rounded text-tan-700 dark:text-tan-300 hover:text-racing-900 dark:hover:text-white transition-colors cursor-pointer" />
-            <a
-              href={`/writing/${post.slug}/md`}
-              className="inline-flex items-center gap-1.5 px-3 py-2 border border-tan-300 dark:border-tan-400/35 text-sm font-mono rounded text-racing-800 dark:text-tan-200 hover:border-tan-400 hover:text-racing-950 dark:hover:text-white transition-colors"
-            >
-              <span>Markdown</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-        </div>
-      </div>
+      <Navbar />
 
       <main
         id="main-content"
@@ -172,6 +133,39 @@ export default async function WritingPostPage({
           className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 h-[26rem] w-[42rem] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(194,149,94,0.11),transparent_70%)] dark:bg-[radial-gradient(ellipse_at_center,rgba(39,105,79,0.18),transparent_70%)] blur-3xl"
         />
         <article className="relative z-10 max-w-3xl mx-auto px-6">
+          <div className="flex items-center justify-between gap-4 mb-6">
+            <nav aria-label="Breadcrumb">
+              <Link
+                href="/writing"
+                className="inline-flex items-center gap-2 text-sm font-medium text-tan-800 dark:text-tan-200 hover:text-racing-900 dark:hover:text-white transition-colors"
+              >
+                <svg
+                  className="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M10 19l-7-7m0 0l7-7m-7 7h18"
+                  />
+                </svg>
+                <span>All Writing</span>
+              </Link>
+            </nav>
+
+            <a
+              href={`/writing/${post.slug}/md`}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-tan-300 dark:border-tan-400/35 text-xs font-mono rounded text-racing-800 dark:text-tan-200 hover:border-tan-400 hover:text-racing-950 dark:hover:text-white transition-colors"
+            >
+              <span>Markdown</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
           <header className="mb-10 pb-8 border-b border-tan-200 dark:border-tan-400/20">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm text-tan-700 dark:text-tan-300 mb-4">
               <time dateTime={post.publishedAt} className="font-medium tabular-nums">
@@ -285,8 +279,8 @@ export default async function WritingPostPage({
                 RYAN J. RICHARDS · CORESTORY
               </p>
               <p className="text-[15px] text-tan-100/85 leading-relaxed max-w-md">
-                Leading an engineering organization navigating complex codebases or AI agent
-                adoption? Let&apos;s connect.
+                Working through a legacy codebase or rolling out AI coding tools? Happy to compare
+                notes.
               </p>
             </div>
             <div className="flex flex-wrap gap-3 shrink-0">

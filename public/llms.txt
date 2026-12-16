@@ -1,6 +1,6 @@
 # Ryan J. Richards
 
-> Enterprise Account Executive at CoreStory based in Greater Cleveland, Ohio. Turning codebase complexity into continuous developer context for CTOs and VPs of Engineering across financial services, insurance, healthcare, telecom, retail, and logistics.
+> Enterprise Account Executive at CoreStory based in Greater Cleveland, Ohio. Helping engineering teams modernize legacy systems and make AI coding reliable in production.
 
 ## Identity & Summary
 
@@ -15,7 +15,7 @@
 ## Current Role: CoreStory (Nov 2026 – Present)
 
 - **Role:** Enterprise Account Executive
-- **Focus:** Partnering with CTOs and VPs of Engineering at large enterprises to adopt CoreStory, an AI code intelligence platform that analyzes enterprise codebases into a persistent knowledge graph of features, functions, and business rules—accessible to both developers and AI coding agents via Model Context Protocol (MCP).
+- **Focus:** Partnering with CTOs and VPs of Engineering at large enterprises to adopt CoreStory, an AI code intelligence platform that analyzes enterprise codebases into a persistent knowledge graph of features, functions, and business rules, accessible to both developers and AI coding agents via Model Context Protocol (MCP).
 
 ## Career History & Recognition
 
@@ -42,13 +42,13 @@
 
 - [CoreStory Platform Overview & Demo (YouTube)](https://www.youtube.com/watch?v=xaYDAcL4Q0E): Video walkthrough of how CoreStory maps enterprise codebases into a persistent knowledge graph for engineering teams and AI agents.
 - [CoreStory for Dummies: Plain Language Guide](https://corestory.ai/post/corestory-for-dummies-plain-language-guide): Plain-language explanation of persistent code intelligence and how it differs from vector search and RAG on complex enterprise systems.
-- [The Context about Context](https://corestory.ai/post/the-context-about-context-enterprise-ai-rediscovery): Why enterprise AI initiatives overspend on re-discovery every session, and how persistent system context changes the economics.
+- [The Context about Context](https://corestory.ai/post/the-context-about-context-enterprise-ai-rediscovery): Why enterprise AI teams lose time and tokens re-discovering the same codebase every session, and how persistent context solves it.
 
 ## Pages & Authoritative Links
 
-- [Portfolio](https://ryanjrichards.io/): Executive overview, career timeline, enterprise use cases, skills, technical certifications, featured insights, FAQ, and contact form.
+- [Portfolio](https://ryanjrichards.io/): Executive overview, career timeline, engagement scenarios, expertise and verified certifications, featured insights, client and colleague endorsements, FAQ, and contact form.
 - [Resume](https://ryanjrichards.io/resume): Full printable resume with detailed bullet points and PDF export.
-- [Architecture](https://ryanjrichards.io/architecture): System architecture diagram and breakdown of CoreStory v3, Datadog RUM/Logs/Source Maps/Code Security, and edge hardening.
+- [Architecture](https://ryanjrichards.io/architecture): System architecture diagram and breakdown of CoreStory v3 code intelligence, Datadog Browser RUM/Logs, dd-trace APM, AppSec/SCA, Software Catalog, Deployment Events, Code Security, and Cloudflare edge telemetry.
 - [Writing](https://ryanjrichards.io/writing): Essays and field notes on enterprise code intelligence, MCP, enterprise discovery, and production web engineering.
   - [Why Enterprise AI Coding Agents Hit a Context Wall](https://ryanjrichards.io/writing/enterprise-ai-coding-agents-context-wall) ([Markdown](https://ryanjrichards.io/writing/enterprise-ai-coding-agents-context-wall/md))
   - [From Senior Enterprise SE to Enterprise AE](https://ryanjrichards.io/writing/senior-se-to-enterprise-ae-discovery) ([Markdown](https://ryanjrichards.io/writing/senior-se-to-enterprise-ae-discovery/md))

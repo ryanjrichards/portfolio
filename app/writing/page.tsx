@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import FadeIn from "../components/FadeIn";
-import ThemeToggle from "../components/ThemeToggle";
+import Navbar from "../components/Navbar";
 import { DEFAULT_OG_IMAGE_URL } from "../lib/og-url";
 import { formatPostDate, getAllPosts } from "../lib/writing";
 
@@ -95,42 +95,7 @@ export default function WritingIndexPage() {
         }}
       />
 
-      {/* Sticky Header */}
-      <div className="fixed top-0 left-0 right-0 z-50 bg-tan-50/95 dark:bg-racing-950/95 backdrop-blur-md border-b border-tan-200 dark:border-tan-400/20">
-        <div className="max-w-4xl mx-auto px-6 py-3 flex items-center justify-between gap-4">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 text-[15px] font-medium text-tan-800 dark:text-tan-200 hover:text-racing-900 dark:hover:text-white transition-colors"
-          >
-            <svg
-              className="w-4 h-4"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M10 19l-7-7m0 0l7-7m-7 7h18"
-              />
-            </svg>
-            Back to Portfolio
-          </Link>
-
-          <div className="flex items-center gap-2">
-            <ThemeToggle className="p-2 min-w-10 min-h-10 inline-flex items-center justify-center rounded text-tan-700 dark:text-tan-300 hover:text-racing-900 dark:hover:text-white transition-colors cursor-pointer" />
-            <a
-              href="/feed.xml"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 border border-tan-300 dark:border-tan-400/35 text-xs font-semibold uppercase tracking-[0.12em] rounded text-racing-800 dark:text-tan-200 hover:border-tan-400 hover:text-racing-950 dark:hover:text-white transition-colors"
-            >
-              <span>RSS Feed</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-        </div>
-      </div>
+      <Navbar />
 
       <main
         id="main-content"
@@ -146,23 +111,32 @@ export default function WritingIndexPage() {
           className="section-parallax-layer pointer-events-none absolute inset-0 bg-architectural-grid opacity-45 dark:opacity-20 [mask-image:radial-gradient(85%_75%_at_50%_30%,#000_25%,transparent_100%)]"
         />
         <div className="relative z-10 max-w-4xl mx-auto px-6">
-          <div className="mb-12">
-            <div className="flex items-center gap-3 mb-4">
-              <span className="h-px w-8 bg-tan-400 dark:bg-tan-400/70" aria-hidden="true" />
-              <p className="text-xs font-semibold tracking-[0.22em] uppercase text-tan-600 dark:text-tan-300">
-                WRITING &amp; FIELD NOTES
+          <div className="mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+            <div>
+              <div className="flex items-center gap-3 mb-4">
+                <span className="h-px w-8 bg-tan-400 dark:bg-tan-400/70" aria-hidden="true" />
+                <p className="text-xs font-semibold tracking-[0.22em] uppercase text-tan-600 dark:text-tan-300">
+                  WRITING &amp; FIELD NOTES
+                </p>
+              </div>
+              <h1 className="font-display text-4xl sm:text-5xl font-semibold tracking-tight text-racing-900 dark:text-white leading-[1.1] mb-4">
+                Notes on Code Intelligence{" "}
+                <span className="text-racing-700 dark:text-tan-300">
+                  &amp; Enterprise GTM.
+                </span>
+              </h1>
+              <p className="text-base sm:text-lg text-tan-900/80 dark:text-tan-100/80 max-w-2xl leading-relaxed">
+                Practical perspectives on enterprise AI coding agents, Model Context Protocol (MCP),
+                technical discovery, and shipping production systems.
               </p>
             </div>
-            <h1 className="font-display text-4xl sm:text-5xl font-semibold tracking-tight text-racing-900 dark:text-white leading-[1.1] mb-4">
-              Notes on Code Intelligence{" "}
-              <span className="text-racing-700 dark:text-tan-300">
-                &amp; Enterprise GTM.
-              </span>
-            </h1>
-            <p className="text-base sm:text-lg text-tan-900/80 dark:text-tan-100/80 max-w-2xl leading-relaxed">
-              Practical perspectives on enterprise AI coding agents, Model Context Protocol (MCP),
-              technical discovery, and shipping production systems.
-            </p>
+            <a
+              href="/feed.xml"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 border border-tan-300 dark:border-tan-400/35 text-xs font-semibold uppercase tracking-[0.12em] rounded text-racing-800 dark:text-tan-200 hover:border-tan-400 hover:text-racing-950 dark:hover:text-white transition-colors shrink-0 self-start sm:self-end"
+            >
+              <span>RSS Feed</span>
+              <span aria-hidden="true">↗</span>
+            </a>
           </div>
 
           <div className="space-y-6">

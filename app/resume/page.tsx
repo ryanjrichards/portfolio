@@ -1,6 +1,5 @@
-import Link from "next/link";
 import BrandLogo from "../components/BrandLogo";
-import ThemeToggle from "../components/ThemeToggle";
+import Navbar from "../components/Navbar";
 import ExportPdfButton from "./ExportPdfButton";
 
 const resumeJsonLd = {
@@ -45,33 +44,14 @@ export default function ResumePage() {
           __html: JSON.stringify(resumeJsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      {/* Top bar */}
-      <div className="no-print fixed top-0 left-0 right-0 z-50 bg-tan-50 dark:bg-racing-950 border-b border-tan-200 dark:border-tan-400/20">
-        <div className="max-w-4xl mx-auto px-6 py-3 flex items-center justify-between">
-          <Link
-            href="/"
-            className="flex items-center gap-2 text-sm font-medium text-tan-800 dark:text-tan-200 hover:text-racing-900 dark:hover:text-white transition-colors"
-          >
-            <svg
-              className="w-4 h-4"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-            >
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-            </svg>
-            Back to Portfolio
-          </Link>
-          <div className="flex items-center gap-2">
-            <ThemeToggle className="p-2 min-w-10 min-h-10 inline-flex items-center justify-center rounded text-tan-700 dark:text-tan-300 hover:text-racing-900 dark:hover:text-white transition-colors cursor-pointer" />
+      <Navbar />
+
+      <main id="main-content" tabIndex={-1} className="pt-24 pb-16 print:pt-0 print:pb-0 bg-white dark:bg-racing-950 min-h-dvh">
+        <div className="max-w-3xl mx-auto px-6 py-10 print:py-0">
+
+          <div className="no-print flex justify-end mb-4">
             <ExportPdfButton />
           </div>
-        </div>
-      </div>
-
-      <main id="main-content" tabIndex={-1} className="pt-16 pb-16 bg-white dark:bg-racing-950 min-h-dvh">
-        <div className="max-w-3xl mx-auto px-6 py-10 print:py-0">
 
           {/* Name & Contact */}
           <div className="mb-6 pb-4 print:mb-2 print:pb-1 border-b border-tan-200 dark:border-tan-400/25 text-center">
@@ -96,7 +76,7 @@ export default function ResumePage() {
           <div className="mb-6 print:mb-2 print-section">
             <SectionHeader>Professional Summary</SectionHeader>
             <p className="text-[15px] print:text-sm text-tan-900/85 dark:text-tan-100/90 leading-relaxed print:leading-snug">
-              Enterprise Account Executive at CoreStory with 8+ years driving revenue across code intelligence, observability, AI, and enterprise SaaS, backed by $8M+ in closed-won business. Technical roots spanning Applied Engineer to Senior Enterprise Sales Engineer compress deal cycles, earn CTO/VP Engineering credibility, and deliver 35% win-rate improvement. Recognized as Datadog&apos;s 2025 SE Overachiever of the Year and 2x SE of the Quarter; top-performing Solutions Architect at Appen ($4M annual pipeline). Proven track record sourcing and closing complex enterprise deals with consultative selling and MEDDIC fluency.
+              Enterprise Account Executive at CoreStory with 8+ years driving revenue across code intelligence, observability, AI, and enterprise SaaS, backed by $8M+ in closed-won business. Technical roots spanning Applied Engineer to Senior Enterprise Sales Engineer compress deal cycles, earn CTO and VP of Engineering credibility, and deliver 35% win-rate improvement. Recognized as Datadog&apos;s 2025 SE Overachiever of the Year and 2x SE of the Quarter; top-performing Solutions Architect at Appen ($4M annual pipeline). Full-cycle enterprise seller experienced in consultative discovery, proof-of-value execution, and MEDDIC qualification.
             </p>
           </div>
 
@@ -111,9 +91,9 @@ export default function ResumePage() {
                 title="Enterprise Account Executive"
                 dates="Nov 2026 – Present"
                 bullets={[
-                  "Partner with CTOs and VPs of Engineering at large enterprises across financial services, insurance, healthcare, telecom, retail, and logistics to drive adoption of CoreStory's AI code intelligence platform",
-                  "Own full-cycle enterprise sales from outbound prospecting and discovery through executive business case development, commercial negotiation, and close",
-                  "Translate complex codebase modernization and AI coding agent context challenges into clear ROI narratives for engineering and executive leadership",
+                  "Partner with CTOs and VPs of Engineering at regulated and Fortune 2000 enterprises adopting CoreStory for legacy modernization and AI coding workflows",
+                  "Own full-cycle enterprise deals from technical discovery and repo-grounded POVs through executive business case development, commercial negotiation, and close",
+                  "Translate codebase modernization and AI coding reliability challenges into clear ROI narratives for engineering and executive leadership",
                 ]}
               />
 

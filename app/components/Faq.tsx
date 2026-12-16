@@ -11,17 +11,17 @@ const faqs: FaqItem[] = [
   {
     question: "What types of organizations and leaders do you work with?",
     answerText:
-      "I partner with CTOs, VPs of Engineering, and platform architecture leaders at large enterprises across financial services, insurance, healthcare, telecom, retail, and logistics.",
+      "I work with CTOs, VPs of Engineering, and platform architecture leaders at mid-enterprise and Fortune 2000 companies modernizing legacy systems or rolling out AI coding tools.",
   },
   {
     question: "How does persistent code intelligence differ from RAG or vector search?",
     answerText:
-      "Vector search retrieves text chunks that look lexically similar to a prompt, which misses cross-module business rules and implicit invariants. CoreStory analyzes an enterprise codebase into a persistent knowledge graph of features, symbols, call paths, and rules exposed via Model Context Protocol (MCP), lifting agent coverage from 4–36% to 40–74%.",
+      "Vector search retrieves snippets that look lexically similar to a prompt, which misses business rules and dependencies enforced elsewhere in the repository. CoreStory builds a persistent graph of features, symbols, call paths, and rules exposed over Model Context Protocol (MCP), so developers and coding agents check system-wide constraints before editing a file.",
   },
   {
     question: "How do enterprise teams typically start a CoreStory evaluation?",
     answerText:
-      "We scope a focused Proof of Value (POV) around one high-friction repository—such as legacy monolith modernization, AI coding agent accuracy, or new-engineer onboarding—with clear technical and ROI success criteria defined upfront.",
+      "We scope a short Proof of Value around one high-friction repository and a set of real engineering tickets, with clear technical and business exit criteria agreed upfront before connecting anything.",
   },
   {
     question: "Where are you based, and which regions do you cover?",
@@ -31,7 +31,7 @@ const faqs: FaqItem[] = [
   {
     question: "How is ryanjrichards.io built and instrumented?",
     answerText:
-      "The portfolio runs on Next.js 16 App Router, React 19, and Tailwind CSS v4 inside a self-hosted Node 22 Docker container behind Cloudflare, indexed by a CoreStory v3 knowledge graph and instrumented with Datadog Browser RUM, Logs, Source Maps, and Code Security.",
+      "The site runs on Next.js 16 App Router, React 19, and Tailwind CSS v4 inside a self-hosted Node 22 Docker container behind Cloudflare, indexed by a CoreStory v3 knowledge graph and instrumented with Datadog Browser RUM, Logs, dd-trace APM, AppSec/SCA, Software Catalog, Deployment Events, and Code Security.",
     hasArchitectureLink: true,
   },
 ];
@@ -54,7 +54,7 @@ export default function Faq() {
     <section
       id="faq"
       tabIndex={-1}
-      className="cv-auto py-24 md:py-28 bg-white dark:bg-racing-900 border-t border-tan-200/70 dark:border-tan-400/15"
+      className="py-24 md:py-28 bg-white dark:bg-racing-900 border-t border-tan-200/70 dark:border-tan-400/15"
     >
       <script
         type="application/ld+json"
@@ -69,7 +69,7 @@ export default function Faq() {
             <div className="flex items-center gap-3 mb-4">
               <span className="h-px w-8 bg-tan-400 dark:bg-tan-400/70" aria-hidden="true" />
               <p className="text-xs font-semibold tracking-[0.22em] uppercase text-tan-600 dark:text-tan-300">
-                07 / FAQ
+                06 / FAQ
               </p>
             </div>
             <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-racing-900 dark:text-white">
@@ -84,7 +84,6 @@ export default function Faq() {
             {faqs.map((item) => (
               <details
                 key={item.question}
-                name="faq"
                 className="faq-item surface-card group rounded-xl border border-tan-200/90 dark:border-tan-400/20 bg-tan-50/65 dark:bg-racing-950/65 hover:border-tan-400/70 open:border-tan-400/80 dark:open:border-tan-400/50 open:shadow-md"
               >
                 <summary className="list-none cursor-pointer px-6 py-5 flex items-center justify-between gap-4 text-left font-display text-lg sm:text-xl font-semibold text-racing-900 dark:text-white select-none">

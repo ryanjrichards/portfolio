@@ -3,7 +3,6 @@ import Hero from "./components/Hero";
 import About from "./components/About";
 import Experience from "./components/Experience";
 import Certifications from "./components/Certifications";
-import Skills from "./components/Skills";
 import Featured from "./components/Featured";
 import Recommendations from "./components/Recommendations";
 import Faq from "./components/Faq";
@@ -16,7 +15,7 @@ const profilePageJsonLd = {
   "@id": "https://ryanjrichards.io/#profilepage",
   url: "https://ryanjrichards.io",
   name: "Ryan J. Richards | Enterprise Account Executive at CoreStory",
-  dateModified: "2026-12-14T10:10:00-05:00",
+  dateModified: "2026-12-15T23:00:00-05:00",
   isPartOf: { "@id": "https://ryanjrichards.io/#website" },
   mainEntity: { "@id": "https://ryanjrichards.io/#person" },
 };
@@ -35,7 +34,6 @@ export default function Home() {
         <Hero />
         <About />
         <Experience />
-        <Skills />
         <Certifications />
         <Featured />
         <Recommendations />

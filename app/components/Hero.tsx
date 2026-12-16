@@ -1,12 +1,10 @@
 import Image from "next/image";
-import Link from "next/link";
 import { getBookingUrl } from "../lib/booking";
 
-const heroMetrics = [
-  { value: "8+", label: "Years in Enterprise Tech" },
-  { value: "$8M+", label: "Closed/Won Enterprise Business" },
-  { value: "30+", label: "Enterprise Accounts" },
-  { value: "9", label: "Cloud, AI & Tech Certs" },
+const heroHighlights = [
+  { label: "Path", value: "Applied Eng → Datadog SE → CoreStory AE" },
+  { label: "Focus", value: "Legacy Codebases, MCP & Observability" },
+  { label: "Coverage", value: "Greater Cleveland · North America" },
 ];
 
 export default function Hero() {
@@ -48,25 +46,40 @@ export default function Hero() {
               Ryan J. Richards
             </h1>
 
-            <div className="mb-5 space-y-1">
+            <div className="mb-5 space-y-1.5">
               <p className="text-sm sm:text-base font-semibold tracking-[0.14em] text-tan-300 uppercase">
                 Enterprise Account Executive
               </p>
-              <p className="text-sm sm:text-base font-semibold tracking-[0.14em] text-tan-50 uppercase">
-                CoreStory
+              <p>
+                <a
+                  href="https://corestory.ai?utm_source=ryanjrichards.io&utm_medium=referral"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-rum-action="hero_corestory_click"
+                  className="inline-flex items-center gap-2 text-sm sm:text-base font-semibold tracking-[0.14em] text-tan-50 uppercase hover:text-tan-300 transition-colors"
+                >
+                  <Image
+                    src="/logos/corestory.png"
+                    alt=""
+                    width={18}
+                    height={18}
+                    className="w-[18px] h-[18px] object-contain shrink-0"
+                  />
+                  <span>CoreStory</span>
+                </a>
               </p>
             </div>
 
             <p className="font-display text-2xl sm:text-[1.7rem] leading-[1.24] text-tan-100/95 mb-4">
-              Technical depth for CTOs.{" "}
+              Helping engineering teams modernize legacy systems{" "}
               <span className="text-tan-300">
-                Commercial rigor for complex enterprise deals.
+                and make AI coding reliable in production.
               </span>
             </p>
 
             <p className="text-base sm:text-[17px] text-tan-100/80 max-w-xl mb-8 leading-relaxed">
-              Helping engineering leaders across growing and Fortune 2000 enterprises turn
-              complex codebases into continuous developer and AI agent context.
+              Former Applied Engineer and Senior Enterprise Sales Engineer at Datadog, now
+              partnering with CTOs and VPs of Engineering at CoreStory.
             </p>
 
             <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-4">
@@ -86,8 +99,8 @@ export default function Hero() {
               </a>
             </div>
 
-            {/* Social links & Resume */}
-            <div className="mt-8 pt-6 border-t border-tan-400/15 flex flex-col lg:flex-row lg:items-center gap-y-4 lg:gap-x-5">
+            {/* Social links */}
+            <div className="mt-8 pt-6 border-t border-tan-400/15 flex flex-wrap items-center gap-x-5 gap-y-3">
               <div className="flex items-center gap-4 shrink-0">
                 <a
                   href="https://github.com/ryanjrichards"
@@ -124,30 +137,9 @@ export default function Hero() {
                   </svg>
                 </a>
               </div>
-              <span className="hidden lg:block h-4 w-px bg-tan-400/30 shrink-0" aria-hidden="true" />
-              <div className="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center gap-x-4 gap-y-2.5">
-                <Link
-                  href="/resume"
-                  data-rum-action="hero_resume"
-                  className="inline-flex items-center py-1 text-xs font-semibold tracking-[0.12em] uppercase whitespace-nowrap text-tan-300 hover:text-white transition-colors"
-                >
-                  Resume ↗
-                </Link>
-                <Link
-                  href="/writing"
-                  data-rum-action="hero_writing"
-                  className="inline-flex items-center py-1 text-xs font-semibold tracking-[0.12em] uppercase whitespace-nowrap text-tan-200/85 hover:text-white transition-colors"
-                >
-                  Writing ↗
-                </Link>
-                <Link
-                  href="/architecture"
-                  data-rum-action="hero_architecture"
-                  className="inline-flex items-center py-1 text-xs font-semibold tracking-[0.12em] uppercase whitespace-nowrap text-tan-200/85 hover:text-white transition-colors"
-                >
-                  Architecture ↗
-                </Link>
-                {bookingUrl && (
+              {bookingUrl && (
+                <>
+                  <span className="h-4 w-px bg-tan-400/30 shrink-0" aria-hidden="true" />
                   <a
                     href={bookingUrl}
                     target="_blank"
@@ -157,8 +149,8 @@ export default function Hero() {
                   >
                     Book a Call ↗
                   </a>
-                )}
-              </div>
+                </>
+              )}
             </div>
           </div>
 
@@ -189,25 +181,23 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Full-width 4-metric architectural serif ribbon */}
+      {/* Full-width 3-column architectural credibility strip */}
       <div className="relative z-10 w-full border-t border-tan-400/25 bg-racing-950/55 backdrop-blur-md shadow-[inset_0_1px_0_rgba(212,180,136,0.14)]">
         <div className="max-w-6xl mx-auto px-6">
-          <dl className="grid grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-tan-400/25">
-            {heroMetrics.map((metric, idx) => (
+          <dl className="grid grid-cols-1 sm:grid-cols-3 sm:divide-x sm:divide-tan-400/25">
+            {heroHighlights.map((item, idx) => (
               <div
-                key={metric.label}
+                key={item.label}
                 data-spotlight
-                className={`overflow-clip flex flex-col-reverse justify-end py-5 sm:py-6 pr-4 lg:px-8 hover:bg-racing-900/50 transition-colors ${
-                  idx >= 2 ? "border-t border-tan-400/20 lg:border-t-0" : ""
-                } ${
-                  idx % 2 === 1 ? "border-l border-tan-400/20 pl-4 sm:pl-6 lg:border-l-0" : "pl-0"
-                } ${idx === 0 ? "lg:pl-0" : ""} ${idx === heroMetrics.length - 1 ? "lg:pr-0" : ""}`}
+                className={`overflow-clip py-4 sm:py-5 sm:px-6 hover:bg-racing-900/50 transition-colors ${
+                  idx > 0 ? "border-t border-tan-400/20 sm:border-t-0" : ""
+                } ${idx === 0 ? "sm:pl-0" : ""} ${idx === heroHighlights.length - 1 ? "sm:pr-0" : ""}`}
               >
-                <dt className="mt-1 text-sm sm:text-[15px] text-tan-100/80 tracking-wide">
-                  {metric.label}
+                <dt className="text-xs font-semibold tracking-[0.18em] uppercase text-tan-300/90">
+                  {item.label}
                 </dt>
-                <dd className="font-display text-3xl sm:text-4xl font-semibold text-tan-300 tracking-tight">
-                  {metric.value}
+                <dd className="mt-1 text-sm sm:text-[15px] font-medium text-tan-100 tracking-wide">
+                  {item.value}
                 </dd>
               </div>
             ))}

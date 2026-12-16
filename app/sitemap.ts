@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getAllPosts } from "./lib/writing";
 
-const LAST_MODIFIED = "2026-12-14";
+const LAST_MODIFIED = "2026-12-15";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const articleEntries: MetadataRoute.Sitemap = getAllPosts().map((post) => ({
