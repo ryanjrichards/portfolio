@@ -198,7 +198,8 @@ export default function ArchitectureDiagram() {
       <button
         type="button"
         onClick={openDialog}
-        aria-label="Expand and zoom system architecture diagram"
+        // No aria-label: the name comes from the image's alt text plus the visible "Click to zoom"
+        // hint, so speech-input users can activate the button by saying what they see.
         data-rum-action="architecture_diagram_zoom"
         className="group relative block w-full text-left surface-card rounded-2xl overflow-clip border border-slate-200 dark:border-slate-700/70 bg-white cursor-zoom-in hover:border-racing-400/70 dark:hover:border-tan-300/60 focus-visible:outline-2 focus-visible:outline-offset-4 transition-colors"
       >
