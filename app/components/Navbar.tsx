@@ -261,11 +261,7 @@ export default function Navbar() {
           {isHome ? (
             <a
               href="#"
-              className={`font-display text-xl font-semibold tracking-tight transition-colors ${
-                solidBar
-                  ? "text-racing-900 dark:text-tan-50"
-                  : "text-tan-50 hover:text-tan-200"
-              }`}
+              className="font-display text-xl font-semibold tracking-tight transition-colors text-racing-900 dark:text-tan-50 hover:text-racing-700 dark:hover:text-tan-200"
             >
               Ryan J. Richards
             </a>
@@ -280,11 +276,7 @@ export default function Navbar() {
 
           <div className="flex items-center gap-3 lg:gap-6">
             <ThemeToggle
-              className={`p-2 min-w-10 min-h-10 inline-flex items-center justify-center rounded transition-colors cursor-pointer ${
-                solidBar
-                  ? "text-tan-700 dark:text-tan-300 hover:text-racing-900 dark:hover:text-white"
-                  : "text-tan-200 hover:text-white"
-              }`}
+              className="p-2 min-w-10 min-h-10 inline-flex items-center justify-center rounded transition-colors cursor-pointer text-tan-700 dark:text-tan-300 hover:text-racing-900 dark:hover:text-white"
             />
 
             <nav aria-label="Primary" className="flex items-center">
@@ -297,9 +289,7 @@ export default function Navbar() {
                 aria-expanded={menuOpen}
                 aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
                 onClick={handleTriggerClick}
-                className={`nav-menu-trigger lg:hidden p-2 min-w-10 min-h-10 inline-flex items-center justify-center rounded transition-colors cursor-pointer ${
-                  solidBar ? "text-racing-800 dark:text-tan-200" : "text-tan-100"
-                }`}
+                className="nav-menu-trigger lg:hidden p-2 min-w-10 min-h-10 inline-flex items-center justify-center rounded transition-colors cursor-pointer text-racing-800 dark:text-tan-200"
               >
                 <svg
                   className="w-6 h-6"
@@ -330,11 +320,7 @@ export default function Navbar() {
                 id={menuId}
                 ref={menuRef}
                 popover="auto"
-                className={`site-menu flex-col gap-3 lg:flex-row lg:items-center lg:gap-7 max-lg:rounded-xl max-lg:border max-lg:p-5 max-lg:backdrop-blur-md max-lg:shadow-2xl max-lg:shadow-black/25 ${
-                  solidBar
-                    ? "max-lg:bg-tan-50/95 max-lg:dark:bg-racing-950/95 max-lg:border-tan-200 max-lg:dark:border-tan-400/20"
-                    : "max-lg:bg-racing-950/95 max-lg:border-tan-400/20"
-                }`}
+                className="site-menu flex-col gap-3 lg:flex-row lg:items-center lg:gap-7 max-lg:rounded-xl max-lg:border max-lg:p-5 max-lg:backdrop-blur-md max-lg:shadow-2xl max-lg:shadow-black/25 max-lg:bg-tan-50/95 max-lg:dark:bg-racing-950/95 max-lg:border-tan-200 max-lg:dark:border-tan-400/20"
               >
                 <li className="lg:hidden flex items-center justify-between pb-2 mb-1 border-b border-tan-400/20">
                   <span className="text-xs font-semibold tracking-[0.18em] uppercase text-tan-500 dark:text-tan-300">
@@ -344,11 +330,7 @@ export default function Navbar() {
                     type="button"
                     aria-label="Close navigation menu"
                     onClick={() => void closeMenu({ returnFocus: true })}
-                    className={`p-1.5 rounded transition-colors cursor-pointer ${
-                      solidBar
-                        ? "text-racing-800/80 hover:text-racing-950 dark:text-tan-200/80 dark:hover:text-white"
-                        : "text-tan-200/80 hover:text-white"
-                    }`}
+                    className="p-1.5 rounded transition-colors cursor-pointer text-racing-800/80 hover:text-racing-950 dark:text-tan-200/80 dark:hover:text-white"
                   >
                     <svg
                       className="w-4 h-4"
@@ -376,11 +358,9 @@ export default function Navbar() {
                         onClick={handleLinkClick}
                         aria-current={isActive ? "page" : undefined}
                         className={`block py-1 text-[15px] font-medium transition-colors ${
-                          solidBar
-                            ? isActive
-                              ? "text-tan-700 dark:text-tan-300"
-                              : "text-racing-800/80 dark:text-tan-100/80 hover:text-racing-950 dark:hover:text-white"
-                            : "text-tan-100/85 hover:text-white"
+                          isActive
+                            ? "text-tan-700 dark:text-tan-300"
+                            : "text-racing-800/80 dark:text-tan-100/80 hover:text-racing-950 dark:hover:text-white"
                         }`}
                       >
                         {link.label}
