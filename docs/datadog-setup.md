@@ -42,7 +42,7 @@ The production container is pre-configured across [`Dockerfile`](../Dockerfile),
 - **APM, OpenTelemetry & Runtime Signals:**
   - `DD_TRACE_OTEL_ENABLED=true` — captures Next.js built-in OpenTelemetry spans via `dd-trace`.
   - `DD_RUNTIME_METRICS_ENABLED=true` — emits Node.js event loop, GC, and heap metrics.
-  - `DD_LOGS_INJECTION=true` — injects `dd.trace_id` and `dd.span_id` into server logs.
+  - `DD_LOGS_INJECTION=true` — injects `dd.trace_id` and `dd.span_id` into server logs written with the pino logger in [`app/lib/logger.ts`](../app/lib/logger.ts) (JSON to stdout). It does not touch `console.*` or Next.js's own output, and only works while `pino` stays in `serverExternalPackages`. [`instrumentation.ts`](../instrumentation.ts) logs every server error through it (`onRequestError`), so each error log links to its APM trace.
   - `DD_TRACE_SAMPLE_RATE=1` — 100% trace ingestion for low-volume personal portfolio traffic.
 - **AppSec / ASM & Runtime SCA:**
   - `DD_APPSEC_ENABLED=true` — in-app WAF, threat detection, and exploit monitoring.
