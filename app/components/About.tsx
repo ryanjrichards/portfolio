@@ -47,6 +47,8 @@ type EngagementScenario = {
   context: string;
   title: string;
   summary: string;
+  articleLabel: string;
+  articleUrl: string;
   valueHeadline: string;
   valueDetail: string;
 };
@@ -57,6 +59,9 @@ const engagementScenarios: EngagementScenario[] = [
     title: "Migrating COBOL, Java, or .NET without breaking production",
     summary:
       "Years of compliance patches and billing overrides often live only in production code, long after the original authors moved on. Pulling exact business rules and cross-file dependencies straight from the repo lets teams migrate from verified specs rather than months of SME interviews.",
+    articleLabel: "Why AI modernization stalls on legacy code",
+    articleUrl:
+      "https://corestory.ai/post/the-understanding-gap-why-ai-modernization-still-stalls-on-legacy-code?utm_source=ryanjrichards.io&utm_medium=referral",
     valueHeadline: "De-risked cutovers",
     valueDetail:
       "Verified billing and compliance specs extracted before a migration branch opens.",
@@ -66,6 +71,9 @@ const engagementScenarios: EngagementScenario[] = [
     title: "Stopping AI pull requests from choking senior review",
     summary:
       "Copilot, Cursor, and Claude Code generate diffs quickly, yet miss constraints enforced in other services. Grounding agents against a persistent repo graph over MCP catches cross-module regressions before a PR opens, keeping staff engineers on roadmap work.",
+    articleLabel: "How CoreStory improves coding agent benchmarks",
+    articleUrl:
+      "https://corestory.ai/post/how-corestory-improves-benchmark-performance-for-leading-coding-agents?utm_source=ryanjrichards.io&utm_medium=referral",
     valueHeadline: "Faster PR merges",
     valueDetail:
       "40–74% cross-file rule accuracy (vs. 4–36% alone) and less review rework.",
@@ -75,6 +83,9 @@ const engagementScenarios: EngagementScenario[] = [
     title: "Taking over an unfamiliar 250k+ line codebase",
     summary:
       "After an acquisition or when a principal engineer leaves, core revenue paths can freeze because nobody trusts what a change might affect. Mapping workflows to exact files and line numbers lets incoming teams trace impact and ship safely within weeks.",
+    articleLabel: "Transforming tech due diligence",
+    articleUrl:
+      "https://corestory.ai/post/transforming-tech-due-diligence?utm_source=ryanjrichards.io&utm_medium=referral",
     valueHeadline: "Weeks to safe shipping",
     valueDetail:
       "Line-level workflow traceability across inherited repos from day one.",
@@ -534,9 +545,21 @@ export default function About() {
                     </h4>
                   </div>
 
-                  <p className="lg:col-span-5 text-[15px] text-tan-900/85 dark:text-tan-100/80 leading-[1.7]">
-                    {scenario.summary}
-                  </p>
+                  <div className="lg:col-span-5">
+                    <p className="text-[15px] text-tan-900/85 dark:text-tan-100/80 leading-[1.7]">
+                      {scenario.summary}
+                    </p>
+                    <a
+                      href={scenario.articleUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-rum-action="scenario_corestory_article"
+                      className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-racing-700 dark:text-tan-300 hover:text-racing-900 dark:hover:text-white underline decoration-tan-400/50 underline-offset-2 transition-colors"
+                    >
+                      <span>{scenario.articleLabel}</span>
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                  </div>
 
                   <div className="lg:col-span-3 lg:pt-0.5">
                     <div className="rounded-lg bg-tan-50/90 dark:bg-racing-950/80 border border-tan-200/80 dark:border-tan-400/20 border-l-[3px] border-l-racing-700 dark:border-l-tan-400 px-4 py-3.5">
