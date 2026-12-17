@@ -119,6 +119,20 @@ export default function About() {
               </p>
             </div>
 
+            <Link
+              href="/about"
+              data-rum-action="about_beyond_work"
+              className="group mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-racing-700 dark:text-tan-300 hover:text-racing-900 dark:hover:text-white transition-colors"
+            >
+              Beyond work: places I&apos;ve lived, cars &amp; motorcycles
+              <span
+                aria-hidden="true"
+                className="inline-block transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transform-none"
+              >
+                →
+              </span>
+            </Link>
+
             {/* Open Editorial Career Arc Rail */}
             <div className="mt-9 pt-7 border-t border-tan-200/85 dark:border-tan-400/20">
               <p className="text-xs font-semibold tracking-[0.18em] uppercase text-tan-700 dark:text-tan-300 mb-5">
