@@ -1,6 +1,7 @@
 import Image from "next/image";
 import FadeIn from "./FadeIn";
-import { countryCount, placeCount, placeGroups, vehicles } from "../lib/interests";
+import PlacesMap from "./PlacesMap";
+import { countryCount, placeCount, placeGroups, vehicleGroups } from "../lib/interests";
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
@@ -46,6 +47,8 @@ export default function BeyondWork() {
               </p>
             </div>
 
+            <PlacesMap />
+
             <div className="grid md:grid-cols-2 gap-8">
               {placeGroups.map((group) => (
                 <div key={group.label}>
@@ -56,12 +59,20 @@ export default function BeyondWork() {
                     {group.places.map((place) => (
                       <li
                         key={place.city}
-                        className="rounded-xl border border-tan-200/90 dark:border-tan-400/20 bg-tan-50/60 dark:bg-racing-950/60 px-4 py-3"
+                        className="flex items-start gap-3 rounded-xl border border-tan-200/90 dark:border-tan-400/20 bg-tan-50/60 dark:bg-racing-950/60 px-3.5 py-3"
                       >
-                        <p className="font-semibold text-racing-900 dark:text-white">{place.city}</p>
-                        {place.region !== place.city && (
-                          <p className="text-sm text-tan-800/85 dark:text-tan-200/80">{place.region}</p>
-                        )}
+                        <span
+                          aria-hidden="true"
+                          className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-racing-800 text-xs font-bold text-tan-50 tabular-nums dark:bg-tan-400 dark:text-racing-950"
+                        >
+                          {place.n}
+                        </span>
+                        <div className="min-w-0">
+                          <p className="font-semibold text-racing-900 dark:text-white">{place.city}</p>
+                          {place.region !== place.city && (
+                            <p className="text-sm text-tan-800/85 dark:text-tan-200/80">{place.region}</p>
+                          )}
+                        </div>
                       </li>
                     ))}
                   </ul>
@@ -81,32 +92,55 @@ export default function BeyondWork() {
               Cars &amp; motorcycles
             </h2>
 
-            <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-              {vehicles.map((vehicle) => (
-                <li
-                  key={vehicle.name}
-                  className="overflow-hidden rounded-2xl border border-tan-200/90 dark:border-tan-400/20 bg-white dark:bg-racing-950/60"
-                >
-                  <figure>
-                    <div className="relative aspect-[4/3] bg-tan-100 dark:bg-racing-950">
-                      <Image
-                        src={vehicle.image}
-                        alt={vehicle.alt}
-                        fill
-                        sizes="(min-width: 1152px) 276px, (min-width: 1024px) 24vw, (min-width: 640px) 50vw, 100vw"
-                        className="object-cover"
-                      />
-                    </div>
-                    <figcaption className="px-4 py-3.5">
-                      <span className="block font-semibold text-racing-900 dark:text-white">{vehicle.name}</span>
-                      <span className="mt-1 block text-xs font-medium uppercase tracking-[0.12em] text-tan-700 dark:text-tan-300">
-                        {vehicle.note ?? vehicle.kind}
-                      </span>
-                    </figcaption>
-                  </figure>
-                </li>
+            <div className="grid lg:grid-cols-2 gap-x-5 gap-y-10">
+              {vehicleGroups.map((group) => (
+                <div key={group.id}>
+                  <h3
+                    id={`garage-${group.id}`}
+                    className="text-xs font-semibold tracking-[0.18em] uppercase text-tan-700 dark:text-tan-300 mb-4"
+                  >
+                    {group.label}
+                  </h3>
+                  <ul aria-labelledby={`garage-${group.id}`} className="grid sm:grid-cols-2 gap-5">
+                    {group.vehicles.map((vehicle) => (
+                      <li
+                        key={vehicle.name}
+                        className="overflow-hidden rounded-2xl border border-tan-200/90 dark:border-tan-400/20 bg-white dark:bg-racing-950/60"
+                      >
+                        <figure>
+                          <div className="relative aspect-[4/3] bg-tan-100 dark:bg-racing-950">
+                            <Image
+                              src={vehicle.image}
+                              alt={vehicle.alt}
+                              fill
+                              sizes="(min-width: 1152px) 276px, (min-width: 1024px) 24vw, (min-width: 640px) 50vw, 100vw"
+                              className="object-cover"
+                            />
+                          </div>
+                          <figcaption className="px-4 py-3.5">
+                            {vehicle.year && (
+                              <span className="block text-xs font-medium tabular-nums text-tan-700 dark:text-tan-300">
+                                {vehicle.year}
+                              </span>
+                            )}
+                            <span className="block font-semibold text-racing-900 dark:text-white">
+                              {vehicle.name}
+                              {vehicle.trim && <> {vehicle.trim}</>}
+                            </span>
+                            <span className="mt-1 block text-sm text-tan-800/85 dark:text-tan-200/80">
+                              {vehicle.spec}
+                            </span>
+                            <span className="mt-2 block text-xs font-medium uppercase tracking-[0.12em] text-tan-700 dark:text-tan-300">
+                              {vehicle.note ?? vehicle.kind}
+                            </span>
+                          </figcaption>
+                        </figure>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               ))}
-            </ul>
+            </div>
           </section>
         </FadeIn>
       </div>

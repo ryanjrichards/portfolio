@@ -12,7 +12,8 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "maps": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/build-maps.mjs"
   },
   "dependencies": {
     "@datadog/browser-logs": "^7.22.0",
@@ -33,11 +34,15 @@
     "@types/node": "^24",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19",
+    "d3-geo": "^3.1.2",
     "eslint": "^9.39.5",
     "eslint-config-next": "16.5.2",
     "tailwindcss": "^4",
+    "topojson-client": "^3.1.0",
     "typescript": "^5",
+    "us-atlas": "^3.0.1",
     "vitest": "^5.1.2",
-    "webmcp-types": "^0.2.1"
+    "webmcp-types": "^0.2.1",
+    "world-atlas": "^2.0.2"
   }
 }
