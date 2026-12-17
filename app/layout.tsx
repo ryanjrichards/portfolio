@@ -174,7 +174,6 @@ const jsonLd = {
           "@type": "EducationalOccupationalCredential",
           name: "3 Pillar Demo Certified Sales Engineer",
           identifier: "70e10315-2573-44f8-9758-4bedbb6a924d",
-          url: "https://datadog.docebosaas.com/share/v1/gamification/assigned_badge/70e10315-2573-44f8-9758-4bedbb6a924d/shared?lang=en&t=1758286870959",
           recognizedBy: { "@type": "Organization", name: "Datadog" },
         },
         {

@@ -241,7 +241,6 @@ export default function ResumePage() {
                   name: "3 Pillar Demo Certified Sales Engineer",
                   issuer: "Datadog",
                   date: "Nov 2024",
-                  url: "https://datadog.docebosaas.com/share/v1/gamification/assigned_badge/70e10315-2573-44f8-9758-4bedbb6a924d/shared?lang=en&t=1758286870959",
                 },
                 {
                   name: "Datadog Certified: APM & Distributed Tracing Fundamentals",
