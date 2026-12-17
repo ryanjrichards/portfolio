@@ -4,6 +4,12 @@
  */
 export const DD_CLIENT_TOKEN = "pubb64caf2b317cae7c8c8f97049374fcf6";
 export const DD_RUM_APPLICATION_ID = "f64eea10-d872-4f64-a263-a07392cf97b9";
+/**
+ * Links the RUM SDK to the settings managed under the RUM application's Remote Configuration page
+ * in Datadog. Published values there override the init options in DatadogRum.tsx; until something
+ * is published, the init options apply unchanged.
+ */
+export const DD_RUM_REMOTE_CONFIGURATION_ID = "e8adb86a-87a9-49b9-8b89-dbc92f2fbae7";
 export const DD_SITE = "datadoghq.com";
 export const DD_SERVICE = "portfolio";
 export const DD_BROWSER_INTAKE_ORIGIN = "https://browser-intake-datadoghq.com";

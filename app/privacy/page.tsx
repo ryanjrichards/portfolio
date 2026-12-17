@@ -113,7 +113,8 @@ export default function PrivacyPage() {
             Your light or dark theme and your analytics choice are kept in your browser&apos;s local
             storage, and whether your region needs an analytics choice is kept for the current
             visit. None of these are sent anywhere. With analytics on, Datadog also keeps the items
-            described above in local storage.
+            described above in local storage, plus a copy of its settings for this site, which holds
+            nothing about you.
           </p>
 
           <h2 className={h2}>Retention and your rights</h2>
