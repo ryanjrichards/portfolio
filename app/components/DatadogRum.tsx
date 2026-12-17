@@ -13,6 +13,7 @@ import {
   clearStoredDatadogContext,
   DD_CLIENT_TOKEN,
   DD_RUM_APPLICATION_ID,
+  DD_RUM_REMOTE_CONFIGURATION_ID,
   DD_SERVICE,
   DD_SITE,
   IDENTIFY_EVENT,
@@ -157,6 +158,10 @@ function startObservability() {
       datadogRum.init({
         applicationId: DD_RUM_APPLICATION_ID,
         clientToken: DD_CLIENT_TOKEN,
+        // Settings published in Datadog's Remote Configuration override the options below. The SDK
+        // starts from its cached copy (local storage, key dd_rc_*) and refreshes it in the background
+        // from sdk-configuration.browser-intake-datadoghq.com, which the CSP already allows.
+        remoteConfiguration: { id: DD_RUM_REMOTE_CONFIGURATION_ID },
         site: DD_SITE,
         service: DD_SERVICE,
         env: ENV,
