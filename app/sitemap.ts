@@ -41,6 +41,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.6,
     },
     {
+      url: "https://ryanjrichards.io/about",
+      changeFrequency: "yearly",
+      priority: 0.5,
+    },
+    {
       url: "https://ryanjrichards.io/contact",
       changeFrequency: "yearly",
       priority: 0.6,

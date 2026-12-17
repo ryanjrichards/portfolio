@@ -49,6 +49,14 @@ export default function Footer() {
             Architecture
           </Link>
           <span className="h-3.5 w-px bg-tan-400/25" aria-hidden="true" />
+          <Link
+            href="/about"
+            data-rum-action="footer_about"
+            className="hover:text-tan-200 transition-colors"
+          >
+            Beyond Work
+          </Link>
+          <span className="h-3.5 w-px bg-tan-400/25" aria-hidden="true" />
           <a
             href="https://github.com/ryanjrichards"
             target="_blank"
