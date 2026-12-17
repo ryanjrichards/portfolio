@@ -118,12 +118,14 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Build image${{ github.event_name == 'push' && ' and push' || '' }}
+      # Loaded into the runner's Docker daemon, not pushed: it is pushed below only once it has
+      # started and passed the end-to-end tests.
+      - name: Build image
         uses: docker/build-push-action@v7
         with:
           context: .
           platforms: linux/amd64
-          push: ${{ env.PUBLISH == 'true' }}
+          load: true
           tags: ${{ env.IMAGE }}:${{ github.sha }}
           build-args: |
             NEXT_PUBLIC_APP_VERSION=${{ github.sha }}
@@ -132,6 +134,49 @@ jobs:
             org.opencontainers.image.revision=${{ github.sha }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+      # The frontend job tests `next start` on the runner; this tests the image that is deployed,
+      # started by the same docker-compose.yml the NAS uses. There is no Datadog agent here, so
+      # dd-trace starts as in production but its traces go nowhere.
+      - name: Start the image and wait for its health check
+        env:
+          IMAGE_TAG: ${{ github.sha }}
+          NEXT_PUBLIC_APP_VERSION: ${{ github.sha }}
+        run: docker compose up -d --no-build --pull never --wait --wait-timeout 90 web
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      # Desktop only: the mobile run checks the same server responses, which the frontend job
+      # already covers on both viewports.
+      - name: End-to-end tests against the image
+        env:
+          E2E_BASE_URL: http://127.0.0.1:3005
+        run: npx playwright test --project=desktop
+
+      - name: Show container logs
+        if: ${{ failure() }}
+        run: docker compose logs --tail 200 web
+
+      - name: Upload image test report
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: image-test-report
+          path: playwright-report/
+          retention-days: 14
+
+      - name: Push image
+        if: ${{ env.PUBLISH == 'true' }}
+        run: docker push "${IMAGE}:${{ github.sha }}"
 
       # Same Dockerfile, arguments and cache as above, so this reuses the image's build layers and
       # exports the browser bundles and source maps that the published image was built from.
