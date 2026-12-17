@@ -60,6 +60,13 @@ export const certifications: Certification[] = [
     credentialUrl: "https://www.credly.com/badges/7ba87c0d-c2c5-4ba2-b494-c6e7fd7aa286",
   },
   {
+    name: "3 Pillar Demo Certified Sales Engineer",
+    issuer: "Datadog",
+    issued: "Nov 2024",
+    domain: "Observability",
+    credentialId: "70e10315-2573-44f8-9758-4bedbb6a924d",
+  },
+  {
     name: "Datadog Certified: APM & Distributed Tracing Fundamentals",
     issuer: "Datadog",
     issued: "Nov 2024",
