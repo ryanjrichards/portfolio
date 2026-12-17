@@ -52,7 +52,8 @@ Personal portfolio site for **Ryan J. Richards** — Enterprise Account Executiv
 
 - **Landing page (`/`):** Hero, About + CoreStory context benchmark, Experience timeline, Featured Insights + Original Writing preview, Peer Recommendations, native exclusive FAQ accordion (`<details name="faq">`), and Contact form (honeypot spam protection, calendar booking link, and Datadog RUM attribution). Kept to what a first-time visitor needs; detail pages below hold the rest so the homepage stays at 90+ Lighthouse mobile performance.
 - **Enterprise Use Cases (`/use-cases`):** Three anonymized engagement patterns (legacy modernization, AI coding at scale, M&A handovers) with outcomes and CoreStory source articles
-- **Expertise & Certifications (`/certifications`):** Core expertise summary and 9 verified certifications with a domain filter and credential links
+- **Expertise & Certifications (`/certifications`):** Core expertise summary and 10 verified certifications with a domain filter and credential links
+- **Beyond Work (`/about`):** Places Ryan has lived (US, Malaysia, China, Singapore) and photos of his cars and motorcycles, linked from the homepage About section and the footer. The photos live on this page, not the homepage, to keep the homepage light.
 - **Contact (`/contact`):** The contact form, email, and calendar booking link on their own page (`ContactPage` JSON-LD), so the navbar's Contact button works the same from every page. The homepage keeps the same section at the end.
 - **Navigation & Theme (`app/components/Navbar.tsx`, `app/components/ThemeToggle.tsx`):** Primary links go to pages, never homepage anchors, so they behave the same everywhere: Use Cases, Writing, Certifications, Architecture, Resume, and a Contact button. The current page is marked with `aria-current="page"`. Includes a reading scroll-progress bar, a `40px` scroll elevation threshold, a native-popover mobile menu, and `localStorage` / `prefers-color-scheme` dark mode synced via `<meta name="color-scheme">`
 - **System Architecture (`/architecture`):** Public showcase featuring the interactive zoomable CoreStory-mapped architecture diagram, 100×4 Lighthouse + 3/3 Agentic Browsing metrics, and full-stack Datadog + Cloudflare telemetry breakdown
@@ -92,6 +93,8 @@ npm run dev
 
 ```text
 app/
+  about/
+    page.tsx             # /about places lived, cars & motorcycles
   architecture/
     page.tsx             # /architecture system showcase
   certifications/
@@ -99,7 +102,8 @@ app/
   contact/
     page.tsx             # /contact form, email & booking link
   components/
-    About.tsx            # Career arc, CoreStory benchmark & link to /use-cases
+    About.tsx            # Career arc, CoreStory benchmark & links to /use-cases and /about
+    BeyondWork.tsx       # /about content: places lived and vehicle photos
     Certifications.tsx   # /certifications content: expertise + 10 certifications with domain filter & credential links
     ConsentBanner.tsx    # Analytics consent banner for EU/EEA/UK/CH visitors
     ConsentSettingsButton.tsx  # Change-your-choice control on /privacy
@@ -124,6 +128,7 @@ app/
   lib/
     booking.ts           # Calendar booking link (the only place it is set)
     certifications.ts    # Shared verified certification metadata
+    interests.ts         # Places lived and vehicles for /about
     use-cases.ts         # Enterprise engagement scenarios for /use-cases
     consent.ts           # Consent region, stored choice & consent events
     datadog.ts           # Public Datadog browser settings & CSP report endpoint
