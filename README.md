@@ -100,7 +100,7 @@ app/
     page.tsx             # /contact form, email & booking link
   components/
     About.tsx            # Career arc, CoreStory benchmark & link to /use-cases
-    Certifications.tsx   # /certifications content: expertise + 9 certifications with domain filter & credential links
+    Certifications.tsx   # /certifications content: expertise + 10 certifications with domain filter & credential links
     ConsentBanner.tsx    # Analytics consent banner for EU/EEA/UK/CH visitors
     ConsentSettingsButton.tsx  # Change-your-choice control on /privacy
     Contact.tsx          # Contact details, Formspree form & booking link (homepage section and /contact page)
