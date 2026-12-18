@@ -109,7 +109,7 @@ const bounds = ([west, south], [east, north]) => ({
   ],
 });
 
-function buildMap({ id, title, projection, frame, places, layers }) {
+function buildMap({ id, title, projection, frame, places, layers, labels }) {
   projection.fitExtent(
     [
       [24, 24],
@@ -132,9 +132,14 @@ function buildMap({ id, title, projection, frame, places, layers }) {
     pins: spreadPins(
       places.map((p) => {
         const [x, y] = projection([p.lon, p.lat]);
-        return { n: p.n, city: p.city, x: fmt(x), y: fmt(y), px: x, py: y };
+        return { n: p.n, city: p.city, region: p.region, x: fmt(x), y: fmt(y), px: x, py: y };
       })
     ),
+    // State and country names, placed by hand (lon/lat) clear of the pins.
+    labels: labels.map(({ text, lon, lat, anchor = "middle" }) => {
+      const [x, y] = projection([lon, lat]);
+      return { text, x: fmt(x), y: fmt(y), anchor };
+    }),
   };
 }
 
@@ -154,6 +159,13 @@ const maps = [
     projection: geoAlbers().parallels([29.5, 45.5]).rotate([80, 0]),
     frame: bounds([-86, 29], [-72.5, 43.5]),
     places: us,
+    labels: [
+      { text: "Michigan", lon: -84.7, lat: 43.7 },
+      { text: "Ohio", lon: -82.7, lat: 40.2 },
+      { text: "Pennsylvania", lon: -76.7, lat: 41.75 },
+      { text: "New Jersey", lon: -74.3, lat: 39.2, anchor: "start" },
+      { text: "Florida", lon: -82.4, lat: 29.4 },
+    ],
     layers: {
       // Canada and other neighbours, drawn faintly behind the US.
       land: notUs,
@@ -167,6 +179,11 @@ const maps = [
     projection: geoMercator(),
     frame: bounds([97, -2], [127, 34]),
     places: asia,
+    labels: [
+      { text: "China", lon: 112.5, lat: 29.5 },
+      { text: "Malaysia", lon: 101.3, lat: 6.4 },
+      { text: "Singapore", lon: 106.4, lat: 1.1, anchor: "start" },
+    ],
     layers: {
       land: countries,
       borders: mesh(world, world.objects.countries, (a, b) => a !== b),
