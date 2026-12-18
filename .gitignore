@@ -44,6 +44,9 @@ next-env.d.ts
 .corestory/
 .cursor/
 .agents/
+# agent skills installed with `npx skills add` (they live in .agents/, linked from here)
+.claude/skills/
+skills-lock.json
 .mwgrc
 
 # Test output

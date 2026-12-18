@@ -54,6 +54,25 @@ function getLogs() {
   return logsModulePromise;
 }
 
+/**
+ * Sends an error that an error page (app/error.tsx or app/global-error.tsx) caught to Datadog RUM,
+ * so it shows up in Error Tracking with the page it happened on. Only with analytics consent. This
+ * reads module state rather than listening for an event, because global-error replaces the root
+ * layout, which unmounts the DatadogRum component. Calls made before the SDK starts are buffered.
+ */
+export function reportCaughtError(error: unknown, boundary: "page" | "root") {
+  if (!consentGranted) return;
+  const digest =
+    error instanceof Error && "digest" in error && typeof error.digest === "string"
+      ? error.digest
+      : undefined;
+  getRum()
+    .then(({ datadogRum }) => {
+      datadogRum.addError(error, { error_boundary: boundary, digest });
+    })
+    .catch(() => {});
+}
+
 function getAllowedTracingUrls(): TracingOption[] {
   const urls: TracingOption[] = [
     {
