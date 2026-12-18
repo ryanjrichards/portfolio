@@ -128,9 +128,11 @@ export default function BeyondWork() {
                             <span className="mt-1 block text-sm text-tan-800/85 dark:text-tan-200/80">
                               {vehicle.spec}
                             </span>
-                            <span className="mt-2 block text-xs font-medium uppercase tracking-[0.12em] text-tan-700 dark:text-tan-300">
-                              {vehicle.note ?? vehicle.kind}
-                            </span>
+                            {vehicle.note && (
+                              <span className="mt-2 block text-xs font-medium uppercase tracking-[0.12em] text-tan-700 dark:text-tan-300">
+                                {vehicle.note}
+                              </span>
+                            )}
                           </figcaption>
                         </figure>
                       </li>

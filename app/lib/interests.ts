@@ -43,7 +43,6 @@ export type Vehicle = {
   year?: number;
   name: string;
   trim?: string;
-  kind: "Car" | "SUV" | "Motorcycle";
   /** Engine and output, as published by the manufacturer. */
   spec: string;
   /** Still in Ryan's garage, or one he has moved on from. */
@@ -51,7 +50,7 @@ export type Vehicle = {
   /** Path under /public. */
   image: string;
   alt: string;
-  /** Shown instead of the kind, e.g. "Learned to ride on". */
+  /** A short note under the specs, e.g. "Learned to ride on". */
   note?: string;
 };
 
@@ -60,7 +59,6 @@ export const vehicles: Vehicle[] = [
     year: 2020,
     name: "BMW X5",
     trim: "40i",
-    kind: "SUV",
     spec: "3.0L turbo inline-6 · 335 hp",
     current: true,
     image: "/interests/bmw-x5.jpg",
@@ -69,7 +67,6 @@ export const vehicles: Vehicle[] = [
   {
     year: 2017,
     name: "Kawasaki Ninja 650",
-    kind: "Motorcycle",
     spec: "649cc parallel twin",
     current: true,
     image: "/interests/kawasaki-ninja-650.jpg",
@@ -79,7 +76,6 @@ export const vehicles: Vehicle[] = [
     year: 2017,
     name: "Volkswagen Jetta GLI",
     trim: "Autobahn",
-    kind: "Car",
     spec: "2.0L turbo 4-cylinder · 210 hp",
     current: false,
     image: "/interests/vw-jetta-gli.jpg",
@@ -87,7 +83,6 @@ export const vehicles: Vehicle[] = [
   },
   {
     name: "Harley-Davidson X350RA",
-    kind: "Motorcycle",
     spec: "353cc parallel twin",
     current: false,
     image: "/interests/harley-davidson-x350ra.jpg",
