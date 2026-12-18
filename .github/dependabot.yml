@@ -17,6 +17,10 @@ updates:
       # Node.js type definitions follow the Node major the site runs on (.nvmrc, Dockerfile, CI).
       - dependency-name: "@types/node"
         update-types: [version-update:semver-major]
+      # eslint-config-next's typescript-eslint supports TypeScript below 6.1, so TypeScript 7 fails
+      # lint in CI (see the closed #6). Remove this once Next.js's ESLint config supports it.
+      - dependency-name: typescript
+        update-types: [version-update:semver-major]
 
   - package-ecosystem: github-actions
     directory: /
