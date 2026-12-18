@@ -69,9 +69,7 @@ export default function BeyondWork() {
                         </span>
                         <div className="min-w-0">
                           <p className="font-semibold text-racing-900 dark:text-white">{place.city}</p>
-                          {place.region !== place.city && (
-                            <p className="text-sm text-tan-800/85 dark:text-tan-200/80">{place.region}</p>
-                          )}
+                          <p className="text-sm text-tan-800/85 dark:text-tan-200/80">{place.region}</p>
                         </div>
                       </li>
                     ))}
