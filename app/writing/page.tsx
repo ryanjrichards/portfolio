@@ -78,6 +78,16 @@ export default function WritingIndexPage() {
         ],
         publisher: { "@type": "Organization", name: item.publisher },
       })),
+      // Papers that cite those articles; `citation` is schema.org's "this work cites that one".
+      ...externalWriting.flatMap((item) =>
+        (item.citedBy ?? []).map((paper) => ({
+          "@type": "ScholarlyArticle",
+          headline: paper.title,
+          url: paper.url,
+          datePublished: paper.publishedAt,
+          citation: { "@type": "Article", headline: item.title, url: item.url },
+        }))
+      ),
       {
         "@type": "BreadcrumbList",
         itemListElement: [
@@ -251,6 +261,20 @@ export default function WritingIndexPage() {
                     </time>
                     {item.coAuthors.length > 0 && <> · with {item.coAuthors.join(", ")}</>}
                   </p>
+                  {item.citedBy?.map((paper) => (
+                    <p key={paper.url} className="mt-1 text-sm text-tan-900/80 dark:text-tan-100/80">
+                      Cited in{" "}
+                      <a
+                        href={paper.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline decoration-tan-400/70 underline-offset-2 hover:text-racing-900 dark:hover:text-white transition-colors"
+                      >
+                        <cite>{paper.title}</cite>
+                      </a>{" "}
+                      ({paper.authors}, {paper.venue} {paper.publishedAt.slice(0, 4)})
+                    </p>
+                  ))}
                 </li>
               ))}
             </ul>
