@@ -58,10 +58,11 @@ describe("externalWriting", () => {
     }
   });
 
-  it("includes the two 2024 Appen articles", () => {
+  it("includes the three 2024 Appen articles", () => {
     expect(externalWriting.map((item) => item.url)).toEqual(
       expect.arrayContaining([
         "https://www.appen.com/blog/appen-advantage-in-rag-optimization",
+        "https://www.appen.com/blog/understanding-large-language-models-context-windows",
         "https://www.appen.com/blog/nvidia-gtc-event-recap",
       ])
     );
