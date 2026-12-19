@@ -235,6 +235,34 @@ const posts: WritingPost[] = [
   },
 ];
 
+/** An article Ryan wrote or co-wrote that is published on another site. */
+export type ExternalArticle = {
+  title: string;
+  url: string;
+  publisher: string;
+  /** Noon Eastern, so the day never shifts when formatted. */
+  publishedAt: string;
+  coAuthors: string[];
+};
+
+/** Bylined articles on other sites, newest first. The publishers credit him as "Ryan Richards". */
+export const externalWriting: ExternalArticle[] = [
+  {
+    title: "Enhancing Retrieval-Augmented Generation (RAG) Systems with Human-in-the-Loop Optimization",
+    url: "https://www.appen.com/blog/appen-advantage-in-rag-optimization",
+    publisher: "Appen",
+    publishedAt: "2024-06-06T12:00:00-04:00",
+    coAuthors: ["Shambhavi Srivastava"],
+  },
+  {
+    title: "NVIDIA GTC 2024 Event Recap",
+    url: "https://www.appen.com/blog/nvidia-gtc-event-recap",
+    publisher: "Appen",
+    publishedAt: "2024-03-28T12:00:00-04:00",
+    coAuthors: ["Shambhavi Srivastava"],
+  },
+];
+
 /** Returns all writing posts sorted newest-first. */
 export function getAllPosts(): WritingPost[] {
   return [...posts].sort(

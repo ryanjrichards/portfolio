@@ -3,7 +3,7 @@ import Link from "next/link";
 import FadeIn from "../components/FadeIn";
 import Navbar from "../components/Navbar";
 import { DEFAULT_OG_IMAGE_URL } from "../lib/og-url";
-import { formatPostDate, getAllPosts } from "../lib/writing";
+import { externalWriting, formatPostDate, getAllPosts } from "../lib/writing";
 
 export const metadata: Metadata = {
   title: "Writing",
@@ -66,6 +66,18 @@ export default function WritingIndexPage() {
           })),
         },
       },
+      // Articles bylined on other sites, tied to the same Person entity as the rest of the site.
+      ...externalWriting.map((item) => ({
+        "@type": "Article",
+        headline: item.title,
+        url: item.url,
+        datePublished: item.publishedAt,
+        author: [
+          { "@id": "https://ryanjrichards.io/#person" },
+          ...item.coAuthors.map((name) => ({ "@type": "Person", name })),
+        ],
+        publisher: { "@type": "Organization", name: item.publisher },
+      })),
       {
         "@type": "BreadcrumbList",
         itemListElement: [
@@ -210,6 +222,39 @@ export default function WritingIndexPage() {
               </FadeIn>
             ))}
           </div>
+
+          <section aria-labelledby="published-elsewhere" className="mt-16">
+            <h2
+              id="published-elsewhere"
+              className="font-display text-2xl font-semibold text-racing-900 dark:text-white mb-2"
+            >
+              Published Elsewhere
+            </h2>
+            <p className="text-[15px] text-tan-900/80 dark:text-tan-100/80 mb-4">
+              Earlier articles I co-wrote at Appen.
+            </p>
+            <ul className="divide-y divide-tan-200/80 dark:divide-tan-400/15 border-y border-tan-200/80 dark:border-tan-400/15">
+              {externalWriting.map((item) => (
+                <li key={item.url} className="py-4">
+                  <a
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-medium text-racing-900 dark:text-white hover:text-racing-700 dark:hover:text-tan-300 transition-colors"
+                  >
+                    {item.title} <span aria-hidden="true">↗</span>
+                  </a>
+                  <p className="mt-1 text-sm text-tan-700 dark:text-tan-300">
+                    {item.publisher} ·{" "}
+                    <time dateTime={item.publishedAt} className="tabular-nums">
+                      {formatPostDate(item.publishedAt)}
+                    </time>
+                    {item.coAuthors.length > 0 && <> · with {item.coAuthors.join(", ")}</>}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </section>
         </div>
       </main>
     </>

@@ -1,0 +1,74 @@
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { certifications } from "../../app/lib/certifications";
+import { externalWriting } from "../../app/lib/writing";
+
+const read = (path: string) => readFileSync(new URL(`../../${path}`, import.meta.url), "utf8");
+
+// Every place outside certifications.ts that repeats a credential link or the profile location.
+const PUBLIC_FILES = [
+  "app/layout.tsx",
+  "app/resume/page.tsx",
+  "app/components/Faq.tsx",
+  "public/llms.txt",
+  "public/llms-full.txt",
+];
+
+describe("credential links", () => {
+  const credentialUrls = certifications.flatMap((cert) => (cert.credentialUrl ? [cert.credentialUrl] : []));
+
+  // Credly moved these badges; the old URLs answer with a 302 to the ones in certifications.ts.
+  const RETIRED_BADGE_URLS = [
+    "https://www.credly.com/badges/3df94913-02f6-4bd3-ad07-dea8c630c6b1",
+    "https://www.credly.com/badges/c8dd84d7-dd02-429a-a98d-0e1f1ccabb03",
+    "https://www.credly.com/badges/b9e7ea8c-3c0c-48e2-a716-24345336b98a",
+  ];
+
+  it.each(["app/lib/certifications.ts", ...PUBLIC_FILES])("%s links no retired Credly badge", (path) => {
+    const text = read(path);
+    for (const url of RETIRED_BADGE_URLS) expect(text).not.toContain(url);
+  });
+
+  it.each(["app/layout.tsx", "app/resume/page.tsx", "public/llms.txt", "public/llms-full.txt"])(
+    "%s links exactly the credentials in certifications.ts",
+    (path) => {
+      const linked = read(path).match(
+        /https:\/\/(?:www\.credly\.com\/badges|huggingface\.co\/datasets\/mcp-course)\/[^\s)"'`]+/g
+      );
+      expect(new Set(linked)).toEqual(new Set(credentialUrls));
+    }
+  );
+});
+
+describe("location", () => {
+  it.each(PUBLIC_FILES)("%s names the region, not the town", (path) => {
+    expect(read(path)).not.toMatch(/Mentor/);
+  });
+});
+
+describe("externalWriting", () => {
+  it("lists bylined articles on other sites, newest first", () => {
+    expect(externalWriting.length).toBeGreaterThan(0);
+    const times = externalWriting.map((item) => new Date(item.publishedAt).getTime());
+    expect(times.every(Number.isFinite)).toBe(true);
+    expect(times).toEqual([...times].sort((a, b) => b - a));
+    for (const item of externalWriting) {
+      expect(new URL(item.url).protocol).toBe("https:");
+      expect(new URL(item.url).hostname).not.toBe("ryanjrichards.io");
+    }
+  });
+
+  it("includes the two 2024 Appen articles", () => {
+    expect(externalWriting.map((item) => item.url)).toEqual(
+      expect.arrayContaining([
+        "https://www.appen.com/blog/appen-advantage-in-rag-optimization",
+        "https://www.appen.com/blog/nvidia-gtc-event-recap",
+      ])
+    );
+  });
+
+  it("is listed for agents in llms.txt", () => {
+    const llms = read("public/llms.txt");
+    for (const item of externalWriting) expect(llms).toContain(item.url);
+  });
+});
