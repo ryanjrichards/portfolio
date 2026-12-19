@@ -107,6 +107,7 @@ const jsonLd = {
       image: "https://ryanjrichards.io/profile.jpg",
       address: {
         "@type": "PostalAddress",
+        addressLocality: "Greater Cleveland",
         addressRegion: "Ohio",
         addressCountry: "US",
       },

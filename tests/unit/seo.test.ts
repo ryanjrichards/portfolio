@@ -44,6 +44,12 @@ describe("location", () => {
   it.each(PUBLIC_FILES)("%s names the region, not the town", (path) => {
     expect(read(path)).not.toMatch(/Mentor/);
   });
+
+  it("gives Greater Cleveland, Ohio as the Person's address", () => {
+    const layout = read("app/layout.tsx");
+    expect(layout).toContain('addressLocality: "Greater Cleveland"');
+    expect(layout).toContain('addressRegion: "Ohio"');
+  });
 });
 
 describe("externalWriting", () => {
@@ -71,5 +77,24 @@ describe("externalWriting", () => {
   it("is listed for agents in llms.txt", () => {
     const llms = read("public/llms.txt");
     for (const item of externalWriting) expect(llms).toContain(item.url);
+  });
+
+  it("records the arXiv paper that cites the context-windows article", () => {
+    const article = externalWriting.find((item) => item.url.endsWith("/understanding-large-language-models-context-windows"));
+    expect(article?.citedBy).toEqual([
+      expect.objectContaining({ url: "https://arxiv.org/abs/2411.18143" }),
+    ]);
+    for (const path of ["public/llms.txt", "public/llms-full.txt"]) {
+      expect(read(path)).toContain("https://arxiv.org/abs/2411.18143");
+    }
+  });
+
+  it("only cites over HTTPS, with a title, authors and a valid date", () => {
+    for (const citation of externalWriting.flatMap((item) => item.citedBy ?? [])) {
+      expect(new URL(citation.url).protocol).toBe("https:");
+      expect(citation.title).not.toBe("");
+      expect(citation.authors.length).toBeGreaterThan(0);
+      expect(Number.isFinite(new Date(citation.publishedAt).getTime())).toBe(true);
+    }
   });
 });
