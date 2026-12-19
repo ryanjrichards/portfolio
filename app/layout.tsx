@@ -107,7 +107,6 @@ const jsonLd = {
       image: "https://ryanjrichards.io/profile.jpg",
       address: {
         "@type": "PostalAddress",
-        addressLocality: "Greater Cleveland",
         addressRegion: "Ohio",
         addressCountry: "US",
       },
@@ -140,7 +139,7 @@ const jsonLd = {
           "@type": "EducationalOccupationalCredential",
           name: "Associate Cloud Engineer Certification",
           identifier: "d770e50ed7864992b13055b72bd3e099",
-          url: "https://www.credly.com/badges/3df94913-02f6-4bd3-ad07-dea8c630c6b1",
+          url: "https://www.credly.com/badges/f45fbb16-ef36-4446-a987-b0a574d0ab90",
           recognizedBy: { "@type": "Organization", name: "Google Cloud" },
         },
         {
@@ -187,14 +186,14 @@ const jsonLd = {
           "@type": "EducationalOccupationalCredential",
           name: "Datadog Certified: APM & Distributed Tracing Fundamentals",
           identifier: "c8dd84d7-dd02-429a-a98d-0e1f1ccabb03",
-          url: "https://www.credly.com/badges/c8dd84d7-dd02-429a-a98d-0e1f1ccabb03",
+          url: "https://www.credly.com/badges/a4b06775-4898-4e62-8e4d-618c1646080b",
           recognizedBy: { "@type": "Organization", name: "Datadog" },
         },
         {
           "@type": "EducationalOccupationalCredential",
           name: "Datadog Certified: Log Management Fundamentals",
           identifier: "b9e7ea8c-3c0c-48e2-a716-24345336b98a",
-          url: "https://www.credly.com/badges/b9e7ea8c-3c0c-48e2-a716-24345336b98a",
+          url: "https://www.credly.com/badges/44b2f740-28dd-42eb-b1b1-54bc74d71ddd",
           recognizedBy: { "@type": "Organization", name: "Datadog" },
         },
         {
