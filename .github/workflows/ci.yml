@@ -19,6 +19,8 @@ jobs:
   frontend:
     name: Frontend (lint, typecheck, build)
     runs-on: ubuntu-latest
+    # Typically ~3 minutes; a hung step fails fast instead of running for GitHub's 6-hour default.
+    timeout-minutes: 15
     env:
       DD_GITHUB_JOB_NAME: Frontend (lint, typecheck, build)
       DATADOG_API_KEY: ${{ secrets.DATADOG_API_KEY }}
@@ -31,6 +33,15 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
+
+      # Next.js's recommended CI cache: reuses compiler output across runs.
+      - name: Cache Next.js build
+        uses: actions/cache@v6
+        with:
+          path: ${{ github.workspace }}/.next/cache
+          key: ${{ runner.os }}-nextjs-${{ hashFiles('package-lock.json') }}-${{ hashFiles('**/*.js', '**/*.jsx', '**/*.ts', '**/*.tsx') }}
+          restore-keys: |
+            ${{ runner.os }}-nextjs-${{ hashFiles('package-lock.json') }}-
 
       - name: Install dependencies
         run: npm ci
@@ -55,19 +66,12 @@ jobs:
       - name: End-to-end and accessibility tests
         run: npm run test:e2e
 
-      - name: Lighthouse CI
-        run: npx --yes @lhci/cli@0.17.0 autorun
-
       - name: Upload test reports
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
         with:
           name: test-reports
-          path: |
-            playwright-report/
-            .lighthouseci/
-          # .lighthouseci/ is a hidden directory, which upload-artifact skips by default.
-          include-hidden-files: true
+          path: playwright-report/
           retention-days: 14
 
       - name: Install Datadog CI CLI
@@ -84,12 +88,60 @@ jobs:
           datadog-ci tag --level pipeline --tags "service:portfolio" --tags "env:ci"
           datadog-ci tag --level job --tags "node.version:$(node -p 'process.versions.node')" --tags "git.branch:${{ github.ref_name }}"
 
+  # Lighthouse audits 9 pages 3 times each (Lighthouse CI's default; the median run smooths out
+  # noisy performance scores), which takes ~3.5 minutes, so it runs beside the other jobs instead
+  # of inside the frontend job. Pull requests only: main requires branches to be up to date
+  # before merging, so a PR's run already audited exactly what lands on main, and a repeat there
+  # would only hold up the deploy, which waits for this workflow to finish.
+  lighthouse:
+    name: Lighthouse
+    if: ${{ github.event_name == 'pull_request' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Cache Next.js build
+        uses: actions/cache@v6
+        with:
+          path: ${{ github.workspace }}/.next/cache
+          key: ${{ runner.os }}-nextjs-${{ hashFiles('package-lock.json') }}-${{ hashFiles('**/*.js', '**/*.jsx', '**/*.ts', '**/*.tsx') }}
+          restore-keys: |
+            ${{ runner.os }}-nextjs-${{ hashFiles('package-lock.json') }}-
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        env:
+          NEXT_PUBLIC_APP_VERSION: ${{ github.sha }}
+        run: npm run build
+
+      - name: Lighthouse CI
+        run: npx --yes @lhci/cli@0.17.0 autorun
+
+      - name: Upload Lighthouse reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: lighthouse-reports
+          path: .lighthouseci/
+          # .lighthouseci/ is a hidden directory, which upload-artifact skips by default.
+          include-hidden-files: true
+          retention-days: 14
+
   # Builds the production image once. Pull requests only check that it builds; pushes to main
   # publish it to GitHub Container Registry tagged with the commit SHA, and the deploy workflow
   # pulls exactly that image onto the NAS.
   image:
     name: Docker image
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     permissions:
       contents: read
       packages: write
