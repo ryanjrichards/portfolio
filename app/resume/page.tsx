@@ -206,7 +206,7 @@ export default function ResumePage() {
                   name: "Associate Cloud Engineer Certification",
                   issuer: "Google Cloud",
                   date: "Mar 2026",
-                  url: "https://www.credly.com/badges/3df94913-02f6-4bd3-ad07-dea8c630c6b1",
+                  url: "https://www.credly.com/badges/f45fbb16-ef36-4446-a987-b0a574d0ab90",
                 },
                 {
                   name: "MCP: Automation in Production",
@@ -246,13 +246,13 @@ export default function ResumePage() {
                   name: "Datadog Certified: APM & Distributed Tracing Fundamentals",
                   issuer: "Datadog",
                   date: "Nov 2024",
-                  url: "https://www.credly.com/badges/c8dd84d7-dd02-429a-a98d-0e1f1ccabb03",
+                  url: "https://www.credly.com/badges/a4b06775-4898-4e62-8e4d-618c1646080b",
                 },
                 {
                   name: "Datadog Certified: Log Management Fundamentals",
                   issuer: "Datadog",
                   date: "Oct 2024",
-                  url: "https://www.credly.com/badges/b9e7ea8c-3c0c-48e2-a716-24345336b98a",
+                  url: "https://www.credly.com/badges/44b2f740-28dd-42eb-b1b1-54bc74d71ddd",
                 },
                 { name: "Datadog Certified: Datadog Fundamentals", issuer: "Datadog", date: "Sep 2024" },
               ].map((cert: { name: string; issuer: string; date: string; url?: string }) => (

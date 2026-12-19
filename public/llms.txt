@@ -31,11 +31,11 @@
 
 ## Certifications & Education
 
-- **Google Cloud:** [Associate Cloud Engineer Certification](https://www.credly.com/badges/3df94913-02f6-4bd3-ad07-dea8c630c6b1) (Mar 2026, ID: `d770e50ed7864992b13055b72bd3e099`)
+- **Google Cloud:** [Associate Cloud Engineer Certification](https://www.credly.com/badges/f45fbb16-ef36-4446-a987-b0a574d0ab90) (Mar 2026, ID: `d770e50ed7864992b13055b72bd3e099`)
 - **Hugging Face:** [MCP: Automation in Production](https://huggingface.co/datasets/mcp-course/certificates/resolve/main/certificates/ryanjrichards/2025-06-26.png) (Jun 2025, ID: `ryanjrichards`), [Fundamentals of MCP](https://huggingface.co/datasets/mcp-course/certificates/resolve/main/certificates/ryanjrichards/2025-06-10.png) (Jun 2025, ID: `ryanjrichards`)
 - **Amazon Web Services:** [AWS Certified AI Practitioner Early Adopter](https://www.credly.com/badges/609d743f-f2e9-4c64-8a3a-66bb940c46ef) (Jan 2025, ID: `609d743f-f2e9-4c64-8a3a-66bb940c46ef`), [AWS Certified Cloud Practitioner](https://www.credly.com/badges/7ba87c0d-c2c5-4ba2-b494-c6e7fd7aa286) (Nov 2024, ID: `7ba87c0d-c2c5-4ba2-b494-c6e7fd7aa286`)
 - **Microsoft:** Microsoft Certified: Azure Fundamentals (Dec 2024, ID: `C1A3FB6AB6DB3F2C`)
-- **Datadog:** 3 Pillar Demo Certified Sales Engineer (Nov 2024, ID: `70e10315-2573-44f8-9758-4bedbb6a924d`), [APM & Distributed Tracing Fundamentals](https://www.credly.com/badges/c8dd84d7-dd02-429a-a98d-0e1f1ccabb03) (Nov 2024, ID: `c8dd84d7-dd02-429a-a98d-0e1f1ccabb03`), [Log Management Fundamentals](https://www.credly.com/badges/b9e7ea8c-3c0c-48e2-a716-24345336b98a) (Oct 2024, ID: `b9e7ea8c-3c0c-48e2-a716-24345336b98a`), Datadog Fundamentals (Sep 2024)
+- **Datadog:** 3 Pillar Demo Certified Sales Engineer (Nov 2024, ID: `70e10315-2573-44f8-9758-4bedbb6a924d`), [APM & Distributed Tracing Fundamentals](https://www.credly.com/badges/a4b06775-4898-4e62-8e4d-618c1646080b) (Nov 2024, ID: `c8dd84d7-dd02-429a-a98d-0e1f1ccabb03`), [Log Management Fundamentals](https://www.credly.com/badges/44b2f740-28dd-42eb-b1b1-54bc74d71ddd) (Oct 2024, ID: `b9e7ea8c-3c0c-48e2-a716-24345336b98a`), Datadog Fundamentals (Sep 2024)
 - **Education:** University of Pittsburgh — B.S. in Information Science (Networks & Security Concentration; Minor in Mandarin Chinese; 4x Dean's List)
 
 ## Featured Insights
@@ -57,6 +57,9 @@
   - [Why Enterprise AI Coding Agents Hit a Context Wall](https://ryanjrichards.io/writing/enterprise-ai-coding-agents-context-wall) ([Markdown](https://ryanjrichards.io/writing/enterprise-ai-coding-agents-context-wall/md))
   - [From Senior Enterprise SE to Enterprise AE](https://ryanjrichards.io/writing/senior-se-to-enterprise-ae-discovery) ([Markdown](https://ryanjrichards.io/writing/senior-se-to-enterprise-ae-discovery/md))
   - [Instrumenting a Personal Portfolio Like Production](https://ryanjrichards.io/writing/instrumenting-a-personal-site-like-production) ([Markdown](https://ryanjrichards.io/writing/instrumenting-a-personal-site-like-production/md))
+- Published elsewhere (bylined "Ryan Richards"):
+  - [Enhancing RAG Systems with Human-in-the-Loop Optimization](https://www.appen.com/blog/appen-advantage-in-rag-optimization) (Appen, Jun 2024, with Shambhavi Srivastava)
+  - [NVIDIA GTC 2024 Event Recap](https://www.appen.com/blog/nvidia-gtc-event-recap) (Appen, Mar 2024, with Shambhavi Srivastava)
 - [RSS Feed](https://ryanjrichards.io/feed.xml): RSS 2.0 feed of published essays.
 - [Full Profile & Resume (Markdown)](https://ryanjrichards.io/llms-full.txt): Complete work history, detailed impact bullets, certifications, core competencies, and peer endorsements in a single Markdown document.
 - [LinkedIn](https://www.linkedin.com/in/ryanjrichards/): Primary professional profile, posts, and recommendations.
