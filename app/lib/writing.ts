@@ -243,6 +243,19 @@ export type ExternalArticle = {
   /** Noon Eastern, so the day never shifts when formatted. */
   publishedAt: string;
   coAuthors: string[];
+  /** Papers that cite the article, each checked against its reference list. */
+  citedBy?: Citation[];
+};
+
+/** A paper that cites one of the external articles. */
+export type Citation = {
+  title: string;
+  /** Short author credit, e.g. "Shi et al." */
+  authors: string;
+  /** Where it appeared, e.g. "arXiv". */
+  venue: string;
+  url: string;
+  publishedAt: string;
 };
 
 /** Bylined articles on other sites, newest first. The publishers credit him as "Ryan Richards". */
@@ -253,6 +266,23 @@ export const externalWriting: ExternalArticle[] = [
     publisher: "Appen",
     publishedAt: "2024-06-06T12:00:00-04:00",
     coAuthors: ["Shambhavi Srivastava"],
+  },
+  {
+    title: "Understanding LLM Context Windows: Implications and Considerations for AI Applications",
+    url: "https://www.appen.com/blog/understanding-large-language-models-context-windows",
+    publisher: "Appen",
+    publishedAt: "2024-04-11T12:00:00-04:00",
+    coAuthors: ["Cal Wilmott"],
+    citedBy: [
+      {
+        // Cited as "Richards and Wilmott (2024)" to define an LLM's context window.
+        title: "Harnessing Large Language Models for Seed Generation in Greybox Fuzzing",
+        authors: "Shi et al.",
+        venue: "arXiv",
+        url: "https://arxiv.org/abs/2411.18143",
+        publishedAt: "2024-11-27T12:00:00-05:00",
+      },
+    ],
   },
   {
     title: "NVIDIA GTC 2024 Event Recap",
