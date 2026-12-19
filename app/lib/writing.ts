@@ -255,6 +255,13 @@ export const externalWriting: ExternalArticle[] = [
     coAuthors: ["Shambhavi Srivastava"],
   },
   {
+    title: "Understanding LLM Context Windows: Implications and Considerations for AI Applications",
+    url: "https://www.appen.com/blog/understanding-large-language-models-context-windows",
+    publisher: "Appen",
+    publishedAt: "2024-04-11T12:00:00-04:00",
+    coAuthors: ["Cal Wilmott"],
+  },
+  {
     title: "NVIDIA GTC 2024 Event Recap",
     url: "https://www.appen.com/blog/nvidia-gtc-event-recap",
     publisher: "Appen",

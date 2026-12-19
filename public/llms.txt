@@ -59,6 +59,7 @@
   - [Instrumenting a Personal Portfolio Like Production](https://ryanjrichards.io/writing/instrumenting-a-personal-site-like-production) ([Markdown](https://ryanjrichards.io/writing/instrumenting-a-personal-site-like-production/md))
 - Published elsewhere (bylined "Ryan Richards"):
   - [Enhancing RAG Systems with Human-in-the-Loop Optimization](https://www.appen.com/blog/appen-advantage-in-rag-optimization) (Appen, Jun 2024, with Shambhavi Srivastava)
+  - [Understanding LLM Context Windows](https://www.appen.com/blog/understanding-large-language-models-context-windows) (Appen, Apr 2024, with Cal Wilmott)
   - [NVIDIA GTC 2024 Event Recap](https://www.appen.com/blog/nvidia-gtc-event-recap) (Appen, Mar 2024, with Shambhavi Srivastava)
 - [RSS Feed](https://ryanjrichards.io/feed.xml): RSS 2.0 feed of published essays.
 - [Full Profile & Resume (Markdown)](https://ryanjrichards.io/llms-full.txt): Complete work history, detailed impact bullets, certifications, core competencies, and peer endorsements in a single Markdown document.
