@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import BeyondWork from "../components/BeyondWork";
+import AboutContent from "../components/AboutContent";
 import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
+import { BASE_LOCATION } from "../lib/location";
 
-const TITLE = "Beyond Work: Places & Interests";
-const DESCRIPTION =
-  "Ryan J. Richards outside of work: the places he has lived across the US, the UK, Malaysia, China and Singapore, his cars and motorcycles, and his community work.";
+const TITLE = "About: Global Perspective, Technical Roots";
+const DESCRIPTION = `About Ryan J. Richards, Enterprise AE at CoreStory in ${BASE_LOCATION.label}: his path from engineer to sales engineer to AE, how he works, the places he has lived across the US, the UK, Malaysia, China and Singapore, his community work, and his cars and motorcycles.`;
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -43,7 +43,7 @@ const aboutJsonLd = {
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: "https://ryanjrichards.io" },
-        { "@type": "ListItem", position: 2, name: TITLE, item: "https://ryanjrichards.io/about" },
+        { "@type": "ListItem", position: 2, name: "About", item: "https://ryanjrichards.io/about" },
       ],
     },
   ],
@@ -60,7 +60,7 @@ export default function AboutPage() {
       />
       <Navbar />
       <main id="main-content" tabIndex={-1}>
-        <BeyondWork />
+        <AboutContent />
       </main>
       <Footer />
     </>

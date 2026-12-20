@@ -23,33 +23,23 @@ const MIN_AREA = 6;
 const fmt = (n) => Math.round(n * 10) / 10;
 
 /** Pin radius in viewBox units; PlacesMap.tsx draws pins this size. */
-export const PIN_RADIUS = 15;
-/** Pins closer than this are pushed apart, with a leader line back to the true location. */
-const MIN_PIN_GAP = PIN_RADIUS * 2 + 10;
+export const PIN_RADIUS = 6;
+/** Gap between a pin's edge and its label. */
+const LABEL_GAP = 5;
 
-/** Moves pins apart (in place) until no two are closer than MIN_PIN_GAP. */
-function spreadPins(pins) {
-  for (let pass = 0; pass < 20; pass++) {
-    let moved = false;
-    for (let i = 0; i < pins.length; i++) {
-      for (let j = i + 1; j < pins.length; j++) {
-        const a = pins[i];
-        const b = pins[j];
-        const dx = b.px - a.px;
-        const dy = b.py - a.py;
-        const dist = Math.hypot(dx, dy) || 1;
-        if (dist >= MIN_PIN_GAP) continue;
-        const push = (MIN_PIN_GAP - dist) / 2 + 0.5;
-        a.px -= (dx / dist) * push;
-        a.py -= (dy / dist) * push;
-        b.px += (dx / dist) * push;
-        b.py += (dy / dist) * push;
-        moved = true;
-      }
-    }
-    if (!moved) break;
+/** Where a pin's city label goes, from the side chosen in interests.ts. */
+function labelFor(x, y, side = "right") {
+  const d = PIN_RADIUS + LABEL_GAP;
+  switch (side) {
+    case "left":
+      return { lx: fmt(x - d), ly: fmt(y), anchor: "end" };
+    case "above":
+      return { lx: fmt(x), ly: fmt(y - d - 6), anchor: "middle" };
+    case "below":
+      return { lx: fmt(x), ly: fmt(y + d + 6), anchor: "middle" };
+    default:
+      return { lx: fmt(x + d), ly: fmt(y), anchor: "start" };
   }
-  return pins.map((p) => ({ ...p, px: fmt(p.px), py: fmt(p.py) }));
 }
 
 /**
@@ -128,20 +118,64 @@ function buildMap({ id, title, projection, frame, places, layers, labels }) {
     layers: Object.fromEntries(
       Object.entries(layers).map(([name, object]) => [name, compactPath(projection, object)])
     ),
-    // x/y is the place itself; px/py is where its numbered pin is drawn.
-    pins: spreadPins(
-      places.map((p) => {
-        const [x, y] = projection([p.lon, p.lat]);
-        // A planned move has no number; movingIn tells PlacesMap to draw it as an open pin.
-        return { n: p.n, movingIn: p.movingIn, city: p.city, region: p.region, x: fmt(x), y: fmt(y), px: x, py: y };
-      })
-    ),
-    // State and country names, placed by hand (lon/lat) clear of the pins.
-    labels: labels.map(({ text, lon, lat, anchor = "middle" }) => {
-      const [x, y] = projection([lon, lat]);
-      return { text, x: fmt(x), y: fmt(y), anchor };
+    // Each pin sits on the place itself, with its city name beside it. A planned move carries
+    // movingIn, which tells PlacesMap to draw an open pin.
+    pins: places.map((p) => {
+      const [x, y] = projection([p.lon, p.lat]);
+      return {
+        movingIn: p.movingIn,
+        city: p.city,
+        region: p.region,
+        name: p.mapName ?? p.city,
+        x: fmt(x),
+        y: fmt(y),
+        ...labelFor(x, y, p.labelSide),
+      };
     }),
+    // State and country names, placed by hand (lon/lat) clear of the pins. Singapore has no
+    // country label: its city label already names it.
+    labels: (typeof labels === "function" ? labels(projection) : labels).map(
+      ({ text, lon, lat, anchor = "middle", size, dx = 0, dy = 0 }) => {
+        const [x, y] = projection([lon, lat]);
+        return { text, x: fmt(x + dx), y: fmt(y + dy), anchor, ...(size ? { size } : {}) };
+      }
+    ),
   };
+}
+
+/** Two-letter codes for the states the eastern US map can show. */
+const POSTAL = {
+  Alabama: "AL", Connecticut: "CT", Florida: "FL", Georgia: "GA", Illinois: "IL", Indiana: "IN",
+  Kentucky: "KY", Maryland: "MD", Massachusetts: "MA", Michigan: "MI", "New Hampshire": "NH",
+  "New Jersey": "NJ", "New York": "NY", "North Carolina": "NC", Ohio: "OH", Pennsylvania: "PA",
+  "South Carolina": "SC", Tennessee: "TN", Vermont: "VT", Virginia: "VA", "West Virginia": "WV",
+};
+/**
+ * Where a code would sit on a pin or city label, it is moved (lon/lat, or a nudge in viewBox units).
+ * Delaware, Rhode Island and DC are too small to label clearly, and are left out.
+ */
+const STATE_LABEL_PLACEMENT = {
+  MI: { lon: -84.7, lat: 43.6 },
+  FL: { lon: -82.2, lat: 29.0 },
+  NJ: { lon: -72.6, lat: 38.45 },
+  MD: { dx: -18, dy: 8 },
+  PA: { dy: 6 },
+};
+
+function stateLabels(projection) {
+  const path = geoPath(projection);
+  return feature(states, states.objects.states)
+    .features.filter((f) => POSTAL[f.properties.name])
+    .map((f) => {
+      const text = POSTAL[f.properties.name];
+      const placement = STATE_LABEL_PLACEMENT[text] ?? {};
+      const [lon, lat] = placement.lon !== undefined ? [placement.lon, placement.lat] : projection.invert(path.centroid(f));
+      return { text, lon, lat, size: 13, dx: placement.dx, dy: placement.dy };
+    })
+    .filter(({ lon, lat }) => {
+      const [x, y] = projection([lon, lat]);
+      return x > 12 && x < WIDTH - 12 && y > 12 && y < HEIGHT - 12;
+    });
 }
 
 const countries = feature(world, world.objects.countries);
@@ -161,13 +195,8 @@ const maps = [
     projection: geoAlbers().parallels([29.5, 45.5]).rotate([80, 0]),
     frame: bounds([-86, 29], [-72.5, 43.5]),
     places: us,
-    labels: [
-      { text: "Michigan", lon: -84.7, lat: 43.7 },
-      { text: "Ohio", lon: -82.7, lat: 40.2 },
-      { text: "Pennsylvania", lon: -76.7, lat: 41.75 },
-      { text: "New Jersey", lon: -74.3, lat: 39.2, anchor: "start" },
-      { text: "Florida", lon: -82.4, lat: 29.4 },
-    ],
+    // Every state on the map by its two-letter code.
+    labels: stateLabels,
     layers: {
       // Canada and other neighbours, drawn faintly behind the US.
       land: notUs,
@@ -200,7 +229,6 @@ const maps = [
     labels: [
       { text: "China", lon: 112.5, lat: 29.5 },
       { text: "Malaysia", lon: 101.3, lat: 6.4 },
-      { text: "Singapore", lon: 106.4, lat: 1.1, anchor: "start" },
     ],
     layers: {
       land: countries,

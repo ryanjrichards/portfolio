@@ -54,7 +54,7 @@ export default function Footer() {
             data-rum-action="footer_about"
             className="hover:text-tan-200 transition-colors"
           >
-            Beyond Work
+            About
           </Link>
           <span className="h-3.5 w-px bg-tan-400/25" aria-hidden="true" />
           <a

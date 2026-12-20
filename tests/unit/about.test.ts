@@ -2,31 +2,25 @@ import { NEXT_LOCATION } from "../../app/lib/location";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import mapData from "../../app/lib/map-data.json";
-import { countryCount, placeCount, placeGroups } from "../../app/lib/interests";
+import { countryCount, placeCount, placeGroups, vehicles } from "../../app/lib/interests";
+import { ABOUT_ARC, ABOUT_INTRO, ABOUT_PRINCIPLES } from "../../app/lib/about";
 
 const places = placeGroups.flatMap((group) => group.places);
 const lived = places.filter((place) => place.movingIn === undefined);
 const upcoming = places.filter((place) => place.movingIn !== undefined);
 const read = (path: string) => readFileSync(new URL(`../../${path}`, import.meta.url), "utf8");
-const numberOf = (city: string) => places.find((place) => place.city === city)?.n;
 
 describe("places", () => {
   it("lists Metro Jacksonville as the move planned for 2027, not a place lived", () => {
     expect(upcoming).toEqual([
       expect.objectContaining({ city: NEXT_LOCATION.locality, region: NEXT_LOCATION.region, movingIn: NEXT_LOCATION.year }),
     ]);
-    expect(upcoming[0].n).toBeUndefined();
   });
 
-  it("numbers each place lived exactly once, 1 to N", () => {
-    // Numbers follow the order Ryan lived in places; the cards are grouped by region instead.
-    expect(lived.map((place) => place.n).sort((a, b) => a! - b!)).toEqual(lived.map((_, i) => i + 1));
-  });
-
-  it("puts London in the United Kingdom, between Pittsburgh and Ann Arbor", () => {
+  it("lists each place once, with no order implied", () => {
+    expect(new Set(places.map((place) => place.city)).size).toBe(places.length);
+    expect(places.some((place) => "n" in place)).toBe(false);
     expect(places.find((place) => place.city === "London")).toMatchObject({ region: "United Kingdom" });
-    expect(numberOf("London")).toBe(numberOf("Pittsburgh")! + 1);
-    expect(numberOf("Ann Arbor")).toBe(numberOf("London")! + 1);
   });
 
   it("counts only the places lived and their countries", () => {
@@ -36,9 +30,11 @@ describe("places", () => {
   });
 
   it("has map pins that match the places (run `npm run maps` after changing them)", () => {
-    const pins = mapData.maps.flatMap((map) => map.pins);
-    expect(pins.map((pin) => ({ city: pin.city, n: pin.n, movingIn: pin.movingIn }))).toEqual(
-      places.map((place) => ({ city: place.city, n: place.n, movingIn: place.movingIn }))
+    const pins = mapData.maps.flatMap((map) => map.pins) as Array<{ city: string; name: string; movingIn?: number }>;
+    // Labelled by name, never numbered.
+    expect(pins.every((pin) => !("n" in pin))).toBe(true);
+    expect(pins.map((pin) => ({ city: pin.city, name: pin.name, movingIn: pin.movingIn }))).toEqual(
+      places.map((place) => ({ city: place.city, name: place.mapName ?? place.city, movingIn: place.movingIn }))
     );
   });
 
@@ -47,5 +43,25 @@ describe("places", () => {
     const llms = read("public/llms.txt");
     for (const place of lived) expect(llms).toContain(place.city);
     expect(llms).toContain("next: Metro Jacksonville FL (2027)");
+  });
+});
+
+describe("about copy", () => {
+  it("keeps the intro to two sentences and the arc under 90 words", () => {
+    expect(ABOUT_INTRO).toHaveLength(2);
+    expect(ABOUT_ARC.split(/\s+/).length).toBeLessThanOrEqual(90);
+  });
+
+  it("names the location only as Greater Cleveland, Ohio", () => {
+    expect(ABOUT_INTRO.join(" ")).toContain("Greater Cleveland, Ohio");
+  });
+
+  it("backs each principle with a page on the site", () => {
+    expect(ABOUT_PRINCIPLES).toHaveLength(3);
+    for (const { link } of ABOUT_PRINCIPLES) expect(link.href).toMatch(/^\/(writing|use-cases)/);
+  });
+
+  it("gives every vehicle card a first line (year, or a note when the year is unknown)", () => {
+    for (const vehicle of vehicles) expect(vehicle.year ?? vehicle.note).toBeTruthy();
   });
 });
