@@ -45,16 +45,14 @@ Headshot: https://ryanjrichards.io/profile.jpg (800×800). Press kit: https://ry
 
 **Enterprise Sales Engineer** · Jul 2024 – Oct 2026 · Greater Cleveland, Ohio
 - Named 2025 SE Overachiever of the Year and 2x SE of the Quarter; exceeded quota in 5 of 6 full quarters, peaking at 309% (Q2 2025) and 310% (Q3 2026).
-- Drove deal strategy and technical qualification across 30+ enterprise and Fortune 1000 accounts, advancing six- and seven-figure opportunities from discovery through close.
+- Drove deal strategy, value-based discovery, and technical qualification across 30+ enterprise and Fortune 1000 accounts, tying Datadog to incident reduction and cloud modernization.
 - Generated $3M+ in pipeline through proof-of-value engagements with defined success criteria and multi-threaded stakeholder groups, accelerating contract decisions.
-- Ran value-based discovery with engineering, SRE, and executive stakeholders, tying Datadog to incident reduction, digital revenue protection, and cloud modernization.
 - Sourced net-new pipeline through targeted outbound into whitespace accounts, and improved forecast accuracy through MEDDIC-based deal inspection.
 
 ### Appen
 **Applied AI Solutions Architect (Pre-Sales)** · Feb 2022 – Jul 2024 · Greater Cleveland, Ohio
 - Led the Solutions Architect team in closed-won revenue and customer meetings, owning six-figure+ AI training and evaluation deals with leading model builders and Fortune 500 enterprises.
-- Generated $4M in annual pipeline by directing technical discovery and qualification that shaped deal strategy, scope, and commercial approach.
-- Increased win rates by 35% on complex enterprise opportunities with tailored demos and solution narratives against competitors.
+- Generated $4M in annual pipeline through technical discovery and qualification, and raised win rates 35% on complex deals with tailored demos.
 - Expanded annual account revenue by $700K+ through upsell and renewal motions tied to delivery outcomes.
 - Contributed to PANDA Plus, Cohere's preference fine-tuning program for its Command model: 200 vetted expert contributors and 2,400+ expert hours in 12 weeks, integrated live with Command's API.
 
