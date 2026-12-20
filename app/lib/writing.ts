@@ -242,10 +242,14 @@ export type ExternalArticle = {
   publisher: string;
   /** Noon Eastern, so the day never shifts when formatted. */
   publishedAt: string;
-  coAuthors: string[];
+  /** Credited co-authors, each linked to a public profile. */
+  coAuthors: CoAuthor[];
   /** Papers that cite the article, each checked against its reference list. */
   citedBy?: Citation[];
 };
+
+/** A co-author as credited on the article, with their profile for readers and for JSON-LD sameAs. */
+export type CoAuthor = { name: string; url: string };
 
 /** A paper that cites one of the external articles. */
 export type Citation = {
@@ -265,14 +269,14 @@ export const externalWriting: ExternalArticle[] = [
     url: "https://www.appen.com/blog/appen-advantage-in-rag-optimization",
     publisher: "Appen",
     publishedAt: "2024-06-06T12:00:00-04:00",
-    coAuthors: ["Shambhavi Srivastava"],
+    coAuthors: [{ name: "Shambhavi Srivastava", url: "https://www.linkedin.com/in/shambhavisrivastava/" }],
   },
   {
     title: "Understanding LLM Context Windows: Implications and Considerations for AI Applications",
     url: "https://www.appen.com/blog/understanding-large-language-models-context-windows",
     publisher: "Appen",
     publishedAt: "2024-04-11T12:00:00-04:00",
-    coAuthors: ["Cal Wilmott"],
+    coAuthors: [{ name: "Cal Wilmott", url: "https://www.linkedin.com/in/callaghan-wilmott-320581a7/" }],
     citedBy: [
       {
         // Cited as "Richards and Wilmott (2024)" to define an LLM's context window.
@@ -289,7 +293,7 @@ export const externalWriting: ExternalArticle[] = [
     url: "https://www.appen.com/blog/nvidia-gtc-event-recap",
     publisher: "Appen",
     publishedAt: "2024-03-28T12:00:00-04:00",
-    coAuthors: ["Shambhavi Srivastava"],
+    coAuthors: [{ name: "Shambhavi Srivastava", url: "https://www.linkedin.com/in/shambhavisrivastava/" }],
   },
 ];
 

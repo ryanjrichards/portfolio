@@ -68,7 +68,7 @@ export default function WritingIndexPage() {
         datePublished: item.publishedAt,
         author: [
           { "@id": "https://ryanjrichards.io/#person" },
-          ...item.coAuthors.map((name) => ({ "@type": "Person", name })),
+          ...item.coAuthors.map((coAuthor) => ({ "@type": "Person", name: coAuthor.name, sameAs: coAuthor.url })),
         ],
         publisher: { "@type": "Organization", name: item.publisher },
       })),
@@ -256,7 +256,26 @@ export default function WritingIndexPage() {
                     <time dateTime={item.publishedAt} className="tabular-nums">
                       {formatPostDate(item.publishedAt)}
                     </time>
-                    {item.coAuthors.length > 0 && <> · with {item.coAuthors.join(", ")}</>}
+                    {item.coAuthors.length > 0 && (
+                      <>
+                        {" "}· with{" "}
+                        {item.coAuthors.map((coAuthor, i) => (
+                          <span key={coAuthor.url}>
+                            {i > 0 && ", "}
+                            <a
+                              href={coAuthor.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              data-rum-action="writing_coauthor_linkedin"
+                              className="underline decoration-tan-400/70 underline-offset-2 hover:text-racing-900 dark:hover:text-white transition-colors"
+                            >
+                              {coAuthor.name}
+                              <span className="sr-only"> on LinkedIn (opens in a new tab)</span>
+                            </a>
+                          </span>
+                        ))}
+                      </>
+                    )}
                   </p>
                   {item.citedBy?.map((paper) => (
                     <p key={paper.url} className="mt-1 text-sm text-tan-900/80 dark:text-tan-100/80">

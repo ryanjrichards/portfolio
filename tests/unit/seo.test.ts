@@ -120,3 +120,13 @@ describe("externalWriting", () => {
     }
   });
 });
+
+describe("co-authors", () => {
+  it("links each credited co-author to a LinkedIn profile, also in llms-full.txt", () => {
+    const full = read("public/llms-full.txt");
+    for (const coAuthor of externalWriting.flatMap((item) => item.coAuthors)) {
+      expect(coAuthor.url).toMatch(/^https:\/\/www\.linkedin\.com\/in\/[a-z0-9-]+\/$/);
+      expect(full).toContain(`[${coAuthor.name}](${coAuthor.url})`);
+    }
+  });
+});
