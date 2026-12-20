@@ -54,9 +54,9 @@ Personal portfolio site for **Ryan J. Richards** — Enterprise Account Executiv
 - **Enterprise Use Cases (`/use-cases`):** Three anonymized engagement patterns (legacy modernization, AI coding at scale, M&A handovers) as Problem → Approach → Outcome cards. Each outcome cites a labeled CoreStory figure (customer-reported or benchmark) with its source, plus the related CoreStory article and post
 - **MCP Evaluation Checklist (`/mcp-evaluation-checklist`):** Ungated, printable one-page checklist for evaluating code-intelligence MCP servers (`HowTo` JSON-LD), offered as the low-friction alternative to booking a call
 - **Expertise & Certifications (`/certifications`):** Core expertise summary and 10 verified certifications with a domain filter and credential links
-- **Beyond Work (`/about`):** Places Ryan has lived (US, UK, Malaysia, China, Singapore), plus the move planned next, on three pre-rendered regional maps with state and country labels and numbered pins that match the place cards (each map's `aria-label` names every pin), a Community section (HOA treasurer, school initiative), and his vehicles, grouped into Current and Previously, each with a photo, year, trim and engine, with its own share image (`app/about/opengraph-image.tsx`: title, places and countries, and photos of the current vehicles), linked from the homepage About section and the footer. The photos live on this page, not the homepage, to keep the homepage light.
+- **About (`/about`):** Leads with who Ryan is: portrait (eager-loaded), a two-sentence intro, a short career arc, and three "How I work" principles, each linked to a post or page that backs it ([`about.ts`](app/lib/about.ts)). Then the places he has lived (US, UK, Malaysia, China, Singapore) plus the move planned next, on three pre-rendered regional maps where each pin is labelled with its city (no numbers or implied order; US states by two-letter code) and each map's `aria-label` names every place; a Community section (HOA treasurer, school initiative); his cars and motorcycles, grouped into Current and Previously, with matching three-line captions; and one closing call to action (Start a conversation → /contact, plus a quieter link to /writing and the press kit). Has its own share image (`app/about/opengraph-image.tsx`).
 - **Contact (`/contact`):** The contact form, email, and calendar booking link on their own page (`ContactPage` JSON-LD), so the navbar's Contact button works the same from every page. The homepage keeps the same section at the end. Also holds the press kit (`#press-kit`): a downloadable headshot and a copy-ready two-sentence bio, both from [`press.ts`](app/lib/press.ts).
-- **Navigation & Theme (`app/components/Navbar.tsx`, `app/components/ThemeToggle.tsx`):** Primary links go to pages, never homepage anchors, so they behave the same everywhere: Use Cases, Writing, Resume, Beyond Work, and a Contact button. Certifications, Architecture and the checklist are linked from the footer. The current page is marked with `aria-current="page"`. Includes a reading scroll-progress bar, a `40px` scroll elevation threshold, a native-popover mobile menu, and `localStorage` / `prefers-color-scheme` dark mode synced via `<meta name="color-scheme">`
+- **Navigation & Theme (`app/components/Navbar.tsx`, `app/components/ThemeToggle.tsx`):** Primary links go to pages, never homepage anchors, so they behave the same everywhere: Use Cases, Writing, Resume, About, and a Contact button. Certifications, Architecture and the checklist are linked from the footer. The current page is marked with `aria-current="page"`. Includes a reading scroll-progress bar, a `40px` scroll elevation threshold, a native-popover mobile menu, and `localStorage` / `prefers-color-scheme` dark mode synced via `<meta name="color-scheme">`
 - **System Architecture (`/architecture`):** Public showcase featuring the interactive zoomable CoreStory-mapped architecture diagram, 100×4 Lighthouse + 3/3 Agentic Browsing metrics, and full-stack Datadog + Cloudflare telemetry breakdown
 - **Writing & Field Notes (`/writing`, `/writing/[slug]`, `/writing/[slug]/md`, `/feed.xml`):** Long-form essays with `Article` JSON-LD, standalone Markdown endpoints for AI agents, and an RSS 2.0 feed. A Published Elsewhere list holds articles written for Appen, with co-authors linked to their LinkedIn profiles (`sameAs` in JSON-LD) and the arXiv paper that cites one; each external article has one JSON-LD node, referenced by `@id`
 - **Printable Resume (`/resume`):** Summary, a metrics strip, experience with roles grouped under each employer ([`resume.ts`](app/lib/resume.ts)), community roles, education, verified certifications, theme toggle, and print-ready PDF export (logos load eagerly so they print)
@@ -106,9 +106,9 @@ app/
     page.tsx             # /contact form, email, booking link & press kit
   components/
     About.tsx            # Career arc, CoreStory benchmark & links to /use-cases and /about
-    BeyondWork.tsx       # /about content: places lived and vehicle photos
+    AboutContent.tsx     # /about content: intro, career arc, principles, places, community, vehicles & CTA
     PressKit.tsx         # Headshot download and copy-ready bio on /contact
-    PlacesMap.tsx        # /about regional SVG maps with numbered pins (data from scripts/build-maps.mjs)
+    PlacesMap.tsx        # /about regional SVG maps with city-labelled pins (data from scripts/build-maps.mjs)
     Certifications.tsx   # /certifications content: expertise + 10 certifications with domain filter & credential links
     BrandLogo.tsx        # Company and issuer logos (eager option for print)
     ConsentBanner.tsx    # Analytics consent banner for EU/EEA/UK/CH visitors
@@ -132,6 +132,7 @@ app/
     geo/route.ts         # Visitor country from CF-IPCountry (uncached) for the consent check
     health/route.ts      # Liveness endpoint for the Docker HEALTHCHECK
   lib/
+    about.ts             # /about intro, career arc and principles
     booking.ts           # Calendar booking link (the only place it is set)
     certifications.ts    # Shared verified certification metadata
     checklist.ts         # MCP evaluation checklist items

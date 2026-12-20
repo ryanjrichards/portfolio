@@ -1,6 +1,8 @@
 export type Place = {
-  /** Number shown on the place card and its map pin. Only places lived are numbered. */
-  n?: number;
+  /** Shorter name for the map label, when the card's name is too long to fit beside the pin. */
+  mapName?: string;
+  /** Which side of the pin its map label sits on, chosen by hand to stay clear of other labels. */
+  labelSide?: "left" | "right" | "above" | "below";
   /** Year of a planned move. Set only for a place Ryan has not lived in yet. */
   movingIn?: number;
   city: string;
@@ -12,31 +14,31 @@ export type Place = {
 export type PlaceGroup = { label: string; places: Place[] };
 
 /**
- * Places Ryan has lived, and the next one, grouped by part of the world. Numbers follow the order
- * he lived in them, so they jump between groups (London came between Pittsburgh and Ann Arbor).
+ * Places Ryan has lived, and the next one, grouped by part of the world. The page shows no order:
+ * each pin on the map is labelled with its city instead.
  */
 export const placeGroups: PlaceGroup[] = [
   {
     label: "United States",
     places: [
-      { n: 1, city: "Greater Philadelphia", region: "Pennsylvania", lat: 39.95, lon: -75.17 },
-      { n: 2, city: "Ocean Beach", region: "New Jersey", lat: 39.97, lon: -74.07 },
-      { n: 3, city: "Pittsburgh", region: "Pennsylvania", lat: 40.44, lon: -79.99 },
-      { n: 5, city: "Ann Arbor", region: "Michigan", lat: 42.28, lon: -83.74 },
-      { n: 6, city: "Greater Cleveland", region: "Ohio", lat: 41.5, lon: -81.69 },
-      { movingIn: 2027, city: "Metro Jacksonville", region: "Florida", lat: 30.33, lon: -81.66 },
+      { city: "Greater Philadelphia", mapName: "Philadelphia", labelSide: "below", region: "Pennsylvania", lat: 39.95, lon: -75.17 },
+      { city: "Ocean Beach", labelSide: "right", region: "New Jersey", lat: 39.97, lon: -74.07 },
+      { city: "Pittsburgh", labelSide: "below", region: "Pennsylvania", lat: 40.44, lon: -79.99 },
+      { city: "Ann Arbor", labelSide: "left", region: "Michigan", lat: 42.28, lon: -83.74 },
+      { city: "Greater Cleveland", mapName: "Cleveland", labelSide: "right", region: "Ohio", lat: 41.5, lon: -81.69 },
+      { movingIn: 2027, city: "Metro Jacksonville", mapName: "Jacksonville", labelSide: "right", region: "Florida", lat: 30.33, lon: -81.66 },
     ],
   },
   {
     label: "Europe",
-    places: [{ n: 4, city: "London", region: "United Kingdom", lat: 51.51, lon: -0.13 }],
+    places: [{ city: "London", labelSide: "left", region: "United Kingdom", lat: 51.51, lon: -0.13 }],
   },
   {
     label: "Asia",
     places: [
-      { n: 7, city: "Kuala Lumpur", region: "Malaysia", lat: 3.14, lon: 101.69 },
-      { n: 8, city: "Shanghai", region: "China", lat: 31.23, lon: 121.47 },
-      { n: 9, city: "Singapore", region: "Singapore", lat: 1.35, lon: 103.82 },
+      { city: "Kuala Lumpur", labelSide: "left", region: "Malaysia", lat: 3.14, lon: 101.69 },
+      { city: "Shanghai", labelSide: "right", region: "China", lat: 31.23, lon: 121.47 },
+      { city: "Singapore", labelSide: "right", region: "Singapore", lat: 1.35, lon: 103.82 },
     ],
   },
 ];

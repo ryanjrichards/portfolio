@@ -13,7 +13,7 @@ const navLinks = [
   { label: "Use Cases", href: "/use-cases" },
   { label: "Writing", href: "/writing" },
   { label: "Resume", href: "/resume" },
-  { label: "Beyond Work", href: "/about" },
+  { label: "About", href: "/about" },
 ];
 
 let cachedDisplayTransitionSupport: boolean | undefined;
