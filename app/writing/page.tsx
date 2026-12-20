@@ -119,7 +119,7 @@ export default function WritingIndexPage() {
       <main
         id="main-content"
         tabIndex={-1}
-        className="section-parallax-scope relative overflow-clip pt-24 pb-20 bg-white dark:bg-racing-950 min-h-dvh"
+        className="section-parallax-scope relative overflow-clip pt-28 pb-20 bg-white dark:bg-racing-900 min-h-dvh"
       >
         <div
           aria-hidden="true"
@@ -139,9 +139,9 @@ export default function WritingIndexPage() {
                 </p>
               </div>
               <h1 className="font-display text-4xl sm:text-5xl font-semibold tracking-tight text-racing-900 dark:text-white leading-[1.1] mb-4">
-                Notes on Code Intelligence{" "}
+                Notes on code intelligence{" "}
                 <span className="text-racing-700 dark:text-tan-300">
-                  &amp; Enterprise GTM.
+                  and enterprise GTM
                 </span>
               </h1>
               <p className="text-base sm:text-lg text-tan-900/80 dark:text-tan-100/80 max-w-2xl leading-relaxed">
@@ -163,7 +163,7 @@ export default function WritingIndexPage() {
               <FadeIn key={post.slug} stagger={(idx % 3) as 0 | 1 | 2}>
                 <article
                   data-spotlight
-                  className="surface-card surface-card-interactive relative overflow-clip rounded-2xl border border-tan-200/90 dark:border-tan-400/20 bg-tan-50/60 dark:bg-racing-900/70 p-6 sm:p-8 hover:border-tan-400/80"
+                  className="surface-card surface-card-interactive relative overflow-clip rounded-2xl border border-tan-200/90 dark:border-tan-400/20 bg-tan-50/60 dark:bg-racing-950/70 p-6 sm:p-8 hover:border-tan-400/80"
                 >
                   <div
                     aria-hidden="true"
