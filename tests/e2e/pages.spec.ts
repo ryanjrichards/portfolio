@@ -56,6 +56,15 @@ test("/writing describes each article once in its JSON-LD", async ({ page }) => 
     return data["@graph"] ?? [data];
   });
   const headlines = nodes.flatMap((node) => (node.headline ? [node.headline] : []));
+
+  // Co-authors carry their LinkedIn profile, so search engines can tell them apart.
+  const coAuthors = nodes.flatMap((node) => (Array.isArray(node.author) ? node.author : [])).filter((a) => a.name);
+  expect(coAuthors.length).toBeGreaterThan(0);
+  for (const coAuthor of coAuthors) expect(coAuthor.sameAs).toMatch(/^https:\/\/www\.linkedin\.com\/in\//);
+  await expect(page.getByRole("link", { name: /^Cal Wilmott on LinkedIn/ })).toHaveAttribute(
+    "href",
+    "https://www.linkedin.com/in/callaghan-wilmott-320581a7/"
+  );
   expect(headlines.filter((h) => h.startsWith("Understanding LLM Context Windows"))).toHaveLength(1);
   expect(new Set(headlines).size).toBe(headlines.length);
 
