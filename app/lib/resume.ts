@@ -23,9 +23,8 @@ export const experience: Employer[] = [
         dates: "Nov 2026 – Present",
         location: BASE_LOCATION.label,
         bullets: [
-          "Own full-cycle enterprise deals with CTOs and VPs of Engineering at regulated and Fortune 2000 companies, from technical discovery and repo-grounded proofs of value through business case, negotiation, and close",
-          "Position CoreStory for legacy modernization and AI coding programs across financial services, insurance, healthcare, telecom, retail, and logistics",
-          "Translate codebase modernization and AI coding reliability challenges into ROI narratives for engineering and executive leadership",
+          "Own full-cycle enterprise deals with CTOs and VPs of Engineering at regulated and Fortune 2000 companies, from technical discovery and repo-grounded proofs of value to close",
+          "Build ROI cases for legacy modernization and AI coding reliability across financial services, insurance, healthcare, telecom, retail, and logistics",
         ],
       },
     ],
@@ -63,7 +62,7 @@ export const experience: Employer[] = [
         dates: "Feb 2022 – Jul 2024",
         location: "Greater Cleveland, Ohio",
         bullets: [
-          "Led the Solutions Architect team in closed-won revenue and customer meeting volume, owning six-figure+ AI training and evaluation deals with leading model builders and Fortune 500 enterprises from prospecting through close",
+          "Led the Solutions Architect team in closed-won revenue and customer meetings, owning six-figure+ AI training and evaluation deals with leading model builders and Fortune 500 enterprises",
           "Generated $4M in annual pipeline by directing technical discovery and qualification that shaped deal strategy, scope, and commercial approach",
           "Increased win rates by 35% on complex enterprise opportunities with tailored demos and solution narratives against competitors",
           "Expanded annual account revenue by $700K+ through upsell and renewal motions tied to delivery outcomes",
