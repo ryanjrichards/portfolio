@@ -5,6 +5,9 @@ import Navbar from "../components/Navbar";
 import { DEFAULT_OG_IMAGE_URL } from "../lib/og-url";
 import { externalWriting, formatPostDate, getAllPosts } from "../lib/writing";
 
+/** JSON-LD node id for an article published on another site. */
+const externalArticleId = (url: string) => `${url}#article`;
+
 export const metadata: Metadata = {
   title: "Writing",
   description:
@@ -69,6 +72,7 @@ export default function WritingIndexPage() {
       // Articles bylined on other sites, tied to the same Person entity as the rest of the site.
       ...externalWriting.map((item) => ({
         "@type": "Article",
+        "@id": externalArticleId(item.url),
         headline: item.title,
         url: item.url,
         datePublished: item.publishedAt,
@@ -79,13 +83,16 @@ export default function WritingIndexPage() {
         publisher: { "@type": "Organization", name: item.publisher },
       })),
       // Papers that cite those articles; `citation` is schema.org's "this work cites that one".
+      // It points at the Article above by @id rather than repeating it, which would read as a
+      // second, thinner Article with the same headline.
       ...externalWriting.flatMap((item) =>
         (item.citedBy ?? []).map((paper) => ({
           "@type": "ScholarlyArticle",
+          "@id": `${paper.url}#article`,
           headline: paper.title,
           url: paper.url,
           datePublished: paper.publishedAt,
-          citation: { "@type": "Article", headline: item.title, url: item.url },
+          citation: { "@id": externalArticleId(item.url) },
         }))
       ),
       {
