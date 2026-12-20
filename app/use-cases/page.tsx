@@ -104,39 +104,71 @@ export default function UseCasesPage() {
           <div className="divide-y divide-tan-200/85 dark:divide-tan-400/20 border-y border-tan-200/85 dark:border-tan-400/20">
             {engagementScenarios.map((scenario, idx) => (
               <FadeIn key={scenario.title} stagger={idx as 0 | 1 | 2}>
-                <article className="grid lg:grid-cols-12 gap-5 lg:gap-8 items-start py-7 sm:py-8 px-3 sm:px-5 -mx-3 sm:-mx-5 rounded-xl transition-colors duration-200 hover:bg-tan-50/75 dark:hover:bg-racing-950/55">
+                <article
+                  id={scenario.id}
+                  aria-labelledby={`${scenario.id}-title`}
+                  className="scroll-mt-24 grid lg:grid-cols-12 gap-5 lg:gap-8 items-start py-7 sm:py-8 px-3 sm:px-5 -mx-3 sm:-mx-5 rounded-xl transition-colors duration-200 hover:bg-tan-50/75 dark:hover:bg-racing-950/55"
+                >
                   <div className="lg:col-span-4">
                     <p className="text-xs font-semibold tracking-[0.16em] uppercase text-tan-600 dark:text-tan-300 mb-2">
                       {scenario.context}
                     </p>
-                    <h2 className="font-display text-xl sm:text-[1.4rem] font-semibold text-racing-900 dark:text-white leading-[1.22] tracking-tight">
+                    <h2
+                      id={`${scenario.id}-title`}
+                      className="font-display text-xl sm:text-[1.4rem] font-semibold text-racing-900 dark:text-white leading-[1.22] tracking-tight"
+                    >
                       {scenario.title}
                     </h2>
                   </div>
 
                   <div className="lg:col-span-5">
-                    <p className="text-[15px] text-tan-900/85 dark:text-tan-100/80 leading-[1.7]">
-                      {scenario.summary}
+                    <dl className="space-y-3 text-[15px] leading-[1.7]">
+                      <div>
+                        <dt className="text-xs font-semibold tracking-[0.14em] uppercase text-tan-700 dark:text-tan-300">
+                          Problem
+                        </dt>
+                        <dd className="text-tan-900/85 dark:text-tan-100/80">{scenario.problem}</dd>
+                      </div>
+                      <div>
+                        <dt className="text-xs font-semibold tracking-[0.14em] uppercase text-tan-700 dark:text-tan-300">
+                          Approach
+                        </dt>
+                        <dd className="text-tan-900/85 dark:text-tan-100/80">{scenario.approach}</dd>
+                      </div>
+                    </dl>
+                    <p className="mt-3 text-sm text-tan-900/85 dark:text-tan-100/80">
+                      Read more:{" "}
+                      <Link
+                        href={`/writing/${scenario.relatedPost.slug}`}
+                        data-rum-action="scenario_related_post"
+                        className="font-medium text-racing-700 dark:text-tan-300 hover:text-racing-900 dark:hover:text-white underline decoration-tan-400/50 underline-offset-2 transition-colors"
+                      >
+                        {scenario.relatedPost.anchor}
+                      </Link>
+                      {" "}or{" "}
+                      <a
+                        href={scenario.articleUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-rum-action="scenario_corestory_article"
+                        className="font-medium text-racing-700 dark:text-tan-300 hover:text-racing-900 dark:hover:text-white underline decoration-tan-400/50 underline-offset-2 transition-colors"
+                      >
+                        {scenario.articleLabel.toLowerCase()} (CoreStory)
+                        <span aria-hidden="true"> ↗</span>
+                      </a>
                     </p>
-                    <a
-                      href={scenario.articleUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      data-rum-action="scenario_corestory_article"
-                      className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-racing-700 dark:text-tan-300 hover:text-racing-900 dark:hover:text-white underline decoration-tan-400/50 underline-offset-2 transition-colors"
-                    >
-                      <span>{scenario.articleLabel}</span>
-                      <span aria-hidden="true">↗</span>
-                    </a>
                   </div>
 
                   <div className="lg:col-span-3 lg:pt-0.5">
                     <div className="rounded-lg bg-tan-50/90 dark:bg-racing-950/80 border border-tan-200/80 dark:border-tan-400/20 border-l-[3px] border-l-racing-700 dark:border-l-tan-400 px-4 py-3.5">
+                      <p className="text-xs font-semibold tracking-[0.14em] uppercase text-tan-700 dark:text-tan-300 mb-1">
+                        Outcome
+                      </p>
                       <p className="font-display text-base font-semibold text-racing-900 dark:text-tan-200 leading-snug mb-1">
-                        {scenario.valueHeadline}
+                        {scenario.outcome.headline}
                       </p>
                       <p className="text-[13px] text-tan-800/85 dark:text-tan-100/75 leading-relaxed">
-                        {scenario.valueDetail}
+                        {scenario.outcome.detail}
                       </p>
                     </div>
                   </div>

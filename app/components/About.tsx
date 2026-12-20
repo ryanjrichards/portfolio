@@ -1,17 +1,9 @@
 import BrandLogo from "./BrandLogo";
 import Link from "next/link";
 import FadeIn from "./FadeIn";
-import { engagementContexts } from "../lib/use-cases";
+import { engagementScenarios } from "../lib/use-cases";
 import { BASE_LOCATION } from "../lib/location";
-
-const verticals = [
-  "Financial Services",
-  "Insurance",
-  "Healthcare",
-  "Telecom",
-  "Retail",
-  "Logistics",
-];
+import { enterpriseVerticals } from "../lib/resume-highlights";
 
 const scaleTicks = ["0%", "25%", "50%", "75%", "100%"];
 
@@ -326,7 +318,15 @@ export default function About() {
                     CoreStory parses complex repositories into a persistent map of features,
                     business rules, and call paths served to developers and coding agents over MCP.
                     Across legacy repos up to 250k+ lines, that context lifts cross-file rule
-                    coverage from 4–36% to 40–74%.
+                    coverage from 4–36% to 40–74%. More on{" "}
+                    <Link
+                      href="/writing/enterprise-ai-coding-agents-context-wall"
+                      data-rum-action="about_benchmark_post"
+                      className="underline underline-offset-2 decoration-[#FFD83A]/60 text-[#FFD83A] hover:text-white"
+                    >
+                      the MCP benchmark and why AI coding agents hit a context wall
+                    </Link>
+                    .
                   </p>
 
                   {/* Recessed Data Frame */}
@@ -427,7 +427,7 @@ export default function About() {
                       Enterprise Verticals
                     </p>
                     <div className="flex flex-wrap gap-1.5">
-                      {verticals.map((vertical) => (
+                      {enterpriseVerticals.map((vertical) => (
                         <span
                           key={vertical}
                           className="px-2.5 py-1 text-xs rounded bg-[#1A1D1B] border border-white/12 text-[#E0E0E0]"
@@ -474,7 +474,18 @@ export default function About() {
               WHERE ENGINEERING TEAMS CALL ME IN
             </p>
             <p className="text-[15px] text-tan-900/85 dark:text-tan-100/80 leading-relaxed">
-              {engagementContexts.join(" · ")}
+              {engagementScenarios.map((scenario, i) => (
+                <span key={scenario.id}>
+                  {i > 0 && <span aria-hidden="true"> · </span>}
+                  <Link
+                    href={`/use-cases#${scenario.id}`}
+                    data-rum-action="about_use_case_link"
+                    className="underline underline-offset-2 decoration-tan-400/50 hover:text-racing-900 dark:hover:text-white"
+                  >
+                    {scenario.context}
+                  </Link>
+                </span>
+              ))}
             </p>
           </div>
           <Link

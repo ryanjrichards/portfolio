@@ -12,7 +12,8 @@
         "http://127.0.0.1:3200/about",
         "http://127.0.0.1:3200/contact",
         "http://127.0.0.1:3200/architecture",
-        "http://127.0.0.1:3200/privacy"
+        "http://127.0.0.1:3200/privacy",
+        "http://127.0.0.1:3200/mcp-evaluation-checklist"
       ],
       "numberOfRuns": 3,
       "settings": {

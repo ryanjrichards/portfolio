@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import FadeIn from "./FadeIn";
 import PlacesMap, { nextLabel } from "./PlacesMap";
-import { countryCount, placeCount, placeGroups, vehicleGroups } from "../lib/interests";
+import { communityRoles, countryCount, placeCount, placeGroups, vehicleGroups } from "../lib/interests";
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
@@ -159,6 +159,33 @@ export default function BeyondWork() {
                 </div>
               ))}
             </div>
+          </section>
+        </FadeIn>
+
+        <FadeIn>
+          <section aria-labelledby="community-title" className="mt-16 pt-10 border-t border-tan-200/85 dark:border-tan-400/20">
+            <h2
+              id="community-title"
+              className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-racing-900 dark:text-white mb-8"
+            >
+              Community
+            </h2>
+            <ul className="grid md:grid-cols-2 gap-5">
+              {communityRoles.map((item) => (
+                <li
+                  key={item.organization}
+                  className="rounded-xl border border-tan-200/90 dark:border-tan-400/20 bg-tan-50/60 dark:bg-racing-950/60 p-5"
+                >
+                  <p className="text-xs font-semibold tracking-[0.16em] uppercase text-tan-700 dark:text-tan-300">
+                    {item.period}
+                  </p>
+                  <h3 className="mt-1.5 font-semibold text-racing-900 dark:text-white">
+                    {item.role}, {item.organization}
+                  </h3>
+                  <p className="mt-2 text-[15px] leading-relaxed text-tan-900/85 dark:text-tan-100/80">{item.detail}</p>
+                </li>
+              ))}
+            </ul>
           </section>
         </FadeIn>
 
