@@ -6,7 +6,9 @@ test.describe("/about", () => {
     const places = page.locator("#places-title").locator("xpath=ancestor::section[1]");
     // The card; on phones the map's key repeats the same line.
     await expect(places.getByRole("listitem").filter({ hasText: "Next: Jacksonville (2027)" })).toBeVisible();
-    await expect(places.getByText("8 places · 4 countries")).toBeVisible();
+    await expect(places.getByText("9 places · 5 countries")).toBeVisible();
+    // The phone map key also lists London, so check the card (rendered last).
+    await expect(places.getByRole("listitem").filter({ hasText: "London" }).last()).toContainText("United Kingdom");
   });
 
   test("ends with links on to the writing and contact pages", async ({ page }) => {

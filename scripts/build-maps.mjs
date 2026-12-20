@@ -151,6 +151,7 @@ const notUs = {
 };
 
 const us = placeGroups.find((g) => g.label === "United States").places;
+const europe = placeGroups.find((g) => g.label === "Europe").places;
 const asia = placeGroups.find((g) => g.label === "Asia").places;
 
 const maps = [
@@ -172,6 +173,22 @@ const maps = [
       land: notUs,
       nation: feature(states, states.objects.nation),
       borders: mesh(states, states.objects.states, (a, b) => a !== b),
+    },
+  }),
+  buildMap({
+    id: "europe",
+    title: "United Kingdom",
+    projection: geoMercator(),
+    frame: bounds([-10.5, 49.6], [2.2, 58.8]),
+    places: europe,
+    labels: [
+      { text: "United Kingdom", lon: -2.3, lat: 54.4 },
+      { text: "Ireland", lon: -8.1, lat: 53.1 },
+      { text: "France", lon: 1.4, lat: 49.85, anchor: "end" },
+    ],
+    layers: {
+      land: countries,
+      borders: mesh(world, world.objects.countries, (a, b) => a !== b),
     },
   }),
   buildMap({

@@ -5,7 +5,7 @@ import Navbar from "../components/Navbar";
 
 const TITLE = "Beyond Work: Places & Interests";
 const DESCRIPTION =
-  "Ryan J. Richards outside of work: the places he has lived across the US, Malaysia, China and Singapore, and his cars and motorcycles.";
+  "Ryan J. Richards outside of work: the places he has lived across the US, the UK, Malaysia, China and Singapore, and his cars and motorcycles.";
 
 export const metadata: Metadata = {
   title: TITLE,
