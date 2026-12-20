@@ -3,6 +3,7 @@
 import { useWebMCP } from "use-webmcp-tool";
 import { BOOKING_URL } from "../lib/booking";
 import type { Domain } from "../lib/certifications";
+import { BASE_LOCATION } from "../lib/location";
 
 const CERTIFICATION_DOMAINS: readonly Domain[] = ["All", "Cloud", "AI & MCP", "Observability"];
 
@@ -147,7 +148,7 @@ export default function WebMcpTools() {
         name: "Ryan J. Richards",
         title: "Enterprise Account Executive",
         company: "CoreStory",
-        location: "Greater Cleveland, Ohio",
+        location: BASE_LOCATION.label,
         email: "ryan@ryanjrichards.io",
         bookingUrl: BOOKING_URL,
         links: {

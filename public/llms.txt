@@ -7,10 +7,16 @@
 - **Name:** Ryan J. Richards (Ryan Richards)
 - **Current Title:** Enterprise Account Executive
 - **Current Company:** CoreStory (https://corestory.ai)
-- **Location:** Greater Cleveland, Ohio, United States
+- **Location:** Greater Cleveland, Ohio, United States (moving to Metro Jacksonville, Florida in mid-2027)
 - **Experience:** 8+ years across enterprise software sales, pre-sales solutions engineering, applied AI, observability, and endpoint analytics
 - **Commercial Impact:** $8M+ in closed-won enterprise business; technical roots from Applied Engineer to Senior Enterprise Sales Engineer
 - **Languages:** English (Native), Mandarin Chinese (Limited Working Proficiency)
+
+## Short Bio (approved for press and podcasts)
+
+Ryan J. Richards is an Enterprise Account Executive at CoreStory, based in Greater Cleveland, Ohio, helping engineering teams modernize legacy systems and make AI coding reliable in production. Before CoreStory, Ryan was a Senior Enterprise Sales Engineer at Datadog and its 2025 SE Overachiever of the Year.
+
+Headshot: https://ryanjrichards.io/profile.jpg (800×800). Press kit: https://ryanjrichards.io/contact#press-kit
 
 ## Current Role: CoreStory (Nov 2026 – Present)
 
@@ -48,7 +54,7 @@
 
 - [Portfolio](https://ryanjrichards.io/): Executive overview, CoreStory context benchmark, career timeline, featured insights, client and colleague endorsements, FAQ, and contact form.
 - [Enterprise Use Cases](https://ryanjrichards.io/use-cases): Where engineering teams bring in CoreStory: legacy modernization, AI coding agents at scale, and M&A codebase handovers, each with the measured outcome and a source article.
-- [Contact](https://ryanjrichards.io/contact): Contact form, email, and calendar booking link.
+- [Contact](https://ryanjrichards.io/contact): Contact form, email, calendar booking link, and press kit (headshot and short bio).
 - [Expertise & Certifications](https://ryanjrichards.io/certifications): Core expertise areas and verified Google Cloud, AWS, Microsoft, Datadog and Hugging Face MCP certifications with credential links.
 - [Beyond Work](https://ryanjrichards.io/about): Places Ryan has lived (Glenmoore PA, Ocean Beach NJ, Pittsburgh PA, London UK, Ann Arbor MI, Cleveland OH, Kuala Lumpur, Shanghai, Singapore; next: Jacksonville FL (2027)) and his interest in cars and motorcycles.
 - [Resume](https://ryanjrichards.io/resume): Full printable resume with detailed bullet points and PDF export.

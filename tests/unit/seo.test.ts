@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { certifications } from "../../app/lib/certifications";
+import { BASE_LOCATION, NEXT_LOCATION } from "../../app/lib/location";
 import { externalWriting } from "../../app/lib/writing";
 
 const read = (path: string) => readFileSync(new URL(`../../${path}`, import.meta.url), "utf8");
@@ -12,6 +13,17 @@ const PUBLIC_FILES = [
   "app/components/Faq.tsx",
   "public/llms.txt",
   "public/llms-full.txt",
+];
+
+// Pages that say where Ryan is based or worked, besides PUBLIC_FILES.
+const LOCATION_FILES = [
+  "app/manifest.ts",
+  "app/resume/layout.tsx",
+  "app/components/Hero.tsx",
+  "app/components/About.tsx",
+  "app/components/Contact.tsx",
+  "app/components/Experience.tsx",
+  "app/components/WebMcpTools.tsx",
 ];
 
 describe("credential links", () => {
@@ -41,14 +53,24 @@ describe("credential links", () => {
 });
 
 describe("location", () => {
-  it.each(PUBLIC_FILES)("%s names the region, not the town", (path) => {
-    expect(read(path)).toMatch(/Cleveland, Ohio|Greater Cleveland/);
+  it("is Greater Cleveland, Ohio until the move to Metro Jacksonville, Florida", () => {
+    expect(BASE_LOCATION.label).toBe("Greater Cleveland, Ohio");
+    expect(NEXT_LOCATION.label).toBe("Metro Jacksonville, Florida");
   });
 
-  it("gives Greater Cleveland, Ohio as the Person's address", () => {
+  it("gives the base location as the Person's address", () => {
     const layout = read("app/layout.tsx");
-    expect(layout).toContain('addressLocality: "Greater Cleveland"');
-    expect(layout).toContain('addressRegion: "Ohio"');
+    expect(layout).toContain("addressLocality: BASE_LOCATION.locality");
+    expect(layout).toContain("addressRegion: BASE_LOCATION.region");
+  });
+
+  it.each(["public/llms.txt", "public/llms-full.txt"])("%s gives the base location", (path) => {
+    expect(read(path)).toContain(`**Location:** ${BASE_LOCATION.label}, United States`);
+  });
+
+  // Search snippets quoted /resume's "Cleveland, Ohio" while / said "Greater Cleveland, Ohio".
+  it.each([...PUBLIC_FILES, ...LOCATION_FILES])("%s never shortens the region to Cleveland, Ohio", (path) => {
+    expect(read(path)).not.toMatch(/(?<!Greater )Cleveland, (Ohio|OH)\b/);
   });
 });
 

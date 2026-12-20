@@ -2,6 +2,7 @@ import BrandLogo from "./BrandLogo";
 import Link from "next/link";
 import FadeIn from "./FadeIn";
 import { engagementContexts } from "../lib/use-cases";
+import { BASE_LOCATION } from "../lib/location";
 
 const verticals = [
   "Financial Services",
@@ -227,7 +228,7 @@ export default function About() {
                   <span>Location</span>
                 </dt>
                 <dd className="mt-2.5 text-sm font-medium text-racing-900 dark:text-tan-100 leading-snug">
-                  Greater Cleveland, Ohio
+                  {BASE_LOCATION.label}
                 </dd>
               </div>
 

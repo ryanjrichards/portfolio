@@ -1,5 +1,6 @@
 import Link from "next/link";
 import FadeIn from "./FadeIn";
+import { BASE_LOCATION } from "../lib/location";
 
 type FaqItem = {
   question: string;
@@ -26,7 +27,7 @@ const faqs: FaqItem[] = [
   {
     question: "Where are you based, and which regions do you cover?",
     answerText:
-      "I am based in Greater Cleveland, Ohio and work with enterprise engineering organizations across North America.",
+      `I am based in ${BASE_LOCATION.label} and work with enterprise engineering organizations across North America.`,
   },
   {
     question: "How is ryanjrichards.io built and instrumented?",

@@ -5,6 +5,7 @@ import Link from "next/link";
 import FadeIn from "./FadeIn";
 import { BOOKING_URL } from "../lib/booking";
 import { IDENTIFY_EVENT, userIdFromEmail } from "../lib/datadog";
+import { BASE_LOCATION } from "../lib/location";
 
 type FieldName = "name" | "email" | "message";
 
@@ -267,7 +268,7 @@ export default function Contact({ asPage = false }: ContactProps) {
                     d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
                   />
                 </svg>
-                <span className="text-base">Greater Cleveland, Ohio</span>
+                <span className="text-base">{BASE_LOCATION.label}</span>
               </div>
               {bookingUrl && (
                 <div className="pt-2">

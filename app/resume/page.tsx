@@ -1,6 +1,7 @@
 import BrandLogo from "../components/BrandLogo";
 import Navbar from "../components/Navbar";
 import ExportPdfButton from "./ExportPdfButton";
+import { BASE_LOCATION } from "../lib/location";
 
 const resumeJsonLd = {
   "@context": "https://schema.org",
@@ -11,7 +12,7 @@ const resumeJsonLd = {
       url: "https://ryanjrichards.io/resume",
       name: "Resume | Ryan J. Richards",
       description:
-        "Resume of Ryan J. Richards, Enterprise Account Executive at CoreStory based in Greater Cleveland, Ohio.",
+        `Resume of Ryan J. Richards, Enterprise Account Executive at CoreStory based in ${BASE_LOCATION.label}.`,
       isPartOf: { "@id": "https://ryanjrichards.io/#website" },
       about: { "@id": "https://ryanjrichards.io/#person" },
     },
@@ -57,7 +58,7 @@ export default function ResumePage() {
           <div className="mb-6 pb-4 print:mb-2 print:pb-1 border-b border-tan-200 dark:border-tan-400/25 text-center">
             <h1 className="font-display text-3xl font-bold text-racing-900 dark:text-white mb-2 print:mb-1 tracking-tight">Ryan J. Richards</h1>
             <div className="flex flex-col sm:flex-row sm:flex-wrap items-center justify-center gap-y-1 sm:gap-x-3 text-[15px] print:text-sm text-tan-800 dark:text-tan-200">
-              <span>Cleveland, Ohio</span>
+              <span>{BASE_LOCATION.label}</span>
               <span aria-hidden="true" className="hidden sm:inline text-tan-300 dark:text-tan-500">·</span>
               <a href="mailto:ryan@ryanjrichards.io" className="hover:text-racing-700 dark:hover:text-tan-300 transition-colors">ryan@ryanjrichards.io</a>
               <span aria-hidden="true" className="hidden sm:inline text-tan-300 dark:text-tan-500">·</span>
@@ -87,7 +88,7 @@ export default function ResumePage() {
 
               <Job
                 company="CoreStory"
-                location="Cleveland, Ohio"
+                location={BASE_LOCATION.label}
                 title="Enterprise Account Executive"
                 dates="Nov 2026 – Present"
                 bullets={[
@@ -99,7 +100,7 @@ export default function ResumePage() {
 
               <Job
                 company="Datadog"
-                location="Cleveland, Ohio"
+                location="Greater Cleveland, Ohio"
                 title="Senior Enterprise Sales Engineer (Oct 2026 – Nov 2026) · Enterprise Sales Engineer (Jul 2024 – Oct 2026)"
                 dates="Jul 2024 – Nov 2026"
                 bullets={[
@@ -114,7 +115,7 @@ export default function ResumePage() {
 
               <Job
                 company="Appen"
-                location="Cleveland, Ohio"
+                location="Greater Cleveland, Ohio"
                 title="Applied AI Solutions Architect (Pre-Sales)"
                 dates="Feb 2022 – Jul 2024"
                 bullets={[
@@ -128,7 +129,7 @@ export default function ResumePage() {
 
               <Job
                 company="Thentia"
-                location="Cleveland, Ohio"
+                location="Greater Cleveland, Ohio"
                 title="Sales Engineer"
                 dates="May 2021 – Feb 2022"
                 bullets={[
@@ -141,7 +142,7 @@ export default function ResumePage() {
 
               <Job
                 company="Lakeside Software"
-                location="Cleveland, Ohio"
+                location="Greater Cleveland, Ohio"
                 title="Sales Engineer: Systems Integrators (IBM/Kyndryl & Lenovo)"
                 dates="Aug 2020 – May 2021"
                 bullets={[
