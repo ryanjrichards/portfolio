@@ -5,6 +5,7 @@ import ConsentBanner from "./components/ConsentBanner";
 import DatadogRum from "./components/DatadogRum";
 import DepthEffects from "./components/DepthEffects";
 import WebMcpTools from "./components/WebMcpTools";
+import { BASE_LOCATION } from "./lib/location";
 
 const geist = Geist({
   variable: "--font-geist-sans",
@@ -29,7 +30,7 @@ export const metadata: Metadata = {
     template: "%s | Ryan J. Richards",
   },
   description:
-    "Ryan J. Richards is an Enterprise Account Executive at CoreStory based in Greater Cleveland, Ohio, helping engineering teams modernize legacy systems and make AI coding reliable in production.",
+    `Ryan J. Richards is an Enterprise Account Executive at CoreStory based in ${BASE_LOCATION.label}, helping engineering teams modernize legacy systems and make AI coding reliable in production.`,
   authors: [{ name: "Ryan J. Richards", url: "https://ryanjrichards.io" }],
   creator: "Ryan J. Richards",
   publisher: "Ryan J. Richards",
@@ -53,7 +54,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Ryan J. Richards | Enterprise Account Executive at CoreStory",
     description:
-      "Ryan J. Richards is an Enterprise Account Executive at CoreStory based in Greater Cleveland, Ohio, helping engineering teams modernize legacy systems and make AI coding reliable in production.",
+      `Ryan J. Richards is an Enterprise Account Executive at CoreStory based in ${BASE_LOCATION.label}, helping engineering teams modernize legacy systems and make AI coding reliable in production.`,
     type: "profile",
     firstName: "Ryan",
     lastName: "Richards",
@@ -66,7 +67,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Ryan J. Richards | Enterprise Account Executive at CoreStory",
     description:
-      "Ryan J. Richards is an Enterprise Account Executive at CoreStory based in Greater Cleveland, Ohio, helping engineering teams modernize legacy systems and make AI coding reliable in production.",
+      `Ryan J. Richards is an Enterprise Account Executive at CoreStory based in ${BASE_LOCATION.label}, helping engineering teams modernize legacy systems and make AI coding reliable in production.`,
   },
 };
 
@@ -107,8 +108,8 @@ const jsonLd = {
       image: "https://ryanjrichards.io/profile.jpg",
       address: {
         "@type": "PostalAddress",
-        addressLocality: "Greater Cleveland",
-        addressRegion: "Ohio",
+        addressLocality: BASE_LOCATION.locality,
+        addressRegion: BASE_LOCATION.region,
         addressCountry: "US",
       },
       sameAs: [
