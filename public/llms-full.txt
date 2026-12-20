@@ -50,6 +50,7 @@ Enterprise Account Executive at CoreStory with 8+ years driving revenue across c
 - Drove closed-won revenue across six-figure+ AI training and evaluation programs, owning the full sales cycle from prospecting through negotiation and close with leading model builders and Fortune 500 enterprises; **led the Solutions Architect team in closed-won revenue and customer meeting volume**.
 - Directed technical discovery and qualification to shape deal strategy, scope, and commercial approach, generating $4M in annual pipeline.
 - Crafted tailored demos and solution narratives that differentiated Appen against competitors, increasing win rates by 35% on complex enterprise opportunities.
+- Contributed to PANDA Plus, Cohere's preference-based fine-tuning program for its Command model, integrated live with Command's API: 200 vetted expert contributors and 2,400+ expert hours in 12 weeks ([Appen case study](https://www.appen.com/case-studies/cohere-fine-tuning-for-enterprise)).
 - Developed ROI models and business cases leveraged in executive negotiations, influencing pricing, SOW structure, and contract terms to protect margin and accelerate deal velocity.
 - Expanded annual account revenue by $700K+ through strategic upsell and renewal motions tied to delivery outcomes and customer success criteria.
 

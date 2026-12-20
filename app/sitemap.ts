@@ -63,6 +63,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     ...articleEntries,
     {
+      url: "https://ryanjrichards.io/mcp-evaluation-checklist",
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+    {
       url: "https://ryanjrichards.io/privacy",
       changeFrequency: "yearly",
       priority: 0.3,

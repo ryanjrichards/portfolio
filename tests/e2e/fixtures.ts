@@ -11,6 +11,7 @@ export const PAGES = [
   "/contact",
   "/architecture",
   "/privacy",
+  "/mcp-evaluation-checklist",
 ] as const;
 
 type Fixtures = {

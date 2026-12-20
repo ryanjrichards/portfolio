@@ -115,3 +115,22 @@ export const vehicleGroups = [
   { id: "current", label: "Current", vehicles: vehicles.filter((v) => v.current) },
   { id: "previously", label: "Previously", vehicles: vehicles.filter((v) => !v.current) },
 ];
+
+/** Community roles, newest first. */
+export type CommunityRole = { role: string; organization: string; period: string; detail: string };
+
+export const communityRoles: CommunityRole[] = [
+  {
+    role: "Treasurer",
+    organization: "Cardinal Meadow Court HOA",
+    period: "Jan 2026 – present",
+    detail:
+      "Oversees the association's budget and supports maintenance and improvement projects, as a liaison between residents and the board. Served as Ex Officio from June 2025.",
+  },
+  {
+    role: "Founder",
+    organization: "Pakistan Initiative, Shanghai American School",
+    period: "High school",
+    detail: "Started a student charity raising donations for children at underprivileged schools in Pakistan.",
+  },
+];
