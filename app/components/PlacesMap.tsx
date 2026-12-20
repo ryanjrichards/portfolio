@@ -138,9 +138,10 @@ function RegionMapFigure({ map }: { map: RegionMap }) {
         </span>
         {/* On phones the maps stack above both card lists, so each map carries its own key. The
             cards below serve the same purpose side by side on wider screens. */}
-        <ol start={lived[0]?.n} className="md:hidden mt-2.5 grid gap-1.5 text-sm text-tan-900/85 dark:text-tan-100/85">
+        <ol className="md:hidden mt-2.5 grid gap-1.5 text-sm text-tan-900/85 dark:text-tan-100/85">
           {lived.map((pin) => (
-            <li key={pin.city} className="flex items-center gap-2.5">
+            // value: numbers follow the order lived, so one map's pins can skip (1, 2, 3, 5, 6).
+            <li key={pin.city} value={pin.n} className="flex items-center gap-2.5">
               <span
                 aria-hidden="true"
                 className="w-5 h-5 shrink-0 rounded-full flex items-center justify-center text-[11px] font-bold tabular-nums bg-racing-800 text-tan-50 dark:bg-tan-400 dark:text-racing-950"
@@ -172,10 +173,10 @@ function RegionMapFigure({ map }: { map: RegionMap }) {
   );
 }
 
-/** Two pre-rendered regional maps (see scripts/build-maps.mjs) with a numbered pin per place. */
+/** Pre-rendered regional maps (see scripts/build-maps.mjs) with a numbered pin per place. */
 export default function PlacesMap() {
   return (
-    <div className="grid md:grid-cols-2 gap-5 mb-10">
+    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 mb-10">
       {maps.map((map) => (
         <RegionMapFigure key={map.id} map={map} />
       ))}

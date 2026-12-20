@@ -11,7 +11,10 @@ export type Place = {
 
 export type PlaceGroup = { label: string; places: Place[] };
 
-/** Places Ryan has lived, and the next one, grouped by part of the world. */
+/**
+ * Places Ryan has lived, and the next one, grouped by part of the world. Numbers follow the order
+ * he lived in them, so they jump between groups (London came between Pittsburgh and Ann Arbor).
+ */
 export const placeGroups: PlaceGroup[] = [
   {
     label: "United States",
@@ -19,17 +22,21 @@ export const placeGroups: PlaceGroup[] = [
       { n: 1, city: "Glenmoore", region: "Pennsylvania", lat: 40.09, lon: -75.77 },
       { n: 2, city: "Ocean Beach", region: "New Jersey", lat: 39.97, lon: -74.07 },
       { n: 3, city: "Pittsburgh", region: "Pennsylvania", lat: 40.44, lon: -79.99 },
-      { n: 4, city: "Ann Arbor", region: "Michigan", lat: 42.28, lon: -83.74 },
-      { n: 5, city: "Cleveland", region: "Ohio", lat: 41.5, lon: -81.69 },
+      { n: 5, city: "Ann Arbor", region: "Michigan", lat: 42.28, lon: -83.74 },
+      { n: 6, city: "Cleveland", region: "Ohio", lat: 41.5, lon: -81.69 },
       { movingIn: 2027, city: "Jacksonville", region: "Florida", lat: 30.33, lon: -81.66 },
     ],
   },
   {
+    label: "Europe",
+    places: [{ n: 4, city: "London", region: "United Kingdom", lat: 51.51, lon: -0.13 }],
+  },
+  {
     label: "Asia",
     places: [
-      { n: 6, city: "Kuala Lumpur", region: "Malaysia", lat: 3.14, lon: 101.69 },
-      { n: 7, city: "Shanghai", region: "China", lat: 31.23, lon: 121.47 },
-      { n: 8, city: "Singapore", region: "Singapore", lat: 1.35, lon: 103.82 },
+      { n: 7, city: "Kuala Lumpur", region: "Malaysia", lat: 3.14, lon: 101.69 },
+      { n: 8, city: "Shanghai", region: "China", lat: 31.23, lon: 121.47 },
+      { n: 9, city: "Singapore", region: "Singapore", lat: 1.35, lon: 103.82 },
     ],
   },
 ];
@@ -42,9 +49,14 @@ export const placeCount = placeGroups.reduce(
   0
 );
 
-/** The US plus each country in Asia. */
+/** The US (whose places are listed by state) plus each country elsewhere, places lived only. */
 export const countryCount =
-  1 + new Set(placeGroups.find((g) => g.label === "Asia")?.places.map((p) => p.region)).size;
+  1 +
+  new Set(
+    placeGroups
+      .filter((g) => g.label !== "United States")
+      .flatMap((g) => g.places.filter(hasLived).map((p) => p.region))
+  ).size;
 
 export type Vehicle = {
   /** Model year, when known. */
