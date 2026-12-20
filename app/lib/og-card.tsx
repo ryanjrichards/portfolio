@@ -72,7 +72,7 @@ export function renderHubCard({ eyebrow, title, rows, path }: HubCard) {
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
             {rows.slice(0, 4).map((row) => (
-              <div key={row.text} style={{ display: "flex", alignItems: "baseline", gap: 16 }}>
+              <div key={row.text} style={{ display: "flex", alignItems: row.value ? "baseline" : "center", gap: 16 }}>
                 {row.value ? (
                   <span style={{ display: "flex", minWidth: valueWidth, color: "#d4b488", fontSize: 30, fontWeight: 700 }}>
                     {row.value}

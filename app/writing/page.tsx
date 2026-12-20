@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import FadeIn from "../components/FadeIn";
 import Navbar from "../components/Navbar";
-import { DEFAULT_OG_IMAGE_URL } from "../lib/og-url";
 import { externalWriting, formatPostDate, getAllPosts } from "../lib/writing";
 
 /** JSON-LD node id for an article published on another site. */
@@ -26,21 +25,12 @@ export const metadata: Metadata = {
     url: "/writing",
     locale: "en_US",
     type: "website",
-    images: [
-      {
-        url: DEFAULT_OG_IMAGE_URL,
-        width: 1200,
-        height: 630,
-        alt: "Writing | Ryan J. Richards",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Writing | Ryan J. Richards",
     description:
       "Essays and field notes on enterprise code intelligence, MCP, technical discovery, and production web instrumentation.",
-    images: [DEFAULT_OG_IMAGE_URL],
   },
 };
 

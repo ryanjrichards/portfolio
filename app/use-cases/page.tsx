@@ -150,7 +150,7 @@ export default function UseCasesPage() {
                         data-rum-action="scenario_corestory_article"
                         className="font-medium text-racing-700 dark:text-tan-300 hover:text-racing-900 dark:hover:text-white underline decoration-tan-400/50 underline-offset-2 transition-colors"
                       >
-                        {scenario.articleLabel.toLowerCase()} (CoreStory)
+                        {scenario.articleLabel} (CoreStory)
                         <span aria-hidden="true"> ↗</span>
                       </a>
                     </p>
@@ -167,6 +167,34 @@ export default function UseCasesPage() {
                       <p className="text-[13px] text-tan-800/85 dark:text-tan-100/75 leading-relaxed">
                         {scenario.outcome.detail}
                       </p>
+                      <ul className="mt-3 space-y-3 border-t border-tan-200/80 dark:border-tan-400/20 pt-3">
+                        {scenario.outcome.evidence.map((item) => (
+                          <li key={item.caption}>
+                            <p className="font-display text-xl font-semibold text-racing-900 dark:text-white tabular-nums">
+                              {item.before && (
+                                <>
+                                  <span className="text-tan-700 dark:text-tan-300">{item.before}</span>
+                                  <span aria-hidden="true"> → </span>
+                                  <span className="sr-only"> before, now </span>
+                                </>
+                              )}
+                              {item.figure}
+                            </p>
+                            <p className="text-[13px] text-tan-800/85 dark:text-tan-100/75 leading-relaxed">{item.caption}</p>
+                            <p className="mt-0.5 text-[11px] font-semibold tracking-[0.08em] uppercase text-tan-700 dark:text-tan-300">
+                              <a
+                                href={item.sourceUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                data-rum-action="scenario_evidence_source"
+                                className="underline decoration-tan-400/50 underline-offset-2 hover:text-racing-900 dark:hover:text-white"
+                              >
+                                {item.kind}, CoreStory<span className="sr-only"> (opens in a new tab)</span>
+                              </a>
+                            </p>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
                   </div>
                 </article>
