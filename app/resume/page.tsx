@@ -2,6 +2,7 @@ import BrandLogo from "../components/BrandLogo";
 import Navbar from "../components/Navbar";
 import ExportPdfButton from "./ExportPdfButton";
 import { enterpriseVerticals, resumeHighlights } from "../lib/resume-highlights";
+import { experience, RESUME_SUMMARY, type Employer } from "../lib/resume";
 import { BASE_LOCATION } from "../lib/location";
 
 const resumeJsonLd = {
@@ -98,7 +99,7 @@ export default function ResumePage() {
           <div className="mb-6 print:mb-2 print-section">
             <SectionHeader>Professional Summary</SectionHeader>
             <p className="text-[15px] print:text-sm text-tan-900/85 dark:text-tan-100/90 leading-relaxed print:leading-snug">
-              Enterprise Account Executive at CoreStory with 8+ years driving revenue across code intelligence, observability, AI, and enterprise SaaS, backed by $8M+ in closed-won business. Technical roots spanning Applied Engineer to Senior Enterprise Sales Engineer compress deal cycles, earn CTO and VP of Engineering credibility, and deliver 35% win-rate improvement. Recognized as Datadog&apos;s 2025 SE Overachiever of the Year and 2x SE of the Quarter; top-performing Solutions Architect at Appen ($4M annual pipeline). Full-cycle enterprise seller experienced in consultative discovery, proof-of-value execution, and MEDDIC qualification.
+              {RESUME_SUMMARY}
             </p>
           </div>
 
@@ -106,97 +107,9 @@ export default function ResumePage() {
           <div className="mb-6 print:mb-2">
             <SectionHeader>Work Experience</SectionHeader>
             <div className="space-y-5 print:space-y-2">
-
-              <Job
-                company="CoreStory"
-                location={BASE_LOCATION.label}
-                title="Enterprise Account Executive"
-                dates="Nov 2026 – Present"
-                bullets={[
-                  "Partner with CTOs and VPs of Engineering at regulated and Fortune 2000 enterprises adopting CoreStory for legacy modernization and AI coding workflows",
-                  "Own full-cycle enterprise deals from technical discovery and repo-grounded POVs through executive business case development, commercial negotiation, and close",
-                  "Translate codebase modernization and AI coding reliability challenges into clear ROI narratives for engineering and executive leadership",
-                ]}
-              />
-
-              <Job
-                company="Datadog"
-                location="Greater Cleveland, Ohio"
-                title="Senior Enterprise Sales Engineer (Oct 2026 – Nov 2026) · Enterprise Sales Engineer (Jul 2024 – Oct 2026)"
-                dates="Jul 2024 – Nov 2026"
-                bullets={[
-                  "Drove deal strategy and technical qualification across 30+ enterprise and Fortune 1000 accounts, advancing six- and seven-figure opportunities from discovery through close; recognized as 2025 SE Overachiever of the Year and 2x SE of the Quarter (2026 Q1 at 124%, 2026 Q3 at 310%)",
-                  "Sourced net-new pipeline through targeted outbound into whitespace accounts, leveraging technical fluency to earn early credibility with engineering and operations buyers and convert cold outreach into qualified opportunities",
-                  "Spearheaded value-based discovery with engineering, SRE, and executive stakeholders, aligning Datadog capabilities to priorities such as incident reduction, digital revenue protection, and cloud modernization to build urgency and executive buy-in",
-                  "Architected complex proof-of-value engagements by defining success criteria, managing multi-threaded stakeholder groups, and validating outcomes that accelerated contract decisions, generating $3M+ in pipeline",
-                  "Orchestrated account strategy and relationship mapping across economic buyers, champions, and technical evaluators to ensure focus on high-value opportunities",
-                  "Enforced deal qualification and forecast discipline through rigorous MEDDIC-based inspection, improving forecast accuracy and opportunity prioritization",
-                ]}
-              />
-
-              <Job
-                company="Appen"
-                location="Greater Cleveland, Ohio"
-                title="Applied AI Solutions Architect (Pre-Sales)"
-                dates="Feb 2022 – Jul 2024"
-                bullets={[
-                  "Drove closed-won revenue across six-figure+ AI training and evaluation programs, owning the full sales cycle from prospecting through negotiation and close with leading model builders and Fortune 500 enterprises; led the Solutions Architect team in closed-won revenue and customer meeting volume",
-                  "Directed technical discovery and qualification to shape deal strategy, scope, and commercial approach, generating $4M in annual pipeline",
-                  "Crafted tailored demos and solution narratives that differentiated Appen against competitors, increasing win rates by 35% on complex enterprise opportunities",
-                  "Contributed to PANDA Plus, Cohere's preference-based fine-tuning program for its Command model, integrated live with Command's API: 200 vetted expert contributors and 2,400+ expert hours in 12 weeks (published as an Appen case study)",
-                  "Developed ROI models and business cases leveraged in executive negotiations, influencing pricing, SOW structure, and contract terms to protect margin and accelerate deal velocity",
-                  "Expanded annual account revenue by $700K+ through strategic upsell and renewal motions tied to delivery outcomes and customer success criteria",
-                ]}
-              />
-
-              <Job
-                company="Thentia"
-                location="Greater Cleveland, Ohio"
-                title="Sales Engineer"
-                dates="May 2021 – Feb 2022"
-                bullets={[
-                  "Operated as sole Sales Engineer owning the technical sales cycle for multiple $1M+ ARR enterprise opportunities, from discovery and demo through contract signature",
-                  "Led executive-facing product demonstrations and deep-dive sessions for regulatory and public sector buyers, addressing security, workflow, and integration requirements to close complex deals",
-                  "Strategized with sales leadership on deal architecture, solution design, and risk mitigation for large opportunities, contributing to pipeline progression and close rates",
-                  "Automated Customer Relationship Management (CRM) workflows and sales processes, improving pipeline rigor and forecasting accuracy while reducing manual effort",
-                ]}
-              />
-
-              <Job
-                company="Lakeside Software"
-                location="Greater Cleveland, Ohio"
-                title="Sales Engineer: Systems Integrators (IBM/Kyndryl & Lenovo)"
-                dates="Aug 2020 – May 2021"
-                bullets={[
-                  "Captured a multi-million-dollar enterprise deal through SI partner channels, contributing to 426% quota attainment by leading technical validation and co-selling motions with IBM/Kyndryl and Lenovo",
-                  "Executed joint account planning and co-selling strategy into large enterprise environments, building champion relationships and expanding partner engagement",
-                  "Engineered self-heal automation solutions that delivered quantifiable help desk cost savings, strengthening renewal conversations and creating expansion opportunities",
-                ]}
-              />
-
-              <Job
-                company="Lakeside Software"
-                location="Ann Arbor, Michigan"
-                title="Technical Account Manager"
-                dates="Apr 2019 – Aug 2020"
-                bullets={[
-                  "Managed a $2M+ book of business across 20 enterprise accounts, owning renewals, identifying expansion opportunities, and mitigating churn risk to maintain a 95% retention rate",
-                  "Delivered executive Quarterly Business Reviews demonstrating ROI and business impact, driving account growth and securing multi-year renewals",
-                  "Expanded product adoption into new teams and use cases within existing accounts, increasing account value and long-term retention through consultative upsell and cross-sell motions",
-                ]}
-              />
-
-              <Job
-                company="Lakeside Software"
-                location="Ann Arbor, Michigan"
-                title="Applied Engineer"
-                dates="Jun 2018 – Apr 2019"
-                bullets={[
-                  "Engineered customer-facing reports, dashboards, and integrations supporting pre-sales and post-sales teams, accelerating deal cycles and improving customer time-to-value",
-                  "Developed product integrations including Power BI, Intel EMA, and custom data-forwarding services that expanded solution footprint and supported cross-sell opportunities",
-                ]}
-              />
-
+              {experience.map((employer) => (
+                <Job key={employer.company} employer={employer} />
+              ))}
             </div>
           </div>
 
@@ -281,7 +194,7 @@ export default function ResumePage() {
               ].map((cert: { name: string; issuer: string; date: string; url?: string }) => (
                 <div key={cert.name} className="flex items-center justify-between gap-4">
                   <div className="flex items-center gap-2 min-w-0">
-                    <BrandLogo name={cert.issuer} size="sm" />
+                    <BrandLogo name={cert.issuer} size="sm" eager />
                     {cert.url ? (
                       <a
                         href={cert.url}
@@ -370,40 +283,41 @@ function SectionHeader({ children }: { children: React.ReactNode }) {
   );
 }
 
-function Job({
-  company,
-  location,
-  title,
-  dates,
-  bullets,
-}: {
-  company: string;
-  location: string;
-  title: string;
-  dates: string;
-  bullets: string[];
-}) {
+function Job({ employer }: { employer: Employer }) {
+  const promoted = employer.roles.length > 1;
   return (
     <div className="print-section">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 mb-0.5">
         <div className="flex items-center gap-2">
-          <BrandLogo name={company} size="sm" />
-          <h3 className="text-[15px] print:text-sm font-bold text-racing-900 dark:text-white">{company}</h3>
+          <BrandLogo name={employer.company} size="sm" eager />
+          <h3 className="text-[15px] print:text-sm font-bold text-racing-900 dark:text-white">{employer.company}</h3>
         </div>
-        <p className="text-sm print:text-xs text-tan-700 dark:text-tan-300 whitespace-nowrap shrink-0">{dates}</p>
+        {promoted && (
+          <p className="text-sm print:text-xs text-tan-700 dark:text-tan-300 whitespace-nowrap shrink-0">{employer.dates}</p>
+        )}
       </div>
-      <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 mb-2 print:mb-1">
-        <p className="text-[15px] print:text-sm italic text-tan-900/85 dark:text-tan-100/90">{title}</p>
-        <p className="text-sm print:text-xs text-tan-700 dark:text-tan-300 whitespace-nowrap shrink-0">{location}</p>
-      </div>
-      <ul className="space-y-1 print:space-y-0 text-[15px] print:text-sm text-tan-900/85 dark:text-tan-100/90">
-        {bullets.map((b, i) => (
-          <li key={i} className="flex gap-2 leading-relaxed print:leading-snug">
-            <span aria-hidden="true" className="text-tan-500 dark:text-tan-400 shrink-0">•</span>
-            <span>{b}</span>
-          </li>
+      <div className="space-y-2 print:space-y-1">
+        {employer.roles.map((role) => (
+          <div key={role.title}>
+            <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 mb-1 print:mb-0.5">
+              <p className="text-[15px] print:text-sm italic text-tan-900/85 dark:text-tan-100/90">{role.title}</p>
+              <p className="text-sm print:text-xs text-tan-700 dark:text-tan-300 whitespace-nowrap shrink-0">
+                {role.dates} · {role.location}
+              </p>
+            </div>
+            {role.bullets.length > 0 && (
+              <ul className="space-y-1 print:space-y-0 text-[15px] print:text-sm text-tan-900/85 dark:text-tan-100/90">
+                {role.bullets.map((bullet) => (
+                  <li key={bullet} className="flex gap-2 leading-relaxed print:leading-snug">
+                    <span aria-hidden="true" className="text-tan-500 dark:text-tan-400 shrink-0">•</span>
+                    <span>{bullet}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
         ))}
-      </ul>
+      </div>
     </div>
   );
 }

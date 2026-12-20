@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { checklistSections } from "../../app/lib/checklist";
+import { experience } from "../../app/lib/resume";
 import { resumeHighlights } from "../../app/lib/resume-highlights";
 import { engagementScenarios } from "../../app/lib/use-cases";
 import { getAllPosts } from "../../app/lib/writing";
@@ -52,16 +53,16 @@ describe("MCP evaluation checklist", () => {
 });
 
 describe("resume highlights", () => {
-  const resume = read("app/resume/page.tsx");
+  const bullets = experience.flatMap((employer) => employer.roles.flatMap((role) => role.bullets)).join("\n");
 
   it.each(resumeHighlights)("$value $label is backed by a role on the page", (item) => {
-    const backing: Record<string, RegExp> = {
-      "2025": /2025 SE Overachiever of the Year/,
-      Led: /led the Solutions Architect team in closed-won revenue/,
-      "426%": /426% quota attainment/,
-      "$2M+": /\$2M\+ book of business across 20 enterprise accounts.*95% retention/,
+    const backing: Record<string, RegExp[]> = {
+      "2025": [/2025 SE Overachiever of the Year/],
+      Led: [/led the Solutions Architect team in closed-won revenue/i],
+      "426%": [/426% quota attainment/],
+      "$2M+": [/\$2M\+ book of business across 20 enterprise accounts/, /95%/],
     };
-    expect(resume).toMatch(backing[item.value]);
+    for (const pattern of backing[item.value]) expect(bullets).toMatch(pattern);
   });
 });
 

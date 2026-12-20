@@ -26,10 +26,13 @@ export default function BrandLogo({
   name,
   size = "md",
   surface = "light",
+  eager = false,
 }: {
   name: string;
   size?: LogoSize;
   surface?: "light" | "dark";
+  /** Load at once rather than when scrolled near, e.g. so the logo is there when the page is printed. */
+  eager?: boolean;
 }) {
   const src = LOGO_PATHS[name];
   if (!src) return null;
@@ -49,6 +52,7 @@ export default function BrandLogo({
         alt=""
         width={px}
         height={px}
+        loading={eager ? "eager" : undefined}
         className="w-full h-full object-contain"
       />
     </span>

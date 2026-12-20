@@ -99,3 +99,12 @@ test.describe("hub page previews", () => {
     });
   }
 });
+
+test("/resume loads every logo up front, so Export PDF prints them", async ({ page }) => {
+  await page.goto("/resume");
+  const logos = page.locator("main img");
+  expect(await logos.count()).toBeGreaterThan(10);
+  for (const loading of await logos.evaluateAll((imgs) => imgs.map((img) => img.getAttribute("loading")))) {
+    expect(loading).not.toBe("lazy");
+  }
+});
