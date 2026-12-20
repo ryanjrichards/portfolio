@@ -1,20 +1,22 @@
 import mapData from "../lib/map-data.json";
 
 /** Must match PIN_RADIUS in scripts/build-maps.mjs, which spaces the pins for this size. */
-const PIN_RADIUS = 15;
+const PIN_RADIUS = 6;
 
 type Pin = {
-  /** Unset for the planned move, which carries movingIn instead. */
-  n?: number;
+  /** Set only for the planned move, drawn as an open pin. */
   movingIn?: number;
   city: string;
   region: string;
+  /** The label shown beside the pin (a shorter form of city where needed). */
+  name: string;
   x: number;
   y: number;
-  px: number;
-  py: number;
+  lx: number;
+  ly: number;
+  anchor: "start" | "middle" | "end";
 };
-type Label = { text: string; x: number; y: number; anchor: "start" | "middle" | "end" };
+type Label = { text: string; x: number; y: number; anchor: "start" | "middle" | "end"; size?: number };
 type RegionMap = {
   id: string;
   title: string;
@@ -31,7 +33,7 @@ export const nextLabel = (pin: { city: string; movingIn?: number }) => `Next: ${
 
 function RegionMapFigure({ map }: { map: RegionMap }) {
   const label = `${map.title} map, with pins for ${map.pins
-    .map((p) => (p.movingIn === undefined ? `${p.city}, ${p.region} (${p.n})` : `${p.region}: ${nextLabel(p)}`))
+    .map((p) => (p.movingIn === undefined ? `${p.city}, ${p.region}` : `${p.region}: ${nextLabel(p)}`))
     .join("; ")}.`;
 
   return (
@@ -64,7 +66,7 @@ function RegionMapFigure({ map }: { map: RegionMap }) {
             y={l.y}
             textAnchor={l.anchor}
             dominantBaseline="central"
-            fontSize={16}
+            fontSize={l.size ?? 16}
             fontWeight={600}
             letterSpacing="0.06em"
             strokeWidth={5}
@@ -77,54 +79,45 @@ function RegionMapFigure({ map }: { map: RegionMap }) {
         ))}
 
         {map.pins.map((pin) => {
-          // Draw a leader line only when the pin was moved far enough off its place to show one.
-          const offset = Math.hypot(pin.px - pin.x, pin.py - pin.y) > PIN_RADIUS;
-          if (pin.movingIn !== undefined) {
-            // The planned move: an open, dashed pin with no number, so it reads as not lived yet.
-            return (
-              <circle
-                key={pin.city}
-                cx={pin.px}
-                cy={pin.py}
-                r={PIN_RADIUS - 2}
-                strokeWidth={3}
-                strokeDasharray="5 4"
-                className="fill-tan-50 stroke-racing-800 dark:fill-racing-950 dark:stroke-tan-400"
-              />
-            );
-          }
+          const planned = pin.movingIn !== undefined;
           return (
             <g key={pin.city}>
-              {offset && (
-                <>
-                  <line
-                    x1={pin.x}
-                    y1={pin.y}
-                    x2={pin.px}
-                    y2={pin.py}
-                    strokeWidth={1.5}
-                    className="stroke-racing-800 dark:stroke-tan-400"
-                  />
-                  <circle cx={pin.x} cy={pin.y} r={2.5} className="fill-racing-800 dark:fill-tan-400" />
-                </>
+              {planned ? (
+                // The planned move: an open, dashed pin, so it reads as not lived yet.
+                <circle
+                  cx={pin.x}
+                  cy={pin.y}
+                  r={PIN_RADIUS}
+                  strokeWidth={2.5}
+                  strokeDasharray="3 2.5"
+                  className="fill-tan-50 stroke-racing-800 dark:fill-racing-950 dark:stroke-tan-400"
+                />
+              ) : (
+                <circle
+                  cx={pin.x}
+                  cy={pin.y}
+                  r={PIN_RADIUS}
+                  strokeWidth={2}
+                  className="fill-racing-800 stroke-tan-50 dark:fill-tan-400 dark:stroke-racing-950"
+                />
               )}
-              <circle
-                cx={pin.px}
-                cy={pin.py}
-                r={PIN_RADIUS}
-                strokeWidth={2}
-                className="fill-racing-800 stroke-tan-50 dark:fill-tan-400 dark:stroke-racing-950"
-              />
               <text
-                x={pin.px}
-                y={pin.py}
-                textAnchor="middle"
+                x={pin.lx}
+                y={pin.ly}
+                textAnchor={pin.anchor}
                 dominantBaseline="central"
-                fontSize={16}
+                fontSize={17}
                 fontWeight={700}
-                className="fill-tan-50 dark:fill-racing-950"
+                strokeWidth={5}
+                strokeLinejoin="round"
+                paintOrder="stroke"
+                className={
+                  planned
+                    ? "italic fill-racing-800 stroke-tan-50 dark:fill-tan-300 dark:stroke-racing-950"
+                    : "fill-racing-900 stroke-tan-50 dark:fill-white dark:stroke-racing-950"
+                }
               >
-                {pin.n}
+                {planned ? `${pin.name} (${pin.movingIn})` : pin.name}
               </text>
             </g>
           );
@@ -139,10 +132,10 @@ function RegionMapFigure({ map }: { map: RegionMap }) {
   );
 }
 
-/** Pre-rendered regional maps (see scripts/build-maps.mjs) with a numbered pin per place. */
+/** Pre-rendered regional maps (see scripts/build-maps.mjs) with a labelled pin per place. */
 export default function PlacesMap() {
   return (
-    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 mb-10">
+    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 mb-4">
       {maps.map((map) => (
         <RegionMapFigure key={map.id} map={map} />
       ))}

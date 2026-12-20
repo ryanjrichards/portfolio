@@ -155,7 +155,7 @@ The site runs on Next.js 16 App Router, React 19, and Tailwind CSS v4 inside a s
 - [MCP Evaluation Checklist](https://ryanjrichards.io/mcp-evaluation-checklist): Free one-page checklist for engineering leaders evaluating MCP code-context tools: measure the review bottleneck, score the tool, scope a 21-day proof of value.
 - [Contact](https://ryanjrichards.io/contact): Contact form, email, calendar booking link, and press kit (headshot and short bio).
 - [Expertise & Certifications](https://ryanjrichards.io/certifications): Core expertise areas and verified Google Cloud, AWS, Microsoft, Datadog and Hugging Face MCP certifications with credential links.
-- [Beyond Work](https://ryanjrichards.io/about): Places Ryan has lived (Greater Philadelphia PA, Ocean Beach NJ, Pittsburgh PA, London UK, Ann Arbor MI, Greater Cleveland OH, Kuala Lumpur, Shanghai, Singapore; next: Metro Jacksonville FL (2027)), cars and motorcycles, and community roles (Treasurer, Cardinal Meadow Court HOA).
+- [About](https://ryanjrichards.io/about): Ryan's career arc, how he works (discovery before demos, speaking to engineers and executives alike, building in public), places he has lived (Greater Philadelphia PA, Ocean Beach NJ, Pittsburgh PA, London UK, Ann Arbor MI, Greater Cleveland OH, Kuala Lumpur, Shanghai, Singapore; next: Metro Jacksonville FL (2027)), cars and motorcycles, and community roles (Treasurer, Cardinal Meadow Court HOA).
 - [Resume](https://ryanjrichards.io/resume): Full printable resume with detailed bullet points and PDF export.
 
 ## Original Writing & Architecture

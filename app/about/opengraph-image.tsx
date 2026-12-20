@@ -4,7 +4,7 @@ import { ImageResponse } from "next/og";
 import { getOgFonts } from "../lib/og-fonts";
 import { countryCount, placeCount, placeGroups, vehicleGroups } from "../lib/interests";
 
-export const alt = "Places & interests: where Ryan J. Richards has lived, and his cars and motorcycles";
+export const alt = "About Ryan J. Richards: the places he has lived, and his cars and motorcycles";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -66,7 +66,7 @@ export default function OGImage() {
           <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
             <div style={{ width: 56, height: 5, background: "#c2955e", borderRadius: 3 }} />
             <span style={{ color: "#e2c79d", fontSize: 20, fontWeight: 700, letterSpacing: "3px" }}>
-              BEYOND WORK
+              ABOUT
             </span>
           </div>
 

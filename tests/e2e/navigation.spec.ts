@@ -8,9 +8,9 @@ test.describe("navigation", () => {
     if (await trigger.isVisible()) await trigger.click();
 
     const links = nav.getByRole("link");
-    await expect(links).toHaveText(["Use Cases", "Writing", "Resume", "Beyond Work", "Contact"]);
+    await expect(links).toHaveText(["Use Cases", "Writing", "Resume", "About", "Contact"]);
     await expect(nav.getByRole("link", { name: "Writing" })).toHaveAttribute("aria-current", "page");
-    await expect(nav.getByRole("link", { name: "Beyond Work" })).toHaveAttribute("href", "/about");
+    await expect(nav.getByRole("link", { name: "About" })).toHaveAttribute("href", "/about");
   });
 
   test("the footer keeps the supporting pages", async ({ page }) => {
