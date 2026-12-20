@@ -622,7 +622,7 @@ blockquote {
 }
 
 .contact-field:user-invalid {
-  border-color: #fca5a5;
+  border-color: light-dark(#b91c1c, #fca5a5);
 }
 
 .contact-field:user-invalid + .field-error {
@@ -630,7 +630,7 @@ blockquote {
 }
 
 .contact-field:user-valid {
-  border-color: #78aa95;
+  border-color: light-dark(#27694f, #78aa95);
 }
 
 .contact-textarea {

@@ -40,6 +40,37 @@ test.beforeEach(async ({ page }) => {
   await page.route("https://formspree.io/f/**", (route) => route.fulfill({ json: { ok: true } }));
 });
 
+test.describe("contact theme", () => {
+  const background = (page: Page) =>
+    page.locator("#contact").evaluate((el) => getComputedStyle(el).backgroundColor);
+
+  test("the /contact page follows the light theme and the dark theme", async ({ page }) => {
+    await page.emulateMedia({ colorScheme: "light" });
+    await page.goto("/contact");
+    expect(await background(page)).toBe("rgb(255, 255, 255)");
+    await expect(page.getByRole("button", { name: "Send Message" })).toHaveCSS(
+      "background-color",
+      "rgb(14, 50, 37)"
+    );
+
+    await page.emulateMedia({ colorScheme: "dark" });
+    expect(await background(page)).toBe("rgb(6, 24, 18)");
+    await expect(page.getByRole("button", { name: "Send Message" })).toHaveCSS(
+      "background-color",
+      "rgb(194, 149, 94)"
+    );
+  });
+
+  test("the home page keeps its dark contact band in light mode", async ({ page }) => {
+    await page.emulateMedia({ colorScheme: "light" });
+    await page.goto("/#contact");
+    await expect(page.getByRole("button", { name: "Send Message" })).toHaveCSS(
+      "background-color",
+      "rgb(194, 149, 94)"
+    );
+  });
+});
+
 test.describe("contact form", () => {
   test("flags empty required fields", async ({ page }) => {
     await page.goto("/#contact");
