@@ -7,7 +7,7 @@
 - **Name:** Ryan J. Richards (Ryan Richards)
 - **Current Title:** Enterprise Account Executive
 - **Current Company:** CoreStory (https://corestory.ai)
-- **Location:** Greater Cleveland, Ohio, United States
+- **Location:** Greater Cleveland, Ohio, United States (moving to Metro Jacksonville, Florida in mid-2027)
 - **Email:** ryan@ryanjrichards.io
 - **Schedule a 15-Min Intro Call:** https://calendar.app.google/yyoPY4YQosmFhcRj8
 - **Website:** https://ryanjrichards.io
@@ -30,13 +30,13 @@ Enterprise Account Executive at CoreStory with 8+ years driving revenue across c
 ## Work Experience
 
 ### CoreStory — Enterprise Account Executive
-**Nov 2026 – Present · Cleveland / Greater Cleveland, Ohio**
+**Nov 2026 – Present · Greater Cleveland, Ohio**
 - Partner with CTOs and VPs of Engineering at regulated and Fortune 2000 enterprises adopting CoreStory for legacy modernization and AI coding workflows.
 - Own full-cycle enterprise deals from technical discovery and repo-grounded POVs through executive business case development, commercial negotiation, and close.
 - Translate codebase modernization and AI coding reliability challenges into clear ROI narratives for engineering and executive leadership, backed by 8+ years of engineering and pre-sales work.
 
 ### Datadog — Senior Enterprise Sales Engineer (Oct 2026 – Nov 2026) · Enterprise Sales Engineer (Jul 2024 – Oct 2026)
-**Jul 2024 – Nov 2026 · Cleveland, Ohio**
+**Jul 2024 – Nov 2026 · Greater Cleveland, Ohio**
 - Drove deal strategy and technical qualification across 30+ enterprise and Fortune 1000 accounts, advancing six- and seven-figure opportunities from discovery through close; promoted to Senior Enterprise Sales Engineer.
 - Recognized as **2025 SE Overachiever of the Year** and **2x SE of the Quarter** (2026 Q1 at 124%, 2026 Q3 at 310%; 2025 Q2–Q4 at 309%, 153%, and 128%).
 - Sourced net-new pipeline through targeted outbound into whitespace accounts, leveraging technical fluency to earn early credibility with engineering and operations buyers and convert cold outreach into qualified opportunities.
@@ -46,7 +46,7 @@ Enterprise Account Executive at CoreStory with 8+ years driving revenue across c
 - Enforced deal qualification and forecast discipline through rigorous MEDDIC-based inspection, improving forecast accuracy and opportunity prioritization.
 
 ### Appen — Applied AI Solutions Architect (Pre-Sales)
-**Feb 2022 – Jul 2024 · Cleveland, Ohio**
+**Feb 2022 – Jul 2024 · Greater Cleveland, Ohio**
 - Drove closed-won revenue across six-figure+ AI training and evaluation programs, owning the full sales cycle from prospecting through negotiation and close with leading model builders and Fortune 500 enterprises; **led the Solutions Architect team in closed-won revenue and customer meeting volume**.
 - Directed technical discovery and qualification to shape deal strategy, scope, and commercial approach, generating $4M in annual pipeline.
 - Crafted tailored demos and solution narratives that differentiated Appen against competitors, increasing win rates by 35% on complex enterprise opportunities.
@@ -54,14 +54,14 @@ Enterprise Account Executive at CoreStory with 8+ years driving revenue across c
 - Expanded annual account revenue by $700K+ through strategic upsell and renewal motions tied to delivery outcomes and customer success criteria.
 
 ### Thentia — Sales Engineer
-**May 2021 – Feb 2022 · Cleveland, Ohio**
+**May 2021 – Feb 2022 · Greater Cleveland, Ohio**
 - Operated as sole Sales Engineer owning the technical sales cycle for multiple $1M+ ARR enterprise opportunities, from discovery and demo through contract signature.
 - Led executive-facing product demonstrations and deep-dive sessions for regulatory and public sector buyers, addressing security, workflow, and integration requirements to close complex deals.
 - Strategized with sales leadership on deal architecture, solution design, and risk mitigation for large opportunities, contributing to pipeline progression and close rates.
 - Automated Customer Relationship Management (CRM) workflows and sales processes, improving pipeline rigor and forecasting accuracy while reducing manual effort.
 
 ### Lakeside Software — Sales Engineer: Systems Integrators (IBM/Kyndryl & Lenovo)
-**Aug 2020 – May 2021 · Cleveland, Ohio**
+**Aug 2020 – May 2021 · Greater Cleveland, Ohio**
 - Captured a multi-million-dollar enterprise deal through SI partner channels, contributing to **426% quota attainment** by leading technical validation and co-selling motions with IBM/Kyndryl and Lenovo.
 - Executed joint account planning and co-selling strategy into large enterprise environments, building champion relationships and expanding partner engagement.
 - Engineered self-heal automation solutions that delivered quantifiable help desk cost savings, strengthening renewal conversations and creating expansion opportunities.

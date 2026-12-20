@@ -1,10 +1,11 @@
 import Image from "next/image";
 import { BOOKING_URL } from "../lib/booking";
+import { BASE_LOCATION } from "../lib/location";
 
 const heroHighlights = [
   { label: "Path", value: "Applied Eng → Datadog SE → CoreStory AE" },
   { label: "Focus", value: "Legacy Codebases, MCP & Observability" },
-  { label: "Coverage", value: "Greater Cleveland · North America" },
+  { label: "Coverage", value: `${BASE_LOCATION.locality} · North America` },
 ];
 
 export default function Hero() {
@@ -38,7 +39,7 @@ export default function Hero() {
             <div className="flex items-center gap-3 mb-5">
               <span className="h-px w-8 bg-tan-400/75" aria-hidden="true" />
               <p className="text-xs font-semibold tracking-[0.22em] text-tan-700 dark:text-tan-300/90 uppercase">
-                Greater Cleveland, Ohio
+                {BASE_LOCATION.label}
               </p>
             </div>
 

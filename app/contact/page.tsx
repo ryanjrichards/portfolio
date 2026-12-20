@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Contact from "../components/Contact";
 import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
+import PressKit from "../components/PressKit";
 import { DEFAULT_OG_IMAGE_URL } from "../lib/og-url";
 
 const TITLE = "Contact";
 const DESCRIPTION =
-  "Contact Ryan J. Richards about legacy modernization, AI coding adoption, or CoreStory: send a message, email, or book a call.";
+  "Contact Ryan J. Richards about legacy modernization, AI coding adoption, or CoreStory: send a message, email, or book a call. Press kit with headshot and short bio.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -63,6 +64,7 @@ export default function ContactPage() {
       <Navbar />
       <main id="main-content" tabIndex={-1}>
         <Contact asPage />
+        <PressKit />
       </main>
       <Footer />
     </>

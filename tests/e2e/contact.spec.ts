@@ -152,3 +152,19 @@ test.describe("visitor identity in Datadog, in the EU", () => {
     await expect.poll(() => rumUser(page)).toEqual(JANE);
   });
 });
+
+test.describe("press kit", () => {
+  test("offers the headshot and copies the short bio", async ({ page, context }) => {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    await page.goto("/contact#press-kit");
+    const kit = page.getByRole("region", { name: "Press kit" });
+    await expect(kit.getByRole("img", { name: "Headshot of Ryan J. Richards" })).toBeVisible();
+    await expect(kit.getByRole("link", { name: /Download headshot/ })).toHaveAttribute("download", /headshot\.jpg$/);
+    const bio = kit.locator("blockquote");
+    await expect(bio).toContainText("based in Greater Cleveland, Ohio");
+
+    await kit.getByRole("button", { name: "Copy bio" }).click();
+    await expect(kit.getByRole("status")).toHaveText("Bio copied to the clipboard.");
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe((await bio.textContent())?.trim());
+  });
+});

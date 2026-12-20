@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import BrandLogo from "./BrandLogo";
 import FadeIn from "./FadeIn";
+import { BASE_LOCATION } from "../lib/location";
 
 type ExperienceItem = {
   company: string;
@@ -21,7 +22,7 @@ const experiences: ExperienceItem[] = [
     company: "CoreStory",
     role: "Enterprise Account Executive",
     period: "Nov 2026 – Present",
-    location: "Greater Cleveland, Ohio",
+    location: BASE_LOCATION.label,
     accent: "bg-racing-700 dark:bg-tan-300",
     highlight: "Current Role",
     isCurrent: true,
@@ -61,7 +62,7 @@ const experiences: ExperienceItem[] = [
     company: "Datadog",
     role: "Enterprise Sales Engineer → Senior Enterprise Sales Engineer",
     period: "Jul 2024 – Nov 2026",
-    location: "Cleveland, Ohio",
+    location: "Greater Cleveland, Ohio",
     accent: "bg-tan-500 dark:bg-tan-400",
     highlight: "2025 SE Overachiever of the Year",
     bullets: [
@@ -100,7 +101,7 @@ const experiences: ExperienceItem[] = [
     company: "Appen",
     role: "Applied AI Solutions Architect (Pre-Sales)",
     period: "Feb 2022 – Jul 2024",
-    location: "Cleveland, Ohio",
+    location: "Greater Cleveland, Ohio",
     accent: "bg-racing-600 dark:bg-racing-400",
     highlight: "Top-Performing SA",
     bullets: [
@@ -141,7 +142,7 @@ const experiences: ExperienceItem[] = [
     company: "Thentia",
     role: "Sales Engineer",
     period: "May 2021 – Feb 2022",
-    location: "Cleveland, Ohio",
+    location: "Greater Cleveland, Ohio",
     accent: "bg-tan-400",
     bullets: [
       {
@@ -178,7 +179,7 @@ const experiences: ExperienceItem[] = [
     company: "Lakeside Software",
     role: "Applied Engineer → Technical Account Manager → Sales Engineer",
     period: "Jun 2018 – May 2021",
-    location: "Cleveland, OH · Ann Arbor, MI",
+    location: "Greater Cleveland, OH · Ann Arbor, MI",
     accent: "bg-racing-400",
     bullets: [
       {
