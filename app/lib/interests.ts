@@ -19,12 +19,12 @@ export const placeGroups: PlaceGroup[] = [
   {
     label: "United States",
     places: [
-      { n: 1, city: "Glenmoore", region: "Pennsylvania", lat: 40.09, lon: -75.77 },
+      { n: 1, city: "Greater Philadelphia", region: "Pennsylvania", lat: 39.95, lon: -75.17 },
       { n: 2, city: "Ocean Beach", region: "New Jersey", lat: 39.97, lon: -74.07 },
       { n: 3, city: "Pittsburgh", region: "Pennsylvania", lat: 40.44, lon: -79.99 },
       { n: 5, city: "Ann Arbor", region: "Michigan", lat: 42.28, lon: -83.74 },
-      { n: 6, city: "Cleveland", region: "Ohio", lat: 41.5, lon: -81.69 },
-      { movingIn: 2027, city: "Jacksonville", region: "Florida", lat: 30.33, lon: -81.66 },
+      { n: 6, city: "Greater Cleveland", region: "Ohio", lat: 41.5, lon: -81.69 },
+      { movingIn: 2027, city: "Metro Jacksonville", region: "Florida", lat: 30.33, lon: -81.66 },
     ],
   },
   {
