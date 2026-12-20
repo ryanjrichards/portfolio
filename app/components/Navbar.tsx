@@ -7,12 +7,13 @@ import ThemeToggle from "./ThemeToggle";
 
 // Every primary destination is its own page, so links behave the same from anywhere on the site.
 // Homepage sections (About, Experience, FAQ) are reached by scrolling the homepage.
+// Kept to the pages most visitors come for, in that order, with Contact as the call to action.
+// Supporting pages (Certifications, Architecture, Privacy) live in the footer.
 const navLinks = [
   { label: "Use Cases", href: "/use-cases" },
   { label: "Writing", href: "/writing" },
-  { label: "Certifications", href: "/certifications" },
-  { label: "Architecture", href: "/architecture" },
   { label: "Resume", href: "/resume" },
+  { label: "Beyond Work", href: "/about" },
 ];
 
 let cachedDisplayTransitionSupport: boolean | undefined;
