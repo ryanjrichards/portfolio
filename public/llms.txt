@@ -56,7 +56,7 @@ Headshot: https://ryanjrichards.io/profile.jpg (800×800). Press kit: https://ry
 - [Enterprise Use Cases](https://ryanjrichards.io/use-cases): Where engineering teams bring in CoreStory: legacy modernization, AI coding agents at scale, and M&A codebase handovers, each with the measured outcome and a source article.
 - [Contact](https://ryanjrichards.io/contact): Contact form, email, calendar booking link, and press kit (headshot and short bio).
 - [Expertise & Certifications](https://ryanjrichards.io/certifications): Core expertise areas and verified Google Cloud, AWS, Microsoft, Datadog and Hugging Face MCP certifications with credential links.
-- [Beyond Work](https://ryanjrichards.io/about): Places Ryan has lived (Glenmoore PA, Ocean Beach NJ, Pittsburgh PA, London UK, Ann Arbor MI, Cleveland OH, Kuala Lumpur, Shanghai, Singapore; next: Jacksonville FL (2027)) and his interest in cars and motorcycles.
+- [Beyond Work](https://ryanjrichards.io/about): Places Ryan has lived (Greater Philadelphia PA, Ocean Beach NJ, Pittsburgh PA, London UK, Ann Arbor MI, Greater Cleveland OH, Kuala Lumpur, Shanghai, Singapore; next: Metro Jacksonville FL (2027)) and his interest in cars and motorcycles.
 - [Resume](https://ryanjrichards.io/resume): Full printable resume with detailed bullet points and PDF export.
 - [Architecture](https://ryanjrichards.io/architecture): System architecture diagram and breakdown of CoreStory v3 code intelligence, Datadog Browser RUM/Logs, dd-trace APM, AppSec/SCA, Software Catalog, Deployment Events, Code Security, and Cloudflare edge telemetry.
 - [Writing](https://ryanjrichards.io/writing): Essays and field notes on enterprise code intelligence, MCP, enterprise discovery, and production web engineering.
