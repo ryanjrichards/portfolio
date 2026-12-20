@@ -26,7 +26,7 @@ type RegionMap = {
 
 const maps = mapData.maps as RegionMap[];
 
-/** How a planned move reads in the key and to screen readers, e.g. "Next: Jacksonville (2027)". */
+/** How a planned move reads in the key and to screen readers, e.g. "Next: Metro Jacksonville (2027)". */
 export const nextLabel = (pin: { city: string; movingIn?: number }) => `Next: ${pin.city} (${pin.movingIn})`;
 
 function RegionMapFigure({ map }: { map: RegionMap }) {

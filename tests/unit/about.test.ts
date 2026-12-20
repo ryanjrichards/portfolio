@@ -1,3 +1,4 @@
+import { NEXT_LOCATION } from "../../app/lib/location";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import mapData from "../../app/lib/map-data.json";
@@ -10,8 +11,10 @@ const read = (path: string) => readFileSync(new URL(`../../${path}`, import.meta
 const numberOf = (city: string) => places.find((place) => place.city === city)?.n;
 
 describe("places", () => {
-  it("lists Jacksonville as the move planned for 2027, not a place lived", () => {
-    expect(upcoming).toEqual([expect.objectContaining({ city: "Jacksonville", region: "Florida", movingIn: 2027 })]);
+  it("lists Metro Jacksonville as the move planned for 2027, not a place lived", () => {
+    expect(upcoming).toEqual([
+      expect.objectContaining({ city: NEXT_LOCATION.locality, region: NEXT_LOCATION.region, movingIn: NEXT_LOCATION.year }),
+    ]);
     expect(upcoming[0].n).toBeUndefined();
   });
 
@@ -43,6 +46,6 @@ describe("places", () => {
     expect(read("app/about/page.tsx")).toMatch(/the US, the UK, Malaysia, China and Singapore/);
     const llms = read("public/llms.txt");
     for (const place of lived) expect(llms).toContain(place.city);
-    expect(llms).toContain("next: Jacksonville FL (2027)");
+    expect(llms).toContain("next: Metro Jacksonville FL (2027)");
   });
 });
