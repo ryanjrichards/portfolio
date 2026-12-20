@@ -284,6 +284,17 @@ export default function Contact({ asPage = false }: ContactProps) {
                   </a>
                 </div>
               )}
+              <p className="pt-2 text-sm text-tan-100/80">
+                Not ready for a call? Start with the free{" "}
+                <Link
+                  href="/mcp-evaluation-checklist"
+                  data-rum-action="contact_checklist_click"
+                  className="underline underline-offset-2 text-tan-200 hover:text-white"
+                >
+                  MCP evaluation checklist
+                </Link>
+                , no sign-up needed.
+              </p>
             </div>
           </FadeIn>
 

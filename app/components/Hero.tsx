@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { BOOKING_URL } from "../lib/booking";
 import { BASE_LOCATION } from "../lib/location";
 
@@ -152,6 +153,14 @@ export default function Hero() {
                   </a>
                 </>
               )}
+              <span className="h-4 w-px bg-tan-400/30 shrink-0" aria-hidden="true" />
+              <Link
+                href="/mcp-evaluation-checklist"
+                data-rum-action="hero_checklist_click"
+                className="inline-flex items-center py-1 text-xs font-semibold tracking-[0.12em] uppercase whitespace-nowrap text-tan-700 hover:text-racing-900 dark:text-tan-300 dark:hover:text-white transition-colors"
+              >
+                Free MCP Checklist
+              </Link>
             </div>
           </div>
 

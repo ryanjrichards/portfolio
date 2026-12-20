@@ -1,6 +1,7 @@
 import BrandLogo from "../components/BrandLogo";
 import Navbar from "../components/Navbar";
 import ExportPdfButton from "./ExportPdfButton";
+import { enterpriseVerticals, resumeHighlights } from "../lib/resume-highlights";
 import { BASE_LOCATION } from "../lib/location";
 
 const resumeJsonLd = {
@@ -73,6 +74,26 @@ export default function ResumePage() {
             </div>
           </div>
 
+          {/* Headline numbers, before the role history */}
+          <section aria-label="Highlights" className="mb-6 print:mb-2 print-section">
+            <dl className="grid grid-cols-2 sm:grid-cols-4 gap-px overflow-hidden rounded-lg border border-tan-200 dark:border-tan-400/25 bg-tan-200 dark:bg-tan-400/25 print:rounded-none">
+              {resumeHighlights.map((item) => (
+                <div key={item.label} className="flex flex-col bg-tan-50 dark:bg-racing-900 px-3 py-3 print:px-2 print:py-1">
+                  <dt className="order-2 text-[13px] print:text-[10px] leading-snug text-tan-900/85 dark:text-tan-100/85">
+                    {item.label}
+                    <span className="block text-tan-700 dark:text-tan-300">{item.company}</span>
+                  </dt>
+                  <dd className="order-1 font-display text-2xl print:text-base font-bold text-racing-900 dark:text-white tabular-nums">
+                    {item.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-2 print:mt-1 text-[13px] print:text-[10px] text-center text-tan-800 dark:text-tan-200">
+              <span className="font-semibold">Enterprise verticals:</span> {enterpriseVerticals.join(" · ")}
+            </p>
+          </section>
+
           {/* Professional Summary */}
           <div className="mb-6 print:mb-2 print-section">
             <SectionHeader>Professional Summary</SectionHeader>
@@ -122,6 +143,7 @@ export default function ResumePage() {
                   "Drove closed-won revenue across six-figure+ AI training and evaluation programs, owning the full sales cycle from prospecting through negotiation and close with leading model builders and Fortune 500 enterprises; led the Solutions Architect team in closed-won revenue and customer meeting volume",
                   "Directed technical discovery and qualification to shape deal strategy, scope, and commercial approach, generating $4M in annual pipeline",
                   "Crafted tailored demos and solution narratives that differentiated Appen against competitors, increasing win rates by 35% on complex enterprise opportunities",
+                  "Contributed to PANDA Plus, Cohere's preference-based fine-tuning program for its Command model, integrated live with Command's API: 200 vetted expert contributors and 2,400+ expert hours in 12 weeks (published as an Appen case study)",
                   "Developed ROI models and business cases leveraged in executive negotiations, influencing pricing, SOW structure, and contract terms to protect margin and accelerate deal velocity",
                   "Expanded annual account revenue by $700K+ through strategic upsell and renewal motions tied to delivery outcomes and customer success criteria",
                 ]}
@@ -316,6 +338,18 @@ export default function ResumePage() {
                 </li>
               ))}
             </ul>
+          </div>
+
+          {/* Community */}
+          <div className="mb-6 print:mb-2 print-section">
+            <SectionHeader>Community</SectionHeader>
+            <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1">
+              <p className="text-[15px] print:text-sm text-tan-900/85 dark:text-tan-100/90">
+                <span className="font-bold text-racing-900 dark:text-white">Treasurer, Cardinal Meadow Court HOA.</span>{" "}
+                Oversees the budget and supports maintenance and improvement projects; served as Ex Officio from Jun 2025.
+              </p>
+              <p className="text-sm print:text-xs text-tan-700 dark:text-tan-300 whitespace-nowrap sm:text-right shrink-0">Jan 2026 – Present</p>
+            </div>
           </div>
 
           <p className="hidden print:block mt-3 pt-2 border-t border-tan-200 text-center text-[8.5pt] text-tan-700">

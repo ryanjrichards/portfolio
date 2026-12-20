@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Navbar from "../../components/Navbar";
 import { BOOKING_URL } from "../../lib/booking";
+import { engagementScenarios } from "../../lib/use-cases";
 import {
   formatPostDate,
   getAllPosts,
@@ -67,6 +68,7 @@ export default async function WritingPostPage({
 
   const bookingUrl = BOOKING_URL;
   const otherPosts = getAllPosts().filter((p) => p.slug !== post.slug);
+  const relatedScenarios = engagementScenarios.filter((scenario) => scenario.relatedPost.slug === post.slug);
 
   const articleJsonLd = {
     "@context": "https://schema.org",
@@ -303,6 +305,39 @@ export default async function WritingPostPage({
               </Link>
             </div>
           </div>
+          <p className="mt-4 text-sm text-tan-800/85 dark:text-tan-200/80">
+            Not ready to talk? Use the free{" "}
+            <Link
+              href="/mcp-evaluation-checklist"
+              data-rum-action="writing_checklist_click"
+              className="underline underline-offset-2 text-racing-700 dark:text-tan-300 hover:text-racing-900 dark:hover:text-white"
+            >
+              MCP evaluation checklist for AI coding pilots
+            </Link>
+            .
+          </p>
+
+          {relatedScenarios.length > 0 && (
+            <aside aria-label="Where this comes up" className="mt-12 pt-8 border-t border-tan-200 dark:border-tan-400/20">
+              <p className="text-xs font-semibold tracking-[0.18em] uppercase text-tan-600 dark:text-tan-300 mb-4">
+                Where this comes up
+              </p>
+              <ul className="space-y-2">
+                {relatedScenarios.map((scenario) => (
+                  <li key={scenario.id} className="text-[15px] text-tan-900/85 dark:text-tan-100/80">
+                    {scenario.context}:{" "}
+                    <Link
+                      href={`/use-cases#${scenario.id}`}
+                      data-rum-action="writing_related_use_case"
+                      className="font-medium underline underline-offset-2 text-racing-700 dark:text-tan-300 hover:text-racing-900 dark:hover:text-white"
+                    >
+                      {scenario.title.charAt(0).toLowerCase() + scenario.title.slice(1)}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </aside>
+          )}
 
           {/* More Writing */}
           {otherPosts.length > 0 && (
