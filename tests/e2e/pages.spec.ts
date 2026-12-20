@@ -47,3 +47,24 @@ test("the sitemap lists the privacy notice", async ({ request }) => {
   expect(response.ok()).toBe(true);
   expect(await response.text()).toContain("https://ryanjrichards.io/privacy");
 });
+
+test("/writing describes each article once in its JSON-LD", async ({ page }) => {
+  await page.goto("/writing");
+  const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
+  const nodes = blocks.flatMap((text) => {
+    const data = JSON.parse(text);
+    return data["@graph"] ?? [data];
+  });
+  const headlines = nodes.flatMap((node) => (node.headline ? [node.headline] : []));
+  expect(headlines.filter((h) => h.startsWith("Understanding LLM Context Windows"))).toHaveLength(1);
+  expect(new Set(headlines).size).toBe(headlines.length);
+
+  // Citations refer to an Article in the graph instead of restating it.
+  const ids = new Set(nodes.map((node) => node["@id"]));
+  const citations = nodes.flatMap((node) => (node.citation ? [node.citation] : []));
+  expect(citations.length).toBeGreaterThan(0);
+  for (const citation of citations) {
+    expect(Object.keys(citation)).toEqual(["@id"]);
+    expect(ids).toContain(citation["@id"]);
+  }
+});
