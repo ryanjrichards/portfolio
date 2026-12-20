@@ -1,3 +1,4 @@
+import SectionLink from "../components/SectionLink";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Footer from "../components/Footer";
@@ -90,15 +91,19 @@ export default function ChecklistPage() {
           {checklistSections.map((section) => (
             <section
               key={section.id}
+              id={section.id}
               aria-labelledby={`${section.id}-title`}
-              className="mt-10 print:mt-4 print:break-inside-avoid"
+              className="mt-10 print:mt-4 print:break-inside-avoid scroll-mt-24"
             >
-              <h2
-                id={`${section.id}-title`}
-                className="font-display text-xl sm:text-2xl print:text-lg font-semibold text-racing-900 dark:text-white"
-              >
-                {section.title}
-              </h2>
+              <div className="group flex items-baseline gap-1">
+                <h2
+                  id={`${section.id}-title`}
+                  className="font-display text-xl sm:text-2xl print:text-lg font-semibold text-racing-900 dark:text-white"
+                >
+                  {section.title}
+                </h2>
+                <SectionLink id={section.id} label={section.title} />
+              </div>
               <p className="mt-2 print:mt-1 text-[15px] print:text-xs text-tan-900/85 dark:text-tan-100/80">
                 {section.intro}
               </p>

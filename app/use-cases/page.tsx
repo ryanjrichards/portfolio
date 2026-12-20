@@ -3,6 +3,7 @@ import Link from "next/link";
 import FadeIn from "../components/FadeIn";
 import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
+import SectionLink from "../components/SectionLink";
 import { engagementScenarios } from "../lib/use-cases";
 
 const TITLE = "Enterprise Use Cases";
@@ -110,12 +111,15 @@ export default function UseCasesPage() {
                     <p className="text-xs font-semibold tracking-[0.16em] uppercase text-tan-600 dark:text-tan-300 mb-2">
                       {scenario.context}
                     </p>
-                    <h2
-                      id={`${scenario.id}-title`}
-                      className="font-display text-xl sm:text-[1.4rem] font-semibold text-racing-900 dark:text-white leading-[1.22] tracking-tight"
-                    >
-                      {scenario.title}
-                    </h2>
+                    <div className="group flex items-baseline gap-1">
+                      <h2
+                        id={`${scenario.id}-title`}
+                        className="font-display text-xl sm:text-[1.4rem] font-semibold text-racing-900 dark:text-white leading-[1.22] tracking-tight"
+                      >
+                        {scenario.title}
+                      </h2>
+                      <SectionLink id={scenario.id} label={scenario.title} />
+                    </div>
                   </div>
 
                   <div className="lg:col-span-5">

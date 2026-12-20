@@ -1,3 +1,5 @@
+import { uniqueSlugs } from "./anchors";
+
 export type WritingBullet = {
   label?: string;
   text: string;
@@ -5,6 +7,8 @@ export type WritingBullet = {
 
 export type WritingSection = {
   heading: string;
+  /** Pins the section's #id; otherwise it comes from the heading. Set this before renaming a heading. */
+  anchor?: string;
   paragraphs: string[];
   bullets?: WritingBullet[];
   codeBlock?: {
@@ -398,4 +402,10 @@ export function postToMarkdown(post: WritingPost): string {
   );
 
   return lines.join("\n") + "\n";
+}
+
+/** The #id of each section of a post, in order. */
+export function sectionIds(post: WritingPost): string[] {
+  const generated = uniqueSlugs(post.sections.map((section) => section.heading));
+  return post.sections.map((section, i) => section.anchor ?? generated[i]);
 }

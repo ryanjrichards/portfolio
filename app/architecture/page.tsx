@@ -165,7 +165,7 @@ export default function ArchitecturePage() {
       <main
         id="main-content"
         tabIndex={-1}
-        className="section-parallax-scope relative overflow-clip pt-24 pb-20 bg-white dark:bg-racing-950 min-h-dvh"
+        className="section-parallax-scope relative overflow-clip pt-28 pb-20 bg-white dark:bg-racing-900 min-h-dvh"
       >
         <div
           aria-hidden="true"
@@ -188,7 +188,7 @@ export default function ArchitecturePage() {
               <h1 className="font-display text-4xl sm:text-5xl font-semibold tracking-tight text-racing-900 dark:text-white leading-[1.1] mb-4">
                 Built and measured{" "}
                 <span className="text-racing-700 dark:text-tan-300">
-                  like a production service.
+                  like a production service
                 </span>
               </h1>
               <p className="text-base sm:text-lg text-tan-900/80 dark:text-tan-100/80 max-w-2xl leading-relaxed">
@@ -214,7 +214,7 @@ export default function ArchitecturePage() {
               <FadeIn key={item.label} stagger={idx as 0 | 1 | 2 | 3} className="flex">
                 <dl
                   data-spotlight
-                  className="surface-card surface-card-interactive overflow-clip flex flex-col-reverse justify-end rounded-xl border border-tan-200 dark:border-tan-400/20 bg-tan-50/70 dark:bg-racing-900/75 p-5 w-full hover:border-tan-400/80"
+                  className="surface-card surface-card-interactive overflow-clip flex flex-col-reverse justify-end rounded-xl border border-tan-200 dark:border-tan-400/20 bg-tan-50/70 dark:bg-racing-950/75 p-5 w-full hover:border-tan-400/80"
                 >
                   <dt className="mt-1.5 text-sm text-tan-800/80 dark:text-tan-200/80 leading-snug">
                     {item.label}
@@ -236,7 +236,7 @@ export default function ArchitecturePage() {
               <FadeIn key={pillar.index} stagger={(idx % 2) as 0 | 1} className="flex">
                 <section
                   data-spotlight
-                  className="surface-card surface-card-interactive relative overflow-clip rounded-xl border border-tan-200/90 dark:border-tan-400/20 bg-tan-50/60 dark:bg-racing-900/65 p-6 sm:p-7 w-full hover:border-tan-400/80"
+                  className="surface-card surface-card-interactive relative overflow-clip rounded-xl border border-tan-200/90 dark:border-tan-400/20 bg-tan-50/60 dark:bg-racing-950/65 p-6 sm:p-7 w-full hover:border-tan-400/80"
                 >
                   <div
                     aria-hidden="true"
@@ -294,7 +294,7 @@ export default function ArchitecturePage() {
                 <FadeIn key={item.title} stagger={(idx % 3) as 0 | 1 | 2} className="flex">
                   <div
                     data-spotlight
-                    className="surface-card surface-card-interactive overflow-clip rounded-xl border border-tan-200/90 dark:border-tan-400/20 bg-tan-50/55 dark:bg-racing-900/65 p-5 w-full hover:border-tan-400/80"
+                    className="surface-card surface-card-interactive overflow-clip rounded-xl border border-tan-200/90 dark:border-tan-400/20 bg-tan-50/55 dark:bg-racing-950/65 p-5 w-full hover:border-tan-400/80"
                   >
                     <p className="text-[11px] font-semibold tracking-[0.18em] uppercase text-tan-600 dark:text-tan-300 mb-2">
                       {item.eyebrow}
