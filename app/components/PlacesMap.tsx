@@ -26,12 +26,10 @@ type RegionMap = {
 
 const maps = mapData.maps as RegionMap[];
 
-/** How a planned move reads in the key and to screen readers, e.g. "Next: Metro Jacksonville (2027)". */
+/** How a planned move reads on its card and to screen readers, e.g. "Next: Metro Jacksonville (2027)". */
 export const nextLabel = (pin: { city: string; movingIn?: number }) => `Next: ${pin.city} (${pin.movingIn})`;
 
 function RegionMapFigure({ map }: { map: RegionMap }) {
-  const lived = map.pins.filter((p) => p.movingIn === undefined);
-  const upcoming = map.pins.filter((p) => p.movingIn !== undefined);
   const label = `${map.title} map, with pins for ${map.pins
     .map((p) => (p.movingIn === undefined ? `${p.city}, ${p.region} (${p.n})` : `${p.region}: ${nextLabel(p)}`))
     .join("; ")}.`;
@@ -136,38 +134,6 @@ function RegionMapFigure({ map }: { map: RegionMap }) {
         <span className="block text-xs font-semibold tracking-[0.18em] uppercase text-tan-700 dark:text-tan-300">
           {map.title}
         </span>
-        {/* On phones the maps stack above both card lists, so each map carries its own key. The
-            cards below serve the same purpose side by side on wider screens. */}
-        <ol className="md:hidden mt-2.5 grid gap-1.5 text-sm text-tan-900/85 dark:text-tan-100/85">
-          {lived.map((pin) => (
-            // value: numbers follow the order lived, so one map's pins can skip (1, 2, 3, 5, 6).
-            <li key={pin.city} value={pin.n} className="flex items-center gap-2.5">
-              <span
-                aria-hidden="true"
-                className="w-5 h-5 shrink-0 rounded-full flex items-center justify-center text-[11px] font-bold tabular-nums bg-racing-800 text-tan-50 dark:bg-tan-400 dark:text-racing-950"
-              >
-                {pin.n}
-              </span>
-              <span>
-                <span className="font-semibold text-racing-900 dark:text-white">{pin.city}</span>, {pin.region}
-              </span>
-            </li>
-          ))}
-        </ol>
-        {upcoming.map((pin) => (
-          <p
-            key={pin.city}
-            className="md:hidden mt-1.5 flex items-center gap-2.5 text-sm text-tan-900/85 dark:text-tan-100/85"
-          >
-            <span
-              aria-hidden="true"
-              className="w-5 h-5 shrink-0 rounded-full border-2 border-dashed border-racing-800 dark:border-tan-400"
-            />
-            <span>
-              <span className="font-semibold text-racing-900 dark:text-white">{nextLabel(pin)}</span>, {pin.region}
-            </span>
-          </p>
-        ))}
       </figcaption>
     </figure>
   );
