@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { checklistSections } from "../../app/lib/checklist";
 import { experience } from "../../app/lib/resume";
@@ -22,11 +22,18 @@ describe("use case snapshots", () => {
     expect(scenario.relatedPost.anchor.split(" ").length).toBeGreaterThanOrEqual(4);
   });
 
-  it.each(engagementScenarios)("$context backs its outcome with a labeled CoreStory source", (scenario) => {
+  it.each(engagementScenarios)("$context backs its outcome with a labeled, checkable source", (scenario) => {
     expect(scenario.outcome.evidence.length).toBeGreaterThan(0);
     for (const item of scenario.outcome.evidence) {
-      expect(["Customer-reported", "CoreStory benchmark"]).toContain(item.kind);
-      expect(item.sourceUrl).toMatch(/^https:\/\/corestory\.ai\/post\//);
+      if (item.kind === "Measured on this site") {
+        // Figures from this site's own run point at the public tests that produced them.
+        const path = item.sourceUrl.replace("https://github.com/ryanjrichards/portfolio/blob/main/", "");
+        expect(path).not.toBe(item.sourceUrl);
+        expect(existsSync(new URL(`../../${path}`, import.meta.url))).toBe(true);
+      } else {
+        expect(["Customer-reported", "CoreStory benchmark"]).toContain(item.kind);
+        expect(item.sourceUrl).toMatch(/^https:\/\/corestory\.ai\/post\//);
+      }
     }
   });
 

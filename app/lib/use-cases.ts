@@ -1,15 +1,21 @@
 /**
- * A published number behind an outcome. CoreStory names no customers, so every figure is either
- * anonymized and reported by a customer, or from a CoreStory benchmark; the card says which.
+ * A published number behind an outcome. CoreStory names no customers, so every figure is
+ * anonymized and reported by a customer, from a CoreStory benchmark, or measured on this site's
+ * own public repo; the card says which.
  */
 export type Evidence = {
   /** The headline number, e.g. "~30x". With before, shown as before → figure. */
   figure: string;
   before?: string;
   caption: string;
-  kind: "Customer-reported" | "CoreStory benchmark";
+  kind: "Customer-reported" | "CoreStory benchmark" | "Measured on this site";
   sourceUrl: string;
 };
+
+/** Where an evidence link points, by kind. */
+export const evidenceSource = (kind: Evidence["kind"]) => (kind === "Measured on this site" ? "GitHub" : "CoreStory");
+
+const REPO = "https://github.com/ryanjrichards/portfolio/blob/main";
 
 const ref = (slug: string) => `https://corestory.ai/post/${slug}?utm_source=ryanjrichards.io&utm_medium=referral`;
 
@@ -25,6 +31,8 @@ export type EngagementScenario = {
   /** Link text, read mid-sentence after "Read more: … or", so it starts lowercase. */
   articleLabel: string;
   articleUrl: string;
+  /** Who publishes articleUrl, shown after the link. */
+  articleSource?: "CoreStory" | "GitHub";
   /** A post on this site that goes deeper, linked with a descriptive phrase. */
   relatedPost: { slug: string; anchor: string };
 };
@@ -119,6 +127,41 @@ export const engagementScenarios: EngagementScenario[] = [
     relatedPost: {
       slug: "senior-se-to-enterprise-ae-discovery",
       anchor: "how I scope a 21-day proof of value",
+    },
+  },
+  {
+    id: "rules-to-tests",
+    context: "Business Rules & Testing",
+    title: "Finding the rules nobody wrote down, then proving they hold",
+    problem:
+      "Rules that matter, like who must consent before analytics load, sit across components, API routes and config. Some have tests, some don't, and nobody has the list.",
+    approach:
+      "Extract each rule with the lines that enforce it, read the source behind it, then write tests for the gaps and break the rules on purpose to prove the tests catch it.",
+    outcome: {
+      headline: "Every rule accounted for",
+      detail: "Run on this site's privacy code with CoreStory's local playbooks: 15 rules inventoried, 13 new tests.",
+      evidence: [
+        {
+          before: "6",
+          figure: "13 of 15",
+          caption: "privacy rules fully tested, before → after the playbooks; the other two are named gaps",
+          kind: "Measured on this site",
+          sourceUrl: `${REPO}/tests/e2e/privacy.spec.ts`,
+        },
+        {
+          figure: "5 of 5",
+          caption: "deliberately broken rules caught by the new tests",
+          kind: "Measured on this site",
+          sourceUrl: `${REPO}/tests/unit/privacy.test.ts`,
+        },
+      ],
+    },
+    articleLabel: "the new tests",
+    articleUrl: `${REPO}/tests/e2e/privacy.spec.ts`,
+    articleSource: "GitHub",
+    relatedPost: {
+      slug: "corestory-playbooks-privacy-rules-to-tests",
+      anchor: "how I ran the playbooks on this site, step by step",
     },
   },
 ];

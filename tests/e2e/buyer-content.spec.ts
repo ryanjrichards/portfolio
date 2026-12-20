@@ -22,6 +22,20 @@ test.describe("buyer content", () => {
     await expect(legacy.getByRole("link", { name: /Customer-reported, CoreStory/ })).toBeVisible();
   });
 
+  test("the rules-to-tests case cites figures measured on this site's public tests", async ({ page }) => {
+    await page.goto("/use-cases");
+    const card = page.getByRole("article", { name: /Finding the rules nobody wrote down/ });
+    await expect(card).toContainText("13 of 15");
+    await expect(card).toContainText("5 of 5");
+    await expect(card.getByRole("link", { name: /Measured on this site, GitHub/ }).first()).toHaveAttribute(
+      "href",
+      /^https:\/\/github\.com\/ryanjrichards\/portfolio\/blob\/main\/tests\//
+    );
+    await expect(
+      card.getByRole("link", { name: "how I ran the playbooks on this site, step by step" })
+    ).toHaveAttribute("href", "/writing/corestory-playbooks-privacy-rules-to-tests");
+  });
+
   test("posts link back to the use cases they support", async ({ page }) => {
     await page.goto("/writing/enterprise-ai-coding-agents-context-wall");
     const related = page.getByRole("complementary", { name: "Where this comes up" });

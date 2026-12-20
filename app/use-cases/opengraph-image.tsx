@@ -1,7 +1,7 @@
 import { OG_SIZE, renderHubCard } from "../lib/og-card";
 import { engagementScenarios } from "../lib/use-cases";
 
-export const alt = "Enterprise use cases: legacy modernization, AI coding at scale, and M&A handovers";
+export const alt = "Enterprise use cases: legacy modernization, AI coding at scale, M&A handovers, and business rules to tests";
 export const size = OG_SIZE;
 export const contentType = "image/png";
 

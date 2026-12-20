@@ -36,6 +36,102 @@ export type WritingPost = {
 
 const posts: WritingPost[] = [
   {
+    slug: "corestory-playbooks-privacy-rules-to-tests",
+    title: "Running CoreStory's Playbooks on My Own Site: Privacy Rules In, Tests That Catch Regressions Out",
+    subtitle: "I pointed CoreStory's business-rules-extraction and generate-tests playbooks at this site's consent and telemetry code. Here's what it found, what I had to check by hand, and how I proved the new tests actually work.",
+    description: "A worked example on a public repo: CoreStory's local playbooks inventory 15 privacy rules from source, flag 7 that lacked tests, and drive 13 new tests that caught 5 of 5 deliberately broken rules.",
+    publishedAt: "2026-12-20T19:00:00-05:00",
+    updatedAt: "2026-12-20T19:00:00-05:00",
+    readingTime: "6 min read",
+    tags: [
+      "CoreStory",
+      "Testing",
+      "Privacy"
+    ],
+    sections: [
+      {
+        heading: "Why my own repo",
+        paragraphs: [
+          "When I tell an engineering leader that CoreStory can pull the business rules out of their code, the fair response is: show me. Customer code is private, so I ran the same workflow on the one codebase I can show anyone: this site, which is public on GitHub.",
+          "I picked the part of the site where a silent mistake would matter most: privacy. Visitors in the EU, EEA, UK and Switzerland are asked before analytics load, a visitor who sends the contact form is identified in Datadog only with consent, and the message itself is never supposed to reach Datadog. Those rules live across a consent library, a Datadog loader component, an API route, and the contact form. Some had tests, some didn't, and nobody had written them down as a list.",
+          "I used the CoreStory CLI (0.1.0-alpha.1) and two of its local playbooks, business-rules-extraction and generate-tests, with Claude Code as the agent driving them. Every number below comes from the log I kept during the run."
+        ]
+      },
+      {
+        heading: "Step 0: a fresh snapshot, and a false positive",
+        paragraphs: [
+          "The first ingest hit a snag worth sharing. One file kept failing with an Azure content-filter error labelled Jailbreak. The file was app/lib/map-data.json: 74 KB of generated SVG path coordinates for the maps on my About page. To the filter, a wall of numbers looked like an attack. It holds no logic, so I excluded it in .git/info/exclude, which CoreStory honors and which never leaves my machine, and ingested again.",
+          "The clean snapshot held 146 files and 1,079 extracted rules, each tied to the lines that evidence it. That exclusion turned out to be the right instinct for a second reason, which I'll come back to."
+        ]
+      },
+      {
+        heading: "Step 1: extracting the rules",
+        paragraphs: [
+          "The business-rules-extraction playbook starts with semantic search over the graph, then pulls every rule evidenced in the files that matter. Four searches (consent gating; identity and expiry; the honeypot and what never reaches Datadog; campaign tags and CSP reports) led to four files, and a rules_for lookup on each returned 57 rules.",
+          "One detail made the next step much faster: the graph extracts rules from tests as well as from source. A rule from DatadogRum.tsx and a matching rule from contact.spec.ts sit side by side, so the gaps show up before you run anything.",
+          "The playbook doesn't let you stop at the graph's word. It requires reading the source around every candidate rule, and classifying each as confirmed, corrected, declared but not enforced, or uncertain. After reading all of it, the inventory came to 15 rules:"
+        ],
+        bullets: [
+          {
+            label: "6 fully tested",
+            text: "The consent-region check (32 countries, with a time-zone fallback when Cloudflare can't place the visitor), SHA-256 visitor IDs, the 90-day identity expiry, forgetting the visitor on opt-out, campaign tags limited to the landing page, and the CSP report endpoint."
+          },
+          {
+            label: "3 partly tested",
+            text: "Clearing stale Datadog data for a visitor who declined earlier, the consent gate on every Datadog entry point, and the exact limits on a visitor identity."
+          },
+          {
+            label: "4 untested",
+            text: "Looking up the visitor's region once per visit rather than on every page, /api/geo never being cached, a consent choice still applying when browser storage is blocked, and the contact form's honeypot."
+          },
+          {
+            label: "1 declared, not enforced",
+            text: "\"The message text is never sent to Datadog\" is true by construction: the form only passes name, email and status. But no check rejects it and no test watched for it, so one careless log line could break it silently."
+          },
+          {
+            label: "1 not verifiable from the repo",
+            text: "Session Replay masks typed input in the init settings, but settings published in Datadog's Remote Configuration override those. The effective value lives in Datadog, so a person has to check it there."
+          }
+        ]
+      },
+      {
+        heading: "Step 2: generating tests for the gaps",
+        paragraphs: [
+          "The generate-tests playbook takes that inventory, proposes a test set, and writes tests that follow the repo's own conventions. Here that meant Vitest for pure functions and the API route, and Playwright fixtures that block Datadog and Formspree so no test ever sends real data.",
+          "It produced 13 tests: 9 unit tests (country normalization and no-store headers on /api/geo, consent with blocked storage, identity limits at exactly 200 and 254 characters) and 4 browser tests run on desktop and mobile. My favorite is the data-minimization check: it records every event the page hands to Datadog during a real form send, confirms the recorder saw the send, and asserts the message text appears nowhere."
+        ],
+        codeBlock: {
+          label: "tests/e2e/privacy.spec.ts: the message never reaches Datadog",
+          code: "const events = await datadogEvents(page);\n// The recorder saw the send, so an empty result below is meaningful.\nexpect(events.map((event) => event.type)).toEqual(\n  expect.arrayContaining([\"dd:identify\", \"dd:rum-action\", \"dd:log\"])\n);\nexpect(JSON.stringify(events)).not.toContain(\"budget\");"
+        },
+        closingParagraphs: [
+          "All 13 passed on the first run. That's good news about the code, but it's also exactly when you should be suspicious of a test."
+        ]
+      },
+      {
+        heading: "Proving the tests would catch a regression",
+        paragraphs: [
+          "A test that passes against working code proves little until you've seen it fail against broken code. So I broke five of the rules on purpose in a throwaway build: stopped clearing data for visitors who declined, removed the once-per-visit region cache, added the message text to a log, disabled the honeypot, and made /api/geo cacheable for five minutes.",
+          "Each of the five breaks failed the test written for it. Then I restored the code and ran everything: 118 unit tests and 150 browser runs, all green."
+        ]
+      },
+      {
+        heading: "What the graph got right, and what I still checked by hand",
+        paragraphs: [
+          "Every rule I checked against source in this scope said what the code does. Two were incomplete: the /api/geo rule missed that an empty header also counts as no country, and the honeypot rule left out the warning it logs. Neither would have misled a reviewer, but both are why the playbook makes you read the source.",
+          "One rule outside this scope was simply wrong, and it's the second reason to exclude generated files. From app/lib/page-dates.json, a build output that records when each page last changed, the graph inferred that each page \"is considered valid until that date\". Generated data invites invented meaning. Keep it out of the snapshot, or treat rules drawn from it as leads.",
+          "Two things stayed outside what any test here can prove: the consent check on errors reported from error pages, and the Session Replay privacy level set in Datadog. I left both as named gaps rather than pretend."
+        ]
+      },
+      {
+        heading: "Try it on your own repo",
+        paragraphs: [
+          "The pattern carries over to any codebase where rules sit across several files: pick a bounded domain where a silent regression would hurt, extract the rules with their source lines, read the source behind each one, test the gaps, and break the rules on purpose to see the tests fail. The new tests are in tests/unit/privacy.test.ts and tests/e2e/privacy.spec.ts in this site's public repo, if you want to read them before trying it."
+        ]
+      }
+    ]
+  },
+  {
     slug: "enterprise-ai-coding-agents-context-wall",
     title: "Why Enterprise AI Coding Agents Hit a Context Wall (and How MCP Changes the Economics)",
     subtitle:
