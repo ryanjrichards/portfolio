@@ -151,7 +151,7 @@ The site runs on Next.js 16 App Router, React 19, and Tailwind CSS v4 inside a s
 
 ## Pages & Resources
 
-- [Enterprise Use Cases](https://ryanjrichards.io/use-cases): Where engineering teams bring in CoreStory: legacy modernization, AI coding agents at scale, and M&A codebase handovers, each with the measured outcome and a source article.
+- [Enterprise Use Cases](https://ryanjrichards.io/use-cases): Where engineering teams bring in CoreStory: legacy modernization, AI coding agents at scale, M&A codebase handovers, and business rules to tests (measured on this site's own repo), each with the measured outcome and a source.
 - [MCP Evaluation Checklist](https://ryanjrichards.io/mcp-evaluation-checklist): Free one-page checklist for engineering leaders evaluating MCP code-context tools: measure the review bottleneck, score the tool, scope a 21-day proof of value.
 - [Contact](https://ryanjrichards.io/contact): Contact form, email, calendar booking link, and press kit (headshot and short bio).
 - [Expertise & Certifications](https://ryanjrichards.io/certifications): Core expertise areas and verified Google Cloud, AWS, Microsoft, Datadog and Hugging Face MCP certifications with credential links.
@@ -162,6 +162,7 @@ The site runs on Next.js 16 App Router, React 19, and Tailwind CSS v4 inside a s
 
 - [System Architecture Showcase](https://ryanjrichards.io/architecture): CoreStory v3 code intelligence, Datadog Browser RUM/Logs, dd-trace APM, AppSec/SCA, Software Catalog, Deployment Events, Code Security, and Cloudflare edge telemetry.
 - [Writing Index](https://ryanjrichards.io/writing) · [RSS Feed](https://ryanjrichards.io/feed.xml)
+  - [Running CoreStory's Playbooks on My Own Site: Privacy Rules In, Tests That Catch Regressions Out](https://ryanjrichards.io/writing/corestory-playbooks-privacy-rules-to-tests) · [Markdown](https://ryanjrichards.io/writing/corestory-playbooks-privacy-rules-to-tests/md)
   - [Why Enterprise AI Coding Agents Hit a Context Wall (and How MCP Changes the Economics)](https://ryanjrichards.io/writing/enterprise-ai-coding-agents-context-wall) · [Markdown](https://ryanjrichards.io/writing/enterprise-ai-coding-agents-context-wall/md)
   - [From Senior Enterprise SE to Enterprise AE: What Engineering Leaders Actually Want in Discovery](https://ryanjrichards.io/writing/senior-se-to-enterprise-ae-discovery) · [Markdown](https://ryanjrichards.io/writing/senior-se-to-enterprise-ae-discovery/md)
   - [Instrumenting a Personal Portfolio Like Production: CoreStory v3, Datadog RUM, and 100/100 Lighthouse](https://ryanjrichards.io/writing/instrumenting-a-personal-site-like-production) · [Markdown](https://ryanjrichards.io/writing/instrumenting-a-personal-site-like-production/md)

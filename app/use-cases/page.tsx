@@ -4,11 +4,11 @@ import FadeIn from "../components/FadeIn";
 import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
 import SectionLink from "../components/SectionLink";
-import { engagementScenarios } from "../lib/use-cases";
+import { engagementScenarios, evidenceSource } from "../lib/use-cases";
 
 const TITLE = "Enterprise Use Cases";
 const DESCRIPTION =
-  "Where engineering teams bring in Ryan J. Richards and CoreStory: legacy modernization, AI coding agents at scale, and M&A codebase handovers.";
+  "Where engineering teams bring in Ryan J. Richards and CoreStory: legacy modernization, AI coding agents at scale, M&A codebase handovers, and turning unwritten business rules into tests.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -154,7 +154,7 @@ export default function UseCasesPage() {
                         data-rum-action="scenario_corestory_article"
                         className="font-medium text-racing-700 dark:text-tan-300 hover:text-racing-900 dark:hover:text-white underline decoration-tan-400/50 underline-offset-2 transition-colors"
                       >
-                        {scenario.articleLabel} (CoreStory)
+                        {scenario.articleLabel} ({scenario.articleSource ?? "CoreStory"})
                         <span aria-hidden="true"> ↗</span>
                       </a>
                     </p>
@@ -193,7 +193,7 @@ export default function UseCasesPage() {
                                 data-rum-action="scenario_evidence_source"
                                 className="underline decoration-tan-400/50 underline-offset-2 hover:text-racing-900 dark:hover:text-white"
                               >
-                                {item.kind}, CoreStory<span className="sr-only"> (opens in a new tab)</span>
+                                {item.kind}, {evidenceSource(item.kind)}<span className="sr-only"> (opens in a new tab)</span>
                               </a>
                             </p>
                           </li>
