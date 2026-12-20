@@ -14,7 +14,7 @@ function photoDataUri(publicPath: string): string {
   return `data:image/jpeg;base64,${file.toString("base64")}`;
 }
 
-/** Countries in the order the page lists them, e.g. "United States · Malaysia · China · Singapore". */
+/** Countries in the order the page lists them, e.g. "United States · United Kingdom · Malaysia · China · Singapore". */
 function countryList(): string {
   const countries = placeGroups.flatMap((group) =>
     group.label === "United States" ? ["United States"] : group.places.map((p) => p.region)
