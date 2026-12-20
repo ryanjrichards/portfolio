@@ -132,7 +132,8 @@ function buildMap({ id, title, projection, frame, places, layers, labels }) {
     pins: spreadPins(
       places.map((p) => {
         const [x, y] = projection([p.lon, p.lat]);
-        return { n: p.n, city: p.city, region: p.region, x: fmt(x), y: fmt(y), px: x, py: y };
+        // A planned move has no number; movingIn tells PlacesMap to draw it as an open pin.
+        return { n: p.n, movingIn: p.movingIn, city: p.city, region: p.region, x: fmt(x), y: fmt(y), px: x, py: y };
       })
     ),
     // State and country names, placed by hand (lon/lat) clear of the pins.

@@ -1,6 +1,8 @@
 export type Place = {
-  /** Number shown on the place card and its map pin. */
-  n: number;
+  /** Number shown on the place card and its map pin. Only places lived are numbered. */
+  n?: number;
+  /** Year of a planned move. Set only for a place Ryan has not lived in yet. */
+  movingIn?: number;
   city: string;
   region: string;
   lat: number;
@@ -9,7 +11,7 @@ export type Place = {
 
 export type PlaceGroup = { label: string; places: Place[] };
 
-/** Places Ryan has lived, grouped by part of the world. */
+/** Places Ryan has lived, and the next one, grouped by part of the world. */
 export const placeGroups: PlaceGroup[] = [
   {
     label: "United States",
@@ -19,20 +21,26 @@ export const placeGroups: PlaceGroup[] = [
       { n: 3, city: "Pittsburgh", region: "Pennsylvania", lat: 40.44, lon: -79.99 },
       { n: 4, city: "Ann Arbor", region: "Michigan", lat: 42.28, lon: -83.74 },
       { n: 5, city: "Cleveland", region: "Ohio", lat: 41.5, lon: -81.69 },
-      { n: 6, city: "Jacksonville", region: "Florida", lat: 30.33, lon: -81.66 },
+      { movingIn: 2027, city: "Jacksonville", region: "Florida", lat: 30.33, lon: -81.66 },
     ],
   },
   {
     label: "Asia",
     places: [
-      { n: 7, city: "Kuala Lumpur", region: "Malaysia", lat: 3.14, lon: 101.69 },
-      { n: 8, city: "Shanghai", region: "China", lat: 31.23, lon: 121.47 },
-      { n: 9, city: "Singapore", region: "Singapore", lat: 1.35, lon: 103.82 },
+      { n: 6, city: "Kuala Lumpur", region: "Malaysia", lat: 3.14, lon: 101.69 },
+      { n: 7, city: "Shanghai", region: "China", lat: 31.23, lon: 121.47 },
+      { n: 8, city: "Singapore", region: "Singapore", lat: 1.35, lon: 103.82 },
     ],
   },
 ];
 
-export const placeCount = placeGroups.reduce((sum, group) => sum + group.places.length, 0);
+/** Whether Ryan has lived in a place, as opposed to the move planned next. */
+export const hasLived = (place: Place) => place.movingIn === undefined;
+
+export const placeCount = placeGroups.reduce(
+  (sum, group) => sum + group.places.filter(hasLived).length,
+  0
+);
 
 /** The US plus each country in Asia. */
 export const countryCount =

@@ -1,6 +1,7 @@
 import Image from "next/image";
+import Link from "next/link";
 import FadeIn from "./FadeIn";
-import PlacesMap from "./PlacesMap";
+import PlacesMap, { nextLabel } from "./PlacesMap";
 import { countryCount, placeCount, placeGroups, vehicleGroups } from "../lib/interests";
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
@@ -56,7 +57,8 @@ export default function BeyondWork() {
                     {group.label}
                   </h3>
                   <ul className="grid grid-cols-2 gap-3">
-                    {group.places.map((place) => (
+                    {group.places.map((place) =>
+                      place.movingIn === undefined ? (
                       <li
                         key={place.city}
                         className="flex items-start gap-3 rounded-xl border border-tan-200/90 dark:border-tan-400/20 bg-tan-50/60 dark:bg-racing-950/60 px-3.5 py-3"
@@ -72,7 +74,23 @@ export default function BeyondWork() {
                           <p className="text-sm text-tan-800/85 dark:text-tan-200/80">{place.region}</p>
                         </div>
                       </li>
-                    ))}
+                      ) : (
+                      // The planned move: a dashed card and open pin, so it isn't mistaken for a place lived.
+                      <li
+                        key={place.city}
+                        className="flex items-start gap-3 rounded-xl border border-dashed border-tan-300 dark:border-tan-400/35 px-3.5 py-3"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="mt-0.5 h-6 w-6 shrink-0 rounded-full border-2 border-dashed border-racing-800 dark:border-tan-400"
+                        />
+                        <div className="min-w-0">
+                          <p className="font-semibold text-racing-900 dark:text-white">{nextLabel(place)}</p>
+                          <p className="text-sm text-tan-800/85 dark:text-tan-200/80">{place.region}</p>
+                        </div>
+                      </li>
+                      )
+                    )}
                   </ul>
                 </div>
               ))}
@@ -143,6 +161,35 @@ export default function BeyondWork() {
             </div>
           </section>
         </FadeIn>
+
+        <section
+          aria-labelledby="back-to-work-title"
+          className="mt-16 pt-10 border-t border-tan-200/85 dark:border-tan-400/20"
+        >
+          <h2
+            id="back-to-work-title"
+            className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-racing-900 dark:text-white"
+          >
+            Back to work
+          </h2>
+          <p className="mt-3 max-w-2xl text-base sm:text-[17px] text-tan-900/85 dark:text-tan-100/85 leading-[1.75]">
+            That&apos;s the off-hours side. For the work side, read my{" "}
+            <Link
+              href="/writing"
+              className="font-semibold text-racing-700 underline decoration-tan-400/70 underline-offset-4 hover:text-racing-900 dark:text-tan-300 dark:hover:text-white"
+            >
+              writing on code intelligence and enterprise AI
+            </Link>{" "}
+            or{" "}
+            <Link
+              href="/contact"
+              className="font-semibold text-racing-700 underline decoration-tan-400/70 underline-offset-4 hover:text-racing-900 dark:text-tan-300 dark:hover:text-white"
+            >
+              get in touch
+            </Link>
+            .
+          </p>
+        </section>
       </div>
     </section>
   );

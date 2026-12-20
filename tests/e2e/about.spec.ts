@@ -1,0 +1,18 @@
+import { expect, test } from "./fixtures";
+
+test.describe("/about", () => {
+  test("shows Jacksonville as the next move, outside the count of places lived", async ({ page }) => {
+    await page.goto("/about");
+    const places = page.locator("#places-title").locator("xpath=ancestor::section[1]");
+    // The card; on phones the map's key repeats the same line.
+    await expect(places.getByRole("listitem").filter({ hasText: "Next: Jacksonville (2027)" })).toBeVisible();
+    await expect(places.getByText("8 places · 4 countries")).toBeVisible();
+  });
+
+  test("ends with links on to the writing and contact pages", async ({ page }) => {
+    await page.goto("/about");
+    const closing = page.getByRole("region", { name: "Back to work" });
+    await expect(closing.getByRole("link", { name: /writing/i })).toHaveAttribute("href", "/writing");
+    await expect(closing.getByRole("link", { name: /get in touch/i })).toHaveAttribute("href", "/contact");
+  });
+});
