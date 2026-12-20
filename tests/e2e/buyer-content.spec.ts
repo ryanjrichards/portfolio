@@ -12,6 +12,16 @@ test.describe("buyer content", () => {
     ).toHaveAttribute("href", "/writing/enterprise-ai-coding-agents-context-wall");
   });
 
+  test("use case outcomes show labeled, sourced figures", async ({ page }) => {
+    await page.goto("/use-cases");
+    const ai = page.getByRole("article", { name: /Stopping AI pull requests/ });
+    await expect(ai).toContainText("4–36%");
+    await expect(ai).toContainText("40–74%");
+    await expect(ai.getByRole("link", { name: /CoreStory benchmark, CoreStory/ })).toHaveAttribute("href", /^https:\/\/corestory\.ai\/post\//);
+    const legacy = page.getByRole("article", { name: /Migrating COBOL/ });
+    await expect(legacy.getByRole("link", { name: /Customer-reported, CoreStory/ })).toBeVisible();
+  });
+
   test("posts link back to the use cases they support", async ({ page }) => {
     await page.goto("/writing/enterprise-ai-coding-agents-context-wall");
     const related = page.getByRole("complementary", { name: "Where this comes up" });
@@ -79,7 +89,7 @@ test.describe("buyer content", () => {
 });
 
 test.describe("hub page previews", () => {
-  for (const path of ["/resume", "/use-cases", "/architecture", "/mcp-evaluation-checklist"]) {
+  for (const path of ["/resume", "/use-cases", "/architecture", "/mcp-evaluation-checklist", "/writing", "/contact", "/certifications"]) {
     test(`${path} has its own og:image`, async ({ page, request }) => {
       await page.goto(path);
       const url = await page.locator('meta[property="og:image"]').first().getAttribute("content");

@@ -21,6 +21,14 @@ describe("use case snapshots", () => {
     expect(scenario.relatedPost.anchor.split(" ").length).toBeGreaterThanOrEqual(4);
   });
 
+  it.each(engagementScenarios)("$context backs its outcome with a labeled CoreStory source", (scenario) => {
+    expect(scenario.outcome.evidence.length).toBeGreaterThan(0);
+    for (const item of scenario.outcome.evidence) {
+      expect(["Customer-reported", "CoreStory benchmark"]).toContain(item.kind);
+      expect(item.sourceUrl).toMatch(/^https:\/\/corestory\.ai\/post\//);
+    }
+  });
+
   it("names no customer", () => {
     // Anonymized by design; the snapshots describe situations, not accounts.
     const text = JSON.stringify(engagementScenarios);
