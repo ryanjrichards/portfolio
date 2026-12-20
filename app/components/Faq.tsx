@@ -11,7 +11,7 @@ type FaqItem = {
 
 // The buyer questions (Copilot and Cursor, where the code goes, POV length) come
 // from Ryan's own posts on this site and on LinkedIn; keep them to what those say.
-const faqs: FaqItem[] = [
+export const faqs: FaqItem[] = [
   {
     question: "What types of organizations and leaders do you work with?",
     answerText:

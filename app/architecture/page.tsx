@@ -3,7 +3,6 @@ import Link from "next/link";
 import ArchitectureDiagram from "../components/ArchitectureDiagram";
 import FadeIn from "../components/FadeIn";
 import Navbar from "../components/Navbar";
-import { DEFAULT_OG_IMAGE_URL } from "../lib/og-url";
 
 export const metadata: Metadata = {
   title: "Architecture",
@@ -20,21 +19,12 @@ export const metadata: Metadata = {
     url: "/architecture",
     locale: "en_US",
     type: "website",
-    images: [
-      {
-        url: DEFAULT_OG_IMAGE_URL,
-        width: 1200,
-        height: 630,
-        alt: "Architecture | Ryan J. Richards",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Architecture | Ryan J. Richards",
     description:
       "CoreStory v3 code intelligence, full-stack Datadog APM, RUM, AppSec/SCA & Software Catalog, Cloudflare edge integration, and 100×4 Lighthouse + 3/3 Agentic Browsing.",
-    images: [DEFAULT_OG_IMAGE_URL],
   },
 };
 

@@ -20,6 +20,12 @@
 
 Enterprise Account Executive at CoreStory with 8+ years driving revenue across code intelligence, observability, AI, and enterprise SaaS, backed by $8M+ in closed-won business. Technical roots spanning Applied Engineer to Senior Enterprise Sales Engineer compress deal cycles, earn CTO and VP of Engineering credibility, and deliver 35% win-rate improvement. Recognized as Datadog's 2025 SE Overachiever of the Year and 2x SE of the Quarter; top-performing Solutions Architect at Appen ($4M annual pipeline). Full-cycle enterprise seller experienced in consultative discovery, proof-of-value execution, and MEDDIC qualification.
 
+## Short Bio (approved for press and podcasts)
+
+Ryan J. Richards is an Enterprise Account Executive at CoreStory, based in Greater Cleveland, Ohio, helping engineering teams modernize legacy systems and make AI coding reliable in production. Before CoreStory, Ryan was a Senior Enterprise Sales Engineer at Datadog and its 2025 SE Overachiever of the Year.
+
+Headshot: https://ryanjrichards.io/profile.jpg (800×800). Press kit: https://ryanjrichards.io/contact#press-kit
+
 ## CoreStory · The Context Benchmark
 
 - **Target Verticals:** Financial Services, Insurance, Healthcare, Telecom, Retail, Logistics
@@ -115,11 +121,50 @@ Enterprise Account Executive at CoreStory with 8+ years driving revenue across c
 
 - Read all 20 recommendations on LinkedIn: https://www.linkedin.com/in/ryanjrichards/details/recommendations/
 
+## Frequently Asked Questions
+
+### What types of organizations and leaders do you work with?
+
+I work with CTOs, VPs of Engineering, and platform architecture leaders at mid-enterprise and Fortune 2000 companies modernizing legacy systems or rolling out AI coding tools.
+
+### How is CoreStory different from GitHub Copilot or Cursor?
+
+It works alongside them rather than replacing them. Copilot, Cursor, and Claude Code write the code; CoreStory maps your codebase into a graph of features, functions, and business rules, each linked to the code behind it, and serves that over MCP so the agent your team already uses sees the rules a ticket leaves out. On hard change requests in CoreStory's V3 benchmark, agents with it fixed or flagged 40–74% of them, against 4–36% without. See [Why AI coding agents hit a context wall](https://ryanjrichards.io/writing/enterprise-ai-coding-agents-context-wall).
+
+### Does our code leave our environment?
+
+CoreStory V3 runs locally, as a desktop app or CLI on your own repos, with the model you choose. Where code goes during analysis depends on that model: choose one that runs inside your environment and it stays there. In an evaluation, your security team reviews the setup in week one, before anything is connected.
+
+### How long is a typical proof of value?
+
+About three weeks. We agree on what done looks like before connecting anything: one hard repository, 5–10 real tickets, a baseline metric such as hidden rules caught or review turnaround, security review starting in week one, and an executive readout on Day 21. Developers can also try the free Developer plan on their own repo first. See [Get the free MCP evaluation checklist](https://ryanjrichards.io/mcp-evaluation-checklist).
+
+### How does persistent code intelligence differ from RAG or vector search?
+
+Vector search retrieves snippets that look lexically similar to a prompt, which misses business rules and dependencies enforced elsewhere in the repository. CoreStory builds a persistent graph of features, symbols, call paths, and rules exposed over Model Context Protocol (MCP), so developers and coding agents check system-wide constraints before editing a file.
+
+### Where are you based, and which regions do you cover?
+
+I am based in Greater Cleveland, Ohio and work with enterprise engineering organizations across North America.
+
+### How is ryanjrichards.io built and instrumented?
+
+The site runs on Next.js 16 App Router, React 19, and Tailwind CSS v4 inside a self-hosted Node 24 Docker container behind Cloudflare, indexed by a CoreStory v3 knowledge graph and instrumented with Datadog Browser RUM, Logs, dd-trace APM, AppSec/SCA, Software Catalog, Deployment Events, and Code Security. See [Explore the full system architecture](https://ryanjrichards.io/architecture).
+
 ## Featured Insights
 
 - [CoreStory Platform Overview & Demo (YouTube)](https://www.youtube.com/watch?v=xaYDAcL4Q0E): Video walkthrough of how CoreStory maps enterprise codebases into a persistent knowledge graph for engineering teams and AI agents.
 - [CoreStory for Dummies: Plain Language Guide](https://corestory.ai/post/corestory-for-dummies-plain-language-guide): Plain-language explanation of persistent code intelligence and how it differs from vector search and RAG on complex enterprise systems.
 - [The Context about Context](https://corestory.ai/post/the-context-about-context-enterprise-ai-rediscovery): Why enterprise AI teams lose time and tokens re-discovering the same codebase every session, and how persistent context solves it.
+
+## Pages & Resources
+
+- [Enterprise Use Cases](https://ryanjrichards.io/use-cases): Where engineering teams bring in CoreStory: legacy modernization, AI coding agents at scale, and M&A codebase handovers, each with the measured outcome and a source article.
+- [MCP Evaluation Checklist](https://ryanjrichards.io/mcp-evaluation-checklist): Free one-page checklist for engineering leaders evaluating MCP code-context tools: measure the review bottleneck, score the tool, scope a 21-day proof of value.
+- [Contact](https://ryanjrichards.io/contact): Contact form, email, calendar booking link, and press kit (headshot and short bio).
+- [Expertise & Certifications](https://ryanjrichards.io/certifications): Core expertise areas and verified Google Cloud, AWS, Microsoft, Datadog and Hugging Face MCP certifications with credential links.
+- [Beyond Work](https://ryanjrichards.io/about): Places Ryan has lived (Greater Philadelphia PA, Ocean Beach NJ, Pittsburgh PA, London UK, Ann Arbor MI, Greater Cleveland OH, Kuala Lumpur, Shanghai, Singapore; next: Metro Jacksonville FL (2027)), cars and motorcycles, and community roles (Treasurer, Cardinal Meadow Court HOA).
+- [Resume](https://ryanjrichards.io/resume): Full printable resume with detailed bullet points and PDF export.
 
 ## Original Writing & Architecture
 

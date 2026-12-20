@@ -77,3 +77,15 @@ test.describe("buyer content", () => {
     await expect(community).toContainText("Treasurer, Cardinal Meadow Court HOA");
   });
 });
+
+test.describe("hub page previews", () => {
+  for (const path of ["/resume", "/use-cases", "/architecture", "/mcp-evaluation-checklist"]) {
+    test(`${path} has its own og:image`, async ({ page, request }) => {
+      await page.goto(path);
+      const url = await page.locator('meta[property="og:image"]').first().getAttribute("content");
+      expect(new URL(url!).pathname).toBe(`${path}/opengraph-image`);
+      const response = await request.get(new URL(url!).pathname + new URL(url!).search);
+      expect(response.headers()["content-type"]).toBe("image/png");
+    });
+  }
+});

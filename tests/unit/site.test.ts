@@ -88,10 +88,9 @@ describe("sitemap", () => {
     }
   });
 
-  it("dates only the entries whose date is known", () => {
-    const dated = entries.filter((entry) => entry.lastModified).map((entry) => entry.url);
-    expect(dated).toContain("https://ryanjrichards.io/writing");
-    expect(dated).not.toContain("https://ryanjrichards.io");
-    expect(dated).not.toContain("https://ryanjrichards.io/privacy");
+  it("dates pages by when their content last changed", () => {
+    // Each date comes from git through page-dates.json; llms-sitemap.test.ts checks it's current.
+    const home = entries.find((entry) => entry.url === "https://ryanjrichards.io");
+    expect(home?.lastModified).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   });
 });
