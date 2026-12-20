@@ -9,7 +9,9 @@ import {
   getAllPosts,
   getPostBySlug,
   getPostWordCount,
+  sectionIds,
 } from "../../lib/writing";
+import SectionLink from "../../components/SectionLink";
 
 export function generateStaticParams() {
   return getAllPosts().map((post) => ({ slug: post.slug }));
@@ -66,6 +68,7 @@ export default async function WritingPostPage({
     notFound();
   }
 
+  const ids = sectionIds(post);
   const bookingUrl = BOOKING_URL;
   const otherPosts = getAllPosts().filter((p) => p.slug !== post.slug);
   const relatedScenarios = engagementScenarios.filter((scenario) => scenario.relatedPost.slug === post.slug);
@@ -128,7 +131,7 @@ export default async function WritingPostPage({
       <main
         id="main-content"
         tabIndex={-1}
-        className="relative overflow-clip pt-24 pb-20 bg-white dark:bg-racing-950 min-h-dvh"
+        className="relative overflow-clip pt-28 pb-20 bg-white dark:bg-racing-900 min-h-dvh"
       >
         <div
           aria-hidden="true"
@@ -195,7 +198,7 @@ export default async function WritingPostPage({
               {post.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="px-2.5 py-1 text-xs font-semibold uppercase tracking-[0.08em] rounded-sm bg-tan-50 dark:bg-racing-900 border border-tan-200/80 dark:border-tan-400/25 text-racing-800 dark:text-tan-200"
+                  className="px-2.5 py-1 text-xs font-semibold uppercase tracking-[0.08em] rounded-sm bg-tan-50 dark:bg-racing-950 border border-tan-200/80 dark:border-tan-400/25 text-racing-800 dark:text-tan-200"
                 >
                   {tag}
                 </span>
@@ -204,11 +207,22 @@ export default async function WritingPostPage({
           </header>
 
           <div className="space-y-9">
-            {post.sections.map((section) => (
-              <section key={section.heading} className="space-y-4">
-                <h2 className="font-display text-2xl font-semibold text-racing-900 dark:text-white tracking-tight">
-                  {section.heading}
-                </h2>
+            {post.sections.map((section, sectionIndex) => (
+              <section
+                key={section.heading}
+                id={ids[sectionIndex]}
+                aria-labelledby={`${ids[sectionIndex]}-title`}
+                className="space-y-4 scroll-mt-24"
+              >
+                <div className="group flex items-baseline gap-1">
+                  <h2
+                    id={`${ids[sectionIndex]}-title`}
+                    className="font-display text-2xl font-semibold text-racing-900 dark:text-white tracking-tight"
+                  >
+                    {section.heading}
+                  </h2>
+                  <SectionLink id={ids[sectionIndex]} label={section.heading} />
+                </div>
                 {section.paragraphs.map((paragraph, idx) => (
                   <p
                     key={idx}
@@ -250,7 +264,7 @@ export default async function WritingPostPage({
                   </figure>
                 )}
                 {section.callout && (
-                  <aside className="surface-card rounded-xl border border-tan-200/80 dark:border-tan-400/20 border-l-4 border-l-tan-400 bg-tan-50/80 dark:bg-racing-900/80 px-5 py-4 my-5">
+                  <aside className="surface-card rounded-xl border border-tan-200/80 dark:border-tan-400/20 border-l-4 border-l-tan-400 bg-tan-50/80 dark:bg-racing-950/80 px-5 py-4 my-5">
                     <p className="text-xs font-semibold uppercase tracking-[0.16em] text-tan-700 dark:text-tan-300 mb-1.5">
                       {section.callout.title}
                     </p>
@@ -351,7 +365,7 @@ export default async function WritingPostPage({
                     key={other.slug}
                     href={`/writing/${other.slug}`}
                     data-spotlight
-                    className="group surface-card surface-card-interactive overflow-clip rounded-xl border border-tan-200 dark:border-tan-400/20 bg-tan-50/50 dark:bg-racing-900/60 p-5 hover:border-tan-400"
+                    className="group surface-card surface-card-interactive overflow-clip rounded-xl border border-tan-200 dark:border-tan-400/20 bg-tan-50/50 dark:bg-racing-950/60 p-5 hover:border-tan-400"
                   >
                     <p className="text-xs font-medium text-tan-700 dark:text-tan-300 mb-1.5 tabular-nums">
                       {formatPostDate(other.publishedAt)} · {other.readingTime}

@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import ConsentSettingsButton from "../components/ConsentSettingsButton";
 import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
+import SectionLink from "../components/SectionLink";
+import { slugify } from "../lib/anchors";
 
 const LAST_UPDATED = "December 16, 2026";
 
@@ -12,7 +14,18 @@ export const metadata: Metadata = {
   alternates: { canonical: "/privacy" },
 };
 
-const h2 = "font-display text-2xl font-semibold text-racing-900 dark:text-white mt-10 mb-3";
+/** A section heading people can link to, e.g. /privacy#contact-form. */
+function Heading({ children }: { children: string }) {
+  const id = slugify(children);
+  return (
+    <div className="group flex items-baseline gap-1 mt-10 mb-3">
+      <h2 id={id} className="scroll-mt-24 font-display text-2xl font-semibold text-racing-900 dark:text-white">
+        {children}
+      </h2>
+      <SectionLink id={id} label={children} />
+    </div>
+  );
+}
 const p = "text-base text-tan-900/85 dark:text-tan-100/85 leading-relaxed mb-4";
 const li = "text-base text-tan-900/85 dark:text-tan-100/85 leading-relaxed";
 const a = "underline underline-offset-2 text-racing-700 dark:text-tan-300 hover:text-racing-900 dark:hover:text-white";
@@ -24,7 +37,7 @@ export default function PrivacyPage() {
       <main
         id="main-content"
         tabIndex={-1}
-        className="relative pt-24 pb-20 bg-white dark:bg-racing-950 min-h-dvh"
+        className="relative pt-28 pb-20 bg-white dark:bg-racing-900 min-h-dvh"
       >
         <article className="max-w-3xl mx-auto px-6">
           <div className="flex items-center gap-3 mb-4">
@@ -49,7 +62,7 @@ export default function PrivacyPage() {
             .
           </p>
 
-          <h2 className={h2}>Analytics (Datadog)</h2>
+          <Heading>Analytics (Datadog)</Heading>
           <p className={p}>
             The site uses Datadog Real User Monitoring, Session Replay and Browser Logs to see how
             pages perform and how they are used. That covers pages viewed, links and buttons
@@ -74,7 +87,7 @@ export default function PrivacyPage() {
           </p>
           <ConsentSettingsButton />
 
-          <h2 className={h2}>Contact form</h2>
+          <Heading>Contact form</Heading>
           <p className={p}>
             The name, email address and message you send through the contact form go to{" "}
             <a href="https://formspree.io/legal/privacy-policy" className={a} target="_blank" rel="noopener noreferrer">
@@ -85,7 +98,7 @@ export default function PrivacyPage() {
             is not.
           </p>
 
-          <h2 className={h2}>Hosting and security</h2>
+          <Heading>Hosting and security</Heading>
           <p className={p}>
             Requests pass through Cloudflare, which processes your IP address and request details
             to deliver the site and block attacks. The server records requests in Datadog
@@ -95,7 +108,7 @@ export default function PrivacyPage() {
             Datadog. This processing does not depend on the analytics choice above.
           </p>
 
-          <h2 className={h2}>Embedded and linked services</h2>
+          <Heading>Embedded and linked services</Heading>
           <ul className="list-disc pl-6 space-y-2 mb-4">
             <li className={li}>
               The demo video loads from YouTube&apos;s privacy-enhanced domain
@@ -108,7 +121,7 @@ export default function PrivacyPage() {
             </li>
           </ul>
 
-          <h2 className={h2}>Stored in your browser</h2>
+          <Heading>Stored in your browser</Heading>
           <p className={p}>
             Your light or dark theme and your analytics choice are kept in your browser&apos;s local
             storage, and whether your region needs an analytics choice is kept for the current
@@ -117,7 +130,7 @@ export default function PrivacyPage() {
             nothing about you.
           </p>
 
-          <h2 className={h2}>Retention and your rights</h2>
+          <Heading>Retention and your rights</Heading>
           <p className={p}>
             Analytics data is kept for the retention periods set in the site&apos;s Datadog account,
             and contact messages are kept in my email for as long as the conversation is useful.

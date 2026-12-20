@@ -60,6 +60,7 @@ Personal portfolio site for **Ryan J. Richards** — Enterprise Account Executiv
 - **System Architecture (`/architecture`):** Public showcase featuring the interactive zoomable CoreStory-mapped architecture diagram, 100×4 Lighthouse + 3/3 Agentic Browsing metrics, and full-stack Datadog + Cloudflare telemetry breakdown
 - **Writing & Field Notes (`/writing`, `/writing/[slug]`, `/writing/[slug]/md`, `/feed.xml`):** Long-form essays with `Article` JSON-LD, standalone Markdown endpoints for AI agents, and an RSS 2.0 feed. A Published Elsewhere list holds articles written for Appen, with co-authors linked to their LinkedIn profiles (`sameAs` in JSON-LD) and the arXiv paper that cites one; each external article has one JSON-LD node, referenced by `@id`
 - **Printable Resume (`/resume`):** Summary, a metrics strip, experience with roles grouped under each employer ([`resume.ts`](app/lib/resume.ts)), community roles, education, verified certifications, theme toggle, and print-ready PDF export (logos load eagerly so they print)
+- **Section links (`app/components/SectionLink.tsx`, `app/lib/anchors.ts`):** Headings on posts, /use-cases, /about, the checklist and /privacy have stable `#ids` made from the heading text (posts can pin one with `anchor` before a heading is renamed). A "#" beside each heading, shown on hover and focus and always on touch screens, links to the section and copies the full URL. Sections scroll clear of the sticky navbar.
 - **Custom 404 Page (`app/not-found.tsx`):** Branded error page with Datadog RUM action tracking (`not_found_home`, `not_found_resume`)
 - **SEO & Agent SEO:**
   - Route-scoped Schema.org JSON-LD (`WebSite`, `ProfilePage`, `WebPage`, `CollectionPage`, `Article`, `FAQPage`, `BreadcrumbList`, and `Person` with `sameAs` profiles and verified `hasCredential` URLs/IDs)
@@ -123,6 +124,7 @@ app/
     Hero.tsx             # Above-the-fold intro & portrait
     Navbar.tsx           # Sticky nav of page links, scroll progress, current-page state & mobile popover
     Recommendations.tsx  # LinkedIn colleague endorsements
+    SectionLink.tsx      # "#" copy-link control beside linkable headings
     ScrollToTop.tsx      # Floating scroll-to-top button
     ThemeToggle.tsx      # Shared Light/Dark <meta name="color-scheme"> switcher
     WebMcpTools.tsx      # Read-only browser WebMCP tools via use-webmcp-tool
@@ -132,6 +134,7 @@ app/
     geo/route.ts         # Visitor country from CF-IPCountry (uncached) for the consent check
     health/route.ts      # Liveness endpoint for the Docker HEALTHCHECK
   lib/
+    anchors.ts           # Heading text to section #ids
     about.ts             # /about intro, career arc and principles
     booking.ts           # Calendar booking link (the only place it is set)
     certifications.ts    # Shared verified certification metadata

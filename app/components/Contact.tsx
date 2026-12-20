@@ -187,7 +187,7 @@ export default function Contact({ asPage = false }: ContactProps) {
       id="contact"
       tabIndex={-1}
       className={`section-parallax-scope surface-dark relative overflow-clip bg-gradient-to-br from-racing-950 via-racing-900 to-racing-900 ${
-        asPage ? "min-h-dvh pt-32 pb-24" : "py-24 border-t border-tan-400/25"
+        asPage ? "min-h-dvh pt-28 pb-24" : "py-24 border-t border-tan-400/25"
       }`}
     >
       {/* Ambient radial glow + subtle luxury grain */}

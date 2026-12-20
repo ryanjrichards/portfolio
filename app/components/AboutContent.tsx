@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import FadeIn from "./FadeIn";
 import PlacesMap from "./PlacesMap";
+import SectionLink from "./SectionLink";
 import { ABOUT_ARC, ABOUT_HEADLINE, ABOUT_INTRO, ABOUT_PRINCIPLES } from "../lib/about";
 import { communityRoles, countryCount, placeCount, vehicleGroups } from "../lib/interests";
 import { HEADSHOT } from "../lib/press";
@@ -52,10 +53,13 @@ export default function AboutContent() {
         </FadeIn>
 
         <FadeIn delay={40}>
-          <section aria-labelledby="arc-title" className="mt-14 pt-10 border-t border-tan-200/85 dark:border-tan-400/20">
-            <h2 id="arc-title" className={sectionTitle}>
-              The short version
-            </h2>
+          <section id="the-short-version" aria-labelledby="arc-title" className="scroll-mt-20 mt-14 pt-10 border-t border-tan-200/85 dark:border-tan-400/20">
+            <div className="group flex items-baseline gap-1">
+              <h2 id="arc-title" className={sectionTitle}>
+                The short version
+              </h2>
+              <SectionLink id="the-short-version" label="The short version" />
+            </div>
             <p className="mt-4 max-w-3xl text-base sm:text-[17px] text-tan-900/85 dark:text-tan-100/85 leading-[1.75]">
               {ABOUT_ARC}
             </p>
@@ -63,10 +67,13 @@ export default function AboutContent() {
         </FadeIn>
 
         <FadeIn delay={50}>
-          <section aria-labelledby="principles-title" className="mt-14 pt-10 border-t border-tan-200/85 dark:border-tan-400/20">
-            <h2 id="principles-title" className={`${sectionTitle} mb-8`}>
-              How I work
-            </h2>
+          <section id="how-i-work" aria-labelledby="principles-title" className="scroll-mt-20 mt-14 pt-10 border-t border-tan-200/85 dark:border-tan-400/20">
+            <div className="group flex items-baseline gap-1 mb-8">
+              <h2 id="principles-title" className={sectionTitle}>
+                How I work
+              </h2>
+              <SectionLink id="how-i-work" label="How I work" />
+            </div>
             <ul className="grid md:grid-cols-3 gap-5">
               {ABOUT_PRINCIPLES.map((principle) => (
                 <li
@@ -86,14 +93,17 @@ export default function AboutContent() {
 
         {/* Places */}
         <FadeIn delay={60}>
-          <section aria-labelledby="places-title" className="mt-14 pt-10 border-t border-tan-200/85 dark:border-tan-400/20">
+          <section id="places" aria-labelledby="places-title" className="scroll-mt-20 mt-14 pt-10 border-t border-tan-200/85 dark:border-tan-400/20">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-              <h2
-                id="places-title"
-                className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-racing-900 dark:text-white"
-              >
-                Places I&apos;ve called home
-              </h2>
+              <div className="group flex items-baseline gap-1">
+                <h2
+                  id="places-title"
+                  className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-racing-900 dark:text-white"
+                >
+                  Places I&apos;ve called home
+                </h2>
+                <SectionLink id="places" label="Places I've called home" />
+              </div>
               <p className="text-sm font-medium text-tan-700 dark:text-tan-300 tabular-nums">
                 {placeCount} places · {countryCount} countries
               </p>
@@ -119,10 +129,13 @@ export default function AboutContent() {
         </FadeIn>
 
         <FadeIn>
-          <section aria-labelledby="community-title" className="mt-16 pt-10 border-t border-tan-200/85 dark:border-tan-400/20">
-            <h2 id="community-title" className={`${sectionTitle} mb-8`}>
-              Community
-            </h2>
+          <section id="community" aria-labelledby="community-title" className="scroll-mt-20 mt-16 pt-10 border-t border-tan-200/85 dark:border-tan-400/20">
+            <div className="group flex items-baseline gap-1 mb-8">
+              <h2 id="community-title" className={sectionTitle}>
+                Community
+              </h2>
+              <SectionLink id="community" label="Community" />
+            </div>
             <ul className="grid md:grid-cols-2 gap-5">
               {communityRoles.map((item) => (
                 <li
@@ -144,10 +157,13 @@ export default function AboutContent() {
 
         {/* Cars & motorcycles */}
         <FadeIn delay={60}>
-          <section aria-labelledby="garage-title" className="mt-16 pt-10 border-t border-tan-200/85 dark:border-tan-400/20">
-            <h2 id="garage-title" className={`${sectionTitle} mb-8`}>
-              Cars &amp; motorcycles
-            </h2>
+          <section id="cars-and-motorcycles" aria-labelledby="garage-title" className="scroll-mt-20 mt-16 pt-10 border-t border-tan-200/85 dark:border-tan-400/20">
+            <div className="group flex items-baseline gap-1 mb-8">
+              <h2 id="garage-title" className={sectionTitle}>
+                Cars &amp; motorcycles
+              </h2>
+              <SectionLink id="cars-and-motorcycles" label="Cars & motorcycles" />
+            </div>
 
             <div className="grid lg:grid-cols-2 gap-x-5 gap-y-10">
               {vehicleGroups.map((group) => (

@@ -82,7 +82,7 @@ export default function Certifications() {
               >
                 Expertise{" "}
                 <span className="text-racing-700 dark:text-tan-300">
-                  &amp; Credentials
+                  and credentials
                 </span>
               </h1>
             </div>
