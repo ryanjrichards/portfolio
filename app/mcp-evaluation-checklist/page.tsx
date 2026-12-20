@@ -4,7 +4,6 @@ import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
 import { BOOKING_URL } from "../lib/booking";
 import { CHECKLIST_DESCRIPTION, CHECKLIST_TITLE, checklistSections } from "../lib/checklist";
-import { DEFAULT_OG_IMAGE_URL } from "../lib/og-url";
 import PrintButton from "./PrintButton";
 
 const URL = "https://ryanjrichards.io/mcp-evaluation-checklist";
@@ -20,13 +19,11 @@ export const metadata: Metadata = {
     url: "/mcp-evaluation-checklist",
     locale: "en_US",
     type: "article",
-    images: [{ url: DEFAULT_OG_IMAGE_URL, width: 1200, height: 630, alt: CHECKLIST_TITLE }],
   },
   twitter: {
     card: "summary_large_image",
     title: `${CHECKLIST_TITLE} | Ryan J. Richards`,
     description: CHECKLIST_DESCRIPTION,
-    images: [DEFAULT_OG_IMAGE_URL],
   },
 };
 

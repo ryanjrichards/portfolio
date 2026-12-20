@@ -1,9 +1,12 @@
 import type { MetadataRoute } from "next";
+import pageDates from "./lib/page-dates.json";
 import { getAllPosts } from "./lib/writing";
 
 /**
- * lastModified is only set where the date is known to be accurate (articles and the writing
- * index), since search engines ignore lastmod values that turn out to be unreliable.
+ * lastModified must stay accurate, since search engines ignore lastmod values that turn out to
+ * be unreliable. Articles and the writing index use their own dates; every other route uses the
+ * day its content last changed in git, from page-dates.json (`npm run dates`, checked by the
+ * unit tests).
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   const posts = getAllPosts();
@@ -22,36 +25,43 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: "https://ryanjrichards.io",
+      lastModified: pageDates["/"],
       changeFrequency: "monthly",
       priority: 1,
     },
     {
       url: "https://ryanjrichards.io/resume",
+      lastModified: pageDates["/resume"],
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: "https://ryanjrichards.io/use-cases",
+      lastModified: pageDates["/use-cases"],
       changeFrequency: "monthly",
       priority: 0.7,
     },
     {
       url: "https://ryanjrichards.io/certifications",
+      lastModified: pageDates["/certifications"],
       changeFrequency: "monthly",
       priority: 0.6,
     },
     {
       url: "https://ryanjrichards.io/about",
+      lastModified: pageDates["/about"],
       changeFrequency: "yearly",
       priority: 0.5,
     },
     {
       url: "https://ryanjrichards.io/contact",
+      lastModified: pageDates["/contact"],
       changeFrequency: "yearly",
       priority: 0.6,
     },
     {
       url: "https://ryanjrichards.io/architecture",
+      lastModified: pageDates["/architecture"],
       changeFrequency: "monthly",
       priority: 0.8,
     },
@@ -64,11 +74,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...articleEntries,
     {
       url: "https://ryanjrichards.io/mcp-evaluation-checklist",
+      lastModified: pageDates["/mcp-evaluation-checklist"],
       changeFrequency: "monthly",
       priority: 0.6,
     },
     {
       url: "https://ryanjrichards.io/privacy",
+      lastModified: pageDates["/privacy"],
       changeFrequency: "yearly",
       priority: 0.3,
     },

@@ -13,6 +13,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
+    "dates": "node scripts/page-dates.mjs",
     "maps": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/build-maps.mjs"
   },
   "dependencies": {
