@@ -46,10 +46,10 @@ describe("MCP evaluation checklist", () => {
 describe("resume highlights", () => {
   const resume = read("app/resume/page.tsx");
 
-  it.each(resumeHighlights)("$value is backed by a role on the page", (item) => {
+  it.each(resumeHighlights)("$value $label is backed by a role on the page", (item) => {
     const backing: Record<string, RegExp> = {
       "2025": /2025 SE Overachiever of the Year/,
-      "#1": /led the Solutions Architect team in closed-won revenue/,
+      Led: /led the Solutions Architect team in closed-won revenue/,
       "426%": /426% quota attainment/,
       "$2M+": /\$2M\+ book of business across 20 enterprise accounts.*95% retention/,
     };
