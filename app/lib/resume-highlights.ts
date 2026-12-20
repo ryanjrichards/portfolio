@@ -4,7 +4,7 @@
  */
 export const resumeHighlights = [
   { value: "2025", label: "SE Overachiever of the Year", company: "Datadog" },
-  { value: "#1", label: "Solutions Architect in closed-won revenue", company: "Appen" },
+  { value: "Led", label: "the Solutions Architect team in closed-won revenue", company: "Appen" },
   { value: "426%", label: "quota attainment through SI partners", company: "Lakeside Software" },
   { value: "$2M+", label: "TAM book of business, 95% retention", company: "Lakeside Software" },
 ] as const;
