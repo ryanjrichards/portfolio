@@ -33,7 +33,7 @@ Personal portfolio site for **Ryan J. Richards** — Enterprise Account Executiv
     - **Cross-Stage Source Map Lifecycle ([`next.config.ts`](next.config.ts) → [`Dockerfile`](Dockerfile) → [`ci.yml`](.github/workflows/ci.yml)):** `next.config.ts` emits browser source maps (`productionBrowserSourceMaps: true`). The Dockerfile's builder copies the bundles and maps into a `sourcemaps` stage, then strips `*.map` files from the image that ships. On pushes to `main`, CI exports that stage from the same build as the published image and uploads it to Datadog tagged with `github.sha`, so stack traces always match the deployed code.
     - **Privacy-First Telemetry & Silent Honeypot ([`DatadogRum.tsx`](app/components/DatadogRum.tsx), [`Contact.tsx`](app/components/Contact.tsx)):** Defers RUM/Logs initialization via `requestIdleCallback` with `defaultPrivacyLevel: "mask-user-input"`, asks visitors from the EU, EEA, UK and Switzerland for consent before loading anything (see *Analytics Consent* below), never attaches visitor identity to sessions, while `Contact.tsx` silently resets `_gotcha` honeypot triggers and emits a structured `dd:log` warning without forwarding spam to Formspree.
     - **Progressive-Enhancement UI Invariants ([`Navbar.tsx`](app/components/Navbar.tsx), [`globals.css`](app/globals.css), [`ScrollToTop.tsx`](app/components/ScrollToTop.tsx)):** Probes `transition-behavior: allow-discrete` and `overlay: auto` for native Popover API exits (bounded by a `400ms` settle timeout), pairs `scroll-target-group: auto` scrollspy with a `-40% 0px -50% 0px` `IntersectionObserver` fallback, migrates legacy `theme` storage into `color-scheme` (`light dark` default), sizes the contact textarea with `field-sizing: content` (`5lh`–`16lh`), and respects `prefers-reduced-motion`.
-    - **Route-Scoped Entity SEO & Verified Credentials ([`layout.tsx`](app/layout.tsx), [`page.tsx`](app/page.tsx), [`resume/page.tsx`](app/resume/page.tsx), [`Certifications.tsx`](app/components/Certifications.tsx), [`robots.ts`](app/robots.ts), [`sitemap.ts`](app/sitemap.ts)):** Scopes `ProfilePage` to `/` and `WebPage` + `BreadcrumbList` to `/resume`, links bidirectional `sameAs` profiles (LinkedIn, GitHub, Credly, Hugging Face) and verified credential IDs/URLs across JSON-LD, interactive certification cards (`Verify Credential ↗`), and `llms.txt`/`llms-full.txt`, and pairs a `sitemap.xml` (dated only where the date is known: articles and the writing index) with AI-crawler-friendly `robots.txt`.
+    - **Route-Scoped Entity SEO & Verified Credentials ([`layout.tsx`](app/layout.tsx), [`page.tsx`](app/page.tsx), [`resume/page.tsx`](app/resume/page.tsx), [`Certifications.tsx`](app/components/Certifications.tsx), [`robots.ts`](app/robots.ts), [`sitemap.ts`](app/sitemap.ts)):** Scopes `ProfilePage` to `/` and `WebPage` + `BreadcrumbList` to `/resume`, links bidirectional `sameAs` profiles (LinkedIn, GitHub, Credly, Hugging Face) and verified credential IDs/URLs across JSON-LD, interactive certification cards (`Verify Credential ↗`), and `llms.txt`/`llms-full.txt`, and pairs a `sitemap.xml` (every route carries a `<lastmod>` from git history via `npm run dates`; articles use their publish dates) with AI-crawler-friendly `robots.txt`.
 - **Datadog Full-Stack Observability, AppSec & Edge Integration (`docker-compose.yml`, `app/components/DatadogRum.tsx`, `service.datadog.yaml`, `code-security.datadog.yaml`):**
   - **APM, Next.js OTel Spans, AppSec/ASM & Runtime SCA (`dd-trace`):** Runs on a glibc `node:24-slim` image executing `./node_modules/.bin/next start` with `NODE_OPTIONS=--import dd-trace/initialize.mjs` and `serverExternalPackages: ["dd-trace"]` in [`next.config.ts`](next.config.ts). Enables Unified Service Tagging (`DD_SERVICE=portfolio`, `DD_ENV=production`, `DD_VERSION`), Next.js OpenTelemetry spans (`DD_TRACE_OTEL_ENABLED=true`), Node.js runtime metrics (`DD_RUNTIME_METRICS_ENABLED=true`), log-trace correlation (`DD_LOGS_INJECTION=true`), 100% trace sampling (`DD_TRACE_SAMPLE_RATE=1`), Application Security Management (`DD_APPSEC_ENABLED=true`), Runtime SCA (`DD_APPSEC_SCA_ENABLED=true`), and Docker Autodiscovery labels (`com.datadoghq.ad.logs`, `com.datadoghq.tags.*`).
   - **RUM, Session Replay & RUM ↔ APM Distributed Tracing:** Lazy-loads `@datadog/browser-rum` v7 and `@datadog/browser-logs` v7 (`service: "portfolio"`, `site: "datadoghq.com"`, `version` injected dynamically via `NEXT_PUBLIC_APP_VERSION`, defaulting to `"1.0.0"`). Samples 100% of sessions and 20% of Session Replays (replay's full-page snapshot was the homepage's largest main-thread cost) with `defaultPrivacyLevel: "mask-user-input"`, tracks user interactions/resources/long tasks with `[data-rum-action]` click delegation and custom `dd:rum-action` events, and configures `allowedTracingUrls` for `https://ryanjrichards.io` (plus `window.location.origin` in dev when enabled) with `propagatorTypes: ["tracecontext", "datadog"]` to correlate frontend sessions directly to backend APM traces.
@@ -51,21 +51,22 @@ Personal portfolio site for **Ryan J. Richards** — Enterprise Account Executiv
 ## What's on the site
 
 - **Landing page (`/`):** Hero, About + CoreStory context benchmark, Experience timeline, Featured Insights + Original Writing preview, Peer Recommendations, native exclusive FAQ accordion (`<details name="faq">`), and Contact form (honeypot spam protection, calendar booking link, and Datadog RUM attribution). Kept to what a first-time visitor needs; detail pages below hold the rest so the homepage stays at 90+ Lighthouse mobile performance.
-- **Enterprise Use Cases (`/use-cases`):** Three anonymized engagement patterns (legacy modernization, AI coding at scale, M&A handovers) with outcomes and CoreStory source articles
+- **Enterprise Use Cases (`/use-cases`):** Three anonymized engagement patterns (legacy modernization, AI coding at scale, M&A handovers) as Problem → Approach → Outcome cards. Each outcome cites a labeled CoreStory figure (customer-reported or benchmark) with its source, plus the related CoreStory article and post
+- **MCP Evaluation Checklist (`/mcp-evaluation-checklist`):** Ungated, printable one-page checklist for evaluating code-intelligence MCP servers (`HowTo` JSON-LD), offered as the low-friction alternative to booking a call
 - **Expertise & Certifications (`/certifications`):** Core expertise summary and 10 verified certifications with a domain filter and credential links
-- **Beyond Work (`/about`):** Places Ryan has lived (US, UK, Malaysia, China, Singapore), plus the move planned next, on three pre-rendered regional maps with state and country labels and numbered pins that match the place cards (on phones, each map also has its own numbered key), and his vehicles, grouped into Current and Previously, each with a photo, year, trim and engine, with its own share image (`app/about/opengraph-image.tsx`: title, places and countries, and photos of the current vehicles), linked from the homepage About section and the footer. The photos live on this page, not the homepage, to keep the homepage light.
-- **Contact (`/contact`):** The contact form, email, and calendar booking link on their own page (`ContactPage` JSON-LD), so the navbar's Contact button works the same from every page. The homepage keeps the same section at the end.
-- **Navigation & Theme (`app/components/Navbar.tsx`, `app/components/ThemeToggle.tsx`):** Primary links go to pages, never homepage anchors, so they behave the same everywhere: Use Cases, Writing, Certifications, Architecture, Resume, and a Contact button. The current page is marked with `aria-current="page"`. Includes a reading scroll-progress bar, a `40px` scroll elevation threshold, a native-popover mobile menu, and `localStorage` / `prefers-color-scheme` dark mode synced via `<meta name="color-scheme">`
+- **Beyond Work (`/about`):** Places Ryan has lived (US, UK, Malaysia, China, Singapore), plus the move planned next, on three pre-rendered regional maps with state and country labels and numbered pins that match the place cards (each map's `aria-label` names every pin), a Community section (HOA treasurer, school initiative), and his vehicles, grouped into Current and Previously, each with a photo, year, trim and engine, with its own share image (`app/about/opengraph-image.tsx`: title, places and countries, and photos of the current vehicles), linked from the homepage About section and the footer. The photos live on this page, not the homepage, to keep the homepage light.
+- **Contact (`/contact`):** The contact form, email, and calendar booking link on their own page (`ContactPage` JSON-LD), so the navbar's Contact button works the same from every page. The homepage keeps the same section at the end. Also holds the press kit (`#press-kit`): a downloadable headshot and a copy-ready two-sentence bio, both from [`press.ts`](app/lib/press.ts).
+- **Navigation & Theme (`app/components/Navbar.tsx`, `app/components/ThemeToggle.tsx`):** Primary links go to pages, never homepage anchors, so they behave the same everywhere: Use Cases, Writing, Resume, Beyond Work, and a Contact button. Certifications, Architecture and the checklist are linked from the footer. The current page is marked with `aria-current="page"`. Includes a reading scroll-progress bar, a `40px` scroll elevation threshold, a native-popover mobile menu, and `localStorage` / `prefers-color-scheme` dark mode synced via `<meta name="color-scheme">`
 - **System Architecture (`/architecture`):** Public showcase featuring the interactive zoomable CoreStory-mapped architecture diagram, 100×4 Lighthouse + 3/3 Agentic Browsing metrics, and full-stack Datadog + Cloudflare telemetry breakdown
-- **Writing & Field Notes (`/writing`, `/writing/[slug]`, `/writing/[slug]/md`, `/feed.xml`):** Long-form essays with `Article` JSON-LD, standalone Markdown endpoints for AI agents, and an RSS 2.0 feed
-- **Printable Resume (`/resume`):** Full career summary, experience, education, verified certifications, theme toggle, and print-ready PDF export
+- **Writing & Field Notes (`/writing`, `/writing/[slug]`, `/writing/[slug]/md`, `/feed.xml`):** Long-form essays with `Article` JSON-LD, standalone Markdown endpoints for AI agents, and an RSS 2.0 feed. A Published Elsewhere list holds articles written for Appen, with co-authors linked to their LinkedIn profiles (`sameAs` in JSON-LD) and the arXiv paper that cites one; each external article has one JSON-LD node, referenced by `@id`
+- **Printable Resume (`/resume`):** Summary, a metrics strip, experience with roles grouped under each employer ([`resume.ts`](app/lib/resume.ts)), community roles, education, verified certifications, theme toggle, and print-ready PDF export (logos load eagerly so they print)
 - **Custom 404 Page (`app/not-found.tsx`):** Branded error page with Datadog RUM action tracking (`not_found_home`, `not_found_resume`)
 - **SEO & Agent SEO:**
   - Route-scoped Schema.org JSON-LD (`WebSite`, `ProfilePage`, `WebPage`, `CollectionPage`, `Article`, `FAQPage`, `BreadcrumbList`, and `Person` with `sameAs` profiles and verified `hasCredential` URLs/IDs)
   - [`/llms.txt`](public/llms.txt), [`/llms-full.txt`](public/llms-full.txt), per-article `/writing/<slug>/md`, and `/feed.xml` linked via `<link rel="alternate">`
   - Experimental **WebMCP** support (`app/components/Contact.tsx` declarative form without `toolautosubmit` + `app/components/WebMcpTools.tsx` read-only tools via `use-webmcp-tool`)
   - AI-crawler-friendly `robots.txt` (`GPTBot`, `OAI-SearchBot`, `ClaudeBot`, `PerplexityBot`, `Google-Extended`, `Applebot-Extended`, `Googlebot`, `Bingbot`)
-  - Dynamic `/icon`, `/apple-icon`, `/opengraph-image`, per-article `/writing/[slug]/opengraph-image`, `/manifest.webmanifest`, and `/sitemap.xml`
+  - Dynamic `/icon`, `/apple-icon`, `/opengraph-image`, per-article `/writing/[slug]/opengraph-image`, a share card for each hub page (`/resume`, `/use-cases`, `/architecture`, `/mcp-evaluation-checklist`, `/writing`, `/contact`, `/certifications`, `/about`) built with [`og-card.tsx`](app/lib/og-card.tsx), `/manifest.webmanifest`, and `/sitemap.xml`
   - Hardened headers, `/.well-known/security.txt`, and redirects in [`next.config.ts`](next.config.ts) (`poweredByHeader: false`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Resource-Policy: same-origin` on pages, CSP violation reporting to Datadog, and a permanent redirect from `/projects/computer-vision` → `/`)
 
 ## Development
@@ -79,6 +80,7 @@ npm run dev
 
 - `npm run dev` — Start local dev server with Turbopack (`http://localhost:3000`)
 - `npm run lint` — Run ESLint
+- `npm run dates` — Recompute each route's last-modified date in `app/lib/page-dates.json` from git history (the page and the app files it imports, excluding sitewide chrome) after changing page content; `--check` fails if it is stale, and a unit test runs that check
 - `npm run maps` — Regenerate `app/lib/map-data.json` (the /about maps) after changing places in `app/lib/interests.ts`; uses the `d3-geo`, `topojson-client`, `us-atlas` and `world-atlas` dev dependencies, so nothing map-related ships to the browser
 - `npm run typecheck` — Run TypeScript type checking (`tsc --noEmit`)
 - `npm run build` — Build production static output
@@ -101,12 +103,14 @@ app/
   certifications/
     page.tsx             # /certifications expertise & credentials
   contact/
-    page.tsx             # /contact form, email & booking link
+    page.tsx             # /contact form, email, booking link & press kit
   components/
     About.tsx            # Career arc, CoreStory benchmark & links to /use-cases and /about
     BeyondWork.tsx       # /about content: places lived and vehicle photos
+    PressKit.tsx         # Headshot download and copy-ready bio on /contact
     PlacesMap.tsx        # /about regional SVG maps with numbered pins (data from scripts/build-maps.mjs)
     Certifications.tsx   # /certifications content: expertise + 10 certifications with domain filter & credential links
+    BrandLogo.tsx        # Company and issuer logos (eager option for print)
     ConsentBanner.tsx    # Analytics consent banner for EU/EEA/UK/CH visitors
     ConsentSettingsButton.tsx  # Change-your-choice control on /privacy
     Contact.tsx          # Contact details, Formspree form & booking link (homepage section and /contact page)
@@ -130,7 +134,14 @@ app/
   lib/
     booking.ts           # Calendar booking link (the only place it is set)
     certifications.ts    # Shared verified certification metadata
-    interests.ts         # Places lived (with coordinates) and vehicles for /about
+    checklist.ts         # MCP evaluation checklist items
+    location.ts          # Current and next location labels (used in bio, schema and resume)
+    og-card.tsx          # Shared share-card layout for hub pages
+    page-dates.json      # Generated by `npm run dates`: per-route last-modified dates for the sitemap
+    press.ts             # Press bio and headshot
+    resume.ts            # Resume summary and experience
+    resume-highlights.ts # Resume metrics strip
+    interests.ts         # Places lived (with coordinates), community roles and vehicles for /about
     map-data.json        # Generated by `npm run maps`: map outlines and pin positions for /about
     use-cases.ts         # Enterprise engagement scenarios for /use-cases
     consent.ts           # Consent region, stored choice & consent events
@@ -151,6 +162,8 @@ app/
   icon.tsx               # Dynamic favicon (96x96)
   layout.tsx             # Root layout, fonts, metadata, JSON-LD, Datadog RUM
   manifest.ts            # Web app manifest
+  mcp-evaluation-checklist/
+    page.tsx             # Printable MCP evaluation checklist + HowTo JSON-LD
   not-found.tsx          # Custom branded 404 page with RUM tracking
   opengraph-image.tsx    # Dynamic OG card
   page.tsx               # Landing page composition
@@ -174,6 +187,7 @@ public/
     deploy.yml           # Pull CI's image, health-gated switch with rollback, Cloudflare purge, Deployment Event & Synthetics
 scripts/
   build-maps.mjs         # Pre-renders the /about maps into app/lib/map-data.json
+  page-dates.mjs         # Per-route last-modified dates from git history
 docs/
   architecture.svg       # System architecture & CoreStory graph illustration
   cloudflare-setup.md    # Edge caching rule & deploy purge secrets
@@ -186,8 +200,8 @@ lighthouserc.json        # Lighthouse CI pages, budgets & blocked third-party ho
 playwright.config.ts     # Playwright E2E config (desktop + mobile, reduced motion)
 vitest.config.mts        # Vitest unit test config
 tests/
-  unit/                  # Consent region, booking URL, CSP endpoint, writing & sitemap tests
-  e2e/                   # Consent flow, contact form, page health & axe WCAG checks
+  unit/                  # Consent, identity, SEO/JSON-LD, llms.txt & sitemap, resume, press, buyer content & /about data
+  e2e/                   # Consent flow, contact form & press kit, navigation, buyer content, /about, page health & axe WCAG checks
 Dockerfile               # Multi-stage Node 24 Slim build: exports source maps for CI, ships without *.map files, runs next start as non-root `node` with a HEALTHCHECK
 docker-compose.yml       # Container config, dd-trace APM/AppSec/SCA env vars & Autodiscovery labels
 next.config.ts           # Security headers, redirects, serverExternalPackages, source maps & Next.js config
