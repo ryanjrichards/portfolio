@@ -122,7 +122,7 @@ export default function OGImage() {
               }}
             >
               <img
-                src={photoDataUri(vehicle.image)}
+                src={photoDataUri(vehicle.photos[0].src)}
                 alt=""
                 width={440}
                 height={236}

@@ -1,5 +1,5 @@
 import { NEXT_LOCATION } from "../../app/lib/location";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import mapData from "../../app/lib/map-data.json";
 import { countryCount, placeCount, placeGroups, vehicles } from "../../app/lib/interests";
@@ -63,5 +63,30 @@ describe("about copy", () => {
 
   it("gives every vehicle card a first line (year, or a note when the year is unknown)", () => {
     for (const vehicle of vehicles) expect(vehicle.year ?? vehicle.note).toBeTruthy();
+  });
+
+  it("backs every vehicle photo with an existing file under public/", () => {
+    for (const vehicle of vehicles) {
+      expect(vehicle.photos.length).toBeGreaterThanOrEqual(1);
+      for (const photo of vehicle.photos) {
+        expect(existsSync(new URL(`../../public${photo.src}`, import.meta.url)), photo.src).toBe(true);
+      }
+    }
+  });
+
+  it("includes the three BMW X5 photos (keeping the snow front photo first) and the 2006 BMW 325i under Previously", () => {
+    const x5 = vehicles.find((v) => v.name === "BMW X5");
+    expect(x5?.current).toBe(true);
+    expect(x5?.photos).toHaveLength(3);
+    expect(x5?.photos[0].src).toBe("/interests/bmw-x5.jpg");
+
+    const e90 = vehicles.find((v) => v.name === "BMW 325i");
+    expect(e90).toMatchObject({
+      year: 2006,
+      spec: "3.0L inline-6 · 215 hp",
+      current: false,
+      note: "Learned to drive in",
+    });
+    expect(e90?.photos).toHaveLength(2);
   });
 });

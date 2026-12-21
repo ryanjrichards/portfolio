@@ -3,9 +3,12 @@ import Link from "next/link";
 import FadeIn from "./FadeIn";
 import PlacesMap from "./PlacesMap";
 import SectionLink from "./SectionLink";
+import VehiclePhotoCarousel from "./VehiclePhotoCarousel";
 import { ABOUT_ARC, ABOUT_HEADLINE, ABOUT_INTRO, ABOUT_PRINCIPLES } from "../lib/about";
 import { communityRoles, countryCount, placeCount, vehicleGroups } from "../lib/interests";
 import { HEADSHOT } from "../lib/press";
+
+const VEHICLE_IMAGE_SIZES = "(min-width: 1152px) 355px, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw";
 
 const sectionTitle = "font-display text-2xl sm:text-3xl font-semibold tracking-tight text-racing-900 dark:text-white";
 const inlineLink =
@@ -165,7 +168,7 @@ export default function AboutContent() {
               <SectionLink id="cars-and-motorcycles" label="Cars & motorcycles" />
             </div>
 
-            <div className="grid lg:grid-cols-2 gap-x-5 gap-y-10">
+            <div className="space-y-10">
               {vehicleGroups.map((group) => (
                 <div key={group.id}>
                   <h3
@@ -174,38 +177,51 @@ export default function AboutContent() {
                   >
                     {group.label}
                   </h3>
-                  <ul aria-labelledby={`garage-${group.id}`} className="grid sm:grid-cols-2 gap-5">
-                    {group.vehicles.map((vehicle) => (
-                      <li
-                        key={vehicle.name}
-                        className="overflow-hidden rounded-2xl border border-tan-200/90 dark:border-tan-400/20 bg-white dark:bg-racing-950/60"
-                      >
-                        <figure>
-                          <div className="relative aspect-[4/3] bg-tan-100 dark:bg-racing-950">
-                            <Image
-                              src={vehicle.image}
-                              alt={vehicle.alt}
-                              fill
-                              sizes="(min-width: 1152px) 276px, (min-width: 1024px) 24vw, (min-width: 640px) 50vw, 100vw"
-                              className="object-cover"
-                            />
-                          </div>
-                          {/* Same three lines on every card, so the names line up across a row. */}
-                          <figcaption className="px-4 py-3.5">
-                            <span className="block text-xs font-medium tabular-nums text-tan-700 dark:text-tan-300">
-                              {vehicle.year ?? vehicle.note}
-                            </span>
-                            <span className="block font-semibold text-racing-900 dark:text-white">
-                              {vehicle.name}
-                              {vehicle.trim && <> {vehicle.trim}</>}
-                            </span>
-                            <span className="mt-1 block text-sm text-tan-800/85 dark:text-tan-200/80">
-                              {vehicle.spec}
-                            </span>
-                          </figcaption>
-                        </figure>
-                      </li>
-                    ))}
+                  <ul aria-labelledby={`garage-${group.id}`} className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                    {group.vehicles.map((vehicle) => {
+                      const displayName = [vehicle.name, vehicle.trim].filter(Boolean).join(" ");
+                      const primaryPhoto = vehicle.photos[0];
+                      return (
+                        <li
+                          key={vehicle.name}
+                          className="overflow-hidden rounded-2xl border border-tan-200/90 dark:border-tan-400/20 bg-white dark:bg-racing-950/60"
+                        >
+                          <figure>
+                            {vehicle.photos.length > 1 ? (
+                              <VehiclePhotoCarousel
+                                vehicleName={displayName}
+                                photos={vehicle.photos}
+                                sizes={VEHICLE_IMAGE_SIZES}
+                              />
+                            ) : (
+                              <div className="relative aspect-[4/3] bg-tan-100 dark:bg-racing-950">
+                                <Image
+                                  src={primaryPhoto.src}
+                                  alt={primaryPhoto.alt}
+                                  fill
+                                  sizes={VEHICLE_IMAGE_SIZES}
+                                  className="object-cover"
+                                  style={primaryPhoto.position ? { objectPosition: primaryPhoto.position } : undefined}
+                                />
+                              </div>
+                            )}
+                            {/* Same three lines on every card, so the names line up across a row. */}
+                            <figcaption className="px-4 py-3.5">
+                              <span className="block text-xs font-medium tabular-nums text-tan-700 dark:text-tan-300">
+                                {[vehicle.year, vehicle.note].filter(Boolean).join(" · ")}
+                              </span>
+                              <span className="block font-semibold text-racing-900 dark:text-white">
+                                {vehicle.name}
+                                {vehicle.trim && <> {vehicle.trim}</>}
+                              </span>
+                              <span className="mt-1 block text-sm text-tan-800/85 dark:text-tan-200/80">
+                                {vehicle.spec}
+                              </span>
+                            </figcaption>
+                          </figure>
+                        </li>
+                      );
+                    })}
                   </ul>
                 </div>
               ))}
