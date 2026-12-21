@@ -60,6 +60,14 @@ export const countryCount =
       .flatMap((g) => g.places.filter(hasLived).map((p) => p.region))
   ).size;
 
+export type VehiclePhoto = {
+  /** Path under /public. */
+  src: string;
+  alt: string;
+  /** Optional object-position value for non-centered crops. */
+  position?: string;
+};
+
 export type Vehicle = {
   /** Model year, when known. */
   year?: number;
@@ -69,10 +77,9 @@ export type Vehicle = {
   spec: string;
   /** Still in Ryan's garage, or one he has moved on from. */
   current: boolean;
-  /** Path under /public. */
-  image: string;
-  alt: string;
-  /** A short note under the specs, e.g. "Learned to ride on". */
+  /** Ordered photos; the first photo is shown first and used for Open Graph. */
+  photos: [VehiclePhoto, ...VehiclePhoto[]];
+  /** A short note shown with the year, e.g. "Learned to ride on". */
   note?: string;
 };
 
@@ -83,16 +90,32 @@ export const vehicles: Vehicle[] = [
     trim: "40i",
     spec: "3.0L turbo inline-6 · 335 hp",
     current: true,
-    image: "/interests/bmw-x5.jpg",
-    alt: "Ryan's 2020 BMW X5 40i parked in a snowy lot",
+    photos: [
+      {
+        src: "/interests/bmw-x5.jpg",
+        alt: "Ryan's 2020 BMW X5 40i parked in a snowy lot",
+      },
+      {
+        src: "/interests/bmw-x5-sunset.jpg",
+        alt: "Ryan's 2020 BMW X5 40i parked in a lot at sunset",
+      },
+      {
+        src: "/interests/bmw-x5-snow-rear.jpg",
+        alt: "Rear view of Ryan's 2020 BMW X5 40i in fresh snow",
+      },
+    ],
   },
   {
     year: 2017,
     name: "Kawasaki Ninja 650",
     spec: "649cc parallel twin",
     current: true,
-    image: "/interests/kawasaki-ninja-650.jpg",
-    alt: "Ryan's 2017 Kawasaki Ninja 650 in red and black, parked by a road",
+    photos: [
+      {
+        src: "/interests/kawasaki-ninja-650.jpg",
+        alt: "Ryan's 2017 Kawasaki Ninja 650 in red and black, parked by a road",
+      },
+    ],
   },
   {
     year: 2017,
@@ -100,16 +123,42 @@ export const vehicles: Vehicle[] = [
     trim: "Autobahn",
     spec: "2.0L turbo 4-cylinder · 210 hp",
     current: false,
-    image: "/interests/vw-jetta-gli.jpg",
-    alt: "Ryan's former red 2017 Volkswagen Jetta GLI Autobahn parked by a lake",
+    photos: [
+      {
+        src: "/interests/vw-jetta-gli.jpg",
+        alt: "Ryan's former red 2017 Volkswagen Jetta GLI Autobahn parked by a lake",
+      },
+    ],
   },
   {
     name: "Harley-Davidson X350RA",
     spec: "353cc parallel twin",
     current: false,
-    image: "/interests/harley-davidson-x350ra.jpg",
-    alt: "The Harley-Davidson X350RA Ryan learned to ride on",
+    photos: [
+      {
+        src: "/interests/harley-davidson-x350ra.jpg",
+        alt: "The Harley-Davidson X350RA Ryan learned to ride on",
+      },
+    ],
     note: "Learned to ride on",
+  },
+  {
+    year: 2006,
+    name: "BMW 325i",
+    spec: "3.0L inline-6 · 215 hp",
+    current: false,
+    photos: [
+      {
+        src: "/interests/bmw-325i.jpg",
+        alt: "Black 2006 BMW 325i sedan Ryan learned to drive in, front three-quarter view",
+        position: "48% 58%",
+      },
+      {
+        src: "/interests/bmw-325i-rear.jpg",
+        alt: "Rear three-quarter view of the black 2006 BMW 325i sedan Ryan learned to drive in",
+      },
+    ],
+    note: "Learned to drive in",
   },
 ];
 

@@ -735,6 +735,36 @@ dialog.diagram-lightbox::backdrop {
   }
 }
 
+/* Vehicle photo carousel on /about: native scroll-snap track with optional looping via CSS order */
+.vehicle-carousel-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  touch-action: manipulation;
+}
+
+.vehicle-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .vehicle-carousel-track {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Park end slides beside index 0 or last without cloning DOM nodes.
+   Leave --current undefined in CSS so SSR and no-JS keep DOM order starting at slide 0. */
+.vehicle-carousel-track[data-loop="true"] > :first-child {
+  order: clamp(0, var(--current) - (var(--children-count, sibling-count()) - 2), 1);
+}
+
+.vehicle-carousel-track[data-loop="true"] > :last-child {
+  order: calc(-1 * clamp(0, 1 - var(--current), 1));
+}
+
 /*
  * Homepage rendering budget: below-the-fold sections skip style, layout and paint until they
  * approach the viewport. Content stays in the accessibility tree and in find-in-page. Each
